@@ -36,7 +36,7 @@ render_header('Gallery', 'gallery');
         </div>
       </div>
       <div id="galleryViewerStage" class="gallery-live-frame-wrap gallery-viewer-stage">
-        <iframe allowfullscreen id="galleryViewerFrame" class="gallery-viewer-frame" src="assets/paper-studio/workshop.html?site=preview&amp;v=086" title="Gallery scene viewer" loading="lazy"></iframe>
+        <iframe allowfullscreen id="galleryViewerFrame" class="gallery-viewer-frame" src="assets/paper-studio/workshop.html?site=preview&amp;v=087" title="Gallery scene viewer" loading="lazy"></iframe>
       </div>
     </section>
   <?php endif; ?>
@@ -71,8 +71,8 @@ render_header('Gallery', 'gallery');
   </section>
 </main>
 <?php if ($items): ?>
-<link rel="stylesheet" href="assets/paper-studio/host.css?v=086">
-<script src="assets/paper-studio/host.js?v=086"></script>
+<link rel="stylesheet" href="assets/paper-studio/host.css?v=087">
+<script src="assets/paper-studio/host.js?v=087"></script>
 <script>
 window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 const galleryPublishedItems = <?= json_encode(array_map(function ($item) {

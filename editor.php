@@ -8,12 +8,12 @@ $builtinRuleLibrary = firebase_builtin_rule_library_payload(false);
 $initialFileId = trim((string) ($_GET['file'] ?? ''));
 $copyFileId = trim((string) ($_GET['copy'] ?? ''));
 $example = site_example_by_slug($_GET['example'] ?? '');
-$editorAssetVersion = 'paper-086-ui';
+$editorAssetVersion = 'paper-087-ui';
 $editorHead = str_replace('{{v}}', $editorAssetVersion, <<<'HTML'
 <link rel="stylesheet" href="assets/editor/css/editor.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-layout-target.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-integrated-page.css?v={{v}}">
-<link rel="stylesheet" href="assets/paper-studio/host.css?v=086">
+<link rel="stylesheet" href="assets/paper-studio/host.css?v=087">
 HTML
 );
 render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'extra_head' => $editorHead]);
@@ -279,7 +279,7 @@ Crown( r glow ) -&gt;
             <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
             <section class="card viewer-card">
-              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor&amp;v=086" title="Paper Studio 0.86" allowfullscreen></iframe>
+              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor&amp;v=087" title="Paper Studio 0.87" allowfullscreen></iframe>
             </section>
 
             <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>

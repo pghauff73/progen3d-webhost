@@ -1,0 +1,70 @@
+#materialsLab,#lab button,.editbar button,.editbar select,#lab select,#lab input:not([type=range]),.editbar input {
+  font:inherit;color:#423751;border:1px solid #e3ddec;border-radius:12px;
+  background:#fffefa;min-height:34px;padding:5px 9px;min-width:0;max-width:100%;
+}
+#materialsLab,#lab button,.editbar button {cursor:pointer;font-weight:650}
+#materialsLab {background:#d2f4e7;color:#235948;min-height:40px;border-radius:16px;font-size:14px}
+#lab {color:#393248;background:#fbf8f1;border:1px solid white;border-radius:26px;
+  width:min(792px,96vw);max-width:96vw;padding:0;max-height:94dvh;overflow:auto;
+  box-shadow:0 16px 66px #3d2a5b33;font:14px/1.4 system-ui;margin:auto}
+#lab::backdrop {background:#38295054;backdrop-filter:blur(3px)}
+#lab header,#lab footer,.lab-pair,.editbar>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lab header,#lab footer {position:sticky;background:#fbf8f1;padding:12px 21px;z-index:2}
+#lab header {top:0;border-bottom:1px solid #ebe6de}
+#lab h2 {margin:0;font-size:23px;letter-spacing:-.8px}
+#lab header small {color:#7655ad;letter-spacing:1.6px;font-size:10px;font-weight:750}
+#lab footer {bottom:0;border-top:1px solid #ebe6de;font-size:13px}
+#lab #labApply {background:#653f99;color:white;padding:10px 15px;flex:none}
+#lab button:disabled {opacity:.55;cursor:default}
+.lab-body {display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px}
+.lab-body section {min-width:0;display:grid;gap:10px;align-content:start;padding:14px;background:#fffdf9;border-radius:19px}
+#lab .lab-view {background:#f0ebf6}
+#lab .lab-view strong {font-size:16px}
+#labCanvas {width:100%;max-height:34dvh;aspect-ratio:1;object-fit:cover;border-radius:14px}
+#labLibrary {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+#labLibrary button {min-height:27px;aspect-ratio:1;border-radius:9px;border-color:#fff;padding:0}
+#labLibrary button[aria-pressed=true] {outline:2px solid #784fba;outline-offset:1px}
+#lab label {display:grid;gap:4px;font-size:13px;flex:1;min-width:0;font-weight:600}
+#lab .lab-pair {align-items:center}
+#lab .lab-controls .lab-pair {align-items:end}
+#lab input,#lab select {width:100%;accent-color:#825fba}
+#lab input[type=color] {padding:1px 4px;cursor:pointer}
+#lab .lab-pair select {width:auto}
+#lab .lab-range {grid-template-columns:86px minmax(60px,1fr) 42px;align-items:center;min-height:26px}
+#lab output {text-align:right;color:#70519f;font-variant-numeric:tabular-nums}
+#lab small,.lab-view span {color:#736a7e}
+#lab button:hover,.editbar button:hover {box-shadow:0 2px 6px #6449a738}
+.editbar {font:12px system-ui;padding:6px 10px;background:#f5f0fa;color:#554765;border-radius:13px}
+.editbar>div {gap:4px}
+.editbar>div+div {padding-top:5px;flex-wrap:wrap;justify-content:start}
+.editbar :is(input,button,select) {min-height:32px;padding:4px 7px}
+.editbar input,.editbar select {flex:1;width:0}
+.editbar #editLine {flex:0 1 64px}
+.editbar [hidden] {display:none}
+.editbar output {display:block;padding:3px 0;font-size:11px}
+@media(max-width:650px){
+  .lab-body {grid-template-columns:1fr;padding:8px;gap:6px}
+  .lab-body section {padding:10px}
+  #lab header,#lab footer {padding:9px 12px}
+  #labCanvas {max-height:29dvh}
+  .studio-header .studio-brand {font-size:0;gap:0}
+  .studio-header .studio-brand .studio-logo {display:block;width:26px}
+  #materialsLab,.site-studio #siteRender {font-size:12px;padding-inline:7px}
+  .site-studio .studio-header {gap:5px;padding-inline:6px}
+  .studio-header .studio-icon-button {min-width:34px;padding:5px}
+}
+@media(max-width:360px){.site-studio .studio-header .studio-brand {display:none}}
+@media(prefers-reduced-motion:no-preference){
+  #lab[open] {animation:lab-in .22s ease-out}
+  @keyframes lab-in {from {opacity:0;transform:translateY(12px) scale(.98)}}
+}
+.studio-header #studioPrimary {flex:none;width:auto;height:40px;border-radius:14px;padding:0 10px;font-size:12px}
+.studio-header #studioPrimary .studio-icon {display:none}
+.studio-header:has(#studioPrimary) .studio-brand {display:none}
+#studioFloating:not(:has(#studioPrimary)) .studio-wave {display:none}
+@media(max-width:320px){
+  .studio-header #studioPrimary,.site-studio #siteRender,#materialsLab {padding-inline:5px}
+}
+.editbar #editChoices {display:block;width:100%;padding:4px;margin-top:4px}
+.editbar #editChoices[hidden] {display:none}
+.editbar #editChoices option {padding:4px 8px}

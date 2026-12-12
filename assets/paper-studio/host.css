@@ -63,3 +63,12 @@ body.paper-utility .app-shell:has(.studio-layout) {height:100dvh; padding:6px 0;
 body.paper-utility .studio-layout #toolbar {display:flex; flex-wrap:wrap; gap:6px}
 body.paper-utility .studio-layout .card-title-wrap {display:none}
 body.paper-utility .studio-layout .input-card>header {overflow:auto;max-height:130px}
+/* Keep the iframe's modal footer above the bottom of the integrated shell. */
+@media(max-width:1100px),(max-height:740px){
+  body.editor-integrated-page .editor-workspace.studio-layout.studio-layout {
+    height:100%!important; grid-template-rows:auto minmax(420px,1fr) auto!important;
+  }
+  body.editor-integrated-page .studio-layout.studio-layout #toolbar .btn {
+    flex:1 1 60px!important;min-width:0!important;width:auto!important;
+  }
+}

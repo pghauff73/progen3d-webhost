@@ -10,7 +10,45 @@ This package wraps the modular ProGen3D grammar editor in a small PHP site with:
 - grammar reference page
 - copy-ready examples page
 
-## Paper Studio Web 0.86
+## Paper Studio Web 0.87
+
+Build a model and open **Materials**. Choose a rule or material, select a finish
+and tune both pigments, seed, structure, weathering, roughness, metalness and
+relief. Use mesh UVs for animated models or world planar projection for static
+parts. **Apply to grammar** updates the draft and rebuilds it. Save the file
+to keep the recipe. A rule overrides a material. Every matching part changes.
+
+The 20 presets generate repeating textures locally in a worker. PNG export
+writes the selected view at 256, 512 or 1024 pixels square. Base color is sRGB.
+Use normal, roughness, metalness, occlusion and height as data maps. The shaded
+tile approximates lighting. Inspect the model under **Render** for final lighting.
+Height supplies surface relief without moving vertices or changing STL geometry.
+
+The two comment directives below describe a complete marble finish. The fields
+after `lab1` encode preset index, seed, scale, weathering and two RGB hex colors.
+The viewer regenerates its own maps without an image upload.
+
+```text
+Start -> I(Cube)
+# @texture rule:Start lab1_2_818_3_30_4c515b_fffaf0 uv 1 0 0 0
+# @surface rule:Start roughness 0.21 color 0.64902 0.64902 0.64902 opacity 1 metallic 0 relief 0.13
+```
+
+WebGL 2 uses two packed 256-pixel texture arrays with mipmaps. A scene accepts
+12 distinct Lab textures, about 8 MiB for those GPU maps at capacity. Repeated
+parts share layers. WebGL 1 uses the fallback surface color. Offline CPU previews
+use a luminance approximation. Earlier viewers can ignore unfamiliar textures.
+
+### Grammar editing
+
+Use the rule list or **Ctrl+G** to jump. **Edit** includes indentation, selection
+wrapping, **Ctrl+/** to toggle comments, **Ctrl+Shift+D** to duplicate lines and
+**Ctrl+Space** to complete a rule or insert a snippet. **Check pairs** locates
+unmatched brackets and quotes. Build the model to check grammar semantics.
+**Ctrl+H** opens case-sensitive literal replacement. Replace all includes
+comments and material recipes. Undo restores the previous draft.
+
+### Rendering and workspace
 
 Open **Render** to set exposure, rotate the environment, adjust reflections or
 move the key light. WebGL 2 uses filtered HDR environment cubemaps for reflections

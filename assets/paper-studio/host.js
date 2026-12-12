@@ -1,4 +1,4 @@
-// Same-origin host for Paper Studio 0.86. Keep only the most recent pending load.
+// Same-origin host for Paper Studio 0.87. Keep only the most recent pending load.
 class PaperStudioHost {
   static needsNative(text) {
     return /\bI\s*\(\s*(?:Cube[XYZ]?|Cylinder|Sphere)\s*\)|!I\s*\(|\b(?:material|Object|Interface|Connect|Position|VehicleJoint|BodyForce|BodyInertia|AirProperties|ContactShaft|MagnetWire|PinRollerMember|Circuit|GeneratedMeshReference)\s*\(|^\s*@use\b/m.test(text.replace(/#[^\n]*|\/\/[^\n]*/g,''));

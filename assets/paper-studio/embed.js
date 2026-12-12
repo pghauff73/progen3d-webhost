@@ -104,7 +104,7 @@
     mapTextures(items) {
       for (const item of items) {
         const name = item.material.toLowerCase();
-        if (!slots.has(name)) continue;
+        if (!slots.has(name) || item.pattern?.slot >= 32) continue;
         item.alpha = opacity[name];
         item.sitePattern = { id: 'site', slot: 7 + slots.get(name), mapping: 'uv',
           repeat: 1, cs: 1, sn: 0, offsetU: 0, offsetV: 0 };
@@ -175,7 +175,10 @@
     changed() {
       if (!current || current.text === source.value) return;
       if (message.classList.contains('site-empty')) cover('');
-      current = { text: source.value };
+      // Surface-only edits must preserve the host compiler's exact geometry.
+      const geometrySource=text=>text.replace(/^[ \t]*#[ \t]*@(?:texture|surface)\b[^\n]*(?:\n|$)/gmi,'').trimEnd();
+      current = current.items && geometrySource(current.text)===geometrySource(source.value)
+        ? {...current,text:source.value} : { text: source.value };
       if (editable) this.onEdit?.(source.value, this.importing);
     },
     cover,

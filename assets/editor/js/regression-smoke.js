@@ -19,6 +19,65 @@ function runTest(name, fn) {
 const editorPhp = read('editor.php');
 const galleryPhp = read('gallery.php');
 const viewPhp = read('view.php');
+runTest('Lab assignments survive grammar edits, share layers and bound GPU storage', () => {
+  const vm = require('vm');
+  const html = read('assets/paper-studio/workshop.html');
+  const lab = require('../../paper-studio/modules/materials.js');
+  const scope = { PaperMaterials: lab };
+  vm.runInNewContext([
+    read('assets/paper-studio/material-renderer.js'),
+    html.slice(html.indexOf('const textureCatalog='),html.indexOf('const studioBackdrops=')),
+    html.slice(html.indexOf('function studioSurfaceSource('),html.indexOf('function studioNumericParameters('))
+  ].join('\n'),scope);
+  const source = 'Start -> I(Cube)\r\n# keep this line  \r\n';
+  const apply = (text,index,rule) => scope.studioSurfaceSource(text,'rule:'+rule,{
+    ...lab.presets[index],pattern:{id:lab.id(lab.presets[index]),mapping:'planar',repeat:3,angle:90}
+  });
+  let text = apply(apply(source,1,'Part0'),0,'Part0');
+  assert(text.startsWith(source));
+  assert.strictEqual(text.match(/@texture/g).length,1);
+  const items = Array.from({length:13},(_,i)=>({rule:'Part'+i,material:'base'}));
+  for(let i=1;i<13;i++)text=apply(text,i,'Part'+i);
+  items.push({rule:'Part0',material:'base'});
+  const result = scope.applySurfacePatterns({items},text);
+  assert.strictEqual(result.textureDiagnostics.length,1);
+  assert.strictEqual(items[0].pattern.id,lab.id(lab.presets[0]));
+  assert.strictEqual(items[0].pattern.slot,items[13].pattern.slot);
+  assert.strictEqual(items[0].pattern.repeat,3);
+  assert.strictEqual(items[0].pattern.sn,1);
+  assert.strictEqual(items[11].pattern.slot,43);
+  assert.strictEqual(items[12].pattern,null);
+});
+
+runTest('Materials Lab recipes are bounded, repeatable and seamless on both axes', () => {
+  const lab = require('../../paper-studio/modules/materials.js');
+  assert.strictEqual(lab.presets.length, 20);
+  for(const preset of lab.presets){
+    const key = lab.id(preset);
+    assert.deepStrictEqual(lab.parse(key), preset);
+    const maps = lab.bake(key, 64);
+    assert.strictEqual(maps.base.length, 64 * 64 * 4);
+    assert.strictEqual(maps.normal.length, maps.base.length);
+    assert.strictEqual(maps.height.length, 64 * 64);
+    assert(new Set(maps.height).size > 5, preset.name);
+    for(const [u,v] of [[.125,.375],[.74,.04],[0,0]]){
+      const sample = lab.field(preset,u,v);
+      for(const [du,dv] of [[1,0],[0,1]]){
+        lab.field(preset,u+du,v+dv).forEach((x,i)=>{
+          assert(Math.abs(sample[i]-x)<1e-9, preset.name);
+        });
+      }
+    }
+  }
+  const p = lab.presets[0],key = lab.id(p);
+  assert.deepStrictEqual(lab.bake(key,64), lab.bake(key,64));
+  assert.notDeepStrictEqual(lab.bake(key,64).base,lab.bake(lab.id({...p,seed:321}),64).base);
+  assert.throws(()=>lab.bake(key,16384));
+  for(const patch of [{scale:0},{index:20},{seed:65536},{wear:101},{b:'zzzzzz'}]){
+    assert.strictEqual(lab.parse(lab.id({...p,...patch})),null);
+  }
+});
+
 runTest('HDR cubemaps retain linear radiance and reject truncated panoramas', () => {
   const vm = require('vm');
   let result;
