@@ -9,7 +9,7 @@ async function reuseEntry(ref){
 }
 let engine;
 const loaded=new Set();
-self.onmessage=async({data})=>{
+async function compileScene(data){
   try{
     if(!engine)engine=createProgenNative({print:()=>{},printErr:()=>{}});
     const core=await engine;
@@ -36,6 +36,10 @@ self.onmessage=async({data})=>{
       if(result.ok){const start=core._scene_vertices()>>>2;buffer=core.HEAPF32.slice(start,start+result.floats).buffer;}
     }finally{core._free(optionsPtr);core._free(ptr)}
     if(linked)ReuseLanguage.remap(result,linked.ranges);
-    postMessage({id:data.id,result,buffer},buffer?[buffer]:[]);
-  }catch(e){postMessage({id:data.id,error:e.message||String(e),reuseLine:e.reuseLine})}
+    return {id:data.id,result,buffer};
+  }catch(e){return {id:data.id,error:e.message||String(e),reuseLine:e.reuseLine}}
+}
+self.onmessage=async({data})=>{
+  const response=await compileScene(data);
+  postMessage(response,response.buffer?[response.buffer]:[]);
 };

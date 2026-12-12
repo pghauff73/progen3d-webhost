@@ -6,7 +6,7 @@ render_header('Home', 'home');
 <main class="site-shell studio-home">
   <section class="hero-main studio-intro">
     <div class="studio-welcome">
-      <span class="studio-version">Paper Studio 0.82</span>
+      <span class="studio-version">Paper Studio 0.85</span>
       <h1>Build 3D models<br>with <em>grammar.</em></h1>
       <p>Write a rule, inspect the geometry and watch it move. Save your designs privately or share them in the gallery.</p>
       <div class="hero-actions">

@@ -953,7 +953,7 @@ function render_footer(): void
         <div class="site-shell footer-shell">
           <div class="footer-brand-block">
             <span class="eyebrow">ProGen3D</span>
-            <h2>Paper Studio 0.82</h2>
+            <h2>Paper Studio 0.85</h2>
             <p>Design, inspect and share procedural 3D models.</p>
           </div>
           <div class="footer-link-columns">

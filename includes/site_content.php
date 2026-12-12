@@ -150,7 +150,9 @@ function site_docs_sections(): array
         [
             'title' => 'Scene viewer controls',
             'body' => [
-                'Paper Studio 0.82 opens on Model. Drag to orbit, pinch or scroll to zoom, and select the axis button to frame the whole model. Open Tools for inspection, camera and layer controls.',
+                'Paper Studio 0.85 opens on Model. Drag to orbit, pinch or scroll to zoom, and select the axis button to frame the whole model. Open Tools for inspection, camera and layer controls.',
+                'In the editor, open { } beside the title for Grammar tools. Select Linux library, search for OffsetFan, open it and choose Build draft. In Engineering, select Sample motion to export a CSV trace.',
+                'Select Check design to inspect energy connections and mesh integrity. Select a finding to locate its source. These experimental checks cannot certify physical performance.',
                 'Published gallery pieces use the same viewer engine in read-only mode. That gives the live site a consistent visual language between authoring, browsing, and public presentation.',
             ],
             'bullets' => [

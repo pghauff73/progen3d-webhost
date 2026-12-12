@@ -160,6 +160,15 @@
 
   const scene = new Scene();
   const studio = new PaperStudioHost(document.querySelector('.paper-studio-frame'), sourceInput);
+  studio.onImport = () => { lastExecutedText = null; setStatus('Linux draft loaded. Select Build or Run.', 'ready'); };
+  studio.onResult = (text, error) => {
+    if (sourceInput.value.trim() !== text.trim() || !PaperStudioHost.needsNative(text)) return;
+    setStatus(error ? 'Native build failed.' : 'Native build complete.', error ? 'error' : 'ready');
+    setAutoRunState(error ? 'Build failed' : 'Build complete', error ? 'error' : 'idle');
+    if (!error) lastExecutedText = text.trim();
+    if (error) logError(error);
+    else logInfo('Paper Studio · native build complete.');
+  };
   const fileTitle = document.getElementById('siteFileTitle');
   fileTitle?.addEventListener('input', () => {
     studio.viewer?.rename(fileTitle.value);
@@ -465,6 +474,10 @@
       setStatus(reason === 'auto' ? 'Auto-running grammar…' : 'Running grammar…', 'processing');
       scene.clear?.();
 
+      if (PaperStudioHost.needsNative(trimmed)) {
+        studio.show(fileTitle?.value, trimmed);
+        return;
+      }
       if (typeof Grammar !== 'function') {
         throw new Error('Grammar not available globally.');
       }

@@ -1,0 +1,62 @@
+#grammarToolsButton{flex:none!important;min-width:44px!important;font:700 17px ui-monospace,monospace!important;color:var(--violet,#7054b6)!important}
+#grammarTools{color:var(--ink,#302d38);background:var(--paper,#faf7f0);border:1px solid var(--stroke,#c9c4d0);border-radius:22px;padding:0;width:min(820px,calc(100vw - 20px));max-width:none;max-height:88dvh;box-shadow:0 20px 80px #281d3540}
+#grammarTools[open]{display:flex;flex-direction:column}
+#grammarTools::backdrop{background:#25203280;backdrop-filter:blur(3px)}
+#grammarTools *{box-sizing:border-box}
+#grammarTools .gt-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 10px;border:0;background:transparent;flex:none}
+#grammarTools small{color:var(--sub,#716c77);font-size:11px;display:block}
+#grammarTools h2{font-size:22px;margin:3px 0}
+#grammarTools h3{font-size:15px;margin:3px 0 6px}
+#grammarTools button,#grammarTools input,#grammarTools textarea{font:inherit;min-height:44px;border:1px solid var(--stroke,#c9c4d0);border-radius:10px;background:var(--sheet,#fffdf9);color:inherit;padding:9px 12px}
+#grammarTools button{cursor:pointer}
+#grammarTools button:focus-visible,#grammarTools input:focus-visible,#grammarTools textarea:focus-visible{outline:3px solid #7054b6;outline-offset:2px}
+#grammarTools .gt-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 18px 10px;flex:none}
+#grammarTools .gt-tabs button{white-space:nowrap;font-size:12px}
+#grammarTools button[aria-pressed=true]{background:#e7dcf8;color:#563a8c;border-color:#bea5e4}
+#grammarTools .gt-filter{display:flex;gap:8px;padding:0 18px 12px;flex:none}
+#grammarTools input{flex:1;min-width:0}
+#grammarTools #gtStatus{margin:0;padding:0 18px 8px;font-size:13px;color:#725124;overflow-wrap:anywhere;flex:none}
+#grammarTools #gtStatus:empty{display:none}
+#grammarTools .gt-content{overflow:auto;overscroll-behavior:contain;padding:0 18px 14px;min-height:120px;flex:1}
+#grammarTools .gt-card{border:1px solid var(--soft,#e4dee7);border-radius:14px;background:var(--sheet,#fffdf9);padding:13px;margin:0 0 9px;display:flex;flex-direction:column;gap:7px;min-width:0;overflow-wrap:anywhere;max-width:100%}
+#grammarTools .gt-card p{white-space:normal;min-width:0}
+#grammarTools code,#grammarTools pre{font:12px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+#grammarTools .gt-card>button{align-self:flex-start}
+#grammarTools textarea{width:100%;min-height:120px;resize:vertical;font:13px/1.6 ui-monospace,monospace;margin:8px 0}
+#grammarTools .gt-number{display:flex;gap:6px;align-items:center;margin:5px 0;font-size:12px}
+#grammarTools .gt-number span{min-width:52px}
+#grammarTools .gt-number input{width:80px;min-width:0}
+#grammarTools summary{cursor:pointer;min-height:44px;padding-top:12px;font-size:13px}
+#grammarTools .gt-note{padding:12px;border-radius:12px;background:#ece8f2;margin-bottom:14px;font-size:13px}
+#grammarTools .gt-note p{margin:5px 0}
+#grammarTools .gt-footer{border-top:1px solid var(--soft,#e4dee7);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;font-size:11px}
+#grammarTools #gtBuild{background:#e7dcf8;color:#563a8c;font-weight:650;white-space:nowrap}
+#grammarTools a{color:#65439b}
+#grammarTools .gt-backend{display:grid;gap:8px;font-size:13px;margin:14px 0}
+#grammarTools .gt-family{display:flex;align-items:center;gap:10px;padding:0 18px 10px;font-size:12px;flex:none}
+#grammarTools .gt-family select{min-width:0;flex:1}
+#grammarTools .gt-expression{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:10px 0}
+#grammarTools .gt-expression span{grid-column:1/-1;font-size:12px}
+#grammarTools .gt-expression input{width:100%;min-width:0;font:13px ui-monospace,monospace}
+#grammarTools select{max-width:100%;min-height:44px;padding:8px;color:inherit;background:var(--sheet,#fffdf9);border:1px solid var(--stroke,#c9c4d0);border-radius:10px;font:inherit}
+@media(max-width:620px){#grammarTools .gt-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){#grammarTools{width:calc(100vw - 12px);max-height:92dvh}.gt-footer span{max-width:150px}#grammarTools .gt-head{padding:13px 14px 8px}#grammarTools .gt-tabs,#grammarTools .gt-filter{padding-left:12px;padding-right:12px}#grammarTools .gt-content{padding:0 12px 12px}}
+@media(prefers-reduced-motion:reduce){#grammarTools *{scroll-behavior:auto!important;transition:none!important}}
+#grammarTools .gt-actions { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+#grammarTools .gt-actions button:first-child { background:var(--lavender); font-weight:650; }
+#grammarTools [role=status] button { display:block; max-width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; margin:6px 0; }
+#grammarTools input[type=number] { width:78px; }
+#grammarTools .gt-content { overflow-wrap:anywhere; }
+#grammarTools .gt-tabs { display:flex; overflow-x:auto; }
+#grammarTools .gt-tabs button { flex:none; }
+@media(max-height:530px) {
+  #grammarTools[open] { overflow:auto; display:block; }
+  #grammarTools .gt-content { overflow:visible; }
+}
+#grammarTools details { margin:12px 0; }
+#grammarTools details summary { cursor:pointer; color:var(--violet); font-weight:650; padding:8px 0; }
+#grammarTools details label { display:flex; justify-content:space-between; align-items:center; gap:6px; margin:5px 0; }
+#grammarTools details input[type=number] { width:40%; }
+#grammarTools details output:not(:empty) { display:block; background:var(--mint-bg); padding:10px; border-radius:12px; }
+#grammarTools .gt-tabs { scrollbar-width:thin; padding-bottom:6px; }
+#grammarTools .gt-tabs button { padding-inline:9px; }

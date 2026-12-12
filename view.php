@@ -28,7 +28,7 @@ render_header($item['title'], 'gallery');
   </section>
 
   <section class="viewer-frame-wrap viewer-stage-card">
-    <iframe allowfullscreen id="publicViewerFrame" class="editor-frame" src="assets/paper-studio/workshop.html?site=preview" title="Published grammar viewer"></iframe>
+    <iframe allowfullscreen id="publicViewerFrame" class="editor-frame" src="assets/paper-studio/workshop.html?site=preview&amp;v=085" title="Published grammar viewer"></iframe>
   </section>
   <section class="site-shell viewer-copy-panel">
     <article class="panel">
@@ -45,7 +45,7 @@ render_header($item['title'], 'gallery');
     <article class="panel">
       <h2>Viewer notes</h2>
       <div class="data-points">
-        <div class="data-point">Paper Studio 0.82 · Read-only preview</div>
+        <div class="data-point">Paper Studio 0.85 · Read-only preview</div>
         <div class="data-point">Drag to orbit, zoom to inspect details, or open Tools for camera controls.</div>
         <div class="data-point">Use the gallery to jump between published grammars without leaving the live viewer workflow.</div>
       </div>
@@ -55,7 +55,7 @@ render_header($item['title'], 'gallery');
 
 </main>
 <link rel="stylesheet" href="assets/paper-studio/host.css">
-<script src="assets/paper-studio/host.js"></script>
+<script src="assets/paper-studio/host.js?v=085"></script>
 <script>
 window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 const publishedGrammarContent = <?= json_encode($item['content'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;

@@ -34,3 +34,7 @@
   #renderSheet #studioRenderSettings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 12px; }
   #renderSheet .studio-row, #renderSheet label { min-width: 0; }
 }
+.site-studio .site-message.site-empty:not([hidden]) {
+  inset:auto 10px 94px; pointer-events:none; padding:8px 12px;
+  background:var(--mint-bg); color:var(--ink); border-radius:16px;
+}

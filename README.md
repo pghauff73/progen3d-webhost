@@ -10,10 +10,14 @@ This package wraps the modular ProGen3D grammar editor in a small PHP site with:
 - grammar reference page
 - copy-ready examples page
 
-## Paper Studio 0.82
+## Paper Studio Web 0.85
+
+Open **{ } → Linux library** in the editor for 352 Linux sources. Use **Engineering**
+for energy graphs, solid checks, SI calculations and simulation traces.
+See [the 0.85 guide](docs/PAPER_STUDIO_085.md) for examples, coverage and build instructions.
 
 The integrated editor, modular editor, gallery, public viewer, designer and overlap utility
-embed `assets/paper-studio/workshop.html`. The web assets come from
+embed `assets/paper-studio/workshop.html`. The original viewport comes from
 [Paper Studio 0.82](https://github.com/pghauff73/ProGen3d-Paper-Studio/tree/b022c94160489a8952e78e521bc6fb4ac2068378/assets).
 Keep the bundled notices and serve the entire directory, including the JavaScript workers,
 WebAssembly files and examples. Use the same origin as the PHP pages and serve

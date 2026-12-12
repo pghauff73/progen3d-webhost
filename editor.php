@@ -8,7 +8,7 @@ $builtinRuleLibrary = firebase_builtin_rule_library_payload(false);
 $initialFileId = trim((string) ($_GET['file'] ?? ''));
 $copyFileId = trim((string) ($_GET['copy'] ?? ''));
 $example = site_example_by_slug($_GET['example'] ?? '');
-$editorAssetVersion = 'paper-082-ui';
+$editorAssetVersion = 'paper-085-ui';
 $editorHead = str_replace('{{v}}', $editorAssetVersion, <<<'HTML'
 <link rel="stylesheet" href="assets/editor/css/editor.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-layout-target.css?v={{v}}">
@@ -285,7 +285,7 @@ Crown( r glow ) -&gt;
             <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
             <section class="card viewer-card">
-              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor" title="Paper Studio 0.82" allowfullscreen></iframe>
+              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor&amp;v=085" title="Paper Studio 0.85" allowfullscreen></iframe>
             </section>
 
             <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>

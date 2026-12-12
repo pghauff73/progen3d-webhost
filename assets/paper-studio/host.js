@@ -1,5 +1,8 @@
-// Same-origin host for Paper Studio 0.82. Keep only the most recent pending load.
+// Same-origin host for Paper Studio 0.85. Keep only the most recent pending load.
 class PaperStudioHost {
+  static needsNative(text) {
+    return /!I\s*\(|\b(?:Object|Interface|Connect|Position|VehicleJoint|BodyForce|BodyInertia|AirProperties|ContactShaft|MagnetWire|PinRollerMember|Circuit|GeneratedMeshReference)\s*\(|^\s*@use\b/m.test(text.replace(/#[^\n]*|\/\/[^\n]*/g,''));
+  }
   constructor(frame, input) {
     this.frame = frame;
     this.version = 0;
@@ -10,8 +13,9 @@ class PaperStudioHost {
       this.viewer = frame.contentWindow.siteStudio;
       if (!this.viewer) return;
       this.invalidate();
+      this.viewer.onResult = (...args) => this.onResult?.(...args);
       if (input) {
-        this.viewer.onEdit = text => {
+        this.viewer.onEdit = (text, imported) => {
           if (input.value === text) return;
           this.version++;
           this.document = { name: this.document?.name, text, seed: 73 };
@@ -19,6 +23,7 @@ class PaperStudioHost {
           input.value = text;
           input.dispatchEvent(new Event('input', { bubbles: true }));
           this.syncing = false;
+          if (imported) this.onImport?.();
         };
       }
       if (this.document) this.viewer.open(this.document);
@@ -73,7 +78,7 @@ class PaperStudioHost {
     }
     if (version !== this.version) return;
     const effective = prepared?.effectiveText || text;
-    const scene = await this.compilePublished(effective).catch(() => null);
+    const scene = PaperStudioHost.needsNative(effective) ? null : await this.compilePublished(effective).catch(() => null);
     if (version === this.version) this.show(item.title, text, scene, 73, effective);
   }
 }

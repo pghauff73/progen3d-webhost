@@ -8,6 +8,7 @@
   message.setAttribute('role', 'status');
   document.body.append(message);
   function cover(text) {
+    message.classList.toggle('site-empty', editable && text.startsWith('Enter a grammar'));
     message.textContent = text;
     message.hidden = !text;
   }
@@ -167,14 +168,17 @@
       if (!doc.text.trim()) {
         stopBuild();
         source.value = '';
+        editor.refresh();
+        studioUI.setTab('grammar');
         return;
       }
       loadText(doc.name || 'Untitled grammar', doc.text, null, String(doc.seed));
     },
     changed() {
       if (!current || current.text === source.value) return;
+      if (message.classList.contains('site-empty')) cover('');
       current = { text: source.value };
-      if (editable) this.onEdit?.(source.value);
+      if (editable) this.onEdit?.(source.value, this.importing);
     },
     cover,
     hasGeometry(text) {
