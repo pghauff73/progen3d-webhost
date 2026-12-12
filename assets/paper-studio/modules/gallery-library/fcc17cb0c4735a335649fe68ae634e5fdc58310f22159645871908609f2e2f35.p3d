@@ -1,0 +1,22 @@
+X -> R R1 ( 1.0 9.0 ) R R2 ( 0.1 0.9 ) R R3 ( 0.9 5.0 ) R x ( 0.001 0.5 )
+     R N ( 3 40 ) R angle_offset ( 0 45 ) Z
+
+Z -> R y ( 0.0001 0.5 ) R z ( 0.0001 0.5 ) R texid ( 0 22 ) [ Cylinder ]
+
+Cylinder 2 R1 R2 -> [
+    T ( x R3 y R3 z R3 )
+    S ( 1 R1 1 )
+] Main
+
+Main N -> [
+    A ( 360/N 1 )
+    T ( R2 0 0 )
+    DS ( 1 0.8 1 )
+    Cube1
+]
+
+Cube1 1 -> [
+    A ( 180+angle_offset 1 )
+    A ( 270 2 )
+    I ( Cube texid 0 1 )
+]

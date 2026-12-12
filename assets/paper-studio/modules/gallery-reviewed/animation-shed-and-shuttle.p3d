@@ -1,0 +1,28 @@
+# Shed and shuttle | period 8 s | seeded warp and guarded shuttle motion
+# The shuttle crosses only during the held-open shed window.
+Start -> HalfStroke(cycle(t,8)*2)
+
+HalfStroke(stroke) -> Loom(stroke-floor(stroke) cos(radians(180*floor(stroke))))
+
+Loom(phase direction) ->
+    [ T(0 -1.40 0) S((16*1.0) 0.18 5) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 -1.23 2.0) S(14.5 0.22 0.18) I(Cube material(amberwarmwood) 1 0.5) ]
+    [ T(0 -1.23 -2.0) S(14.5 0.22 0.18) I(Cube material(amberwarmwood) 1 0.5) ]
+    Warp(13 direction*(ease(clamp(phase/0.24,0,1))-ease(clamp((phase-0.76)/0.24,0,1))))
+    [ T(direction*lerp(-7.25,7.25,smoother(clamp((phase-0.28)/0.44,0,1))) -0.12 0) Shuttle ]
+
+Warp(n opening) n -> [ T(Warp_count-6 cos(radians(Warp_count*180))*opening*0.8 0) Thread ]
+
+Thread ->
+    R ThreadWidth(0.095 0.165)
+    [ S(ThreadWidth 0.065 3.80) I(Cube material(pastelbluemattepaint) 1 0.5) ]
+    [ T(0 0 1.83) S(0.20 0.14 0.20) I(Sphere material(silverbluepolishedmetal) 1 0.5) ]
+
+Shuttle ->
+    [ S(0.96 0.21 0.56) I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.21 0) S(0.42 0.20 0.22) I(Sphere material(cyanneonglowingactive) 1 0.5) ]
+
+
+# Studio design study: Loom · local X scale.
+# Nominal 16; comparison 18. The Gallery edition selector opens either version.
+# Explore Loom · local X scale using the tested comparison setting.

@@ -1,0 +1,76 @@
+# Barge heel tank | 8 s | quasi-static transverse stability.
+# Ballast centre height is the second argument. Compare 0.84 and 1.59.
+# Half beam 2, draft 0.80, hull height 1.72, length 1.84, ballast mass fraction 0.36.
+Start -> Solve(0.90*sin(radians(360*cycle(t,8))) 1.59)
+
+Solve(shift height) -> Balance(shift height 0.2304+0.36*height)
+Balance(shift height cgY) ->
+    ?(abs(shift)<0.0000000001) Attitude(0 shift height cgY) :
+        Search(0 shift height cgY -24 24)
+
+Search(i shift height cgY lo hi) ->
+    Mid(i shift height cgY lo hi 0.5*(lo+hi))
+Mid(i shift height cgY lo hi angle) ->
+    ?(i>=26) Attitude(angle shift height cgY) :
+        Probe(i shift height cgY lo hi angle tan(radians(angle)))
+
+Probe(i shift height cgY lo hi angle u) ->
+    ?((cgY-0.4-5/3)*u-(5/6)*u*u*u>0.36*shift)
+        Search(i+1 shift height cgY angle hi) :
+        Search(i+1 shift height cgY lo angle)
+
+Attitude(angle shift height cgY) ->
+    Deck
+    Water(1.44)
+    [ T(0 1*(1.44-0.80*cos(radians(angle))) 0) A(angle 2)
+      Hull(shift height cgY tan(radians(angle))) ]
+
+Deck ->
+    [ T(0 -0.24 0) S(6.56 0.24 3.43)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0) S(6.40 0.049 3.30)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(-2.82 0.04 -1.11) S(0.12 1.49 0.14) Steel ]
+    [ T(2.82 0.04 -1.11) S(0.12 1.49 0.14) Steel ]
+    [ T(0 1.394 -1.11) S(5.72 0.092 0.11) Steel ]
+
+Water(y) ->
+    I(SweepDisk(path(-2.94 y 1.11 2.94 y 1.11) radius((0.017*1.0)) segments(8) cap(all))
+       material(steelshinyroughmetal) 1 0.5)
+
+Hull(shift height cgY u) ->
+    [ T(0 0 -0.92)
+      I(Extrude(Polygon(-2 0 2 0 2 0.8-2*u -2 0.8+2*u) 1.84 cap(all))
+        material(cyanneonglowingactive) 1 0.5) ]
+    [ T(0 0 0.944) Frame ]
+    [ T(0 0 -0.944) Frame ]
+    [ T(0 height-0.14 0) S(3.61 0.045 0.20) Steel ]
+    [ T(-1.63 0.04 0) S(0.08 height-0.14 0.12) Steel ]
+    [ T(1.63 0.04 0) S(0.08 height-0.14 0.12) Steel ]
+    [ T(shift height-0.092 0) S(0.40 0.184 0.39) Brass ]
+    [ T(0.36*shift cgY 1.08) MassCentre ]
+    [ T(-5*u/3 0.4+5*u*u/6 1.08) BuoyancyCentre ]
+
+Frame ->
+    Edge(-2 0 2 0)
+    Edge(2 0 2 1.72)
+    Edge(2 1.72 -2 1.72)
+    Edge(-2 1.72 -2 0)
+
+Edge(a b c d) ->
+    I(SweepDisk(path(a b 0 c d 0) radius(0.028) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+
+MassCentre ->
+    [ S(0.12 0.12 0.12)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]
+BuoyancyCentre ->
+    [ S(0.105 0.105 0.105)
+      I(Sphere(segments(20 12)) material(purplemattepaint) 1 0.5) ]
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)
+Brass -> I(Cube material(ambermetalpolished) 1 0.5)
+
+
+# Studio design study: Water · radius.
+# Nominal 0.017; comparison 0.019125. The Gallery edition selector opens either version.
+# Explore Water · radius using the tested comparison setting.

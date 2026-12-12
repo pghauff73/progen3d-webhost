@@ -1,0 +1,10 @@
+Start -> S(2 3 2) Sleeve
+Sleeve ->
+  I(Cylinder(radial(0.7 1) axial(0 1)
+    topology(shell) close(all) segments(64 1))
+    material(silverbluepolishedmetal) 1 1)
+
+
+# Studio design study: Sleeve · radial segments.
+# Nominal 64; comparison 62. The Gallery edition selector opens either version.
+# Explore Sleeve · radial segments using the tested comparison setting.

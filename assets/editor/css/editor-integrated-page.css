@@ -394,8 +394,8 @@ body.editor-integrated-page[data-sidebar-collapsed="1"] .editor-stage {
 .editor-stage .editor-workspace {
   --match-splitter-size: 10px;
   --match-workspace-h: 100%;
-  --match-left-pane-w: 62%;
-  --match-right-pane-w: calc(38% - var(--match-splitter-size));
+  --match-left-pane-w: 52%;
+  --match-right-pane-w: calc(48% - var(--match-splitter-size));
   --match-console-pane-h: 144px;
   --match-viewer-pane-h: calc(var(--match-workspace-h) - var(--match-console-pane-h) - var(--match-splitter-size));
   display: grid;

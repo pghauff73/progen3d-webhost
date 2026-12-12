@@ -1,0 +1,7 @@
+# Repeat a diagonal brace in each bay
+model truss {
+  bays = 5
+  span = 6
+  height = 1.5
+  member_radius = 0.085
+}

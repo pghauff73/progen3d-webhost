@@ -1,0 +1,39 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_floor_mirror
+
+FurnitureRule_floor_mirror ->
+  [ T(0 0 0) A(0 1)
+    Object(id(floor_mirror) class(Furniture) taxonomy(Furniture fittings reflection floor_mirror) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(floor_mirror__panel_1) class(FurniturePart) taxonomy(Furniture Part mirror) layer(Furniture))
+        [
+          Interface(id(panel_mount) type(Mate) origin(0 0.84 -0.01) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.89 0) T(0 -0.79 0) S(0.572 1.58 0.02) !I(CubeY material(silverpolishedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(floor_mirror__panel_1_left) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(-0.276 0.89 -0.012) T(0 -0.79 0) S(0.02 1.58 0.022) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(floor_mirror__panel_1_right) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(0.276 0.89 -0.012) T(0 -0.79 0) S(0.02 1.58 0.022) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(floor_mirror__foot) class(FurniturePart) taxonomy(Furniture Part base) layer(Furniture))
+        [
+          [ T(0 0.027 0) T(0 -0.027 0) S(0.464 0.054 0.47) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(floor_mirror__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(panel_mount) type(Mate) origin(0 0.84 -0.01) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.84 -0.032) T(0 -0.834 0) S(0.062 1.668 0.054) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(floor_mirror__panel_mount) source(floor_mirror__post panel_mount) target(floor_mirror__panel_1 panel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

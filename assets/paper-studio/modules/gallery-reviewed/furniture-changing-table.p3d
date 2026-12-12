@@ -1,0 +1,54 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_changing_table
+
+FurnitureRule_changing_table ->
+  [ T(0 0 0) A(0 1)
+    Object(id(changing_table) class(Furniture) taxonomy(Furniture specialist body changing_table) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(changing_table__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0 0.05 0) T(0 -0.05 0) S((0.85*1.0) 0.1 0.6) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__left_side) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_frame_deck) type(Mate) origin(-0.4 0.86 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.00025))
+          [ T(-0.4 0.48 0) T(0 -0.38 0) S(0.048 0.76 0.605) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__right_side) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.4 0.48 0) T(0 -0.38 0) S(0.048 0.76 0.605) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__lower_shelf) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.365 0) T(0 -0.017 0) S(0.752 0.034 0.6) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__deck) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_frame_deck) type(Mate) origin(-0.4 0.86 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.00025))
+          [ T(0 0.883 0) T(0 -0.023 0) S(0.9 0.046 0.65) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__pad) class(FurniturePart) taxonomy(Furniture Part soft_pad) layer(Furniture))
+        [
+          [ T(0 0.931 0) T(0 -0.025 0) S(0.805 0.05 0.545) !I(CubeY material(darkbluesatinvinyl) 1 1) ]
+        ]
+      ]
+      [ Object(id(changing_table__rear_guard) class(FurniturePart) taxonomy(Furniture Part guard) layer(Furniture))
+        [
+          [ T(0 0.948 -0.297) T(0 -0.042 0) S(0.894 0.084 0.055) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(changing_table__left_frame_deck) source(changing_table__left_side left_frame_deck) target(changing_table__deck left_frame_deck) type(FixedTo) clearance(0 0 0.00025) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_changing_table · local X scale.
+# Nominal 0.85; comparison 0.95625. The Gallery edition selector opens either version.
+# Explore FurnitureRule_changing_table · local X scale using the tested comparison setting.

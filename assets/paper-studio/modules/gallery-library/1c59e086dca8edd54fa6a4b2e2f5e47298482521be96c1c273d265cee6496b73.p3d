@@ -1,0 +1,3 @@
+Start ->
+    T(lerp(-4,4,ease(pingpong(t,3))) 0 0)
+    I(Cube material(plaster))

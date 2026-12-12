@@ -1,0 +1,15 @@
+Start -> Branch(7 2.0)
+
+Branch(depth length) ->
+    ?(depth>0)
+        [ S(length 0.15 0.15)
+          I(CubeX material(amberwoodaged) 1 0.5)
+          T(length 0 0)
+          [ A( 25 2) Branch(depth-1 length*0.72) ]
+          [ A(-25 2) Branch(depth-1 length*0.72) ] ]
+    :
+        Tip
+
+Tip ->
+    S(0.2 0.2 0.2)
+    I(Sphere material(greenmattepaint) 1 0.5)

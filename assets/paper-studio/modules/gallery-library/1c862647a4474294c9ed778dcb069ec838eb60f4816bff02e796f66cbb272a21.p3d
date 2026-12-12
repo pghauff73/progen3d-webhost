@@ -1,0 +1,1503 @@
+# =============================================================================
+# MVPv2.5 SPORT HATCHBACK AWD
+# CHASSIS PARTS + CHASSIS ASSEMBLY
+#
+# SOURCE BASIS
+# ------------
+# Derived only from the supplied/generated chassis engineering drawings:
+#
+#   C01  Chassis Assembly, six orthographic views
+#   C02  Rails, Rockers & Crossmembers
+#   C03  Pillars & Roof Rails
+#   CP01 Chassis Parts Top View, exploded
+#   CP02 Chassis Parts Front View, exploded
+#   CP03 Chassis Parts Back View, exploded
+#   CP04 Chassis Parts Left View, exploded
+#   CP05 Chassis Parts Right View, exploded
+#   CP06 Chassis Parts Bottom View, exploded
+#
+# SOURCE-SUPPORTED OVERALL FITTING REFERENCES
+# -------------------------------------------
+#   overallLength          4.350 m
+#   overallWidth           1.800 m
+#   overallHeight          1.430 m
+#   wheelbase              2.650 m
+#   frontTrack             1.565 m
+#   rearTrack              1.555 m
+#   groundClearance        0.135 m
+#
+# SOURCE-SUPPORTED INDIVIDUAL PART DIMENSIONS
+# -------------------------------------------
+#   front rail L/R         length 1.420 m
+#   rear rail L/R          length 1.230 m
+#   rocker L/R             2.650 x 0.180 x 0.140 m
+#
+#   front crossmember      1.565 x 0.120 x 0.240 m
+#   centre crossmember     1.060 x 0.120 x 0.220 m
+#   rear crossmember       1.555 x 0.120 x 0.240 m
+#
+#   A-pillar L/R           1.095 x 0.155 x 0.095 m
+#   B-pillar L/R           1.320 x 0.200 x 0.110 m
+#   C-pillar L/R           0.890 x 0.170 x 0.095 m
+#   roof rail L/R          1.550 x 0.060 x 0.080 m
+#
+# ADDITIONAL FITTING REFERENCES FROM EXPLODED SHEETS
+# --------------------------------------------------
+#   nominal front suspension-tower datum height  1.240 m
+#   nominal rear suspension-tower datum height   1.110 m
+#   wheel-mount datum target diameter             0.080 m
+#
+# IMPORTANT SOURCE LIMITS
+# -----------------------
+# The drawings do NOT fully dimension:
+#   floor-pan perimeter/control points
+#   rail cross-section throughout their length
+#   suspension tower plan/profile geometry
+#   hole diameters and exact hole positions
+#   weld spacing/count
+#   local flange geometry
+#   exact chassis-part transforms relative to a 3D vehicle origin
+#
+# For those properties this grammar uses:
+#   FitFromOrthographicViews(...)
+#   FitProfileFromViews(...)
+#   FitPlacementFromViews(...)
+# rather than silently inventing exact geometry.
+#
+# Notes carried from drawings:
+#   dimensions in millimetres
+#   nominal manufacturing tolerance ±1.0 mm unless noted
+#   rails/rockers/crossmembers/pillars use high-strength steel
+#   holes are not fully dimensioned; refer to master CAD model
+#   weld flanges/brackets per chassis assembly standards
+#   E-coat / corrosion protection indicated on component sheets
+#
+# MVPv2.5 TARGET SYNTAX
+# ---------------------
+# This file uses proposed FGKv1/MVPv2.5 structural primitives.
+# It is not current-parser compatible.
+# Rule names provide object identity. No Object(...) syntax is used.
+# =============================================================================
+
+
+Start ->
+    MVP25_ChassisAssembly()
+
+
+# =============================================================================
+# 1. REFERENCE / PACKAGE
+# =============================================================================
+
+MVP25_ChassisReferenceFrame() ->
+    VehicleReferenceFrame(
+        name(ChassisFrame)
+        longitudinalAxis(+Z)
+        lateralAxis(+X)
+        verticalAxis(+Y)
+        centrePlane(plane(X 0))
+        origin(FrontAxleCentre)
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(FrontAxleCentre)
+        position(point(0 AutoFitDatumY 0))
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(RearAxleCentre)
+        position(point(0 AutoFitDatumY -2.650))
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(FrontWheelMountL)
+        position(point(-0.7825 AutoFitDatumY 0))
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(FrontWheelMountR)
+        position(point(0.7825 AutoFitDatumY 0))
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(RearWheelMountL)
+        position(point(-0.7775 AutoFitDatumY -2.650))
+        source(C01)
+    )
+
+    VehicleDatum(
+        name(RearWheelMountR)
+        position(point(0.7775 AutoFitDatumY -2.650))
+        source(C01)
+    )
+
+
+MVP25_ChassisPackage() ->
+    ChassisPackage(
+        overallLength(4.350 source(C01))
+        overallWidth(1.800 source(C01))
+        overallHeight(1.430 source(C01))
+        wheelbase(2.650 source(C01))
+        frontTrack(1.565 source(C01))
+        rearTrack(1.555 source(C01))
+        groundClearance(0.135 source(C01))
+        tolerance(0.001 source(C02_C03))
+    )
+
+
+# =============================================================================
+# 2. CHASSIS PART CATALOG
+# =============================================================================
+
+MVP25_ChassisParts() ->
+    MVP25_FloorPan()
+
+    MVP25_FrontRailL()
+    MVP25_FrontRailR()
+
+    MVP25_RearRailL()
+    MVP25_RearRailR()
+
+    MVP25_RockerL()
+    MVP25_RockerR()
+
+    MVP25_FrontCrossmember()
+    MVP25_CentreCrossmember()
+    MVP25_RearCrossmember()
+
+    MVP25_FrontSuspensionTowerL()
+    MVP25_FrontSuspensionTowerR()
+
+    MVP25_RearSuspensionTowerL()
+    MVP25_RearSuspensionTowerR()
+
+    MVP25_APillarL()
+    MVP25_APillarR()
+
+    MVP25_BPillarL()
+    MVP25_BPillarR()
+
+    MVP25_CPillarL()
+    MVP25_CPillarR()
+
+    MVP25_RoofRailL()
+    MVP25_RoofRailR()
+
+    MVP25_WheelMountDatums()
+
+
+# =============================================================================
+# 3. FLOOR PAN
+# =============================================================================
+
+MVP25_FloorPan() ->
+    SheetPanel(
+        name(FloorPan)
+
+        referenceEnvelope(
+            overallVehicleLength(4.350)
+            overallVehicleWidth(1.800)
+            wheelbase(2.650)
+        )
+
+        outerBoundary(
+            FitCurveFromOrthographicViews(
+                views(CP01 CP04 CP05 CP06)
+                source(FloorPanSilhouette)
+                symmetryPlane(X 0)
+            )
+        )
+
+        formedSurface(
+            FitSurfaceFromOrthographicViews(
+                views(C01 CP01 CP04 CP05 CP06)
+                preserveStampedChannels(true)
+                preserveTunnel(true)
+                preserveSeatMountRegions(true)
+            )
+        )
+
+        stampedFeatures(
+            FitStampedFeatureSetFromViews(
+                views(C01 CP01 CP06)
+                classes(
+                    LongitudinalRib
+                    TransverseRib
+                    Depression
+                    Tunnel
+                    MountBoss
+                    DrainFeature
+                )
+            )
+        )
+
+        thickness(
+            UnknownDimension(
+                source(NotDimensioned)
+                solveFromManufacturingProfile(false)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C01_CP01_CP04_CP05_CP06)
+        confidence(0.72)
+
+        output(FloorPan)
+    )
+
+
+# =============================================================================
+# 4. FRONT RAILS
+# =============================================================================
+
+MVP25_FrontRailL() ->
+    AutomotiveStructuralMember(
+        name(FrontRailL)
+
+        length(1.420 source(C02))
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_FrontRailLeft CP01 CP04 CP05 CP06)
+                preserveFrontKick(true)
+                preserveRearRise(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_FrontRailLeft)
+                nominalMaximumTransverseEnvelope(0.180 source(C02))
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C02_FrontRailLeft)
+                holeDiameters(Unspecified)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_FrontRailLeft)
+                diameters(Unspecified)
+                note(ReferMasterCADModel)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_CP01_CP04_CP05_CP06)
+        confidence(0.76)
+
+        output(FrontRailL)
+    )
+
+
+MVP25_FrontRailR() ->
+    MirroredStructuralMember(
+        name(FrontRailR)
+        source(FrontRailL)
+        plane(X 0)
+        dimensionOverride(length 1.420 source(C02))
+        output(FrontRailR)
+    )
+
+
+# =============================================================================
+# 5. REAR RAILS
+# =============================================================================
+
+MVP25_RearRailL() ->
+    AutomotiveStructuralMember(
+        name(RearRailL)
+
+        length(1.230 source(C02))
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_RearRailLeft CP01 CP04 CP05 CP06)
+                preserveWheelhouseKick(true)
+                preserveRearEndStep(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_RearRailLeft)
+                nominalMaximumTransverseEnvelope(0.180 source(C02))
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C02_RearRailLeft)
+                holeDiameters(Unspecified)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_RearRailLeft)
+                diameters(Unspecified)
+                note(ReferMasterCADModel)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_CP01_CP04_CP05_CP06)
+        confidence(0.76)
+
+        output(RearRailL)
+    )
+
+
+MVP25_RearRailR() ->
+    MirroredStructuralMember(
+        name(RearRailR)
+        source(RearRailL)
+        plane(X 0)
+        dimensionOverride(length 1.230 source(C02))
+        output(RearRailR)
+    )
+
+
+# =============================================================================
+# 6. ROCKERS
+# =============================================================================
+
+MVP25_RockerL() ->
+    AutomotiveStructuralMember(
+        name(RockerL)
+
+        dimensions(
+            length(2.650 source(C02))
+            width(0.180 source(C02))
+            height(0.140 source(C02))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_RockerLeft CP01 CP04 CP05 CP06)
+                constrainLength(2.650)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_RockerLeft)
+                envelope(0.180 0.140)
+                stationCount(5)
+                preserveMultiCellAppearance(true)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_RockerLeft)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_CP01_CP04_CP05_CP06)
+        confidence(0.90)
+
+        output(RockerL)
+    )
+
+
+MVP25_RockerR() ->
+    MirroredStructuralMember(
+        name(RockerR)
+        source(RockerL)
+        plane(X 0)
+        dimensions(2.650 0.180 0.140)
+        output(RockerR)
+    )
+
+
+# =============================================================================
+# 7. CROSSMEMBERS
+# =============================================================================
+
+MVP25_FrontCrossmember() ->
+    AutomotiveStructuralMember(
+        name(FrontCrossmember)
+
+        dimensions(
+            length(1.565 source(C02))
+            depth(0.120 source(C02))
+            height(0.240 source(C02))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_FrontCrossmember C01 CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainSpan(1.565)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_FrontCrossmember)
+                envelope(0.120 0.240)
+                stationCount(3)
+            )
+        )
+
+        endBrackets(
+            FitBracketGeometryFromViews(
+                views(C02_FrontCrossmember)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_FrontCrossmember)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_C01_CP01_CP06)
+        confidence(0.92)
+
+        output(FrontCrossmember)
+    )
+
+
+MVP25_CentreCrossmember() ->
+    AutomotiveStructuralMember(
+        name(CentreCrossmember)
+
+        dimensions(
+            length(1.060 source(C02))
+            depth(0.120 source(C02))
+            height(0.220 source(C02))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_CentreCrossmember C01 CP01 CP04 CP05 CP06)
+                constrainSpan(1.060)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_CentreCrossmember)
+                envelope(0.120 0.220)
+                stationCount(3)
+            )
+        )
+
+        endBrackets(
+            FitBracketGeometryFromViews(
+                views(C02_CentreCrossmember)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_CentreCrossmember)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_C01_CP01_CP06)
+        confidence(0.92)
+
+        output(CentreCrossmember)
+    )
+
+
+MVP25_RearCrossmember() ->
+    AutomotiveStructuralMember(
+        name(RearCrossmember)
+
+        dimensions(
+            length(1.555 source(C02))
+            depth(0.120 source(C02))
+            height(0.240 source(C02))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C02_RearCrossmember C01 CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainSpan(1.555)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C02_RearCrossmember)
+                envelope(0.120 0.240)
+                stationCount(3)
+            )
+        )
+
+        endBrackets(
+            FitBracketGeometryFromViews(
+                views(C02_RearCrossmember)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C02_RearCrossmember)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C02_Notes))
+        finish(ECoat source(C02_Notes))
+
+        source(C02_C01_CP01_CP06)
+        confidence(0.92)
+
+        output(RearCrossmember)
+    )
+
+
+# =============================================================================
+# 8. SUSPENSION TOWERS
+# =============================================================================
+
+MVP25_FrontSuspensionTowerL() ->
+    SuspensionTower(
+        name(FrontSuspensionTowerL)
+
+        mountDatum(FrontWheelMountL)
+
+        nominalDatumHeight(
+            1.240
+            source(CP02)
+            interpretation(FittingReferenceNotPartHeight)
+        )
+
+        outerShell(
+            FitStampedShellFromOrthographicViews(
+                views(C01 CP01 CP02 CP03 CP04 CP05 CP06)
+                side(Left)
+                axle(Front)
+            )
+        )
+
+        crown(
+            FitMountCrownFromViews(
+                views(C01 CP02 CP04 CP05)
+                centre(FrontWheelMountL)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C01 CP01 CP04 CP05 CP06)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C01 CP02 CP04 CP05)
+                diameters(Unspecified)
+            )
+        )
+
+        source(C01_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.66)
+
+        output(FrontSuspensionTowerL)
+    )
+
+
+MVP25_FrontSuspensionTowerR() ->
+    MirrorShape(
+        source(FrontSuspensionTowerL)
+        plane(X 0)
+        output(FrontSuspensionTowerR)
+    )
+
+
+MVP25_RearSuspensionTowerL() ->
+    SuspensionTower(
+        name(RearSuspensionTowerL)
+
+        mountDatum(RearWheelMountL)
+
+        nominalDatumHeight(
+            1.110
+            source(CP02)
+            interpretation(FittingReferenceNotPartHeight)
+        )
+
+        outerShell(
+            FitStampedShellFromOrthographicViews(
+                views(C01 CP01 CP02 CP03 CP04 CP05 CP06)
+                side(Left)
+                axle(Rear)
+            )
+        )
+
+        crown(
+            FitMountCrownFromViews(
+                views(C01 CP02 CP04 CP05)
+                centre(RearWheelMountL)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C01 CP01 CP04 CP05 CP06)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C01 CP02 CP04 CP05)
+                diameters(Unspecified)
+            )
+        )
+
+        source(C01_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.66)
+
+        output(RearSuspensionTowerL)
+    )
+
+
+MVP25_RearSuspensionTowerR() ->
+    MirrorShape(
+        source(RearSuspensionTowerL)
+        plane(X 0)
+        output(RearSuspensionTowerR)
+    )
+
+
+# =============================================================================
+# 9. A-PILLARS
+# =============================================================================
+
+MVP25_APillarL() ->
+    AutomotiveStructuralMember(
+        name(APillarL)
+
+        dimensions(
+            height(1.095 source(C03))
+            baseWidth(0.155 source(C03))
+            depth(0.095 source(C03))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C03_APillarLeft CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainHeight(1.095)
+                preserveRake(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C03_APillarLeft)
+                nominalEnvelope(0.155 0.095)
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C03_APillarLeft)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C03_APillarLeft)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C03_Notes))
+        finish(CorrosionProtection source(C03_Notes))
+
+        source(C03_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.92)
+
+        output(APillarL)
+    )
+
+
+MVP25_APillarR() ->
+    MirroredStructuralMember(
+        name(APillarR)
+        source(APillarL)
+        plane(X 0)
+        dimensions(1.095 0.155 0.095)
+        output(APillarR)
+    )
+
+
+# =============================================================================
+# 10. B-PILLARS
+# =============================================================================
+
+MVP25_BPillarL() ->
+    AutomotiveStructuralMember(
+        name(BPillarL)
+
+        dimensions(
+            height(1.320 source(C03))
+            baseWidth(0.200 source(C03))
+            depth(0.110 source(C03))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C03_BPillarLeft CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainHeight(1.320)
+                preserveSlightSweep(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C03_BPillarLeft)
+                nominalEnvelope(0.200 0.110)
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C03_BPillarLeft)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C03_BPillarLeft)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C03_Notes))
+        finish(CorrosionProtection source(C03_Notes))
+
+        source(C03_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.94)
+
+        output(BPillarL)
+    )
+
+
+MVP25_BPillarR() ->
+    MirroredStructuralMember(
+        name(BPillarR)
+        source(BPillarL)
+        plane(X 0)
+        dimensions(1.320 0.200 0.110)
+        output(BPillarR)
+    )
+
+
+# =============================================================================
+# 11. C-PILLARS
+# =============================================================================
+
+MVP25_CPillarL() ->
+    AutomotiveStructuralMember(
+        name(CPillarL)
+
+        dimensions(
+            height(0.890 source(C03))
+            baseWidth(0.170 source(C03))
+            depth(0.095 source(C03))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C03_CPillarLeft CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainHeight(0.890)
+                preserveRearSweep(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C03_CPillarLeft)
+                nominalEnvelope(0.170 0.095)
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C03_CPillarLeft)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C03_CPillarLeft)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C03_Notes))
+        finish(CorrosionProtection source(C03_Notes))
+
+        source(C03_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.90)
+
+        output(CPillarL)
+    )
+
+
+MVP25_CPillarR() ->
+    MirroredStructuralMember(
+        name(CPillarR)
+        source(CPillarL)
+        plane(X 0)
+        dimensions(0.890 0.170 0.095)
+        output(CPillarR)
+    )
+
+
+# =============================================================================
+# 12. ROOF RAILS
+# =============================================================================
+
+MVP25_RoofRailL() ->
+    AutomotiveStructuralMember(
+        name(RoofRailL)
+
+        dimensions(
+            length(1.550 source(C03))
+            width(0.060 source(C03))
+            height(0.080 source(C03))
+        )
+
+        centreCurve(
+            FitCurveFromOrthographicViews(
+                views(C03_RoofRailLeft CP01 CP02 CP03 CP04 CP05 CP06)
+                constrainLength(1.550)
+                preserveRoofCrown(true)
+            )
+        )
+
+        sectionStations(
+            FitProfileStationsFromViews(
+                views(C03_RoofRailLeft)
+                nominalEnvelope(0.060 0.080)
+                stationCount(5)
+            )
+        )
+
+        flanges(
+            FitFlangesFromViews(
+                views(C03_RoofRailLeft)
+            )
+        )
+
+        holes(
+            FitHolePatternFromViews(
+                views(C03_RoofRailLeft)
+                diameters(Unspecified)
+            )
+        )
+
+        material(HighStrengthSteel source(C03_Notes))
+        finish(CorrosionProtection source(C03_Notes))
+
+        source(C03_CP01_CP02_CP03_CP04_CP05_CP06)
+        confidence(0.94)
+
+        output(RoofRailL)
+    )
+
+
+MVP25_RoofRailR() ->
+    MirroredStructuralMember(
+        name(RoofRailR)
+        source(RoofRailL)
+        plane(X 0)
+        dimensions(1.550 0.060 0.080)
+        output(RoofRailR)
+    )
+
+
+# =============================================================================
+# 13. WHEEL-MOUNT DATUM TARGETS
+# =============================================================================
+
+MVP25_WheelMountDatums() ->
+    WheelMountTarget(
+        name(FrontWheelMountTargetL)
+        datum(FrontWheelMountL)
+        targetDiameter(0.080 source(CP02))
+        output(FrontWheelMountTargetL)
+    )
+
+    WheelMountTarget(
+        name(FrontWheelMountTargetR)
+        datum(FrontWheelMountR)
+        targetDiameter(0.080 source(CP02))
+        output(FrontWheelMountTargetR)
+    )
+
+    WheelMountTarget(
+        name(RearWheelMountTargetL)
+        datum(RearWheelMountL)
+        targetDiameter(0.080 source(CP02))
+        output(RearWheelMountTargetL)
+    )
+
+    WheelMountTarget(
+        name(RearWheelMountTargetR)
+        datum(RearWheelMountR)
+        targetDiameter(0.080 source(CP02))
+        output(RearWheelMountTargetR)
+    )
+
+
+# =============================================================================
+# 14. PLACEMENT / FITTING
+# =============================================================================
+
+MVP25_ChassisPlacement() ->
+    FitPlacementFromOrthographicViews(
+        assembly(ChassisAssembly)
+
+        views(
+            C01_Front
+            C01_Back
+            C01_Left
+            C01_Right
+            C01_Top
+            C01_Bottom
+
+            CP01_Top
+            CP02_Front
+            CP03_Back
+            CP04_Left
+            CP05_Right
+            CP06_Bottom
+        )
+
+        hardDatums(
+            FrontWheelMountL
+            FrontWheelMountR
+            RearWheelMountL
+            RearWheelMountR
+        )
+
+        hardDimensions(
+            overallLength(4.350)
+            overallWidth(1.800)
+            wheelbase(2.650)
+            frontTrack(1.565)
+            rearTrack(1.555)
+        )
+
+        symmetryPlane(X 0)
+
+        solve(
+            FloorPan
+            FrontRailL
+            FrontRailR
+            RearRailL
+            RearRailR
+            RockerL
+            RockerR
+            FrontCrossmember
+            CentreCrossmember
+            RearCrossmember
+            FrontSuspensionTowerL
+            FrontSuspensionTowerR
+            RearSuspensionTowerL
+            RearSuspensionTowerR
+            APillarL
+            APillarR
+            BPillarL
+            BPillarR
+            CPillarL
+            CPillarR
+            RoofRailL
+            RoofRailR
+        )
+
+        deterministic(true)
+
+        output(ChassisPlacementSolution)
+    )
+
+
+# =============================================================================
+# 15. STRUCTURAL INTERFACES
+# =============================================================================
+
+MVP25_ChassisInterfaces() ->
+    StructuralInterface(FrontRailL.toFrontCrossmember type(FlangeMate))
+    StructuralInterface(FrontRailR.toFrontCrossmember type(FlangeMate))
+
+    StructuralInterface(FrontRailL.toFloorPan type(SheetFlange))
+    StructuralInterface(FrontRailR.toFloorPan type(SheetFlange))
+
+    StructuralInterface(RearRailL.toFloorPan type(SheetFlange))
+    StructuralInterface(RearRailR.toFloorPan type(SheetFlange))
+
+    StructuralInterface(RearRailL.toRearCrossmember type(FlangeMate))
+    StructuralInterface(RearRailR.toRearCrossmember type(FlangeMate))
+
+    StructuralInterface(RockerL.toFloorPan type(SheetFlange))
+    StructuralInterface(RockerR.toFloorPan type(SheetFlange))
+
+    StructuralInterface(FrontCrossmember.toFloorPan type(CrossmemberFlange))
+    StructuralInterface(CentreCrossmember.toFloorPan type(CrossmemberFlange))
+    StructuralInterface(RearCrossmember.toFloorPan type(CrossmemberFlange))
+
+    StructuralInterface(FrontSuspensionTowerL.toFrontRailL type(StampedFlange))
+    StructuralInterface(FrontSuspensionTowerR.toFrontRailR type(StampedFlange))
+
+    StructuralInterface(RearSuspensionTowerL.toRearRailL type(StampedFlange))
+    StructuralInterface(RearSuspensionTowerR.toRearRailR type(StampedFlange))
+
+    StructuralInterface(APillarL.toRockerL type(PillarSillJoint))
+    StructuralInterface(APillarR.toRockerR type(PillarSillJoint))
+
+    StructuralInterface(BPillarL.toRockerL type(PillarSillJoint))
+    StructuralInterface(BPillarR.toRockerR type(PillarSillJoint))
+
+    StructuralInterface(CPillarL.toRockerL type(PillarSillJoint))
+    StructuralInterface(CPillarR.toRockerR type(PillarSillJoint))
+
+    StructuralInterface(APillarL.toRoofRailL type(PillarRoofJoint))
+    StructuralInterface(APillarR.toRoofRailR type(PillarRoofJoint))
+
+    StructuralInterface(BPillarL.toRoofRailL type(PillarRoofJoint))
+    StructuralInterface(BPillarR.toRoofRailR type(PillarRoofJoint))
+
+    StructuralInterface(CPillarL.toRoofRailL type(PillarRoofJoint))
+    StructuralInterface(CPillarR.toRoofRailR type(PillarRoofJoint))
+
+
+# =============================================================================
+# 16. BIW JOINTS / WELD MODEL
+# =============================================================================
+
+MVP25_ChassisJoints() ->
+    BIWJoint(
+        name(FrontRailL_FrontCrossmember)
+        members(FrontRailL FrontCrossmember)
+        interface(FrontRailL.toFrontCrossmember)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(FrontRailR_FrontCrossmember)
+        members(FrontRailR FrontCrossmember)
+        interface(FrontRailR.toFrontCrossmember)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(RearRailL_RearCrossmember)
+        members(RearRailL RearCrossmember)
+        interface(RearRailL.toRearCrossmember)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(RearRailR_RearCrossmember)
+        members(RearRailR RearCrossmember)
+        interface(RearRailR.toRearCrossmember)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(RockerL_FloorPan)
+        members(RockerL FloorPan)
+        interface(RockerL.toFloorPan)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(RockerR_FloorPan)
+        members(RockerR FloorPan)
+        interface(RockerR.toFloorPan)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(FrontCrossmember_FloorPan)
+        members(FrontCrossmember FloorPan)
+        interface(FrontCrossmember.toFloorPan)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(CentreCrossmember_FloorPan)
+        members(CentreCrossmember FloorPan)
+        interface(CentreCrossmember.toFloorPan)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(RearCrossmember_FloorPan)
+        members(RearCrossmember FloorPan)
+        interface(RearCrossmember.toFloorPan)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(APillarL_RockerL)
+        members(APillarL RockerL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(APillarR_RockerR)
+        members(APillarR RockerR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(BPillarL_RockerL)
+        members(BPillarL RockerL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(BPillarR_RockerR)
+        members(BPillarR RockerR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(CPillarL_RockerL)
+        members(CPillarL RockerL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(CPillarR_RockerR)
+        members(CPillarR RockerR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(APillarL_RoofRailL)
+        members(APillarL RoofRailL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(APillarR_RoofRailR)
+        members(APillarR RoofRailR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(BPillarL_RoofRailL)
+        members(BPillarL RoofRailL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(BPillarR_RoofRailR)
+        members(BPillarR RoofRailR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(CPillarL_RoofRailL)
+        members(CPillarL RoofRailL)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+    BIWJoint(
+        name(CPillarR_RoofRailR)
+        members(CPillarR RoofRailR)
+        joiningMethod(SpotWeld)
+        spacing(Unspecified)
+    )
+
+
+# =============================================================================
+# 17. FINAL CHASSIS ASSEMBLY
+# =============================================================================
+
+MVP25_ChassisAssembly() ->
+    MVP25_ChassisReferenceFrame()
+    MVP25_ChassisPackage()
+
+    MVP25_ChassisParts()
+
+    MVP25_ChassisPlacement()
+
+    MVP25_ChassisInterfaces()
+    MVP25_ChassisJoints()
+
+    ChassisAssembly(
+        name(ChassisAssembly)
+
+        parts(
+            FloorPan
+
+            FrontRailL
+            FrontRailR
+
+            RearRailL
+            RearRailR
+
+            RockerL
+            RockerR
+
+            FrontCrossmember
+            CentreCrossmember
+            RearCrossmember
+
+            FrontSuspensionTowerL
+            FrontSuspensionTowerR
+
+            RearSuspensionTowerL
+            RearSuspensionTowerR
+
+            APillarL
+            APillarR
+
+            BPillarL
+            BPillarR
+
+            CPillarL
+            CPillarR
+
+            RoofRailL
+            RoofRailR
+        )
+
+        datums(
+            FrontWheelMountL
+            FrontWheelMountR
+            RearWheelMountL
+            RearWheelMountR
+        )
+
+        placement(ChassisPlacementSolution)
+
+        symmetryPlane(X 0)
+
+        source(C01_C02_C03_CP01_CP02_CP03_CP04_CP05_CP06)
+
+        output(MVP25_Chassis)
+    )
+
+    MVP25_ChassisValidation()
+
+
+# =============================================================================
+# 18. VALIDATION
+# =============================================================================
+
+MVP25_ChassisValidation() ->
+    MVP25_ValidatePackage()
+    MVP25_ValidatePartDimensions()
+    MVP25_ValidateSymmetry()
+    MVP25_ValidatePlacement()
+    MVP25_ValidateStructuralGraph()
+    MVP25_ValidateMeshes()
+    CommitOnlyIfValid()
+
+
+MVP25_ValidatePackage() ->
+    RequireDimension(ChassisAssembly.overallLength 4.350 tolerance(0.001))
+    RequireDimension(ChassisAssembly.overallWidth 1.800 tolerance(0.001))
+    RequireDimension(ChassisAssembly.overallHeight 1.430 tolerance(0.001))
+
+    RequireDatumDistance(
+        FrontAxleCentre
+        RearAxleCentre
+        2.650
+        tolerance(0.001)
+    )
+
+    RequireDatumDistance(
+        FrontWheelMountL
+        FrontWheelMountR
+        1.565
+        tolerance(0.001)
+    )
+
+    RequireDatumDistance(
+        RearWheelMountL
+        RearWheelMountR
+        1.555
+        tolerance(0.001)
+    )
+
+
+MVP25_ValidatePartDimensions() ->
+    RequireDimension(FrontRailL.length 1.420 tolerance(0.001))
+    RequireDimension(FrontRailR.length 1.420 tolerance(0.001))
+
+    RequireDimension(RearRailL.length 1.230 tolerance(0.001))
+    RequireDimension(RearRailR.length 1.230 tolerance(0.001))
+
+    RequireDimensions(RockerL 2.650 0.180 0.140 tolerance(0.001))
+    RequireDimensions(RockerR 2.650 0.180 0.140 tolerance(0.001))
+
+    RequireDimensions(FrontCrossmember 1.565 0.120 0.240 tolerance(0.001))
+    RequireDimensions(CentreCrossmember 1.060 0.120 0.220 tolerance(0.001))
+    RequireDimensions(RearCrossmember 1.555 0.120 0.240 tolerance(0.001))
+
+    RequireDimensions(APillarL 1.095 0.155 0.095 tolerance(0.001))
+    RequireDimensions(APillarR 1.095 0.155 0.095 tolerance(0.001))
+
+    RequireDimensions(BPillarL 1.320 0.200 0.110 tolerance(0.001))
+    RequireDimensions(BPillarR 1.320 0.200 0.110 tolerance(0.001))
+
+    RequireDimensions(CPillarL 0.890 0.170 0.095 tolerance(0.001))
+    RequireDimensions(CPillarR 0.890 0.170 0.095 tolerance(0.001))
+
+    RequireDimensions(RoofRailL 1.550 0.060 0.080 tolerance(0.001))
+    RequireDimensions(RoofRailR 1.550 0.060 0.080 tolerance(0.001))
+
+
+MVP25_ValidateSymmetry() ->
+    RequireMirrorPair(FrontRailL FrontRailR plane(X 0) tolerance(0.001))
+    RequireMirrorPair(RearRailL RearRailR plane(X 0) tolerance(0.001))
+    RequireMirrorPair(RockerL RockerR plane(X 0) tolerance(0.001))
+
+    RequireMirrorPair(
+        FrontSuspensionTowerL
+        FrontSuspensionTowerR
+        plane(X 0)
+        tolerance(0.002)
+    )
+
+    RequireMirrorPair(
+        RearSuspensionTowerL
+        RearSuspensionTowerR
+        plane(X 0)
+        tolerance(0.002)
+    )
+
+    RequireMirrorPair(APillarL APillarR plane(X 0) tolerance(0.001))
+    RequireMirrorPair(BPillarL BPillarR plane(X 0) tolerance(0.001))
+    RequireMirrorPair(CPillarL CPillarR plane(X 0) tolerance(0.001))
+    RequireMirrorPair(RoofRailL RoofRailR plane(X 0) tolerance(0.001))
+
+
+MVP25_ValidatePlacement() ->
+    RequireOrthographicFit(
+        ChassisAssembly
+        views(C01 CP01 CP02 CP03 CP04 CP05 CP06)
+        silhouetteTolerance(0.015)
+    )
+
+    RequireWheelMountDatumCoincidence(
+        FrontSuspensionTowerL
+        FrontWheelMountL
+        tolerance(0.003)
+    )
+
+    RequireWheelMountDatumCoincidence(
+        FrontSuspensionTowerR
+        FrontWheelMountR
+        tolerance(0.003)
+    )
+
+    RequireWheelMountDatumCoincidence(
+        RearSuspensionTowerL
+        RearWheelMountL
+        tolerance(0.003)
+    )
+
+    RequireWheelMountDatumCoincidence(
+        RearSuspensionTowerR
+        RearWheelMountR
+        tolerance(0.003)
+    )
+
+
+MVP25_ValidateStructuralGraph() ->
+    RequireConnected(FrontRailL FrontCrossmember)
+    RequireConnected(FrontRailR FrontCrossmember)
+
+    RequireConnected(RearRailL RearCrossmember)
+    RequireConnected(RearRailR RearCrossmember)
+
+    RequireConnected(RockerL FloorPan)
+    RequireConnected(RockerR FloorPan)
+
+    RequireConnected(FrontCrossmember FloorPan)
+    RequireConnected(CentreCrossmember FloorPan)
+    RequireConnected(RearCrossmember FloorPan)
+
+    RequireConnected(APillarL RockerL)
+    RequireConnected(APillarR RockerR)
+
+    RequireConnected(BPillarL RockerL)
+    RequireConnected(BPillarR RockerR)
+
+    RequireConnected(CPillarL RockerL)
+    RequireConnected(CPillarR RockerR)
+
+    RequireConnected(APillarL RoofRailL)
+    RequireConnected(APillarR RoofRailR)
+
+    RequireConnected(BPillarL RoofRailL)
+    RequireConnected(BPillarR RoofRailR)
+
+    RequireConnected(CPillarL RoofRailL)
+    RequireConnected(CPillarR RoofRailR)
+
+    RequireNoDisconnectedStructuralMember()
+
+
+MVP25_ValidateMeshes() ->
+    RequireFiniteVertices()
+    RequireValidIndices()
+    RequireNoDegenerateTriangles()
+    RequireValidNormals()
+    RequireManifoldWhereRequired()
+    RequireDeterministicMeshHash()

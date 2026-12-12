@@ -1,0 +1,88 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_utility_cart
+
+FurnitureRule_utility_cart ->
+  [ T(0 0 0) A(0 1)
+    Object(id(utility_cart) class(Furniture) taxonomy(Furniture transport trolley utility_cart) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(utility_cart__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3795 0.07 -0.2445) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3795 0.5165 -0.2445) T(0 -0.4465 0) S((0.04*1.0) 0.893 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3795 0.07 0.2445) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3795 0.5165 0.2445) T(0 -0.4465 0) S(0.04 0.893 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3795 0.07 -0.2445) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3795 0.5165 -0.2445) T(0 -0.4465 0) S(0.04 0.893 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3795 0.07 0.2445) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3795 0.5165 0.2445) T(0 -0.4465 0) S(0.04 0.893 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__left_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3795 0.07 -0.2445) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3795 0.035 -0.2445) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__left_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3795 0.07 0.2445) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3795 0.035 0.2445) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__right_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3795 0.07 -0.2445) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3795 0.035 -0.2445) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__right_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3795 0.07 0.2445) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3795 0.035 0.2445) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__tray_1) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.2 0) T(0 -0.017 0) S(0.835 0.034 0.565) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__tray_2) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.581 0) T(0 -0.017 0) S(0.835 0.034 0.565) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__tray_3) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.962 0) T(0 -0.017 0) S(0.835 0.034 0.565) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_cart__handle) class(FurniturePart) taxonomy(Furniture Part handle) layer(Furniture))
+        [
+          [ T(0 0.965 -0.3105) A(-90 2) T(0 -0.3875 0) S(0.033 0.775 0.033) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(utility_cart__left_rear_leg_wheel_mount) source(utility_cart__left_rear_leg left_rear_leg_wheel_mount) target(utility_cart__left_rear_leg_wheel left_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_cart__left_front_leg_wheel_mount) source(utility_cart__left_front_leg left_front_leg_wheel_mount) target(utility_cart__left_front_leg_wheel left_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_cart__right_rear_leg_wheel_mount) source(utility_cart__right_rear_leg right_rear_leg_wheel_mount) target(utility_cart__right_rear_leg_wheel right_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_cart__right_front_leg_wheel_mount) source(utility_cart__right_front_leg right_front_leg_wheel_mount) target(utility_cart__right_front_leg_wheel right_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_utility_cart · local X scale.
+# Nominal 0.04; comparison 0.045. The Gallery edition selector opens either version.
+# Explore FurnitureRule_utility_cart · local X scale using the tested comparison setting.

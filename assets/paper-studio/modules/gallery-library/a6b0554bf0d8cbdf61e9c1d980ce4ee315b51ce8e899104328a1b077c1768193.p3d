@@ -1,0 +1,5 @@
+Start -> S(2 3 2) Sleeve
+Sleeve ->
+  I(Cylinder(radial(0.7 1) axial(0 1)
+    topology(shell) close(all) segments(32 1))
+    material(silverbluepolishedmetal) 1 1)

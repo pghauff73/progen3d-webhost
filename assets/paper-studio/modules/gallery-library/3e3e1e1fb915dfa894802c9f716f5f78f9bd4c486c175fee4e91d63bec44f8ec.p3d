@@ -1,0 +1,27 @@
+# ProGen3D gallery edition
+# Example: 210 tower family
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start -> Tower(-4 0 14 2.6) Tower(0 0 20 3.2) Tower(5 0 11 2.2)
+
+Tower(x z h width) ->
+[
+    T(x 0 z)
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-0.5 -0.5  0.5 -0.5  0.5 0.5  -0.5 0.5))
+            at(0 P scale(width width))
+            hold(h*0.75)
+            linear(h*0.9 P scale(width*0.75 width*0.65))
+            step(P scale(width*0.45 width*0.45))
+            linear(h P scale(width*0.2 width*0.2))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.25
+    )
+]

@@ -1,0 +1,7 @@
+X ->  R Radius ( 50 100 ) R* N ( 18 19 )  Cylinder 
+Cylinder 1 N Radius ->   MainCylinder 
+MainCylinder 20 ->   A ( 360/N 1 ) [  T ( (1*1.0) 0 0 ) I ( CubeX 2 0 1 )  ]
+
+# Studio design study: MainCylinder · X offset.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore MainCylinder · X offset using the tested comparison setting.

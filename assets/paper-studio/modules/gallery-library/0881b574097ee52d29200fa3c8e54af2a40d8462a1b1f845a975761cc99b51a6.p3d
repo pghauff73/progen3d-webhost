@@ -1,0 +1,95 @@
+// Browser adaptation of Sage_Childrens_Bedroom.p3d.
+// +X looks toward the window, +Y is up, +Z looks toward the entrance.
+// This version uses box-based solids and an open cutaway for inspection.
+Start -> Bedroom( 0.33 )
+
+Bedroom( rug_z ) ->
+    Floor
+    Walls
+    [ T ( -1.10 0 -0.91 ) Bed ]
+    [ T ( -0.05 0 -1.76 ) Bookcase ]
+    [ T ( 1.39 0 -0.26 ) A ( -90 1 ) Desk ]
+    [ T ( 0.95 0 -0.23 ) A ( -90 1 ) Chair ]
+    [ T ( 0.20 0 rug_z ) Rug ]
+    [ T ( 1.12 0 1.65 ) Chest ]
+
+Floor ->
+    [ T ( 0 -0.07 0 ) S ( 3.52 0.14 4.02 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( -1.675 0.002 0 ) Boards ]
+Boards 20 -> | [ S ( 0.155 0.005 3.94 ) I ( Cube linen 0.25 ) ] T ( 0.176 0 0 ) |
+
+Walls ->
+    [ T ( 0 1.25 -2.01 ) S ( 3.64 2.50 0.12 ) I ( Cube sage 0.25 ) ]
+    [ T ( 0 0.045 -1.94 ) S ( 3.50 0.09 0.025 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.76 0.47 0 ) S ( 0.12 0.94 4.02 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.76 2.32 0 ) S ( 0.12 0.36 4.02 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.76 1.55 -1.56 ) S ( 0.12 1.22 0.90 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.76 1.55 1.36 ) S ( 0.12 1.22 1.30 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.70 1.535 -0.21 ) S ( 0.02 1.15 1.77 ) I ( Cube mistBlue 0.25 ) ]
+    [ T ( 1.67 0.94 -0.21 ) S ( 0.19 0.045 1.86 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.67 1.54 -0.21 ) S ( 0.05 1.15 0.026 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 1.65 2.06 -0.21 ) S ( 0.075 0.22 1.85 ) I ( Cube linen 0.25 ) ]
+    [ T ( -1.41 1.48 -1.937 ) A ( -6 2 ) Picture ]
+    [ T ( -0.96 1.48 -1.937 ) A ( 5 2 ) Picture ]
+Picture ->
+    [ S ( 0.27 0.33 0.025 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0 0 0.015 ) S ( 0.234 0.296 0.008 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 0 0.02 0.02 ) A ( 38 2 ) S ( 0.088 0.088 0.006 ) I ( Cube amber 0.25 ) ]
+
+Bed ->
+    [ T ( 0 0.21 0 ) S ( 1.04 0.17 1.97 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0 0.337 0 ) S ( 1.01 0.12 1.94 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 0 0.407 0.13 ) S ( 1.035 0.048 1.69 ) I ( Cube sage 0.25 ) ]
+    [ T ( 0 0.42 0.66 ) S ( 1.06 0.035 0.39 ) I ( Cube linen 0.25 ) ]
+    [ T ( 0 0.445 -0.75 ) A ( -12 0 ) S ( 0.72 0.12 0.36 ) I ( Cube ivory 0.25 ) ]
+    [ T ( 0 0.43 -0.97 ) S ( 1.04 0.65 0.072 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( -0.455 0 -0.90 ) BedLeg ] [ T ( 0.455 0 -0.90 ) BedLeg ]
+    [ T ( -0.455 0 0.90 ) BedLeg ] [ T ( 0.455 0 0.90 ) BedLeg ]
+    [ T ( -0.45 0.432 0.10 ) QuiltSeams ]
+BedLeg -> S ( 0.07 0.23 0.07 ) I ( CubeY darkWood 0.25 )
+QuiltSeams 13 -> | [ S ( 0.006 0.003 1.57 ) I ( Cube leafSage 0.25 ) ] T ( 0.075 0 0 ) |
+
+Bookcase ->
+    [ T ( -0.54 0 0 ) S ( 0.028 0.654 0.31 ) I ( CubeY warmWood 0.25 ) ]
+    [ T ( -0.36 0 0 ) Shelves ]
+Shelves 3 -> | [ ShelfBay ] T ( 0.36 0 0 ) |
+ShelfBay ->
+    [ T ( 0 0.04 0 ) S ( 0.36 0.032 0.31 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0 0.33 0 ) S ( 0.36 0.022 0.31 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0 0.655 0 ) S ( 0.36 0.030 0.33 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0.18 0 0 ) S ( 0.023 0.651 0.31 ) I ( CubeY darkWood 0.25 ) ]
+    [ T ( 0 0.334 -0.147 ) S ( 0.36 0.62 0.018 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0 0.13 0.023 ) S ( 0.27 0.15 0.20 ) I ( Cube linen 0.25 ) ]
+    [ T ( -0.09 0.34 0.011 ) S ( 0.042 0.21 0.16 ) I ( CubeY dustyBlue 0.25 ) ]
+    [ T ( -0.042 0.34 0.011 ) S ( 0.042 0.257 0.17 ) I ( CubeY rust 0.25 ) ]
+    [ T ( 0.01 0.34 0.011 ) S ( 0.040 0.183 0.17 ) I ( CubeY sage 0.25 ) ]
+    [ T ( 0.07 0.455 0.011 ) A ( 12 2 ) S ( 0.04 0.21 0.17 ) I ( Cube amber 0.25 ) ]
+
+Desk ->
+    [ T ( 0 0.716 0 ) S ( 0.88 0.047 0.42 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( -0.372 0 -0.15 ) DeskLeg ] [ T ( 0.372 0 -0.15 ) DeskLeg ]
+    [ T ( -0.372 0 0.15 ) DeskLeg ] [ T ( 0.372 0 0.15 ) DeskLeg ]
+    [ T ( 0 0.63 -0.17 ) S ( 0.83 0.079 0.052 ) I ( Cube warmWood 0.25 ) ]
+    [ T ( 0.22 0.75 0.07 ) S ( 0.22 0.029 0.16 ) I ( Cube rust 0.25 ) ]
+    [ T ( 0.31 0.809 -0.08 ) S ( 0.071 0.13 0.069 ) I ( Cube dustyBlue 0.25 ) ]
+DeskLeg -> S ( 0.047 0.696 0.047 ) I ( CubeY warmWood 0.25 )
+
+Chair ->
+    [ T ( 0 0.447 0 ) S ( 0.405 0.047 0.40 ) I ( Cube dustyBlue 0.25 ) ]
+    [ T ( -0.157 0 -0.15 ) ChairLeg ] [ T ( 0.157 0 -0.15 ) ChairLeg ]
+    [ T ( -0.157 0 0.15 ) ChairLeg ] [ T ( 0.157 0 0.15 ) ChairLeg ]
+    [ T ( 0 0.823 -0.174 ) S ( 0.43 0.045 0.048 ) I ( Cube dustyBlue 0.25 ) ]
+    [ T ( -0.158 0.46 -0.169 ) Spindles ]
+ChairLeg -> S ( 0.029 0.428 0.029 ) I ( CubeY dustyBlue 0.25 )
+Spindles 5 -> | [ S ( 0.017 0.345 0.018 ) I ( CubeY dustyBlue 0.25 ) ] T ( 0.079 0 0 ) |
+
+Rug ->
+    [ S ( 0.91 0.014 0.92 ) I ( Cube linen 0.25 ) ]
+    [ A ( 45 1 ) S ( 0.91 0.014 0.92 ) I ( Cube linen 0.25 ) ]
+    [ T ( 0 0.008 0 ) S ( 0.69 0.004 0.69 ) I ( Cube amber 0.25 ) ]
+    [ T ( 0 0.008 0 ) A ( 45 1 ) S ( 0.69 0.004 0.69 ) I ( Cube amber 0.25 ) ]
+
+Chest ->
+    [ T ( 0 0.185 0 ) S ( 0.73 0.35 0.38 ) I ( Cube sage 0.25 ) ]
+    [ T ( 0 0.374 0 ) S ( 0.77 0.042 0.41 ) I ( Cube leafSage 0.25 ) ]
+    [ T ( 0 0.287 0.190 ) S ( 0.10 0.024 0.010 ) I ( Cube darkWood 0.25 ) ]

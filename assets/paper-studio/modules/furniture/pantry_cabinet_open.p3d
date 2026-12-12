@@ -1,0 +1,94 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_pantry_cabinet
+
+FurnitureRule_pantry_cabinet ->
+  [ T(0 0 0) A(0 1)
+    Object(id(pantry_cabinet) class(Furniture) taxonomy(Furniture storage closed pantry_cabinet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(pantry_cabinet__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S(0.722 0.055 0.45) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.361 2.0705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.361 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.376 1.0675 0.257) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.3705 1.0675 0) T(0 -1.0125 0) S(0.019 2.025 0.495) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.361 2.0705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.361 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3705 1.0675 0) T(0 -1.0125 0) S(0.019 2.025 0.495) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.361 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.361 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(0.722 0.019 0.495) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.361 2.0705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.361 2.0705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 2.0705 0) T(0 -0.0095 0) S(0.722 0.019 0.495) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 1.0675 -0.238) T(0 -0.9935 0) S(0.722 1.987 0.019) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__shelf_1) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.405166667 0) T(0 -0.0095 0) S(0.722 0.019 0.457) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__shelf_2) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.736333333 0) T(0 -0.0095 0) S(0.722 0.019 0.457) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__shelf_3) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 1.0675 0) T(0 -0.0095 0) S(0.722 0.019 0.457) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__shelf_4) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 1.398666667 0) T(0 -0.0095 0) S(0.722 0.019 0.457) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pantry_cabinet__shelf_5) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 1.729833333 0) T(0 -0.0095 0) S(0.722 0.019 0.457) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.376 1.0675 0.257) A(-95 1) T(0.376 -1.0675 -0.257) Object(id(pantry_cabinet__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.376 1.0675 0.257) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0 1.0675 0.257) T(0 -1.0085 0) S(0.752 2.017 0.019) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(-0.376 1.0675 0.257) A(-95 1) T(0.376 -1.0675 -0.257) Object(id(pantry_cabinet__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.34 1.0675 0.2745) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(pantry_cabinet__plinth_mount) source(pantry_cabinet__plinth plinth_mount) target(pantry_cabinet__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pantry_cabinet__left_top) source(pantry_cabinet__left_side left_top) target(pantry_cabinet__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pantry_cabinet__left_bottom) source(pantry_cabinet__left_side left_bottom) target(pantry_cabinet__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pantry_cabinet__right_top) source(pantry_cabinet__right_side right_top) target(pantry_cabinet__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pantry_cabinet__right_bottom) source(pantry_cabinet__right_side right_bottom) target(pantry_cabinet__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pantry_cabinet__door_1_hinges) source(pantry_cabinet__left_side door_1_hinges) target(pantry_cabinet__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]

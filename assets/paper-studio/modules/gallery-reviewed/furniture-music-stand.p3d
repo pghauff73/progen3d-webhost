@@ -1,0 +1,42 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_music_stand
+
+FurnitureRule_music_stand ->
+  [ T(0 0 0) A(0 1)
+    Object(id(music_stand) class(Furniture) taxonomy(Furniture specialist creation music_stand) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(music_stand__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S((0.4738*1.0) 0.056 0.4268) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(music_stand__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(top_mount) type(Mate) origin(0 1.111125 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.634 0) T(0 -0.579 0) S(0.06695 1.158 0.055) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(music_stand__top) class(FurniturePart) taxonomy(Furniture Part workface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 1.111125 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.127125 0) A(30 0) T(0 -0.016 0) S(0.46865 0.032 0.3395) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(music_stand__retaining_lip) class(FurniturePart) taxonomy(Furniture Part support_ledge) layer(Furniture))
+        [
+          [ T(0 1.05125 0.1358) T(0 -0.011 0) S(0.43775 0.022 0.028) !I(CubeY material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      Connect(id(music_stand__post_base) source(music_stand__post post_base) target(music_stand__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(music_stand__top_mount) source(music_stand__post top_mount) target(music_stand__top top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_music_stand · local X scale.
+# Nominal 0.4738; comparison 0.533025. The Gallery edition selector opens either version.
+# Explore FurnitureRule_music_stand · local X scale using the tested comparison setting.

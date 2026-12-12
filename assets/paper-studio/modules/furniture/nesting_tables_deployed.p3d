@@ -1,0 +1,61 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_nesting_tables
+
+FurnitureRule_nesting_tables ->
+  [ T(0 0 0) A(0 1)
+    Object(id(nesting_tables) class(Furniture) taxonomy(Furniture surfaces occasional nesting_tables) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(nesting_tables__outer_top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          [ T(0 0.536 0) T(0 -0.014 0) S(0.79 0.028 0.5) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(nesting_tables__outer_left_front) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.375 0.261 0.23) T(0 -0.261 0) S(0.04 0.522 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(nesting_tables__outer_left_rear) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.375 0.261 -0.23) T(0 -0.261 0) S(0.04 0.522 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(nesting_tables__outer_right_front) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.375 0.261 0.23) T(0 -0.261 0) S(0.04 0.522 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(nesting_tables__outer_right_rear) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.375 0.261 -0.23) T(0 -0.261 0) S(0.04 0.522 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.52) Object(id(nesting_tables__inner_top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          [ T(0.02 0.411 0) T(0 -0.014 0) S(0.57 0.028 0.37) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.52) Object(id(nesting_tables__inner_left_front) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.245 0.1985 0.165) T(0 -0.1985 0) S(0.04 0.397 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.52) Object(id(nesting_tables__inner_left_rear) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.245 0.1985 -0.165) T(0 -0.1985 0) S(0.04 0.397 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.52) Object(id(nesting_tables__inner_right_front) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.285 0.1985 0.165) T(0 -0.1985 0) S(0.04 0.397 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.52) Object(id(nesting_tables__inner_right_rear) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.285 0.1985 -0.165) T(0 -0.1985 0) S(0.04 0.397 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+    ]
+  ]

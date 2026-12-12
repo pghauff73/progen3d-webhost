@@ -1,0 +1,17 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# Each &Offset expression obtains a fresh sample from Offset's range.
+Start -> R Offset(-3 3) Marker(&Offset) Marker(&Offset) Marker(&Offset) Marker(&Offset)
+
+Marker(x) ->
+[
+    T(x 0 0)
+    S((0.35*1.0) 1.4 0.35)
+    !I(Cylinder material(amberwarmwood) 1 0.25)
+]
+
+
+# Studio design study: Marker · local X scale.
+# Nominal 0.35; comparison 0.39375. The Gallery edition selector opens either version.
+# Explore Marker · local X scale using the tested comparison setting.

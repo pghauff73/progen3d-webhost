@@ -1,0 +1,69 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_storage_ottoman
+
+FurnitureRule_storage_ottoman ->
+  [ T(0 0 0) A(0 1)
+    Object(id(storage_ottoman) class(Furniture) taxonomy(Furniture storage chest storage_ottoman) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(storage_ottoman__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.042 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.021 0) T(0 -0.021 0) S(0.932 0.042 0.5) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(storage_ottoman__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.466 0.3855 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.466 0.0515 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.4755 0.2185 0) T(0 -0.1765 0) S(0.019 0.353 0.545) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(storage_ottoman__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.466 0.3855 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.466 0.0515 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.4755 0.2185 0) T(0 -0.1765 0) S(0.019 0.353 0.545) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(storage_ottoman__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.042 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.466 0.0515 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.466 0.0515 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0515 0) T(0 -0.0095 0) S(0.932 0.019 0.545) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(storage_ottoman__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.466 0.3855 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.466 0.3855 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.3855 0) T(0 -0.0095 0) S(0.932 0.019 0.545) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(storage_ottoman__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          Interface(id(lid_hinge) type(Hinge) origin(0 0.395 -0.2725) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.2185 -0.263) T(0 -0.1575 0) S(0.932 0.315 0.019) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ T(0 0.395 -0.2725) A(-82 0) T(0 -0.395 0.2725) Object(id(storage_ottoman__lid) class(FurniturePart) taxonomy(Furniture Part lid) layer(Furniture))
+        [
+          Interface(id(lid_hinge) type(Hinge) origin(0 0.395 -0.2725) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.4045 0) T(0 -0.0095 0) S(0.97 0.019 0.545) !I(CubeY material(terracottafabric) 1 1) ]
+        ]
+      ]
+      [ T(0 0.395 -0.2725) A(-82 0) T(0 -0.395 0.2725) Object(id(storage_ottoman__cushion) class(FurniturePart) taxonomy(Furniture Part seat_pad) layer(Furniture))
+        [
+          [ T(0 0.438 0) T(0 -0.024 0) S(0.958 0.048 0.535) !I(CubeY material(terracottafabric) 1 1) ]
+        ]
+      ]
+      Connect(id(storage_ottoman__plinth_mount) source(storage_ottoman__plinth plinth_mount) target(storage_ottoman__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(storage_ottoman__left_top) source(storage_ottoman__left_side left_top) target(storage_ottoman__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(storage_ottoman__left_bottom) source(storage_ottoman__left_side left_bottom) target(storage_ottoman__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(storage_ottoman__right_top) source(storage_ottoman__right_side right_top) target(storage_ottoman__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(storage_ottoman__right_bottom) source(storage_ottoman__right_side right_bottom) target(storage_ottoman__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(storage_ottoman__lid_hinge) source(storage_ottoman__back lid_hinge) target(storage_ottoman__lid lid_hinge) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

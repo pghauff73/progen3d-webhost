@@ -1,0 +1,33 @@
+# ProGen3D gallery edition
+# Legacy brick wall migrated to named, parameterised rules.
+Start ->
+    R* brickn(10 15) R* brickm(10 15) R* brickt(1 3)
+    BrickWall(brickn brickm brickt)
+
+BrickWall(columns rows gap) ->
+    [ WallBacking ]
+    Courses(columns rows gap)
+
+WallBacking -> [ T(0 0 -0.06) S((1*1.0) 1 0.1) I(CubeX 11) ]
+
+Courses(columns rows gap) rows/2 ->
+    [ T(0 2*Courses_count/rows 0) StraightCourse(columns rows gap) ]
+    [ T(0 (2*Courses_count+1)/rows 0) StaggeredCourse(columns rows gap) ]
+
+StraightCourse(columns rows gap) columns ->
+    [ T(StraightCourse_count/columns 0 0) Brick(1/(columns+gap) rows gap) ]
+
+StaggeredCourse(columns rows gap) columns-1 ->
+    [ Brick(0.5/(columns+gap) rows gap) ]
+    |
+    [ T((StaggeredCourse_count+0.5)/columns 0 0) Brick(1/(columns+gap) rows gap) ]
+    |
+    [ T((columns-0.5)/columns 0 0) Brick(0.5/(columns+gap) rows gap) ]
+
+Brick(width rows gap) ->
+    [ S(width 1/(rows+gap) 0.2/(rows+gap)) I(CubeX 10) ]
+
+
+# Studio design study: WallBacking · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Replaced a recursive wall call and empty repeat section with parameterised alternating courses. Retained random brick counts and the original backing and material indices.

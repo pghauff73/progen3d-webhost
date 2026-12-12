@@ -1,0 +1,25 @@
+# Iris lantern | period 8 s | yaw -> radius -> local hinge
+# A shared aperture controls petal motion and the beacon.
+Start -> Lantern(ease(pingpong(t,8)))
+
+Lantern(aperture) ->
+    [ T(0 -0.18 0) S(6 0.18 6) I(Cylinder material(charcoalroughmetal) 1 0.5) ]
+    [ S(5.6 0.30 5.6) I(Cylinder(topology(shell) radial(0.88 1) close(all) segments(48)) material(amberwarmwood) 1 0.5) ]
+    [ T(0 0.30 0) S(1.05 1.05 1.05) I(Sphere material(cyanneonglowingactive) 1 0.5) ]
+    LeafRing(10 aperture) Beacon(aperture)
+
+LeafRing(n opening) n -> [ A(LeafRing_count*36 1) T(0 0.24 2.55) Petal(opening) ]
+
+Petal(opening) ->
+    [ S(0.23 0.28 0.23) I(Cylinder material(silverbluepolishedmetal) 1 0.5) ]
+    [ A(lerp(5,29,opening) 1) A(lerp(-72,22,opening) 0)
+      S(0.86 2.40 0.12) I(Cube material(ambermetalpolished) 1 0.5) ]
+
+Beacon(opening) -> ?(opening>0.75) OpenBeacon : ClosedBeacon
+OpenBeacon -> [ T(0 1.36 0) S(0.25 0.25 0.25) I(Sphere material(cyanneonglowingactive) 1 0.5) ]
+ClosedBeacon -> [ T(0 1.36 0) S(0.25 0.25 0.25) I(Sphere material(warmwhitematteplaster) 1 0.5) ]
+
+
+# Studio design study: Lantern · radial segments.
+# Nominal 48; comparison 46. The Gallery edition selector opens either version.
+# Explore Lantern · radial segments using the tested comparison setting.

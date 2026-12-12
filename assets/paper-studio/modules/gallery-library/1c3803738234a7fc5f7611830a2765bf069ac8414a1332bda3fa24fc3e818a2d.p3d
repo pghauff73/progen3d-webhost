@@ -1,0 +1,78 @@
+# Reservoir relay | 12 s | A to B, B to C, C to A.
+# Last Start argument is the receiver B radius. Try 0.72 in place of 1.08.
+# Each cylinder has 48 sides. Volume divided by the common polygon factor
+# is radius squared times depth. Reserve and charge use this volume unit.
+Start -> Relay(cycle(t,12)*3 0.21 1.28 0.72)
+
+Relay(phase reserve charge receiverRadius) ->
+    Inventory(phase reserve charge receiverRadius
+              smoother(clamp(phase,0,1))
+              smoother(clamp(phase-1,0,1))
+              smoother(clamp(phase-2,0,1)))
+
+Inventory(phase reserve charge receiverRadius ab bc ca) ->
+    [ T(0 -0.35 -0.35) S(10.15 0.35 7.30)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(-3.32 0 1.72) Reservoir(0.95 reserve+charge*(1-ab+ca) 0) ]
+    [ T(3.32 0 1.72)
+      Receiver(receiverRadius reserve+charge*(ab-bc)) ]
+    [ T(0 0 -2.43) Reservoir(0.83 reserve+charge*(bc-ca) 2) ]
+    Pipe(-3.32 1.72 3.32 1.72 phase 0 1)
+    Pipe(3.32 1.72 0 -2.43 phase 1 2)
+    Pipe(0 -2.43 -3.32 1.72 phase 2 3)
+    ?(phase<1) FlowMarker(-3.32 1.72 3.32 1.72 ab) : RearMarker(phase bc ca)
+
+RearMarker(phase bc ca) ->
+    ?(phase<2) FlowMarker(3.32 1.72 0 -2.43 bc) : FlowMarker(0 -2.43 -3.32 1.72 ca)
+
+Reservoir(radius volume station) ->
+    Vessel(radius volume/(radius*radius) station)
+
+Receiver(radius volume) ->
+    ReceiverDepth(radius volume/(radius*radius))
+
+ReceiverDepth(radius depth) ->
+    Vessel(radius depth 1)
+    [ T(radius+0.17 0.33 0) Gauge(depth) ]
+
+Vessel(radius depth station) ->
+    [ T(0 0.03 0) S(2*radius+0.34 0.30 2*radius+0.34)
+      I(Cylinder(segments(48)) material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.33 0) S(2*radius depth 2*radius)
+      I(Cylinder(segments(48)) material(pastelbluemattepaint) 1 0.5) ]
+    RimPosts(3 radius)
+    [ T(0 0.34 radius+0.13) S(0.22 0.12 0.22) StationColor(station) ]
+
+RimPosts(n radius) n ->
+    [ A(115+RimPosts_count*65 1) T(0 0.33 radius+0.115)
+      S(0.075 3.04 0.075) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+StationColor(station) ->
+    ?(station==0) Amber : OtherColor(station)
+OtherColor(station) ->
+    ?(station==1) Lilac : Cyan
+Amber -> I(Sphere(segments(16 10)) material(ambermetalpolished) 1 0.5)
+Lilac -> I(Sphere(segments(16 10)) material(purplemattepaint) 1 0.5)
+Cyan -> I(Sphere(segments(16 10)) material(cyanneonglowingactive) 1 0.5)
+
+Gauge(depth) ->
+    [ S(0.08 2.4 0.08) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 2.4 0) S(0.30 0.11 0.30) GaugeLight(depth) ]
+GaugeLight(depth) -> ?(depth>=2.4) Amber : Lilac
+
+Pipe(x0 z0 x1 z1 phase startPhase endPhase) ->
+    ?(phase>=startPhase) PipeWindow(x0 z0 x1 z1 phase endPhase) : IdlePipe(x0 z0 x1 z1)
+
+PipeWindow(x0 z0 x1 z1 phase endPhase) ->
+    ?(phase<endPhase) ActivePipe(x0 z0 x1 z1) : IdlePipe(x0 z0 x1 z1)
+
+ActivePipe(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.15 z0 x1 0.15 z1) radius(0.078) segments(12) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+IdlePipe(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.15 z0 x1 0.15 z1) radius(0.078) segments(12) cap(all))
+      material(darkslatesmoothstone) 1 0.5)
+
+FlowMarker(x0 z0 x1 z1 fraction) ->
+    [ T(lerp(x0,x1,fraction) 0.23 lerp(z0,z1,fraction))
+      S(0.27 0.27 0.27) I(Sphere(segments(16 10)) material(ambermetalpolished) 1 0.5) ]

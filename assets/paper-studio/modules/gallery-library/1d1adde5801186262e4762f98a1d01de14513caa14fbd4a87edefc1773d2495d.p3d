@@ -1,0 +1,18 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Row
+
+Row 8 ->
+?(Row_count<4)
+[
+    T(Row_count*1.2 0 0)
+    S(1 1 1)
+    !I(Cube material(pastelbluemattepaint) 1 0.3)
+]
+:
+[
+    T(Row_count*1.2 0 0)
+    S(1 1 1)
+    !I(Cube material(amberwarmwood) 1 0.3)
+]

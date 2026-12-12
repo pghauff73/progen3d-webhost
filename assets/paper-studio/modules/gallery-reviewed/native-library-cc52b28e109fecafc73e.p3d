@@ -1,0 +1,13 @@
+Start -> R6ddc13b188376f758fb9_Body ( (1.7*1.0) 0.78 0.45 )
+
+R6ddc13b188376f758fb9_Body(span lift u) ->
+    I(SweepDisk(path(-span -lift*u span*u  span lift*u span*u)
+                radius(0.026) segments(8) cap(all)) material(tealmattemetal) 1 1)
+    I(SweepDisk(path(span*u -lift*u -span  span*u lift*u span)
+                radius(0.026) segments(8) cap(all)) material(copperbrushedmetal) 1 1)
+
+
+
+# Studio design study: Start · R6ddc13b188376f758fb9_Body span.
+# Nominal 1.7; comparison 1.9125. The Gallery edition selector opens either version.
+# Explore Start · R6ddc13b188376f758fb9_Body span using the tested comparison setting.

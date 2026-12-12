@@ -1,0 +1,32 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_plant_stand
+
+FurnitureRule_plant_stand ->
+  [ T(0 0 0) A(0 1)
+    Object(id(plant_stand) class(Furniture) taxonomy(Furniture display display plant_stand) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(plant_stand__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S(0.4232 0.056 0.4048) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(plant_stand__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(top_mount) type(Mate) origin(0 0.646 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.359 0) T(0 -0.304 0) S(0.0598 0.608 0.055) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(plant_stand__top) class(FurniturePart) taxonomy(Furniture Part workface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 0.646 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.662 0) T(0 -0.016 0) S(0.4186 0.032 0.322) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(plant_stand__post_base) source(plant_stand__post post_base) target(plant_stand__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(plant_stand__top_mount) source(plant_stand__post top_mount) target(plant_stand__top top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

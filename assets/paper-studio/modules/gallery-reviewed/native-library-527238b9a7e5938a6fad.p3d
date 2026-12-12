@@ -1,0 +1,81 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_sit_stand_desk
+
+FurnitureRule_sit_stand_desk ->
+  [ T(0 0 0) A(0 1)
+    Object(id(sit_stand_desk) class(Furniture) taxonomy(Furniture surfaces work sit_stand_desk) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ T(0 0.27 0) Object(id(sit_stand_desk__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(top_upper_slide) type(Slide) origin(0 0.37675 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.7 0) T(0 -0.015 0) S((1.5*1.0) 0.03 0.76) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(sit_stand_desk__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_upper_slide) type(Slide) origin(-0.6875 0.37675 -0.3175) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.6875 0.188375 -0.3175) T(0 -0.188375 0) S(0.075 0.37675 0.075) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(sit_stand_desk__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_upper_slide) type(Slide) origin(-0.6875 0.37675 0.3175) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.6875 0.188375 0.3175) T(0 -0.188375 0) S(0.075 0.37675 0.075) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(sit_stand_desk__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_upper_slide) type(Slide) origin(0.6875 0.37675 -0.3175) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.6875 0.188375 -0.3175) T(0 -0.188375 0) S(0.075 0.37675 0.075) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(sit_stand_desk__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_upper_slide) type(Slide) origin(0.6875 0.37675 0.3175) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.6875 0.188375 0.3175) T(0 -0.188375 0) S(0.075 0.37675 0.075) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0.27 0) Object(id(sit_stand_desk__top_upper) class(FurniturePart) taxonomy(Furniture Part lift_column) layer(Furniture))
+        [
+          Interface(id(top_upper_slide) type(Slide) origin(0 0.37675 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.5206 0) T(0 -0.1644 0) S(0.04875 0.3288 0.04875) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0.27 0) Object(id(sit_stand_desk__left_rear_leg_upper) class(FurniturePart) taxonomy(Furniture Part lift_column) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_upper_slide) type(Slide) origin(-0.6875 0.37675 -0.3175) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.6875 0.5206 -0.3175) T(0 -0.1644 0) S(0.04875 0.3288 0.04875) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0.27 0) Object(id(sit_stand_desk__left_front_leg_upper) class(FurniturePart) taxonomy(Furniture Part lift_column) layer(Furniture))
+        [
+          Interface(id(left_front_leg_upper_slide) type(Slide) origin(-0.6875 0.37675 0.3175) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.6875 0.5206 0.3175) T(0 -0.1644 0) S(0.04875 0.3288 0.04875) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0.27 0) Object(id(sit_stand_desk__right_rear_leg_upper) class(FurniturePart) taxonomy(Furniture Part lift_column) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_upper_slide) type(Slide) origin(0.6875 0.37675 -0.3175) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.6875 0.5206 -0.3175) T(0 -0.1644 0) S(0.04875 0.3288 0.04875) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0.27 0) Object(id(sit_stand_desk__right_front_leg_upper) class(FurniturePart) taxonomy(Furniture Part lift_column) layer(Furniture))
+        [
+          Interface(id(right_front_leg_upper_slide) type(Slide) origin(0.6875 0.37675 0.3175) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.6875 0.5206 0.3175) T(0 -0.1644 0) S(0.04875 0.3288 0.04875) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      Connect(id(sit_stand_desk__top_upper_slide) source(sit_stand_desk__top top_upper_slide) target(sit_stand_desk__top_upper top_upper_slide) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(sit_stand_desk__left_rear_leg_upper_slide) source(sit_stand_desk__left_rear_leg left_rear_leg_upper_slide) target(sit_stand_desk__left_rear_leg_upper left_rear_leg_upper_slide) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(sit_stand_desk__left_front_leg_upper_slide) source(sit_stand_desk__left_front_leg left_front_leg_upper_slide) target(sit_stand_desk__left_front_leg_upper left_front_leg_upper_slide) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(sit_stand_desk__right_rear_leg_upper_slide) source(sit_stand_desk__right_rear_leg right_rear_leg_upper_slide) target(sit_stand_desk__right_rear_leg_upper right_rear_leg_upper_slide) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(sit_stand_desk__right_front_leg_upper_slide) source(sit_stand_desk__right_front_leg right_front_leg_upper_slide) target(sit_stand_desk__right_front_leg_upper right_front_leg_upper_slide) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_sit_stand_desk · local X scale.
+# Nominal 1.5; comparison 1.6875. The Gallery edition selector opens either version.
+# Explore FurnitureRule_sit_stand_desk · local X scale using the tested comparison setting.

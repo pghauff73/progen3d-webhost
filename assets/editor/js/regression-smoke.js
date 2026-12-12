@@ -16,39 +16,22 @@ function runTest(name, fn) {
   console.log(`PASS ${name}`);
 }
 
-const siteJs = read('assets/site.js');
 const editorPhp = read('editor.php');
 const galleryPhp = read('gallery.php');
 const viewPhp = read('view.php');
 
-runTest('embed helper keeps gallery and public-viewer runtime hooks available', () => {
-  assert.match(siteJs, /function applyEmbeddedViewerChrome\(doc\)/);
-  assert.ok(
-    !siteJs.includes(".match-topbar, .input-card, .output-card, .layout-splitter, .toolbar, .viewer-toolbar, .editor-viewer-toolbar"),
-    'embed helper should not remove the editor input or toolbar runtime nodes'
-  );
-  assert.ok(
-    !siteJs.includes('#editorRunBtn'),
-    'embed helper should not explicitly hide the embedded run button'
-  );
-  assert.ok(
-    !siteJs.includes('#editorSourceInput'),
-    'embed helper should not explicitly hide the embedded source input'
-  );
-  assert.ok(
-    siteJs.includes("doc.querySelectorAll('.match-topbar').forEach"),
-    'embed helper should only strip match-topbar scaffolding nodes'
-  );
-  assert.ok(
-    galleryPhp.includes("doc.getElementById('editorSourceInput')") &&
-    galleryPhp.includes("doc.getElementById('editorRunBtn')"),
-    'gallery relies on embedded editor source and run controls'
-  );
-  assert.ok(
-    viewPhp.includes("doc.getElementById('editorSourceInput')") &&
-    viewPhp.includes("doc.getElementById('editorRunBtn')"),
-    'public viewer relies on embedded editor source and run controls'
-  );
+runTest('all scene pages use Paper Studio with the correct access mode', () => {
+  const previews = [galleryPhp, viewPhp, read('assets/designer/designer.html'), read('assets/designer/testoverlap.html')];
+  for (const page of [...previews, editorPhp, read('assets/editor/editor-modular.html')]) {
+    const mode = previews.includes(page) ? 'preview' : 'editor';
+    assert.ok(page.includes('paper-studio/workshop.html?site=' + mode));
+    assert.ok(page.includes('paper-studio/host.js'));
+    assert.doesNotMatch(page, /<canvas|editor-modular\.html|core\/renderer\.js/);
+  }
+  for (const page of [galleryPhp, viewPhp]) {
+    assert.match(page, /\.published\(/);
+    assert.ok(page.includes('JSON_HEX_TAG'));
+  }
 });
 
 runTest('integrated editor page keeps loading layout-target runtime helpers', () => {

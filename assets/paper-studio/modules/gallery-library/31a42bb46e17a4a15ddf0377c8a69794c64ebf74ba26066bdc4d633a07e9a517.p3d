@@ -1,0 +1,20 @@
+# ProGen3D gallery edition
+# Example: 302 chord cylinder
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Cylinder(
+            chord(30 0.25 positive)
+            topology(solid)
+            close(all)
+            segments(64 1)
+        )
+        material(softbeigemattesandstone)
+        alpha(1)
+        texscale(0.5)
+    )
+]

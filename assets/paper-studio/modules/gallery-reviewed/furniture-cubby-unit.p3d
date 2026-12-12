@@ -1,0 +1,81 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_cubby_unit
+
+FurnitureRule_cubby_unit ->
+  [ T(0 0 0) A(0 1)
+    Object(id(cubby_unit) class(Furniture) taxonomy(Furniture storage open cubby_unit) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(cubby_unit__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S((1.142*1.0) 0.055 0.335) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.571 0.9705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.571 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5805 0.5175 0) T(0 -0.4625 0) S(0.019 0.925 0.38) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.571 0.9705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.571 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5805 0.5175 0) T(0 -0.4625 0) S(0.019 0.925 0.38) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.571 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.571 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(1.142 0.019 0.38) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.571 0.9705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.571 0.9705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.9705 0) T(0 -0.0095 0) S(1.142 0.019 0.38) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.5175 -0.1805) T(0 -0.4435 0) S(1.142 0.887 0.019) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__shelf_1) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.369666667 0) T(0 -0.0095 0) S(1.142 0.019 0.342) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__shelf_2) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.665333333 0) T(0 -0.0095 0) S(1.142 0.019 0.342) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__divider_1) class(FurniturePart) taxonomy(Furniture Part divider) layer(Furniture))
+        [
+          [ T(-0.196666667 0.5175 0) T(0 -0.4435 0) S(0.019 0.887 0.361) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(cubby_unit__divider_2) class(FurniturePart) taxonomy(Furniture Part divider) layer(Furniture))
+        [
+          [ T(0.196666667 0.5175 0) T(0 -0.4435 0) S(0.019 0.887 0.361) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      Connect(id(cubby_unit__plinth_mount) source(cubby_unit__plinth plinth_mount) target(cubby_unit__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(cubby_unit__left_top) source(cubby_unit__left_side left_top) target(cubby_unit__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(cubby_unit__left_bottom) source(cubby_unit__left_side left_bottom) target(cubby_unit__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(cubby_unit__right_top) source(cubby_unit__right_side right_top) target(cubby_unit__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(cubby_unit__right_bottom) source(cubby_unit__right_side right_bottom) target(cubby_unit__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_cubby_unit · local X scale.
+# Nominal 1.142; comparison 1.28475. The Gallery edition selector opens either version.
+# Explore FurnitureRule_cubby_unit · local X scale using the tested comparison setting.

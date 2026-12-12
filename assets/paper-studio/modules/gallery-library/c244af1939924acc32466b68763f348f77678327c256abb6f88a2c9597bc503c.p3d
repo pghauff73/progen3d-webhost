@@ -1,0 +1,7 @@
+Start ->
+  I(AxialProfile(axis(y)
+    profile(Base polygon(-1 -1 1 -1 1 1 -1 1))
+    profile(Neck polygon(-0.6 -0.6 0.6 -0.6 0.6 0.6 -0.6 0.6))
+    at(0 Base) hold(0.4) step(Neck)
+    linear(2 Neck scale(0.8 0.8) rotate(18)) cap(all))
+    material(copperroughmetal) 1 1)

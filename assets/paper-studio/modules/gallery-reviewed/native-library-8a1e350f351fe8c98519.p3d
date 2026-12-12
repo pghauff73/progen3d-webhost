@@ -1,0 +1,7 @@
+Start -> A(90 0) [ Wedge(0.3 (1.75*1.0)) ]
+Wedge(step thickness) -> S(thickness 0.1+step 1) D(1 0.1+step 1) I(CubeX 2 0 1)
+
+
+# Studio design study: Start · Wedge thickness.
+# Nominal 1.75; comparison 1.96875. The Gallery edition selector opens either version.
+# Bound the fixed legacy random values as explicit arguments to the reachable wedge production.

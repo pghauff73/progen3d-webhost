@@ -1,0 +1,48 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_camp_cot
+
+FurnitureRule_camp_cot ->
+  [ T(0 0 0) A(0 1)
+    Object(id(camp_cot) class(Furniture) taxonomy(Furniture sleeping portable camp_cot) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(camp_cot__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.3455 0.41 -0.9455) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3455 0.205 -0.9455) T(0 -0.205 0) S(0.035 0.41 0.035) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(camp_cot__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.3455 0.41 0.9455) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3455 0.205 0.9455) T(0 -0.205 0) S(0.035 0.41 0.035) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(camp_cot__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.3455 0.41 -0.9455) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3455 0.205 -0.9455) T(0 -0.205 0) S(0.035 0.41 0.035) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(camp_cot__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.3455 0.41 0.9455) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3455 0.205 0.9455) T(0 -0.205 0) S(0.035 0.41 0.035) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(camp_cot__deck) class(FurniturePart) taxonomy(Furniture Part rest_surface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.3455 0.41 -0.9455) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.3455 0.41 0.9455) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.3455 0.41 -0.9455) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.3455 0.41 0.9455) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.43 0) T(0 -0.02 0) S(0.75 0.04 1.95) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      Connect(id(camp_cot__left_rear_leg_joint) source(camp_cot__left_rear_leg left_rear_leg_joint) target(camp_cot__deck left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(camp_cot__left_front_leg_joint) source(camp_cot__left_front_leg left_front_leg_joint) target(camp_cot__deck left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(camp_cot__right_rear_leg_joint) source(camp_cot__right_rear_leg right_rear_leg_joint) target(camp_cot__deck right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(camp_cot__right_front_leg_joint) source(camp_cot__right_front_leg right_front_leg_joint) target(camp_cot__deck right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

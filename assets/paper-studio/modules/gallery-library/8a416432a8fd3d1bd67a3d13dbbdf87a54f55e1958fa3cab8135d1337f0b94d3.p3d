@@ -1,0 +1,19 @@
+# ProGen3D gallery edition
+# Example: 305 spherical cap
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Sphere(
+            clip(0 1 0 0.35 positive)
+            topology(solid)
+            close(all)
+        )
+        material(bluewhiteglossysmoothglass)
+        alpha(0.85)
+        texscale(0.3)
+    )
+]

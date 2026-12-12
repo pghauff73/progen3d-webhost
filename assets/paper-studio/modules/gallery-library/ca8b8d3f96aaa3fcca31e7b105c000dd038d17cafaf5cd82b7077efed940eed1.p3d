@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R H(5 16) R W(0.8 2.4) R* Mat(0 18) Ground City
+Ground -> [ T(0 -0.3 0) S(24 0.3 20) !I(Cube material(charcoalroughmetal) 1 0.7) ]
+City -> Building(-8 -6 &W &H &Mat) Building(-4 -2 &W &H &Mat) Building(0 -6 &W &H &Mat) Building(5 -3 &W &H &Mat) Building(8 4 &W &H &Mat) Building(2 5 &W &H &Mat) Building(-5 5 &W &H &Mat)
+Building(x z w h mat) -> [ T(x 0 z) S(w h w) !I(Cube index(mat) 1 0.25) ] [ T(x h z) S(w*1.25 0.3 w*1.25) !I(Cube material(bluewhiteshinysmoothmetal) 1 0.22) ]

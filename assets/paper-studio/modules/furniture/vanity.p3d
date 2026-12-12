@@ -1,0 +1,53 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_vanity
+
+FurnitureRule_vanity ->
+  [ T(0 0 0) A(0 1)
+    Object(id(vanity) class(Furniture) taxonomy(Furniture fittings reflection vanity) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(vanity__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.511 0.73 -0.2085) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.511 0.73 0.2085) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.511 0.73 -0.2085) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.511 0.73 0.2085) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.745 0) T(0 -0.015 0) S(1.12 0.03 0.515) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(vanity__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.511 0.73 -0.2085) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.511 0.365 -0.2085) T(0 -0.365 0) S(0.048 0.73 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(vanity__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.511 0.73 0.2085) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.511 0.365 0.2085) T(0 -0.365 0) S(0.048 0.73 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(vanity__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.511 0.73 -0.2085) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.511 0.365 -0.2085) T(0 -0.365 0) S(0.048 0.73 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(vanity__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.511 0.73 0.2085) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.511 0.365 0.2085) T(0 -0.365 0) S(0.048 0.73 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(vanity__rear_apron) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 0.688 -0.2025) T(0 -0.042 0) S(1.025 0.084 0.028) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      Connect(id(vanity__left_rear_leg_joint) source(vanity__left_rear_leg left_rear_leg_joint) target(vanity__top left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(vanity__left_front_leg_joint) source(vanity__left_front_leg left_front_leg_joint) target(vanity__top left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(vanity__right_rear_leg_joint) source(vanity__right_rear_leg right_rear_leg_joint) target(vanity__top right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(vanity__right_front_leg_joint) source(vanity__right_front_leg right_front_leg_joint) target(vanity__top right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

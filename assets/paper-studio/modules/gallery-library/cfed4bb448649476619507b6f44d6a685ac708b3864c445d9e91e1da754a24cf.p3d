@@ -1,0 +1,191 @@
+# SDF-1 | SLV-111 Daedalus
+# Self-contained assembly in ship coordinates. +Y up, +Z forward, +X port.
+# t=0 cruiser, t=12 fortress, t=24 cruiser. Use Fit Extents after loading.
+
+Start -> Cycle(t 24 0)
+
+Cycle(seconds period cutaway) -> DisplayCycle(seconds period cutaway 0)
+
+DisplayCycle(seconds period cutaway glow) ->
+    [ Object(id(SDF1) class(SpaceFortress) taxonomy(Spacecraft Fortress) layer(Equipment))
+      [ Sequence(pingpong(seconds,period) cutaway glow) ] ]
+
+# Quintic easing gives each moving joint zero speed and acceleration at its endpoints.
+Sequence(phase cutaway glow) ->
+    Pose(smoother(clamp(phase/0.40,0,1))
+         smoother(clamp((phase-0.11)/0.72,0,1))
+         smoother(clamp((phase-0.19)/0.76,0,1))
+         smoother(clamp((phase-0.29)/0.62,0,1))
+         smoother(clamp((phase-0.55)/0.45,0,1)) cutaway glow)
+
+Pose(spread booms legs arms head cutaway glow) ->
+    Half(-1 spread booms legs arms)
+
+Half(side spread booms legs arms) ->
+    # Each root sits on a visible axle or sliding beam.
+    [ T(side*(2.04+0.24*spread) 0.25 -1.23+1.16*arms) Shoulder(side arms) ]
+
+Shoulder(side arms) ->
+    [ T(side*0.47 -0.08 0) A(-86*arms 0) UpperArm(side arms) ]
+
+UpperArm(side arms) ->
+    [ T(side*0.73 0 -1.58) A(96*arms 0) A(side*180-side*(130-23*side)*arms 1) S(1.15 1.52 1.36)
+      [ Object(id(Daedalus) class(LandingShipForearm) taxonomy(Spacecraft SDF1 LandingShipForearm) layer(Equipment)) [ Daedalus ] ] ]
+
+Daedalus ->
+    [ T(0.68 0.04 0.25) SideBlister ]
+    [ T(-0.68 0.04 0.25) A(180 1) SideBlister ]
+    [ T(0 -0.29 0) StarRedKeel ]
+    [ T(0 -0.422 2.82) RescuePods(3) ]
+    [ T(-0.27 0.636 -0.49) Dark(0.14 0.02 0.19) ]
+    [ T(0.35 0.43 -0.30) Amber(0.027 0.034 0.08) ]
+    [ T(-0.35 0.43 -0.30) Amber(0.027 0.034 0.08) ]
+    LanderHull
+    [ T(0 0.23 0.52) LanderDeck ]
+    [ T(0 0.39 -0.49) Ivory(0.86 0.16 0.77) ]
+    [ T(0 0.51 -0.50) Dark(0.47 0.12 0.40) ]
+    [ T(0 0.55 -0.30) Teal(0.43 0.064 0.045) ]
+    [ T(0 0.47 0.36) LanderHatches(3) ]
+    [ T(0 -0.034 3.08) Dark(0.69 0.23 0.10) ]
+    [ T(-0.19 -0.034 3.144) Ivory(0.29 0.16 0.042) ]
+    [ T(0.19 -0.034 3.144) Ivory(0.29 0.16 0.042) ]
+
+LanderHatches(n) ->
+    Silver(0.65 0.048 0.25)
+    ?(n>1) [ T(0 -0.012 0.49) LanderHatches(n-1) ] : [ ]
+
+LanderHull ->
+    ArmourBay(-1.12 -0.78 0.49 0.72 0.24 0.37 -0.02 0 1 2 1 0.007)
+    ArmourBay(-0.78 0.22 0.72 0.76 0.37 0.41 0 0 3 6 1 0.007)
+    ArmourBay(0.22 1.72 0.76 0.65 0.41 0.37 0 0.01 4 10 1 0.007)
+    ArmourBay(1.72 2.52 0.65 0.53 0.37 0.29 0.01 0.02 2 14 1 0.007)
+    ArmourBay(2.52 3.09 0.53 0.39 0.29 0.2 0.02 0.01 2 18 1 0.007)
+    !I(Loft(section(-1.12 Polygon -0.392 -0.26 0.392 -0.26 0.49 -0.164 0.49 0.088 0.348 0.22 -0.348 0.22 -0.49 0.088 -0.49 -0.164)
+            section(-0.78 Polygon -0.576 -0.37 0.576 -0.37 0.72 -0.222 0.72 0.167 0.511 0.37 -0.511 0.37 -0.72 0.167 -0.72 -0.222)
+            section(0.22 Polygon -0.608 -0.41 0.608 -0.41 0.76 -0.246 0.76 0.184 0.54 0.41 -0.54 0.41 -0.76 0.184 -0.76 -0.246)
+            section(1.72 Polygon -0.52 -0.36 0.52 -0.36 0.65 -0.212 0.65 0.177 0.461 0.38 -0.461 0.38 -0.65 0.177 -0.65 -0.212)
+            section(2.52 Polygon -0.424 -0.27 0.424 -0.27 0.53 -0.154 0.53 0.15 0.376 0.31 -0.376 0.31 -0.53 0.15 -0.53 -0.154)
+            section(3.09 Polygon -0.312 -0.19 0.312 -0.19 0.39 -0.11 0.39 0.1 0.277 0.21 -0.277 0.21 -0.39 0.1 -0.39 -0.11) cap(all)) material(greyroughmetal) 1 0.35)
+
+LanderDeck ->
+    !I(Loft(section(-1.38 Polygon -0.408 -0.115 0.408 -0.115 0.51 -0.067 0.51 0.059 0.362 0.125 -0.362 0.125 -0.51 0.059 -0.51 -0.067)
+            section(-0.51 Polygon -0.528 -0.21 0.528 -0.21 0.66 -0.13 0.66 0.08 0.469 0.19 -0.469 0.19 -0.66 0.08 -0.66 -0.13)
+            section(0.71 Polygon -0.448 -0.226 0.448 -0.226 0.56 -0.142 0.56 0.079 0.398 0.194 -0.398 0.194 -0.56 0.079 -0.56 -0.142)
+            section(1.77 Polygon -0.312 -0.205 0.312 -0.205 0.39 -0.137 0.39 0.042 0.277 0.135 -0.277 0.135 -0.39 0.042 -0.39 -0.137)
+            section(2.48 Polygon -0.248 -0.14 0.248 -0.14 0.31 -0.112 0.31 -0.038 0.22 0 -0.22 0 -0.31 -0.038 -0.31 -0.112) cap(all)) material(bluegreymetal) 1 0.35)
+
+Dark(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(charcoalmattemetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(charcoalmattemetal) 1 0.4) ]
+
+Ivory(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(ivorymattepaint) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(ivorymattepaint) 1 0.4) ]
+
+Silver(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(silverbrushedmetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(silverbrushedmetal) 1 0.4) ]
+
+Teal(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(bluegreenpolishedglass) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(bluegreenpolishedglass) 1 0.4) ]
+
+Amber(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(amberemissivepaint) 1 0.27) ]
+    : [ S(w h d) !I(Cube material(amberemissivepaint) 1 0.27) ]
+
+# Separate outboard armour plates reveal the backing only along their joints.
+
+# A belt interpolates the width, height and centre of two adjacent hull stations.
+# Its six sloping/vertical facets plus the crown and underside cover the whole section.
+# Plate relief is measured in model units. A deterministic phase offsets neighbouring crown seams.
+# The graphite-coloured backing is visible through the lateral and fore-aft expansion gaps.
+ArmourBay(z Z w W h H y Y n seed tint gap) n ->
+    OneBand(z Z w W h H y Y ArmourBay_count/n+0.022/n ArmourBay_count/n+0.978/n seed+ArmourBay_count tint gap)
+
+OneBand(z Z w W h H y Y a b index tint gap) ->
+    Skirt(z+(Z-z)*a z+(Z-z)*b w+(W-w)*a w+(W-w)*b h+(H-h)*a h+(H-h)*b y+(Y-y)*a y+(Y-y)*b index tint gap)
+
+Skirt(z Z w W h H y Y i tint gap) ->
+    [ T(0 0 z) SkinFaces(Z-z w W h H y Y i tint gap) ]
+
+SkinFaces(d w W h H y Y i tint gap) ->
+    # Each tile crosses its bay once. Displaced split joints give the crown a staggered seam.
+    RoofSplit(d w W h H y Y i tint gap -0.19+0.135*wrap(i,0,4))
+    SidePlates(1 d w W h H y Y i tint gap)
+    SidePlates(-1 d w W h H y Y i+7 tint gap)
+    SkinPanel(d -0.78*w y-h 0.78*w y-h -0.78*W Y-H 0.78*W Y-H 0 -1 gap i+3 tint)
+
+RoofSplit(d w W h H y Y i tint gap split) ->
+    SkinPanel(d -0.71*w y+h w*split y+h -0.71*W Y+H W*split Y+H 0 1 gap i tint)
+    SkinPanel(d w*split y+h 0.71*w y+h W*split Y+H 0.71*W Y+H 0 1 gap i+2 tint)
+
+SidePlates(s d w W h H y Y i tint gap) ->
+    SkinPanel(d s*0.71*w y+h s*w y+0.45*h s*0.71*W Y+H s*W Y+0.45*H s*0.80 0.60 gap i+4 tint)
+    SkinPanel(d s*w y+0.45*h s*w y-0.60*h s*W Y+0.45*H s*W Y-0.60*H s 0 gap i+2 tint)
+    SkinPanel(d s*w y-0.60*h s*0.80*w y-h s*W Y-0.60*H s*0.80*W Y-H s*0.83 -0.56 gap i+1 tint)
+
+# Trim both lateral edges. A shallow four-station bevel catches light on the plate edge.
+SkinPanel(d ax ay bx by cx cy dx dy nx ny gap i tint) ->
+    TileTone(d ax+(bx-ax)*0.020 ay+(by-ay)*0.020 bx+(ax-bx)*0.020 by+(ay-by)*0.020
+             cx+(dx-cx)*0.020 cy+(dy-cy)*0.020 dx+(cx-dx)*0.020 dy+(cy-dy)*0.020
+             nx*gap ny*gap i tint)
+
+TileTone(d a b c e f g j k x y i tint) ->
+    ?(tint<0.5) [ ?(wrap(i*7,0,13)<3) [ PatinaTile(d a b c e f g j k x y) ] : [ CeramicTile(d a b c e f g j k x y) ] ]
+    : [ ?(wrap(i*5,0,17)<3) [ SteelTile(d a b c e f g j k x y) ] : [ SlateTile(d a b c e f g j k x y) ] ]
+
+PatinaTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(bluegreymattepaint) 1 0.32) ]
+
+CeramicTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(warmwhitepaintmatte) 1 0.32) ]
+
+SteelTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(navybluemattepaint) 1 0.32) ]
+
+SlateTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(bluemattepaint) 1 0.32) ]
+
+# A partial revolution leaves an expansion joint between neighbouring jacket segments.
+StarRedKeel ->
+    !I(Loft(section(-1.1 Polygon -0.376 -0.19 0.376 -0.19 0.47 -0.128 0.47 0.0348 0.3337 0.12 -0.3337 0.12 -0.47 0.0348 -0.47 -0.128)
+            section(-0.73 Polygon -0.544 -0.27 0.544 -0.27 0.68 -0.196 0.68 -0.0018 0.4828 0.1 -0.4828 0.1 -0.68 -0.0018 -0.68 -0.196)
+            section(0.36 Polygon -0.568 -0.32 0.568 -0.32 0.71 -0.234 0.71 -0.0083 0.5041 0.11 -0.5041 0.11 -0.71 -0.0083 -0.71 -0.234)
+            section(1.9 Polygon -0.472 -0.22 0.472 -0.22 0.59 -0.156 0.59 0.012 0.4189 0.1 -0.4189 0.1 -0.59 0.012 -0.59 -0.156)
+            section(2.59 Polygon -0.376 -0.15 0.376 -0.15 0.47 -0.098 0.47 0.0385 0.3337 0.11 -0.3337 0.11 -0.47 0.0385 -0.47 -0.098)
+            section(3.09 Polygon -0.248 -0.08 0.248 -0.08 0.31 -0.056 0.31 0.007 0.2201 0.04 -0.2201 0.04 -0.31 0.007 -0.31 -0.056) cap(all)) material(redmattepaint) 1 0.34)
+
+RescuePods(n) n ->
+    [ T((RescuePods_count-1)*0.269 -0.02 0) S(0.31 0.38 0.91) !I(Sphere material(redmattepaint) 1 0.37) ]
+
+SideBlister ->
+    !I(Loft(section(-0.45 Polygon -0.056 -0.07 0.056 -0.07 0.07 -0.042 0.07 0.0315 0.0497 0.07 -0.0497 0.07 -0.07 0.0315 -0.07 -0.042)
+            section(-0.31 Polygon -0.1112 -0.115 0.1112 -0.115 0.139 -0.0696 0.139 0.0496 0.0987 0.112 -0.0987 0.112 -0.139 0.0496 -0.139 -0.0696)
+            section(0.23 Polygon -0.1144 -0.11 0.1144 -0.11 0.143 -0.064 0.143 0.0567 0.1015 0.12 -0.1015 0.12 -0.143 0.0567 -0.143 -0.064)
+            section(0.47 Polygon -0.084 -0.082 0.084 -0.082 0.105 -0.049 0.105 0.0376 0.0745 0.083 -0.0745 0.083 -0.105 0.0376 -0.105 -0.049)
+            section(0.54 Polygon -0.052 -0.061 0.052 -0.061 0.065 -0.0366 0.065 0.0274 0.0461 0.061 -0.0461 0.061 -0.065 0.0274 -0.065 -0.0366) cap(all)) material(ivorymattepaint) 1 0.34)
+    [ T(0 0.116 0.05) Dark(0.082 0.019 0.198) ]
+    [ T(0 0.008 0.63) Silver(0.041 0.035 0.29) ]

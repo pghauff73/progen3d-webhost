@@ -1,0 +1,12 @@
+# A shell with an open angular sector and a clipped sphere.
+Start ->
+  [ S(2 1.4 2)
+    !I(Cylinder(radial(0.7 1) axial(0 1) azimuth(15 240) topology(shell)
+                close(all) segments(48 1) mapping(cylindrical))
+       material(copper) alpha(1) texscale(0.5)) ]
+  [ T(2.2 0.5 0) !I(Hemisphere(axis(y) side(positive)) material(plaster) 1 0.5) ]
+
+
+# Studio design study: Start · radial segments.
+# Nominal 48; comparison 46. The Gallery edition selector opens either version.
+# Explore Start · radial segments using the tested comparison setting.

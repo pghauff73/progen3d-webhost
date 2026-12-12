@@ -1,0 +1,23 @@
+# Pin-connected space truss study in original model units. No stiffness or load solution is assumed.
+Start -> Truss(5 6 1.5 0.085 0.8)
+Truss(bays span height radius depth) ->
+ [ T(0 0 0-depth/2) Plane(bays span height radius) ]
+ [ T(0 0 depth/2) Plane(bays span height radius) ]
+ CrossTies(bays+1 span/bays height radius depth)
+ [ T(0 0 0-depth/2) Bracket(height depth radius) ] [ T(0 0 depth/2) Bracket(height depth radius) ]
+Plane(n span h r) ->
+ Bays(n span/n h r) [ T(span 0 0) Post(h r) ] Nodes(n+1 span/n h r)
+Bays(n pitch h r) n ->
+ [ T(Bays_count*pitch 0 0) Chords(pitch h r) Post(h r) Diagonal(Bays_count pitch h r) ]
+Chords(pitch h r) ->
+ [ !I(SweepDisk(path(0 0 0 pitch 0 0) radius(r) segments(12) cap(all)) material(steel) 1 0.35) ]
+ [ T(0 h 0) !I(SweepDisk(path(0 0 0 pitch 0 0) radius(r) segments(12) cap(all)) material(steel) 1 0.35) ]
+Post(h r) -> !I(SweepDisk(path(0 0 0 0 h 0) radius(r) segments(12) cap(all)) material(steel) 1 0.35)
+Diagonal(i pitch h r) -> ?(i-2*floor(i/2)==0) Rising(pitch h r) : Falling(pitch h r)
+Rising(p h r) -> !I(SweepDisk(path(0 0 0 p h 0) radius(r) segments(10) cap(all)) material(copperbrushedmetal) 1 0.35)
+Falling(p h r) -> !I(SweepDisk(path(0 h 0 p 0 0) radius(r) segments(10) cap(all)) material(copperbrushedmetal) 1 0.35)
+Nodes(n pitch h r) n -> [ T(Nodes_count*pitch 0 0) Pin(r) ] [ T(Nodes_count*pitch h 0) Pin(r) ]
+Pin(r) -> T(0 0 0-1.45*r) A(90 0) S(2.6*r 2.9*r 2.6*r) !I(Cylinder(segments(16)) material(silverbrushedmetal) 1 0.3)
+CrossTies(n pitch h r d) n -> [ T(CrossTies_count*pitch 0 0) Tie(d r) ] [ T(CrossTies_count*pitch h 0) Tie(d r) ]
+Tie(d r) -> !I(SweepDisk(path(0 0 0-d/2 0 0 d/2) radius(r*0.68) segments(10) cap(all)) material(steel) 1 0.35)
+Bracket(h d r) -> [ T(0-r 0.5*h 0) S(2*r h+4*r 4*r) !I(Cube material(charcoalroughmetal) 1 0.5) ]

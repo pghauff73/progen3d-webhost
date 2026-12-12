@@ -1,0 +1,63 @@
+# Double-well snap-through | 12 s | quasi-static tracking of a stable branch.
+# Edit peak force from 0.27 to 0.56. The spinodal threshold is about 0.384900.
+# The bead starts in the left well and jumps only when that branch disappears.
+Start -> Drive(radians(360*cycle(t,12)) 0.27)
+
+Drive(phase amplitude) ->
+    Model(amplitude*sin(phase) cos(phase) amplitude)
+Model(force trend amplitude) ->
+    Table
+    Landscape(64 force)
+    [ T(3.12 1.42+1.26*force 0.22) S(0.14 0.14 0.14)
+      I(Sphere(segments(16 8)) material(purplemattepaint) 1 0.5) ]
+    ?(amplitude<=0.3849001794597505) Left(force) : Driven(force trend)
+
+Driven(force trend) ->
+    ?(trend>=0) Rising(force) : Falling(force)
+Rising(force) -> ?(force>=0.3849001794597505) Right(force) : Left(force)
+Falling(force) -> ?(force<=-0.3849001794597505) Left(force) : Right(force)
+
+Left(force) -> Solve(0 force -1.65 -0.5773502691896258)
+Right(force) -> Solve(0 force 0.5773502691896258 1.65)
+Solve(i force lo hi) -> Mid(i force lo hi 0.5*(lo+hi))
+Mid(i force lo hi x) ->
+    ?(i>=27) State(x force) : Test(i force lo hi x)
+Test(i force lo hi x) ->
+    ?(x*x*x-x<force) Solve(i+1 force x hi) : Solve(i+1 force lo x)
+
+Table ->
+    [ T(0 -0.23 0) S(7.55 0.23 2.89)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.001 0) S(7.38 0.041 2.73)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.045 -0.28) S(5.81 3.03 0.105)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 1.28 -0.194) S(5.66 0.018 0.024) Steel ]
+    [ T(0 0.089 -0.194) S(0.018 2.90 0.024) Steel ]
+    Ticks(7)
+    [ T(3.12 0.064 0.22) S(0.08 2.61 0.08) Steel ]
+    [ T(3.12 1.411 0.22) S(0.29 0.018 0.043) Steel ]
+    [ T(3.12 0.674 0.22) S(0.23 0.018 0.040) Steel ]
+    [ T(3.12 2.148 0.22) S(0.23 0.018 0.040) Steel ]
+
+Ticks(n) n ->
+    [ T(0.775*(Ticks_count-3) 1.224 -0.18) S(0.018 0.132 0.020) Steel ]
+
+Landscape(n force) n ->
+    Segment(-1.74+3.48*Landscape_count/n -1.74+3.48*(Landscape_count+1)/n force)
+Segment(a b force) ->
+    Curve(1.55*a 1.55*b 1*(1.28+1.04*(a^4/4-a*a/2-force*a))
+                        1*(1.28+1.04*(b^4/4-b*b/2-force*b)))
+Curve(a b va vb) ->
+    I(SweepDisk(path(a va 0 b vb 0) radius(0.027) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+
+State(x force) ->
+    [ T(1.55*x 1*(1.28+1.04*(x^4/4-x*x/2-force*x)) 0.088) S(0.201 0.201 0.153)
+      I(Sphere(segments(24 12)) material(ambermetalpolished) 1 0.5) ]
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)
+
+
+# Studio design study: Model · radial segments.
+# Nominal 16; comparison 14. The Gallery edition selector opens either version.
+# Explore Model · radial segments using the tested comparison setting.

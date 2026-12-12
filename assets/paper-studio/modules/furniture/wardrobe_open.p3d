@@ -1,0 +1,87 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_wardrobe
+
+FurnitureRule_wardrobe ->
+  [ T(0 0 0) A(0 1)
+    Object(id(wardrobe) class(Furniture) taxonomy(Furniture storage closed wardrobe) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(wardrobe__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S(1.282 0.055 0.545) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.641 2.0305 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.641 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.656 1.0475 0.3045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.6505 1.0475 0) T(0 -0.9925 0) S(0.019 1.985 0.59) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.641 2.0305 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.641 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_2_hinges) type(Hinge) origin(0.656 1.0475 0.3045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.6505 1.0475 0) T(0 -0.9925 0) S(0.019 1.985 0.59) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.641 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.641 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(1.282 0.019 0.59) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.641 2.0305 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.641 2.0305 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 2.0305 0) T(0 -0.0095 0) S(1.282 0.019 0.59) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 1.0475 -0.2855) T(0 -0.9735 0) S(1.282 1.947 0.019) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.656 1.0475 0.3045) A(-95 1) T(0.656 -1.0475 -0.3045) Object(id(wardrobe__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.656 1.0475 0.3045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.329 1.0475 0.3045) T(0 -0.9885 0) S(0.654 1.977 0.019) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.656 1.0475 0.3045) A(-95 1) T(0.656 -1.0475 -0.3045) Object(id(wardrobe__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.038 1.0475 0.322) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(0.656 1.0475 0.3045) A(95 1) T(-0.656 -1.0475 -0.3045) Object(id(wardrobe__door_2) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(0.656 1.0475 0.3045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.329 1.0475 0.3045) T(0 -0.9885 0) S(0.654 1.977 0.019) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(0.656 1.0475 0.3045) A(95 1) T(-0.656 -1.0475 -0.3045) Object(id(wardrobe__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.038 1.0475 0.322) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wardrobe__hanger_rail) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 1.79 0) A(-90 2) T(0 -0.641 0) S(0.026 1.282 0.026) !I(Cylinder material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      Connect(id(wardrobe__plinth_mount) source(wardrobe__plinth plinth_mount) target(wardrobe__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wardrobe__left_top) source(wardrobe__left_side left_top) target(wardrobe__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wardrobe__left_bottom) source(wardrobe__left_side left_bottom) target(wardrobe__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wardrobe__right_top) source(wardrobe__right_side right_top) target(wardrobe__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wardrobe__right_bottom) source(wardrobe__right_side right_bottom) target(wardrobe__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wardrobe__door_1_hinges) source(wardrobe__left_side door_1_hinges) target(wardrobe__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(wardrobe__door_2_hinges) source(wardrobe__right_side door_2_hinges) target(wardrobe__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]

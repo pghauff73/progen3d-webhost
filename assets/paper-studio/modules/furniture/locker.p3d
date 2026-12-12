@@ -1,0 +1,105 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_locker
+
+FurnitureRule_locker ->
+  [ T(0 0 0) A(0 1)
+    Object(id(locker) class(Furniture) taxonomy(Furniture storage closed locker) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(locker__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S(1.192 0.055 0.415) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.596 1.873 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.596 0.062 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.606 0.9675 0.237) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.603 0.9675 0) T(0 -0.9125 0) S(0.014 1.825 0.46) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.596 1.873 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.596 0.062 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.603 0.9675 0) T(0 -0.9125 0) S(0.014 1.825 0.46) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.596 0.062 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.596 0.062 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.062 0) T(0 -0.007 0) S(1.192 0.014 0.46) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.596 1.873 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.596 1.873 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.873 0) T(0 -0.007 0) S(1.192 0.014 0.46) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.9675 -0.223) T(0 -0.8985 0) S(1.192 1.797 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__divider_1) class(FurniturePart) taxonomy(Furniture Part divider) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(-0.200666667 0.9675 0.237) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.203333333 0.9675 0) T(0 -0.8985 0) S(0.014 1.797 0.446) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__divider_2) class(FurniturePart) taxonomy(Furniture Part divider) layer(Furniture))
+        [
+          Interface(id(door_3_hinges) type(Hinge) origin(0.204666667 0.9675 0.237) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.203333333 0.9675 0) T(0 -0.8985 0) S(0.014 1.797 0.446) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.606 0.9675 0.237) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.405333333 0.9675 0.237) T(0 -0.9085 0) S(0.401333333 1.817 0.014) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.240666667 0.9675 0.252) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_2) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(-0.200666667 0.9675 0.237) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0 0.9675 0.237) T(0 -0.9085 0) S(0.401333333 1.817 0.014) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.164666667 0.9675 0.252) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_3) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_3_hinges) type(Hinge) origin(0.204666667 0.9675 0.237) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.405333333 0.9675 0.237) T(0 -0.9085 0) S(0.401333333 1.817 0.014) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(locker__door_3_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.57 0.9675 0.252) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(locker__plinth_mount) source(locker__plinth plinth_mount) target(locker__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(locker__left_top) source(locker__left_side left_top) target(locker__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(locker__left_bottom) source(locker__left_side left_bottom) target(locker__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(locker__right_top) source(locker__right_side right_top) target(locker__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(locker__right_bottom) source(locker__right_side right_bottom) target(locker__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(locker__door_1_hinges) source(locker__left_side door_1_hinges) target(locker__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(locker__door_2_hinges) source(locker__divider_1 door_2_hinges) target(locker__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(locker__door_3_hinges) source(locker__divider_2 door_3_hinges) target(locker__door_3 door_3_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]

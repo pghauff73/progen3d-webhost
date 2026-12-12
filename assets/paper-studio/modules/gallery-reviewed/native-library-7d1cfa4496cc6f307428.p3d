@@ -1,0 +1,124 @@
+# Split vacuum drilling collar with a changeable workpiece shoe.
+# Millimetres. Drill path along -Y. Outlet along +X.
+# Arguments: shoe mode (0 flat, 1 over-edge), clear opening, hose bore.
+Start ->
+    ExtractionCollar(1 26 32)
+
+ExtractionCollar(shoeMode clearOpening hoseBore) ->
+    [
+        Object(id(ExtractionCollar) class(DrillExtractionAccessory)
+               taxonomy(WorkshopTools ExtractionCollar) layer(Equipment))
+        [
+            Plenum(clearOpening hoseBore)
+            [ T(55 16 0) A(-90 2) SwivelCuff(hoseBore) ]
+            ShoeSelection(shoeMode clearOpening)
+            SurfaceSelection(shoeMode)
+            Connect(id(HoseTakeoff) source(HoseCuff HoseInlet) target(PlenumBody Outlet)
+                type(SeatedIn) clearance(0.25) insertionDepth(3))
+            Connect(id(InterchangeableShoe) source(ContactShoe Seat) target(PlenumBody ShoeSeat)
+                type(SeatedIn) clearance(0) insertionDepth(0))
+        ]
+    ]
+
+Plenum(clearOpening hoseBore) ->
+    [
+        Object(id(PlenumBody) class(SplitSuctionPlenum)
+               taxonomy(WorkshopTools ExtractionCollar Plenum) layer(Equipment))
+        [
+            Interface(id(Outlet) type(PipePort) origin(55 16 0) normal(1 0 0)
+                tangent(0 0 1) region(Point) tolerance(0.25))
+            Interface(id(ShoeSeat) type(Mate) origin(0 7 0) normal(0 -1 0)
+                tangent(1 0 0) region(Point) tolerance(0.25))
+            # Two annular sectors leave the +X throat open. A shell keeps the chamber clear.
+            [ T(0 7 0) S(76 20 76)
+              !I(Cylinder(radial(67/76 1) azimuth(26 153) topology(shell) close(all) segments(40 1))
+                   material(pastelbluemattepaint)) ]
+            [ T(0 7 0) S(76 20 76)
+              !I(Cylinder(radial(67/76 1) azimuth(181 153) topology(shell) close(all) segments(40 1))
+                   material(pastelbluemattepaint)) ]
+            # The cap retains an actual drill opening through its full thickness.
+            [ T(0 27 0) S(76 4 76)
+              !I(Cylinder(radial(clearOpening/76 1) topology(shell) close(all) segments(72 1))
+                   material(silverbluepolishedmetal)) ]
+            # Rectangular side throat, with opposing walls and an open core.
+            [ T(43 7 -15) S(24 19 4) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(43 7 15) S(24 19 4) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(44 5 0) S(22 3 30) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(44 25 0) S(22 4 30) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(-37 15 0) S(10 8 12) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(-30 29 -17) Fastener ]
+            [ T(-30 29 17) Fastener ]
+        ]
+    ]
+
+SwivelCuff(hoseBore) ->
+    [
+        Object(id(HoseCuff) class(HollowHoseAdapter)
+               taxonomy(WorkshopTools ExtractionCollar Hose) layer(Equipment))
+        [
+            Interface(id(HoseInlet) type(PipePort) origin(0 0 0) normal(0 -1 0)
+                tangent(1 0 0) region(Point) tolerance(0.25))
+            [ S(hoseBore+10 6 hoseBore+10)
+              !I(Cylinder(radial(hoseBore/(hoseBore+10) 1) topology(shell) close(all) segments(56 1))
+                   material(sagegreenmattepaint)) ]
+            [ T(0 6 0) S(hoseBore+6 23 hoseBore+6)
+              !I(Cylinder(radial(hoseBore/(hoseBore+6) 1) topology(shell) close(all) segments(56 1))
+                   material(charcoalroughmetal)) ]
+            CuffRibs(4 hoseBore)
+        ]
+    ]
+
+CuffRibs(ribCount hoseBore) ribCount ->
+    [ T(0 7+CuffRibs_count*5 0) S(hoseBore+8 2 hoseBore+8)
+      !I(Cylinder(radial((hoseBore+4)/(hoseBore+8) 1)
+           topology(shell) close(all) segments(56 1)) material(charcoalroughmetal)) ]
+
+ShoeSelection(shoeMode clearOpening) ->
+    [
+        Object(id(ContactShoe) class(ExchangeableCollarShoe)
+               taxonomy(WorkshopTools ExtractionCollar Shoe) layer(Equipment))
+        [
+            Interface(id(Seat) type(Mate) origin(0 7 0) normal(0 1 0)
+                tangent(1 0 0) region(Point) tolerance(0.25))
+            ShoeShape(shoeMode clearOpening)
+        ]
+    ]
+
+ShoeShape(shoeMode clearOpening) ->
+    ?(shoeMode==0) FlatShoe : EdgeShoe(clearOpening)
+
+FlatShoe ->
+    [ S(78 7 78)
+      !I(Cylinder(radial(66/78 1) topology(shell) close(all) segments(72 1))
+           material(terracottaroughceramic)) ]
+
+EdgeShoe(clearOpening) ->
+    [ S(78 7 78)
+      !I(Cylinder(radial(66/78 1) azimuth(0 180) topology(shell) close(all) segments(48 1))
+           material(terracottaroughceramic)) ]
+    # The return skirt wraps down over the sample edge, below the top surface.
+    [ T(-1*(clearOpening/2+40)/2 -8 -1.5) S(36-clearOpening/2 15 3)
+      !I(CubeY material(terracottaroughceramic)) ]
+    [ T((clearOpening/2+40)/2 -8 -1.5) S(36-clearOpening/2 15 3)
+      !I(CubeY material(terracottaroughceramic)) ]
+    [ T(0 0 -clearOpening/2-3) S(22 7 4) !I(CubeY material(terracottaroughceramic)) ]
+
+SurfaceSelection(shoeMode) ->
+    ?(shoeMode==0) FlatSample : EdgeSample
+
+FlatSample ->
+    [ Object(id(TestSurface) class(TestCoupon) taxonomy(WorkshopTools ExtractionCollar Test) layer(Equipment))
+      [ T(-5 -17 0) S(104 17 103) !I(CubeY material(lightoakwood)) ] ]
+
+EdgeSample ->
+    [ Object(id(TestSurface) class(TestCoupon) taxonomy(WorkshopTools ExtractionCollar Test) layer(Equipment))
+      [ T(-5 -17 26) S(104 17 62) !I(CubeY material(lightoakwood)) ] ]
+
+Fastener ->
+    [ S(6 2.5 6) !I(Cylinder material(steelshinyroughmetal)) ]
+    [ T(0 2.5 0) S(4 0.7 0.8) !I(CubeY material(charcoalroughmetal)) ]
+
+
+# Studio design study: SwivelCuff · CuffRibs ribCount.
+# Nominal 4; comparison 5. The Gallery edition selector opens either version.
+# Explore SwivelCuff · CuffRibs ribCount using the tested comparison setting.

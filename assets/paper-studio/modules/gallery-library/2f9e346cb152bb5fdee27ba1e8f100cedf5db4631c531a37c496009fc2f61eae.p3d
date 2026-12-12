@@ -1,0 +1,9 @@
+// Place a slab and repeat six portal frames along Z.
+Start ->
+  [ T ( 0 -0.14 2.5 ) S ( 4.6 0.28 6.3 ) I ( Cube paleStone 0.25 ) ]
+  Frames
+Frames 6 -> | Frame( 3.6 2.4 ) T ( 0 0 1 ) |
+Frame( width height ) ->
+  [ T ( -width/2 0 0 ) S ( 0.18 height 0.18 ) I ( CubeY steel 0.25 ) ]
+  [ T ( width/2 0 0 ) S ( 0.18 height 0.18 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0 height+0.1 0 ) S ( width+0.18 0.2 0.24 ) I ( Cube grayStone 0.25 ) ]

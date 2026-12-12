@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> G(9.81 0 -1 0) Floor Cubes
+Floor -> [ T(0 -0.5 0) S(10 0.5 10) !I(Cube material(lightgreyroughconcrete) 1 0.5) ]
+Cubes -> Drop(-2 3 0 1) Drop(0 5 0 2) Drop(2 7 0 4)
+Drop(x y z mass) -> [ T(x y z) M(mass) S(1 1 1) I(Cube material(amberwarmwood) 1 0.3) ]

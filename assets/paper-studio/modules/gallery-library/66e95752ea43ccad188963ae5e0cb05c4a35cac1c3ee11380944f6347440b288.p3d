@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Easy Smooth
+
+Easy -> [ T(-2 0 0) S(1 1+ease(0.65)*3 1) !I(Cube material(softpinkmatteplaster) 1 0.35) ]
+Smooth -> [ T(2 0 0) S(1 1+smoother(0.65)*3 1) !I(Cube material(mintglossysmoothtile) 1 0.35) ]

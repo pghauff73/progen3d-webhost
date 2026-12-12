@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> LeftTower RightTower Bridge
+LeftTower -> [ T(-4 0 0) S(2.5 8 2.5) !I(Cube material(silverbluepolishedmetal) 1 0.28) ]
+RightTower -> [ T(4 0 0) S(2.5 10 2.5) !I(Cube material(silverbluepolishedmetal) 1 0.28) ]
+Bridge -> [ T(0 5 0) S(5.5 0.8 1.2) !I(Cube material(bluewhiteglossysmoothglass) 0.8 0.25) ]

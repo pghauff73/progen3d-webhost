@@ -1,0 +1,6 @@
+// Box proxies for the canopy. The seed fixes the height pattern.
+Start -> Grove
+Grove 7 -> | R height ( 0.9 1.65 ) Tree( height ) T ( 0.45 0 0 ) |
+Tree( height ) ->
+  [ S ( 0.075 height 0.075 ) I ( CubeY darkWood 0.25 ) ]
+  [ T ( 0 height 0 ) A ( 25 1 ) S ( 0.42 0.48 0.42 ) I ( Cube green 0.25 ) ]

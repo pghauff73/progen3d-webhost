@@ -1,0 +1,173 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_filing_cabinet
+
+FurnitureRule_filing_cabinet ->
+  [ T(0 0 0) A(0 1)
+    Object(id(filing_cabinet) class(Furniture) taxonomy(Furniture storage drawer filing_cabinet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(filing_cabinet__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S((0.437*1.0) 0.055 0.57) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.2185 1.313 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.2185 0.062 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(drawer_1_guide) type(Slide) origin(-0.2085 0.1331875 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_2_guide) type(Slide) origin(-0.2085 0.4459375 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_3_guide) type(Slide) origin(-0.2085 0.7586875 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_4_guide) type(Slide) origin(-0.2085 1.0714375 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.2255 0.6875 0) T(0 -0.6325 0) S(0.014 1.265 0.615) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.2185 1.313 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.2185 0.062 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.2255 0.6875 0) T(0 -0.6325 0) S(0.014 1.265 0.615) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.2185 0.062 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.2185 0.062 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.062 0) T(0 -0.007 0) S(0.437 0.014 0.615) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.2185 1.313 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.2185 1.313 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.313 0) T(0 -0.007 0) S(0.437 0.014 0.615) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.6875 -0.3005) T(0 -0.6185 0) S(0.437 1.237 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_1) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.211375 0.3145) T(0 -0.154375 0) S(0.431 0.30875 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_1_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.068 0) T(0 -0.009 0) S(0.415 0.018 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.246375 0.3335) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_1_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_1_guide) type(Slide) origin(-0.2085 0.1331875 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.1985 0.1331875 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_1_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.1985 0.1331875 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_2) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.524125 0.3145) T(0 -0.154375 0) S(0.431 0.30875 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_2_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.38075 0) T(0 -0.009 0) S(0.415 0.018 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.559125 0.3335) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_2_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_2_guide) type(Slide) origin(-0.2085 0.4459375 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.1985 0.4459375 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_2_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.1985 0.4459375 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_3) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.836875 0.3145) T(0 -0.154375 0) S(0.431 0.30875 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_3_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.6935 0) T(0 -0.009 0) S(0.415 0.018 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_3_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.871875 0.3335) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_3_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_3_guide) type(Slide) origin(-0.2085 0.7586875 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.1985 0.7586875 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(filing_cabinet__drawer_3_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.1985 0.7586875 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.4305) Object(id(filing_cabinet__drawer_4) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 1.149625 0.3145) T(0 -0.154375 0) S(0.431 0.30875 0.014) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.4305) Object(id(filing_cabinet__drawer_4_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 1.00625 0) T(0 -0.009 0) S(0.415 0.018 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.4305) Object(id(filing_cabinet__drawer_4_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 1.184625 0.3335) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.4305) Object(id(filing_cabinet__drawer_4_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_4_guide) type(Slide) origin(-0.2085 1.0714375 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.1985 1.0714375 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(0 0 0.4305) Object(id(filing_cabinet__drawer_4_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.1985 1.0714375 0) T(0 -0.0751875 0) S(0.015 0.150375 0.587) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      Connect(id(filing_cabinet__plinth_mount) source(filing_cabinet__plinth plinth_mount) target(filing_cabinet__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(filing_cabinet__left_top) source(filing_cabinet__left_side left_top) target(filing_cabinet__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(filing_cabinet__left_bottom) source(filing_cabinet__left_side left_bottom) target(filing_cabinet__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(filing_cabinet__right_top) source(filing_cabinet__right_side right_top) target(filing_cabinet__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(filing_cabinet__right_bottom) source(filing_cabinet__right_side right_bottom) target(filing_cabinet__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(filing_cabinet__drawer_1_guide) source(filing_cabinet__left_side drawer_1_guide) target(filing_cabinet__drawer_1_left drawer_1_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(filing_cabinet__drawer_2_guide) source(filing_cabinet__left_side drawer_2_guide) target(filing_cabinet__drawer_2_left drawer_2_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(filing_cabinet__drawer_3_guide) source(filing_cabinet__left_side drawer_3_guide) target(filing_cabinet__drawer_3_left drawer_3_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(filing_cabinet__drawer_4_guide) source(filing_cabinet__left_side drawer_4_guide) target(filing_cabinet__drawer_4_left drawer_4_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_filing_cabinet · local X scale.
+# Nominal 0.437; comparison 0.491625. The Gallery edition selector opens either version.
+# Explore FurnitureRule_filing_cabinet · local X scale using the tested comparison setting.

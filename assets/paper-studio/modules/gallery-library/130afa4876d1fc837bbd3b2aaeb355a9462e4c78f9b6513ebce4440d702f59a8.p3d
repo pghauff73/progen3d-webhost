@@ -1,0 +1,47 @@
+# Möbius rail | 12 s playback window | six seconds per circuit.
+# Last Start argument is the integer number of half-twists per circuit.
+# Change 1 to 2 and compare the rider at t = 0, 6 and 12 seconds.
+# Radii and widths are measured to the centreline of each edge rail.
+Start -> Exhibit(720*cycle(t,12) 3.24 0.93 1.52 1)
+
+Exhibit(orbit radius halfWidth height halfTwists) ->
+    [ T(0 -0.28 0) S(9.45 0.28 9.45)
+      I(Cylinder(segments(96)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.015 radius) S(0.27 0.09 2.30)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.105 radius+halfWidth) S(0.16 0.075 0.16)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.105 radius-halfWidth) S(0.16 0.075 0.16)
+      I(Cylinder(segments(24)) material(purplemattepaint) 1 0.5) ]
+    Tiles(48 radius halfWidth height halfTwists)
+    [ A(orbit 1) T(0 height radius) A(-halfTwists*orbit/2 0) Rider(halfWidth) ]
+
+Tiles(n radius halfWidth height halfTwists) n ->
+    Tile(Tiles_count*360/n (Tiles_count+1)*360/n radius halfWidth height halfTwists)
+
+Tile(a b radius halfWidth height halfTwists) ->
+    [ A((a+b)/2 1) T(0 height radius) A(-halfTwists*(a+b)/4 0)
+      T(0 -0.043 0) S(0.31 0.086 2*halfWidth)
+      I(Cube material(pastelbluemattepaint) 1 0.5) ]
+    Edge(a b radius halfWidth height halfTwists)
+    Edge(a b radius -halfWidth height halfTwists)
+
+Edge(a b radius width height halfTwists) ->
+    Rail(a b
+         radius+width*cos(radians(halfTwists*a/2))
+         radius+width*cos(radians(halfTwists*b/2))
+         height+width*sin(radians(halfTwists*a/2))
+         height+width*sin(radians(halfTwists*b/2)))
+
+Rail(a b r0 r1 y0 y1) ->
+    I(SweepDisk(path(r0*sin(radians(a)) y0 r0*cos(radians(a))
+                     r1*sin(radians(b)) y1 r1*cos(radians(b)))
+                radius(0.044) segments(8) cap(all)) material(cyanneonglowingactive) 1 0.5)
+
+Rider(halfWidth) ->
+    [ T(0 0 halfWidth) S(0.44 0.44 0.44)
+      I(Sphere(segments(24 16)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0 halfWidth) S(0.09 0.58 0.09)
+      I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.58 halfWidth) S(0.25 0.25 0.25)
+      I(Sphere(segments(16 10)) material(purplemattepaint) 1 0.5) ]

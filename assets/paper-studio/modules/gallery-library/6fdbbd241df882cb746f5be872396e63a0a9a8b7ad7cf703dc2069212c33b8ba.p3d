@@ -1,0 +1,49 @@
+# Shear mosaic | 8 s | two area-preserving maps on the same coloured tiles.
+# Edit the second Study argument: 0 applies X then Z; 1 applies Z then X.
+Start -> Study(radians(360*cycle(t,8)) 1)
+
+Study(phase order) ->
+    Table
+    Arrange(0.61*sin(phase) 0.58*sin(phase) order)
+
+Arrange(a b order) ->
+    ?(order==0) Rows(3 1 a b 1+a*b) :
+                Rows(3 1+a*b a b 1)
+
+Table ->
+    [ T(0 -0.23 0) S(7.82 0.23 7.15) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.002 0) S(7.61 0.029 6.94) I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.032 0) S(6.80 0.011 0.019) Steel ]
+    [ T(0 0.032 0) S(0.019 0.011 6.08) Steel ]
+    Ticks(7)
+
+Ticks(n) n ->
+    [ T(Ticks_count-3 0.035 0) S(0.023 0.012 0.146) Steel ]
+    [ T(0 0.035 Ticks_count-3) S(0.146 0.012 0.023) Steel ]
+
+Rows(n a b c d) n ->
+    Columns(5 0.82*(Rows_count-1) a b c d Rows_count)
+
+Columns(n z a b c d row) n ->
+    Tile(0.82*(Columns_count-2) z a b c d 1*((Columns_count+row)-3*floor((Columns_count+row)/3)))
+
+Tile(x z a b c d ink) ->
+    [ T(a*x+b*z 0.245 c*x+d*z) A(90 0)
+      TileShape(-0.36*(a+b) -0.36*(c+d)
+                0.36*(a-b) 0.36*(c-d)
+                0.36*(a+b) 0.36*(c+d)
+                0.36*(b-a) 0.36*(d-c) ink) ]
+    [ T(a*x+b*z 0.247 c*x+d*z) S(0.089 0.089 0.089)
+      I(Sphere(segments(16 8)) material(steelshinyroughmetal) 1 0.5) ]
+
+TileShape(x y a b c d e f ink) ->
+    ?(ink==0) Gold(x y a b c d e f) : Cool(x y a b c d e f ink)
+Cool(x y a b c d e f ink) ->
+    ?(ink==1) Teal(x y a b c d e f) : Violet(x y a b c d e f)
+Gold(x y a b c d e f) ->
+    I(Extrude(Polygon(x y a b c d e f) 0.13 cap(all)) material(ambermetalpolished) 1 0.5)
+Teal(x y a b c d e f) ->
+    I(Extrude(Polygon(x y a b c d e f) 0.13 cap(all)) material(cyanneonglowingactive) 1 0.5)
+Violet(x y a b c d e f) ->
+    I(Extrude(Polygon(x y a b c d e f) 0.13 cap(all)) material(purplemattepaint) 1 0.5)
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)

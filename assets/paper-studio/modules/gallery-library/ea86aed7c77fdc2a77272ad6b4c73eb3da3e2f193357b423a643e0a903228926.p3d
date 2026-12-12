@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# Each &Offset expression obtains a fresh sample from Offset's range.
+Start -> R Offset(-3 3) Marker(&Offset) Marker(&Offset) Marker(&Offset) Marker(&Offset)
+
+Marker(x) ->
+[
+    T(x 0 0)
+    S(0.35 1.4 0.35)
+    !I(Cylinder material(amberwarmwood) 1 0.25)
+]

@@ -1,0 +1,22 @@
+# ProGen3D gallery edition
+# Example: 201 linear taper
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(Base polygon(-1 -1  1 -1  1 1  -1 1))
+            profile(Top polygon(-0.4 -0.4  0.4 -0.4  0.4 0.4  -0.4 0.4))
+            at(0 Base)
+            linear(8 Top)
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.3
+    )
+]

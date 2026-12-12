@@ -1,0 +1,26 @@
+# ProGen3D gallery edition
+# Example: 301 hollow tube sector
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Cylinder(
+            radial(0.72 1)
+            azimuth(15 240)
+            topology(shell)
+            close(all)
+            segments(64 1)
+        )
+        material(steelshinyroughmetal)
+        alpha(1)
+        texscale(0.3)
+    )
+]
+
+
+# Studio design study: Start · radial segments.
+# Nominal 64; comparison 62. The Gallery edition selector opens either version.
+# Explore Start · radial segments using the tested comparison setting.

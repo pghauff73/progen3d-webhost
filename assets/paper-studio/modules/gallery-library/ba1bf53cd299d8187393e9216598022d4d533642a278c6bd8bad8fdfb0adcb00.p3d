@@ -1,0 +1,57 @@
+# Fresnel bench | 12 seconds | unpolarized, lossless dielectric into air.
+# Change the refractive index in Start from 1.18 to 1.50.
+# The native scene draws the optical plane just above the solid model.
+# The two gauges show reflected (amber) and transmitted (teal) power.
+Start -> Bench(35-17*cos(radians(360*cycle(t,12))) 1.50)
+
+Bench(angle index) ->
+    [ T(0.53 -0.34 0) S(10.42 0.34 8.18)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0) S(4.9 0.30 4.9)
+      I(Cylinder(azimuth(0 180) segments(64) close(all)) material(pastelbluemattepaint) 1 0.5) ]
+    [ T(0 0.301 0) S(4.9 0.026 0.037)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.014 -1.05) S(0.034 0.035 2.1)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(4.64 0 -0.24) S(1.24 0.16 3.16)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.38 0) S(0.165 0.165 0.16)
+      I(Sphere(segments(20 12)) material(steelshinyroughmetal) 1 0.5) ]
+    Optics(index sin(radians(angle)) cos(radians(angle)))
+
+Optics(index si ci) ->
+    [ T(-3.56*si 0 3.56*ci) S(0.61 0.38 0.61)
+      I(Cylinder(segments(32)) material(purplemattepaint) 1 0.5) ]
+    I(SweepDisk(path(-3.56*si 0.38 3.56*ci 0 0.38 0) radius(0.045) segments(10) cap(all))
+      material(purplemattepaint) 1 0.5)
+    I(SweepDisk(path(0 0.38 0 3.56*si 0.38 3.56*ci) radius(0.045) segments(10) cap(all))
+      material(ambermetalpolished) 1 0.5)
+    Solve(index ci index*si)
+
+Solve(index ci st) ->
+    ?(st>=1) Total : Partial(index ci st sqrt(max(0,1-st*st)))
+
+Partial(index ci st ct) ->
+    I(SweepDisk(path(0 0.38 0 3.56*st 0.38 -3.56*ct) radius(0.045) segments(10) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+    Fresnel(1*(index*ci-ct)/(index*ci+ct) 1*(ci-index*ct)/(ci+index*ct))
+    [ T(4.64 0.16 -1.49) S(0.25 0.125 0.25)
+      I(Cylinder(segments(24)) material(cyanneonglowingactive) 1 0.5) ]
+
+Fresnel(rs rp) -> Gauges(0.5*(rs*rs+rp*rp))
+
+Total ->
+    Gauges(1)
+    [ T(4.64 0.16 -1.49) S(0.25 0.125 0.25)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+
+Gauges(reflected) ->
+    [ T(4.36 0.16 1.06) A(180 1) Meter(0.06+2.15*reflected 0) ]
+    [ T(4.91 0.16 1.06) A(180 1) Meter(0.06+2.15*(1-reflected) 1) ]
+
+# The positive 0.06-unit zero mark lets the stopped bar remain visible.
+Meter(length color) ->
+    [ T(0 0 0.5*length) S(0.28 0.095 length) Ink(color) ]
+Ink(color) -> ?(color==0) Amber : Teal
+Amber -> I(Cube material(ambermetalpolished) 1 0.5)
+Teal -> I(Cube material(cyanneonglowingactive) 1 0.5)

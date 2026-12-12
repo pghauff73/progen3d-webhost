@@ -1,0 +1,86 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_office_chair
+
+FurnitureRule_office_chair ->
+  [ T(0 0 0) A(0 1)
+    Object(id(office_chair) class(Furniture) taxonomy(Furniture seating upright office_chair) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(office_chair__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.28 0.407 -0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.28 0.407 0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.28 0.407 -0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.28 0.407 0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.475 -0.2625) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.441 0) T(0 -0.034 0) S(0.65 0.068 0.64) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.28 0.407 -0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.2215 -0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.28 0.407 0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.2215 0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.28 0.407 -0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.2215 -0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.28 0.407 0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.2215 0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__left_rear_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(-0.28 0.018 -0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__left_front_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(-0.28 0.018 0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__right_rear_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(0.28 0.018 -0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__right_front_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(0.28 0.018 0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.475 -0.2625) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.7675 -0.2625) T(0 -0.2925 0) S(0.636 0.585 0.115) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.28 0.585 0.01) T(0 -0.11 0) S(0.09 0.22 0.592) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(office_chair__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.28 0.585 0.01) T(0 -0.11 0) S(0.09 0.22 0.592) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      Connect(id(office_chair__left_rear_leg_joint) source(office_chair__left_rear_leg left_rear_leg_joint) target(office_chair__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(office_chair__left_front_leg_joint) source(office_chair__left_front_leg left_front_leg_joint) target(office_chair__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(office_chair__right_rear_leg_joint) source(office_chair__right_rear_leg right_rear_leg_joint) target(office_chair__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(office_chair__right_front_leg_joint) source(office_chair__right_front_leg right_front_leg_joint) target(office_chair__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(office_chair__backrest_seat) source(office_chair__backrest backrest_seat) target(office_chair__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

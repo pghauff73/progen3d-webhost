@@ -1,0 +1,11 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R Base(1 2) Shape(Base)
+
+Shape(b) ->
+[
+    T(b*2-1 0 0)
+    S(b b^2/2 b+0.5)
+    !I(Cube material(lightgreyroughconcrete) 1 0.4)
+]

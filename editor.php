@@ -8,12 +8,13 @@ $builtinRuleLibrary = firebase_builtin_rule_library_payload(false);
 $initialFileId = trim((string) ($_GET['file'] ?? ''));
 $copyFileId = trim((string) ($_GET['copy'] ?? ''));
 $example = site_example_by_slug($_GET['example'] ?? '');
-$editorAssetVersion = '20260315-resizable-panes';
+$editorAssetVersion = 'paper-082';
 $editorHead = str_replace('{{v}}', $editorAssetVersion, <<<'HTML'
 <link rel="stylesheet" href="assets/editor/css/editor.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-layout-target.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-diagnostics.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-integrated-page.css?v={{v}}">
+<link rel="stylesheet" href="assets/paper-studio/host.css">
 HTML
 );
 render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'extra_head' => $editorHead]);
@@ -177,7 +178,7 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
           <h2>Workflow</h2>
           <span class="sidebar-caption" data-compact="2">How this page is arranged</span>
         </div>
-        <p data-compact="1">Keep authoring in the wide inline editor, use the SVEC viewer to inspect forms, then save drafts or publish directly from this rail.</p>
+        <p data-compact="1">Keep authoring in the wide inline editor, use Paper Studio to inspect forms, then save drafts or publish directly from this rail.</p>
       </div>
       <?php if ($example): ?>
         <div class="sidebar-section sidebar-section--accent">
@@ -317,18 +318,7 @@ Crown( r glow ) -&gt;
             <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
             <section class="card viewer-card">
-              <header class="viewer-card-header">
-                <div class="toolbar editor-viewer-toolbar" role="toolbar" aria-label="Scene viewer controls">
-                  <button id="editorOrbitToggleBtn" class="btn ghost viewer-icon-btn" title="Start slow auto orbit" aria-label="Start slow auto orbit" type="button">
-                    <span class="viewer-icon-btn__glyph" aria-hidden="true">◎</span>
-                  </button>
-                </div>
-              </header>
-              <div class="body viewer-body">
-                <div class="editor-viewer-stage">
-                  <canvas id="glcanvas" aria-label="WebGL scene canvas">Your browser does not support the canvas element.</canvas>
-                </div>
-              </div>
+              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor" title="Paper Studio 0.82" allowfullscreen></iframe>
             </section>
 
             <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>
@@ -346,7 +336,7 @@ Crown( r glow ) -&gt;
   </section>
 </main>
 <script defer src="assets/editor/js/core/helpers.js?v=<?= e($editorAssetVersion) ?>"></script>
-<script defer src="assets/editor/js/core/renderer.js?v=<?= e($editorAssetVersion) ?>"></script>
+<script defer src="assets/paper-studio/host.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/core/scene.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/core/scope-context.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/core/variables.js?v=<?= e($editorAssetVersion) ?>"></script>
@@ -366,9 +356,9 @@ Crown( r glow ) -&gt;
 const csrfToken = <?= json_encode(csrf_token()) ?>;
 const initialFileId = <?= json_encode($initialFileId) ?>;
 const copyFileId = <?= json_encode($copyFileId) ?>;
-const exampleContent = <?= json_encode($example['grammar'] ?? null, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
-const exampleTitle = <?= json_encode($example['title'] ?? null, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
-window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+const exampleContent = <?= json_encode($example['grammar'] ?? null, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
+const exampleTitle = <?= json_encode($example['title'] ?? null, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
+window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 let currentFileId = initialFileId || null;
 let editorReady = false;
 let pendingContent = null;
@@ -730,11 +720,10 @@ window.PG3DEditorPage = {
   refreshRendererTextures() {
     const renderer = window.__PG3D_ACTIVE_RENDERER || null;
     if (renderer && typeof renderer.invalidate === 'function') {
+      renderer.invalidate();
       const goBtn = document.getElementById('editorRunBtn');
       if (goBtn) {
         goBtn.click();
-      } else {
-        renderer.invalidate();
       }
     }
   }

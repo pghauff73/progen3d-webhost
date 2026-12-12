@@ -18,7 +18,6 @@
   const debugToggle          = getOptionalElement('debugToggle');
   const statusBadge          = getRequiredElement('status');
   const autoRunBadge         = getRequiredElement('autoRunState');
-  const orbitToggleButton    = getOptionalElement('editorOrbitToggleBtn');
   const exportStlButton      = getOptionalElement('editorExportStlBtn');
   const referenceDock        = getOptionalElement('refDock');
   const referenceHeader      = getOptionalElement('refHead');
@@ -49,11 +48,6 @@
     sourceInput.selectionEnd = nextPos;
     sourceInput.focus();
     sourceInput.dispatchEvent(new Event('input', { bubbles: true }));
-  }
-
-  function refreshRendererTextures() {
-    renderer.setScene?.(scene);
-    renderer.invalidate?.();
   }
 
   function setAutoRunState(message, tone = 'idle') {
@@ -164,82 +158,15 @@
     logInfo(`Debug logging ${on ? 'enabled' : 'disabled'}.`);
   }
 
-  let scene;
-  let renderer;
-  try {
-    if (typeof Scene !== 'function' || typeof WebGLSceneRenderer !== 'function') {
-      throw new Error('Scene or WebGLSceneRenderer is not loaded globally.');
-    }
-    scene = new Scene();
-    renderer = new WebGLSceneRenderer('#glcanvas', { wireframe: false });
-    window.__PG3D_ACTIVE_RENDERER = renderer;
-    renderer.setScene(scene);
-    logInfo('Renderer initialised with SVEC orbit camera, fit/reset controls, XZ grid, and orientation axis widget.');
-  } catch (err) {
-    setStatus('Renderer failed to initialise.', 'error');
-    logError(`[Renderer] ${err?.message || err}`);
-    return;
-  }
-
-  if (exportStlButton) {
-    exportStlButton.addEventListener('click', () => {
-      try {
-        renderer.exportSTL('scene.stl');
-        logInfo('Exported STL from current scene.');
-      } catch (err) {
-        logError(`STL export failed: ${err?.message || err}`);
-      }
-    });
-  }
-
-  function ensureViewerButton(id, glyph, title = '') {
-    const toolbar = document.querySelector('.editor-viewer-toolbar');
-    if (!toolbar) return null;
-    let btn = document.getElementById(id);
-    if (btn) return btn;
-    btn = document.createElement('button');
-    btn.id = id;
-    btn.className = 'btn ghost viewer-icon-btn';
-    btn.type = 'button';
-    btn.innerHTML = `<span class="viewer-icon-btn__glyph" aria-hidden="true">${glyph}</span>`;
-    if (title) {
-      btn.title = title;
-      btn.setAttribute('aria-label', title);
-    }
-    toolbar.appendChild(btn);
-    return btn;
-  }
-
-  function setIconButtonGlyph(button, glyph, title) {
-    if (!button) return;
-    const glyphEl = button.querySelector('.viewer-icon-btn__glyph');
-    if (glyphEl) glyphEl.textContent = glyph;
-    else button.textContent = glyph;
-    if (title) {
-      button.title = title;
-      button.setAttribute('aria-label', title);
-    }
-  }
-
-  const fitViewBtn = ensureViewerButton('editorFitViewBtn', '⌗', 'Fit the current scene into view');
-  const resetViewBtn = ensureViewerButton('editorResetViewBtn', '↺', 'Reset to the home camera direction');
-
-  fitViewBtn?.addEventListener('click', () => {
-    try {
-      renderer.fitScene?.(true);
-      logInfo('Viewer fit to current scene bounds.');
-    } catch (err) {
-      logError(`Fit view failed: ${err?.message || err}`);
-    }
+  const scene = new Scene();
+  const studio = new PaperStudioHost(document.querySelector('.paper-studio-frame'), sourceInput);
+  const fileTitle = document.getElementById('siteFileTitle');
+  fileTitle?.addEventListener('input', () => {
+    studio.viewer?.rename(fileTitle.value);
   });
-
-  resetViewBtn?.addEventListener('click', () => {
-    try {
-      renderer.resetView?.();
-      logInfo('Viewer reset to the home camera direction.');
-    } catch (err) {
-      logError(`Reset view failed: ${err?.message || err}`);
-    }
+  window.__PG3D_ACTIVE_RENDERER = studio;
+  exportStlButton?.addEventListener('click', () => {
+    if (!studio.viewer?.exportSTL()) logWarn('Build a model before exporting STL.');
   });
 
   let isWordWrapEnabled = false;
@@ -344,85 +271,6 @@
     referenceDock.classList.toggle('min');
     const isOpen = !referenceDock.classList.contains('min');
     if (referenceToggleLabel) referenceToggleLabel.textContent = isOpen ? 'Hide ▲' : 'Show ▼';
-  });
-
-  let orbitOn = false;
-  let orbitHandle = null;
-  let orbitResumeTimer = null;
-  let orbitSuspendedForDrag = false;
-  const ORBIT_RESUME_DELAY_MS = 900;
-
-  function stopOrbitLoop() {
-    if (orbitHandle) {
-      cancelAnimationFrame(orbitHandle);
-      orbitHandle = null;
-    }
-  }
-
-  function clearOrbitResumeTimer() {
-    if (orbitResumeTimer) {
-      clearTimeout(orbitResumeTimer);
-      orbitResumeTimer = null;
-    }
-  }
-
-  function startOrbitLoop() {
-    if (!orbitOn || !renderer || orbitSuspendedForDrag || orbitHandle) return;
-    orbitHandle = requestAnimationFrame(orbitLoop);
-  }
-
-  function scheduleOrbitResume(delay = ORBIT_RESUME_DELAY_MS) {
-    clearOrbitResumeTimer();
-    if (!orbitOn) return;
-    orbitResumeTimer = setTimeout(() => {
-      orbitResumeTimer = null;
-      orbitSuspendedForDrag = false;
-      startOrbitLoop();
-    }, delay);
-  }
-
-  function orbitLoop() {
-    orbitHandle = null;
-    if (!orbitOn || !renderer || orbitSuspendedForDrag) return;
-    if (typeof renderer.stepAutoOrbitXZ === 'function') renderer.stepAutoOrbitXZ(0.0022);
-    else if (typeof renderer.stepAutoOrbit === 'function') renderer.stepAutoOrbit(0.0022);
-    else {
-      renderer.theta = (renderer.theta || 0) + 0.0022;
-      renderer.invalidate();
-    }
-    orbitHandle = requestAnimationFrame(orbitLoop);
-  }
-
-  const orbitCanvas = renderer?.canvas || document.getElementById('glcanvas');
-  orbitCanvas?.addEventListener('progen3d:viewdragstart', () => {
-    if (!orbitOn) return;
-    orbitSuspendedForDrag = true;
-    clearOrbitResumeTimer();
-    stopOrbitLoop();
-  });
-  orbitCanvas?.addEventListener('progen3d:viewdragend', () => {
-    if (!orbitOn) return;
-    scheduleOrbitResume();
-  });
-
-  setIconButtonGlyph(orbitToggleButton, '◎', 'Start slow auto orbit');
-  orbitToggleButton?.classList.add('is-off');
-  orbitToggleButton?.addEventListener('click', () => {
-    orbitOn = !orbitOn;
-    setIconButtonGlyph(
-      orbitToggleButton,
-      orbitOn ? '◉' : '◎',
-      `${orbitOn ? 'Pause' : 'Start'} slow auto orbit`
-    );
-    orbitToggleButton.classList.toggle('is-off', !orbitOn);
-    clearOrbitResumeTimer();
-    if (orbitOn) {
-      orbitSuspendedForDrag = false;
-      startOrbitLoop();
-    } else {
-      orbitSuspendedForDrag = false;
-      stopOrbitLoop();
-    }
   });
 
   function __pg3d_normalizeText(input) {
@@ -596,7 +444,9 @@
 
   const AUTO_FORMAT_MAX_PASSES = 2;
   let lastExecutedText = null;
+  let runVersion = 0;
   async function runGrammarPipeline(text, reason = 'manual', options = {}) {
+    const version = ++runVersion;
     const autoFormatPass = Number.isFinite(options.autoFormatPass) ? options.autoFormatPass : 0;
     const previousErrorFreeText = typeof options.previousErrorFreeText === 'string' ? options.previousErrorFreeText : null;
     const skipAutoFormat = options.skipAutoFormat === true;
@@ -607,8 +457,7 @@
       setAutoRunState('Auto-run idle', 'idle');
       logWarn('Nothing to run — the editor is empty.');
       scene.clear?.();
-      renderer.setScene?.(scene);
-      renderer.invalidate?.();
+      studio.show('', '');
       return;
     }
 
@@ -623,6 +472,7 @@
       const builtinAugment = window.PG3DBuiltinRules && typeof window.PG3DBuiltinRules.augmentGrammar === 'function'
         ? await window.PG3DBuiltinRules.augmentGrammar(trimmed)
         : { source: trimmed, effectiveText: trimmed, includedRuleNames: [] };
+      if (version !== runVersion) return;
       const effectiveText = __pg3d_normalizeText(builtinAugment.effectiveText || trimmed);
       const g = new Grammar(effectiveText, { debug: true });
       __pg3d_setActiveGrammar(g);
@@ -640,8 +490,6 @@
 
       prepareFn(visualTokens, scene);
 
-      renderer.setScene?.(scene);
-      renderer.invalidate?.();
 
       const formatting = skipAutoFormat ? {
         issues: [],
@@ -667,6 +515,7 @@
         }
       }
 
+      studio.show(fileTitle?.value, trimmed, scene, 73, effectiveText);
       lastExecutedText = trimmed;
 
       if (typeof g.getDebugInfo === 'function') {
@@ -712,6 +561,8 @@
           skipAutoFormat: true,
         });
       }
+      if (version !== runVersion) return;
+      studio.show(fileTitle?.value, trimmed);
       setStatus('Grammar error.', 'error');
       setAutoRunState('Auto-run blocked by error', 'error');
       logError(`Grammar error: ${err?.message || err}`);
@@ -796,7 +647,9 @@
 
   sourceInput.addEventListener('input', () => {
     updateHighlight();
-    scheduleAutoRun();
+    runVersion++;
+    if (studio.syncing) cancelAutoRun();
+    else scheduleAutoRun();
   });
 
   runButton.addEventListener('click', () => {
@@ -807,11 +660,11 @@
 
   clearButton.addEventListener('click', () => {
     cancelAutoRun(true);
+    runVersion++;
     sourceInput.value = '';
     updateHighlight();
     scene.clear?.();
-    renderer.setScene?.(scene);
-    renderer.invalidate?.();
+    studio.show('', '');
     setStatus('Editor cleared.', 'ready');
     logInfo('Editor cleared and scene reset.');
     sourceInput.focus();

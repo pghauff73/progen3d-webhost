@@ -1,0 +1,37 @@
+# ProGen3D gallery edition
+# Example: Modern Curve Chair Desktop Study
+# Source and validation details are in the gallery.
+
+# Native approximation of the Curve3D chair proposal.
+# Width, seat depth and top height follow the source's normalised units.
+# Native polygon sections approximate the continuous shell and its turn.
+Start -> Shell Underframe
+
+Shell ->
+    !I(AxialProfile(
+        axis(y)
+        profile(Rounded polygon(
+            -0.42 -0.5  0.42 -0.5  0.5 -0.35  0.5 0.35
+             0.42 0.5 -0.42 0.5 -0.5 0.35 -0.5 -0.35
+        ))
+        at(0.788 Rounded center(0 0.104) scale(0.92 0.74))
+        linear(0.83 Rounded center(0 0.101) scale(0.98 0.80))
+        linear(0.86 Rounded center(0 0.090) scale(0.95 0.82))
+        linear(0.94 Rounded center(0 -0.298) scale(0.93 0.13))
+        linear(1.15 Rounded center(0 -0.345) scale(0.92 0.12))
+        linear(1.42 Rounded center(0 -0.443) scale(0.85 0.108))
+        linear(1.64 Rounded center(0 -0.531) scale(0.78 0.08))
+        linear(1.66 Rounded center(0 -0.533) scale(0.72 0.044))
+        cap(all)
+    ) material(amberwarmwood) alpha(1) texscale(0.7))
+
+Underframe ->
+    [ T(-0.35 0 0.37) A(-7 2) Leg ]
+    [ T( 0.35 0 0.37) A( 7 2) Leg ]
+    [ T(-0.34 0 -0.33) A(-7 2) A(13 0) Leg ]
+    [ T( 0.34 0 -0.33) A( 7 2) A(13 0) Leg ]
+    [ T(0 0.65 0.04) S(0.66 0.022 0.46) !I(Cube material(charcoalroughmetal) 1 0.5) ]
+
+Leg ->
+    S(0.045 0.82 0.045)
+    !I(Cylinder material(charcoalroughmetal) 1 0.5)

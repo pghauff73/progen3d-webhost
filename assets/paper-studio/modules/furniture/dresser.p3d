@@ -1,0 +1,196 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_dresser
+
+FurnitureRule_dresser ->
+  [ T(0 0 0) A(0 1)
+    Object(id(dresser) class(Furniture) taxonomy(Furniture storage drawer dresser) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(dresser__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S(0.932 0.055 0.415) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.466 1.0705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.466 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(drawer_1_guide) type(Slide) origin(-0.456 0.1053 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_2_guide) type(Slide) origin(-0.456 0.3065 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_3_guide) type(Slide) origin(-0.456 0.5077 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_4_guide) type(Slide) origin(-0.456 0.7089 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          Interface(id(drawer_5_guide) type(Slide) origin(-0.456 0.9101 0) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.4755 0.5675 0) T(0 -0.5125 0) S(0.019 1.025 0.46) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.466 1.0705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.466 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.4755 0.5675 0) T(0 -0.5125 0) S(0.019 1.025 0.46) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.466 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.466 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(0.932 0.019 0.46) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.466 1.0705 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.466 1.0705 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.0705 0) T(0 -0.0095 0) S(0.932 0.019 0.46) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.5675 -0.2205) T(0 -0.4935 0) S(0.932 0.987 0.019) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_1) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.1556 0.2395) T(0 -0.0986 0) S(0.926 0.1972 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_1_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.068 0) T(0 -0.009 0) S(0.91 0.018 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.1906 0.261) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_1_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_1_guide) type(Slide) origin(-0.456 0.1053 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.446 0.1053 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_1_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.446 0.1053 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_2) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.3568 0.2395) T(0 -0.0986 0) S(0.926 0.1972 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_2_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.2692 0) T(0 -0.009 0) S(0.91 0.018 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.3918 0.261) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_2_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_2_guide) type(Slide) origin(-0.456 0.3065 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.446 0.3065 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_2_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.446 0.3065 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_3) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.558 0.2395) T(0 -0.0986 0) S(0.926 0.1972 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_3_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.4704 0) T(0 -0.009 0) S(0.91 0.018 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_3_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.593 0.261) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_3_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_3_guide) type(Slide) origin(-0.456 0.5077 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.446 0.5077 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_3_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.446 0.5077 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_4) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.7592 0.2395) T(0 -0.0986 0) S(0.926 0.1972 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_4_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.6716 0) T(0 -0.009 0) S(0.91 0.018 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_4_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.7942 0.261) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_4_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_4_guide) type(Slide) origin(-0.456 0.7089 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.446 0.7089 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_4_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.446 0.7089 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_5) class(FurniturePart) taxonomy(Furniture Part drawer_front) layer(Furniture))
+        [
+          [ T(0 0.9604 0.2395) T(0 -0.0986 0) S(0.926 0.1972 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_5_tray) class(FurniturePart) taxonomy(Furniture Part drawer_bottom) layer(Furniture))
+        [
+          [ T(0 0.8728 0) T(0 -0.009 0) S(0.91 0.018 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_5_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0 0.9954 0.261) T(0 -0.0075 0) S(0.135 0.015 0.024) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_5_left) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          Interface(id(drawer_5_guide) type(Slide) origin(-0.456 0.9101 0) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0.007 0.005 0.009))
+          [ T(-0.446 0.9101 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dresser__drawer_5_right) class(FurniturePart) taxonomy(Furniture Part drawer_side) layer(Furniture))
+        [
+          [ T(0.446 0.9101 0) T(0 -0.0473 0) S(0.015 0.0946 0.422) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(dresser__plinth_mount) source(dresser__plinth plinth_mount) target(dresser__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dresser__left_top) source(dresser__left_side left_top) target(dresser__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dresser__left_bottom) source(dresser__left_side left_bottom) target(dresser__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dresser__right_top) source(dresser__right_side right_top) target(dresser__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dresser__right_bottom) source(dresser__right_side right_bottom) target(dresser__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dresser__drawer_1_guide) source(dresser__left_side drawer_1_guide) target(dresser__drawer_1_left drawer_1_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(dresser__drawer_2_guide) source(dresser__left_side drawer_2_guide) target(dresser__drawer_2_left drawer_2_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(dresser__drawer_3_guide) source(dresser__left_side drawer_3_guide) target(dresser__drawer_3_left drawer_3_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(dresser__drawer_4_guide) source(dresser__left_side drawer_4_guide) target(dresser__drawer_4_left drawer_4_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+      Connect(id(dresser__drawer_5_guide) source(dresser__left_side drawer_5_guide) target(dresser__drawer_5_left drawer_5_guide) type(ConnectedTo) clearance(0.007 0.005 0.009) insertionDepth(0))
+    ]
+  ]

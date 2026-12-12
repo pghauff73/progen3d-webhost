@@ -1,0 +1,13 @@
+Start -> Red8211d989376983adfe_Body ( 0.78 )
+
+Red8211d989376983adfe_Body( length ) -> Red8211d989376983adfe_Branch( length 3 )
+Red8211d989376983adfe_Branch( length depth ) ->
+  [ S ( length*0.14 length length*0.14 ) I ( CubeY material(darkWood) 1 1 ) ]
+  T ( 0 length 0 )
+  ?( depth>1 ) Red8211d989376983adfe_Fork( length*0.72 depth-1 ) : Red8211d989376983adfe_Crown( length )
+Red8211d989376983adfe_Fork( length depth ) ->
+  [ A ( 35 2 ) A ( 17 0 ) Red8211d989376983adfe_Branch( length depth ) ]
+  [ A ( -36 2 ) A ( -19 0 ) Red8211d989376983adfe_Branch( length depth ) ]
+Red8211d989376983adfe_Crown( length ) ->
+  [ T ( 0 length*0.16 0 ) A ( 27 1 ) S ( length*0.98 length*0.52 length*0.77 ) I ( Cube material(green) 1 1 ) ]
+  [ T ( 0 length*0.38 0 ) A ( 51 1 ) S ( length*0.67 length*0.35 length*0.61 ) I ( Cube material(sage) 1 1 ) ]

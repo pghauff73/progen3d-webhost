@@ -1,0 +1,16 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R H(4 12) R W(0.8 2.2) Tower(-6 -3 &W &H) Tower(-3 2 &W &H) Tower(0 -2 &W &H) Tower(3 3 &W &H) Tower(6 -1 &W &H)
+
+Tower(x z w h) ->
+[
+    T(x 0 z)
+    S(w h w)
+    !I(Cube material(charcoalroughmetal) 1 0.25)
+]
+[
+    T(x h z)
+    S(w*1.15 0.3 w*1.15)
+    !I(Cube material(silverbluepolishedmetal) 1 0.22)
+]

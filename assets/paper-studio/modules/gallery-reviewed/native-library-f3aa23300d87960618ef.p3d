@@ -1,0 +1,12 @@
+X -> T ( 0 0 2 ) S ( (1*1.0) 10 1 ) Vars
+Vars -> R InnerRadius ( 0.3 1.7 ) R rt ( 2.3 3.4 ) R N ( 20 40 ) Axis Init
+
+Init 1 N InnerRadius rt -> Main
+Main 1 -> A ( 360.0/N 1 ) [ T ( 0 0 -0.5 ) T ( 0 0 -InnerRadius )  Wedge ]
+Wedge ->  DSY( 1 (2.0*3.14159254*rt)/N 1 ) [ A ( 270 2 ) ScaleWedge ]
+ScaleWedge -> S ( (rt-InnerRadius) 1 1 ) I ( Cube 4 0 1.25 ) 
+Axis -> [ S ( 0.01 10 0.01 ) I ( Cube 1 0 2.0 ) ]
+
+# Studio design study: X · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Made the legacy face-deformation axis explicit (minimum Y face). Compare the original for the unqualified DS/DT syntax.

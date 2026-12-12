@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> CycleMarker PingPongMarker
+
+CycleMarker -> [ T(-2+cycle(t,4)*4 0 0) S(0.5 1 0.5) !I(Cylinder material(sagegreenmattepaint) 1 0.25) ]
+PingPongMarker -> [ T(-2+pingpong(t,4)*4 0 2) S(0.5 1 0.5) !I(Cylinder material(softpinkmatteplaster) 1 0.25) ]

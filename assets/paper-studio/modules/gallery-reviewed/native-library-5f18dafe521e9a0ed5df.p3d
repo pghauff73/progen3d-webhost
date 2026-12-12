@@ -1,0 +1,64 @@
+# Torus braid | period 8 s | two local strands sewn across one meridian.
+# Change winding from 3 to 4. Odd winding exchanges the strands at the seam.
+# Even winding closes each strand onto itself. The two closed loops remain linked.
+Start -> Display(radians(360*cycle(t,8)) 3)
+
+Display(phase winding) ->
+    [ T(0 -0.24 0) S(7.56 0.24 7.56)
+      I(Cylinder(segments(96)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.002 0) S(7.38 0.05 7.38)
+      I(Cylinder(segments(96)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.053 0) S(4.60 0.025 4.60) Guide ]
+    [ T(0 0.053 0) S(6.41 0.025 6.41) Guide ]
+    Meridian
+    Strand(48 phase winding 0)
+    Strand(48 phase+3.141592653589793 winding 1-winding+2*floor(winding/2))
+    Seam(phase)
+
+Guide ->
+    I(Cylinder(segments(96) radial(0.991 1) topology(shell) close(all))
+      material(steelshinyroughmetal) 1 0.5)
+Meridian ->
+    [ T(2.30 1.11 0) S(1.57 1.57 0.032) A(90 0)
+      I(Cylinder(segments(72) radial(0.976 1) topology(shell) close(all))
+        material(steelshinyroughmetal) 1 0.5) ]
+    [ T(2.30 0.05 0) S(0.13 0.33 0.13)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+Strand(n phase winding ink) n ->
+    Chord(radians(360*Strand_count/n) radians(360*(Strand_count+1)/n) phase winding ink)
+
+Chord(a b phase winding ink) ->
+    BraidPoints(a b 0.5*winding*a+phase 0.5*winding*b+phase ink)
+
+BraidPoints(a b u v ink) ->
+    Curve(1*(2.30+0.71*cos(u))
+          1*(2.30+0.71*cos(v))
+          1*(1.11+0.71*sin(u))
+          1*(1.11+0.71*sin(v))
+          a b ink)
+
+Curve(r s y h a b ink) ->
+    Segment(r*cos(a) y r*sin(a) s*cos(b) h s*sin(b) ink)
+
+Segment(x y z a b c ink) ->
+    ?(ink==0) Teal(x y z a b c) : Violet(x y z a b c)
+
+Teal(x y z a b c) ->
+    I(SweepDisk(path(x y z a b c) radius(0.059) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+Violet(x y z a b c) ->
+    I(SweepDisk(path(x y z a b c) radius(0.059) segments(8) cap(all))
+      material(purplemattepaint) 1 0.5)
+
+Seam(phase) ->
+    [ T(2.30+0.71*cos(phase) 1.11+0.71*sin(phase) 0) Bead ]
+    [ T(2.30-0.71*cos(phase) 1.11-0.71*sin(phase) 0) Bead ]
+Bead ->
+    [ S(0.21 0.21 0.21)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]
+
+
+# Studio design study: Display · radial segments.
+# Nominal 96; comparison 94. The Gallery edition selector opens either version.
+# Explore Display · radial segments using the tested comparison setting.

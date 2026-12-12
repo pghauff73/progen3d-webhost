@@ -1,0 +1,8 @@
+// Kept outside the part scope so the cursor walks by one bay.
+Start -> Slats
+Slats 9 ->  [ S ( (0.1*1.0) 1.8 0.23 ) I(CubeY material(warmWood) 1 0.25) ] T ( 0.25 0 0 ) 
+
+
+# Studio design study: Slats · local X scale.
+# Nominal 0.1; comparison 0.1125. The Gallery edition selector opens either version.
+# Use the native repeat or conditional production and explicit material fields.

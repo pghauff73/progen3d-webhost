@@ -1,0 +1,7 @@
+Start ->
+    R Width(3 6)
+    Panel(Width)       # preserves Width's random range metadata
+    Panel(Width*0.5)   # passes an immutable calculated value
+
+Panel(w) ->
+    S(w 1 1)

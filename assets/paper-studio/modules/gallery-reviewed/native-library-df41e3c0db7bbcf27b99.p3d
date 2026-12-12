@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> CycleMarker PingPongMarker
+
+CycleMarker -> [ T(-2+cycle(t,4)*4 0 0) S((0.5*1.0) 1 0.5) !I(Cylinder material(sagegreenmattepaint) 1 0.25) ]
+PingPongMarker -> [ T(-2+pingpong(t,4)*4 0 2) S(0.5 1 0.5) !I(Cylinder material(softpinkmatteplaster) 1 0.25) ]
+
+
+# Studio design study: CycleMarker · local X scale.
+# Nominal 0.5; comparison 0.5625. The Gallery edition selector opens either version.
+# Explore CycleMarker · local X scale using the tested comparison setting.

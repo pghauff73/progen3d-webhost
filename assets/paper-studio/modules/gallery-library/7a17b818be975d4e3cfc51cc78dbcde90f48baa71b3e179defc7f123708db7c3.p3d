@@ -1,0 +1,6 @@
+Vars -> R R1 ( 0.3 0.4 )  [ X ] SR_Cylinder
+X -> T ( 0 0 2 ) Main  
+SR_Cylinder 1 R1 ->  S ( R1 10 R1 )  Cylinder
+Main 40 -> A ( 360/20.0 1 ) T ( 1 0.2 0 ) DS ( 2 0.45 1 ) Wedge
+Wedge ->  [ A ( 180 1 ) A ( 270 2 ) I ( Cube 4 0 1 ) ]
+Cylinder 40 ->  A ( 360/40 1 ) T ( 1 0 0 ) DS ( 1 0.8 1 ) I ( Cube 3 0 1.2 ) 

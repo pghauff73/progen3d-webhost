@@ -1,0 +1,26 @@
+# ProGen3D gallery edition
+# Example: 208 multi stage crown
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-0.5 -0.5  0.5 -0.5  0.5 0.5  -0.5 0.5))
+            at(0 P scale(3 3))
+            hold(16)
+            linear(18 P scale(3 2.5))
+            step(P scale(2.5 2.0))
+            linear(20 P scale(2.1 1.5))
+            step(P scale(1.4 1.2))
+            linear(22 P scale(0.6 0.6))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.25
+    )
+]

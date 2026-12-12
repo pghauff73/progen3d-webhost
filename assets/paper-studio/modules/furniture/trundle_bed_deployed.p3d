@@ -1,0 +1,123 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_trundle_bed
+
+FurnitureRule_trundle_bed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(trundle_bed) class(Furniture) taxonomy(Furniture sleeping convertible trundle_bed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(trundle_bed__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.5475 0.322 -1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5355 0.18 -1.0405) T(0 -0.18 0) S(0.065 0.36 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_front) type(Mate) origin(-0.5475 0.322 1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5355 0.18 1.0405) T(0 -0.18 0) S(0.065 0.36 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.5475 0.322 -1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5355 0.18 -1.0405) T(0 -0.18 0) S(0.065 0.36 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_front) type(Mate) origin(0.5475 0.322 1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5355 0.18 1.0405) T(0 -0.18 0) S(0.065 0.36 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_left_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.5475 0.322 -1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_left_front) type(Mate) origin(-0.5475 0.322 1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5475 0.322 0) T(0 -0.038 0) S(0.065 0.076 2.105) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_right_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.5475 0.322 -1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_right_front) type(Mate) origin(0.5475 0.322 1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5475 0.322 0) T(0 -0.038 0) S(0.065 0.076 2.105) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_1) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 -0.9495) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_2) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 -0.7385) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_3) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 -0.5275) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_4) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 -0.3165) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_5) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 -0.1055) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_6) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 0.1055) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_7) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 0.3165) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_8) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 0.5275) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_9) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 0.7385) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_slat_10) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.35 0.9495) T(0 -0.01 0) S(1.038 0.02 0.136129032) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__deck_mattress) class(FurniturePart) taxonomy(Furniture Part sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.4375 0) T(0 -0.0775 0) S(1.044 0.155 2.08) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(trundle_bed__headboard) class(FurniturePart) taxonomy(Furniture Part headboard) layer(Furniture))
+        [
+          [ T(0 0.61 -1.068) T(0 -0.25 0) S(1.15 0.5 0.034) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(1.085 0 0) Object(id(trundle_bed__trundle) class(FurniturePart) taxonomy(Furniture Part pullout_sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.103 0) T(0 -0.0625 0) S(0.995 0.125 2.005) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ T(1.085 0 0) Object(id(trundle_bed__trundle_base) class(FurniturePart) taxonomy(Furniture Part pullout_deck) layer(Furniture))
+        [
+          [ T(0 0.028 0) T(0 -0.0125 0) S(1.01 0.025 2.02) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(trundle_bed__deck_left_rear) source(trundle_bed__left_rear_leg deck_left_rear) target(trundle_bed__deck_left_rail deck_left_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(trundle_bed__deck_left_front) source(trundle_bed__left_front_leg deck_left_front) target(trundle_bed__deck_left_rail deck_left_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(trundle_bed__deck_right_rear) source(trundle_bed__right_rear_leg deck_right_rear) target(trundle_bed__deck_right_rail deck_right_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(trundle_bed__deck_right_front) source(trundle_bed__right_front_leg deck_right_front) target(trundle_bed__deck_right_rail deck_right_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

@@ -1,0 +1,71 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_workbench
+
+FurnitureRule_workbench ->
+  [ T(0 0 0) A(0 1)
+    Object(id(workbench) class(Furniture) taxonomy(Furniture surfaces work workbench) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(workbench__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.8325 0.85 -0.3225) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.8325 0.85 0.3225) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.8325 0.85 -0.3225) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.8325 0.85 0.3225) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(vise_mount) type(Mate) origin(0.54 0.85 0.38) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.88 0) T(0 -0.03 0) S((1.8*1.0) 0.06 0.78) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.8325 0.85 -0.3225) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.8325 0.425 -0.3225) T(0 -0.425 0) S(0.085 0.85 0.085) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.8325 0.85 0.3225) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.8325 0.425 0.3225) T(0 -0.425 0) S(0.085 0.85 0.085) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.8325 0.85 -0.3225) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.8325 0.425 -0.3225) T(0 -0.425 0) S(0.085 0.85 0.085) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.8325 0.85 0.3225) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.8325 0.425 0.3225) T(0 -0.425 0) S(0.085 0.85 0.085) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__rear_apron) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 0.808 -0.335) T(0 -0.042 0) S(1.705 0.084 0.028) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__lower_shelf) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.3094 0) T(0 -0.011 0) S(1.734 0.022 0.715) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(workbench__vise_jaw) class(FurniturePart) taxonomy(Furniture Part clamp) layer(Furniture))
+        [
+          Interface(id(vise_mount) type(Mate) origin(0.54 0.85 0.38) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.54 0.812 0.396) T(0 -0.038 0) S(0.21 0.076 0.052) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(workbench__left_rear_leg_joint) source(workbench__left_rear_leg left_rear_leg_joint) target(workbench__top left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(workbench__left_front_leg_joint) source(workbench__left_front_leg left_front_leg_joint) target(workbench__top left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(workbench__right_rear_leg_joint) source(workbench__right_rear_leg right_rear_leg_joint) target(workbench__top right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(workbench__right_front_leg_joint) source(workbench__right_front_leg right_front_leg_joint) target(workbench__top right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(workbench__vise_mount) source(workbench__vise_jaw vise_mount) target(workbench__top vise_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_workbench · local X scale.
+# Nominal 1.8; comparison 2.025. The Gallery edition selector opens either version.
+# Explore FurnitureRule_workbench · local X scale using the tested comparison setting.

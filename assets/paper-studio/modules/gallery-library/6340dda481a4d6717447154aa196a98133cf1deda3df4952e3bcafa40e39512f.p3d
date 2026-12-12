@@ -1,0 +1,66 @@
+# Peaucellier-Lipkin inversor | 12 s | a circular input and reciprocal output.
+# Change crank pivot x from 1.65 to 0.98. Crank radius stays 1.65.
+# Long links O-A and O-B are 3.10 units; the rhombus sides are 2.25 units.
+# The rhombus runs P-A-Q-B; P is the driven point and Q carries the stylus.
+Start -> Display(58*sin(radians(360*cycle(t,12))) 1.65)
+
+Display(theta c) ->
+    [ T(1.74 -0.26 0) S(7.65 0.26 8.60)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(c 0.014 0) S(3.30 0.022 3.30)
+      I(Cylinder(segments(72) azimuth(-58 116) radial(0.983 1) topology(shell) close(all))
+        material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.11 0) S(0.34 0.65 0.34) Ground ]
+    [ T(c 0.11 0) S(0.27 0.49 0.27) Ground ]
+    Trace(17 c)
+    Input(c+1.65*cos(radians(theta)) 1.65*sin(radians(theta)) c)
+
+Trace(n c) n ->
+    TracePoint(c+1.65*cos(radians(116*Trace_count/(n-1)-58))
+               1.65*sin(radians(116*Trace_count/(n-1)-58)))
+
+TracePoint(x z) ->
+    Witness(x z 4.5475/(x*x+z*z))
+
+Witness(x z gain) ->
+    [ T(x*gain 0.013 z*gain) S(0.044 0.028 0.044)
+      I(Cylinder(segments(16)) material(cyanneonglowingactive) 1 0.5) ]
+
+Input(x z c) ->
+    Distance(x z c sqrt(x*x+z*z))
+
+Distance(x z c p) ->
+    Axes(x z c x/p z/p 4.5475/p 0.5*(p+4.5475/p))
+
+Axes(px pz c nx nz q m) ->
+    Joints(px pz c nx nz q m sqrt(3.10*3.10-m*m))
+
+Joints(px pz c nx nz q m h) ->
+    Assembly(px pz q*nx q*nz nx*m-nz*h nz*m+nx*h nx*m+nz*h nz*m-nx*h c)
+
+Assembly(px pz qx qz ax az bx bz c) ->
+    Crank(c 0 px pz)
+    LongLink(0 0 ax az)
+    LongLink(0 0 bx bz)
+    Side(px pz ax az)
+    Side(ax az qx qz)
+    Side(qx qz bx bz)
+    Side(bx bz px pz)
+    [ T(px 0.09 pz) S(0.24 0.65 0.24)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+    [ T(qx 0.018 qz) S(0.20 0.722 0.20)
+      I(Cylinder(segments(24)) material(cyanneonglowingactive) 1 0.5) ]
+    [ T(ax 0.53 az) S(0.25 0.21 0.25) Ground ]
+    [ T(bx 0.53 bz) S(0.25 0.21 0.25) Ground ]
+
+Ground -> I(Cylinder(segments(24)) material(steelshinyroughmetal) 1 0.5)
+
+Crank(x z u w) ->
+    I(SweepDisk(path(x 0.387 z u 0.387 w) radius(0.060) segments(10) cap(all))
+      material(ambermetalpolished) 1 0.5)
+LongLink(x z u w) ->
+    I(SweepDisk(path(x 0.57 z u 0.57 w) radius(0.066) segments(10) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+Side(x z u w) ->
+    I(SweepDisk(path(x 0.635 z u 0.635 w) radius(0.057) segments(10) cap(all))
+      material(pastelbluemattepaint) 1 0.5)

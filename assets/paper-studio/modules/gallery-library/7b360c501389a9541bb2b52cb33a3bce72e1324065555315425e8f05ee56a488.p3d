@@ -1,0 +1,25 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> CubeSample CylinderSample SphereSample
+
+CubeSample ->
+[
+    T(-3 0 0)
+    S(1.5 1.5 1.5)
+    !I(Cube material(lightgreyroughconcrete) 1 0.45)
+]
+
+CylinderSample ->
+[
+    T(0 0 0)
+    S(1.6 2.4 1.6)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.35)
+]
+
+SphereSample ->
+[
+    T(3 1 0)
+    S(2 2 2)
+    !I(Sphere material(bluewhiteglossysmoothglass) 0.85 0.4)
+]

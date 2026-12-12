@@ -1,0 +1,44 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_coat_stand
+
+FurnitureRule_coat_stand ->
+  [ T(0 0 0) A(0 1)
+    Object(id(coat_stand) class(Furniture) taxonomy(Furniture storage hanging coat_stand) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(coat_stand__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S(0.4968 0.056 0.4752) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_stand__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.889 0) T(0 -0.834 0) S(0.0702 1.668 0.0594) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_stand__peg_1) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          [ T(-0.0918 1.7085 -0.0459) A(153.434948823 1) A(-73.449731478 2) T(0 -0.107071471 0) S(0.024 0.214142943 0.024) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_stand__peg_2) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          [ T(0.0783 1.5785 -0.0675) A(40.763605201 1) A(-73.562255301 2) T(0 -0.107783997 0) S(0.024 0.215567994 0.024) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_stand__peg_3) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          [ T(-0.0594 1.7085 0.0702) A(-130.236358309 1) A(-71.65083064 2) T(0 -0.096884725 0) S(0.024 0.193769451 0.024) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_stand__peg_4) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          [ T(0.0702 1.5785 0.0567) A(-38.927543593 1) A(-71.325035347 2) T(0 -0.095253241 0) S(0.024 0.190506483 0.024) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(coat_stand__post_base) source(coat_stand__post post_base) target(coat_stand__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

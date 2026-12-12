@@ -1,0 +1,5 @@
+# Four columns. Select the third column and try changing spacing to 1.75.
+Start -> Row(4 1.25)
+Row(n spacing) n ->
+    [ T(Row_count*spacing 0 0) S(0.65 1.8 0.65)
+      I(CubeY material(warmwhitematteplaster) 1 0.5) ]

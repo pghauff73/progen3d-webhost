@@ -1,0 +1,32 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_pedestal_table
+
+FurnitureRule_pedestal_table ->
+  [ T(0 0 0) A(0 1)
+    Object(id(pedestal_table) class(Furniture) taxonomy(Furniture surfaces dining pedestal_table) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(pedestal_table__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 0.715 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.73 0) T(0 -0.015 0) S(0.96 0.03 0.96) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(pedestal_table__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(base_mount) type(Mate) origin(0 0.044 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.022 0) T(0 -0.022 0) S(0.624 0.044 0.624) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(pedestal_table__column) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 0.715 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(base_mount) type(Mate) origin(0 0.044 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.3795 0) T(0 -0.3355 0) S(0.1632 0.671 0.1632) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(pedestal_table__top_mount) source(pedestal_table__top top_mount) target(pedestal_table__column top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(pedestal_table__base_mount) source(pedestal_table__column base_mount) target(pedestal_table__base base_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

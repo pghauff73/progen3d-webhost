@@ -1,0 +1,14 @@
+# Square display pedestal with a stepped base and a tapered top.
+Start ->
+  [ !I(AxialProfile(
+    axis(y)
+    profile(Wide polygon(-0.32 -0.32  0.32 -0.32  0.32 0.32  -0.32 0.32))
+    profile(Stem polygon(-0.16 -0.16  0.16 -0.16  0.16 0.16  -0.16 0.16))
+    at(0 Wide)
+    hold(0.12)
+    step(Stem)
+    hold(0.72)
+    linear(0.90 Wide)
+    hold(0.96)
+    cap(all)
+  ) material(bluegreyglazedceramic) 1 1) ]

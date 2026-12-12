@@ -1,0 +1,13 @@
+Start -> Row(7)
+
+Row(n) n ->
+    T(-3 0 0)
+    |
+    [ T(Row_count 0 0)
+      S((0.8*1.0) 1 0.8)
+      I(Cube material(warmwhitematteplaster) 1 0.5) ]
+
+
+# Studio design study: Row · local X scale.
+# Nominal 0.8; comparison 0.9. The Gallery edition selector opens either version.
+# Explore Row · local X scale using the tested comparison setting.

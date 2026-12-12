@@ -1,0 +1,63 @@
+Start -> Gaac03f0504fd4b8564d6
+
+R1a72dcdfc6f0f357e8b6_Body ->
+  [ T ( 0 0 0.255 ) S ( 0.09 0.87 0.09 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 0 (-0.255) ) S ( 0.09 0.87 0.09 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 0.185 0 ) S ( 0.09 0.065 0.6 ) I ( Cube material(steel) 1 1 ) ]
+
+R4a6102f5bf69e58aa862_Body( width thick depth ) -> [ S ( width thick depth ) I ( Cube material(warmWood) 1 1 ) ]
+
+G1523128c6967841f74fe -> [ T ( -0.94 0 0 ) R1a72dcdfc6f0f357e8b6_Body ] [ T ( 0.94 0 0 ) R1a72dcdfc6f0f357e8b6_Body ] [ R1a72dcdfc6f0f357e8b6_Body ] [ T ( 0 0.91 0 ) R4a6102f5bf69e58aa862_Body ( 2.1 0.08 0.72 ) ] [ T ( 0 0.24 0 ) R4a6102f5bf69e58aa862_Body ( 1.97 0.045 0.55 ) ] [ T ( 0 0.81 0.255 ) R4a6102f5bf69e58aa862_Body ( 1.88 0.12 0.07 ) ] [ T ( 0 0.81 -0.255 ) R4a6102f5bf69e58aa862_Body ( 1.88 0.12 0.07 ) ]
+
+R21f0f85e70109d92cd6c_Body( seat_height ) ->
+  [ T ( 0 seat_height 0 ) S ( 0.52 0.07 0.51 ) I ( Cube material(warmWood) 1 1 ) ]
+  [ T ( 0 seat_height+0.26 -0.21 ) S ( 0.51 0.27 0.06 ) I ( Cube material(warmWood) 1 1 ) ]
+  [ T ( -0.2 seat_height -0.2 ) S ( 0.045 0.43 0.045 ) I ( CubeY material(darkWood) 1 1 ) ]
+  [ T ( 0.2 seat_height -0.2 ) S ( 0.045 0.43 0.045 ) I ( CubeY material(darkWood) 1 1 ) ]
+
+R10512787305a21a285b0_Body( height ) -> [ S ( 0.045 height 0.045 ) I ( CubeY material(darkWood) 1 1 ) ]
+
+G59921e84fa9225e07bbd -> [ R21f0f85e70109d92cd6c_Body ( 0.46 ) ] [ T ( -0.2 0 -0.2 ) R10512787305a21a285b0_Body ( 0.46 ) ] [ T ( 0.2 0 -0.2 ) R10512787305a21a285b0_Body ( 0.46 ) ] [ T ( -0.2 0 0.2 ) R10512787305a21a285b0_Body ( 0.46 ) ] [ T ( 0.2 0 0.2 ) R10512787305a21a285b0_Body ( 0.46 ) ]
+
+R12848cea84fc21b19e2f_Body -> [ S ( 0.022 0.658 0.31 ) I ( CubeY material(warmWood) 1 1 ) ]
+
+Rd6bdd8bc3c9deef003cc_Body ->
+    [ T ( 0.169 0.032 0 ) S ( 0.36 0.026 0.31 ) I ( Cube material(warmWood) 1 1 ) ]
+    [ T ( 0.169 0.33 0 ) S ( 0.36 0.025 0.31 ) I ( Cube material(warmWood) 1 1 ) ]
+    [ T ( 0.169 0.648 0 ) S ( 0.36 0.03 0.33 ) I ( Cube material(warmWood) 1 1 ) ]
+    [ T ( 0.169 0.335 -0.146 ) S ( 0.36 0.62 0.018 ) I ( Cube material(darkWood) 1 1 ) ]
+    [ T ( 0.349 0 0 ) S ( 0.022 0.658 0.31 ) I ( CubeY material(warmWood) 1 1 ) ]
+    [ T ( 0.169 0.13 0.025 ) S ( 0.279 0.16 0.22 ) I ( Cube material(linen) 1 1 ) ]
+    [ T ( 0.169 0.158 0.139 ) S ( 0.075 0.024 0.006 ) I ( Cube material(darkWood) 1 1 ) ]
+    [ T ( 0.055 0.342 0.01 ) S ( 0.042 0.21 0.17 ) I ( CubeY material(dustyBlue) 1 1 ) ]
+    [ T ( 0.10 0.342 0.01 ) S ( 0.043 0.245 0.18 ) I ( CubeY material(rust) 1 1 ) ]
+    [ T ( 0.147 0.342 0.01 ) S ( 0.043 0.18 0.16 ) I ( CubeY material(sage) 1 1 ) ]
+    [ T ( 0.202 0.446 0.019 ) A ( 13 2 ) S ( 0.037 0.208 0.168 ) I ( Cube material(amber) 1 1 ) ]
+
+G015f842c1edc15b5efcb -> [ T ( -0.022 0 0 ) R12848cea84fc21b19e2f_Body ] [ Rd6bdd8bc3c9deef003cc_Body ] [ T ( 0.36 0 0 ) Rd6bdd8bc3c9deef003cc_Body ] [ T ( 0.72 0 0 ) Rd6bdd8bc3c9deef003cc_Body ]
+
+Rb1121440bfb61b782046_Body ->
+  [ S ( 0.58 0.085 0.58 ) I ( CubeY material(paleStone) 1 1 ) ]
+  [ T ( 0 0.085 0 ) DSY ( 1.24 1 1.24 ) S ( 0.5 0.29 0.5 ) I ( CubeY material(mistBlue) 1 1 ) ]
+  [ T ( 0 0.375 0 ) S ( 0.66 0.055 0.66 ) I ( CubeY material(dustyBlue) 1 1 ) ]
+
+Red8211d989376983adfe_Body( length ) -> Red8211d989376983adfe_Branch( length 3 )
+Red8211d989376983adfe_Branch( length depth ) ->
+  [ S ( length*0.14 length length*0.14 ) I ( CubeY material(darkWood) 1 1 ) ]
+  T ( 0 length 0 )
+  ?( depth>1 ) Red8211d989376983adfe_Fork( length*0.72 depth-1 ) : Red8211d989376983adfe_Crown( length )
+Red8211d989376983adfe_Fork( length depth ) ->
+  [ A ( 35 2 ) A ( 17 0 ) Red8211d989376983adfe_Branch( length depth ) ]
+  [ A ( -36 2 ) A ( -19 0 ) Red8211d989376983adfe_Branch( length depth ) ]
+Red8211d989376983adfe_Crown( length ) ->
+  [ T ( 0 length*0.16 0 ) A ( 27 1 ) S ( length*0.98 length*0.52 length*0.77 ) I ( Cube material(green) 1 1 ) ]
+  [ T ( 0 length*0.38 0 ) A ( 51 1 ) S ( length*0.67 length*0.35 length*0.61 ) I ( Cube material(sage) 1 1 ) ]
+
+G91408cebe1f80fe67446 -> [ Rb1121440bfb61b782046_Body ] [ T ( 0 0.43 0 ) Red8211d989376983adfe_Body ( 0.78 ) ]
+
+Ra558245b48c0e44c2575_Body( width height ) ->
+  [ T ( -width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 height+0.14 0 ) S ( width+0.28 0.28 0.42 ) I ( Cube material(grayStone) 1 1 ) ]
+
+Gaac03f0504fd4b8564d6 -> [ G1523128c6967841f74fe ] [ T ( 0 0 0.75 ) G59921e84fa9225e07bbd ] [ T ( -1.75 0 -1.2 ) G015f842c1edc15b5efcb ] [ T ( 1.5 0 -0.75 ) G91408cebe1f80fe67446 ] [ T ( 0 0 2.4 ) Ra558245b48c0e44c2575_Body ( 3.4 2.4 ) ]

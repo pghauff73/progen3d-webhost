@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> A B C
+A -> [ T(-2 0 0) S(1 1 1) !I(Cube material(warmwhitematteplaster) 1 0.4) ]
+B -> [ T(0 0 0) S(1 1 1) !I(Cube material(steelshinyroughmetal) 1 0.4) ]
+C -> [ T(2 0 0) S(1 1 1) !I(Cube material(smokytransparentglass) 0.65 0.4) ]

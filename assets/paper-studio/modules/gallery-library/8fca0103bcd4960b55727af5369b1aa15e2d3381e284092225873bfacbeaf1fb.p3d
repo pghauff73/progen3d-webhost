@@ -1,0 +1,4 @@
+Start -> [ T(0 0.15 0) S(4 0.3 1) Rail ]
+         [ T(-1.4 0.55 0) Pad ] [ T(1.4 0.55 0) Pad ]
+Rail -> I(Cube material(charcoalroughmetal) 1 1)
+Pad -> S(0.6 0.5 0.8) I(Cube material(copperroughmetal) 1 1)

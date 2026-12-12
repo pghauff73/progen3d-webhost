@@ -1,0 +1,9 @@
+Start ->
+    [ T(0 oscillate(t,0,3,4) 0)
+      A(swing(t,-25,25,3) 2 -25 25)
+      I(Cube material(cyanneonglowing) 1 0.5) ]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

@@ -1,0 +1,50 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_porch_swing
+
+FurnitureRule_porch_swing ->
+  [ T(0 0 0) A(0 1)
+    Object(id(porch_swing) class(Furniture) taxonomy(Furniture seating group porch_swing) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 1.65 0) normal(0 1 0) tangent(0 0 -1) region(Point))
+      [ Object(id(porch_swing__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_hanger_seat) type(Mate) origin(-0.675 0.53 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_hanger_seat) type(Mate) origin(0.675 0.53 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.53 -0.3) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.514 0) T(0 -0.016 0) S(1.41 0.032 0.645) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(porch_swing__left_hanger) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(left_hanger_seat) type(Mate) origin(-0.675 0.53 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.675 1.09 0) T(0 -0.56 0) S(0.012 1.12 0.012) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(porch_swing__right_hanger) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(right_hanger_seat) type(Mate) origin(0.675 0.53 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.675 1.09 0) T(0 -0.56 0) S(0.012 1.12 0.012) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(porch_swing__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.53 -0.3) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.09 -0.3) T(0 -0.56 0) S(1.396 1.12 0.045) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(porch_swing__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.66 0.64 0.01) T(0 -0.11 0) S(0.09 0.22 0.597) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(porch_swing__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.66 0.64 0.01) T(0 -0.11 0) S(0.09 0.22 0.597) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(porch_swing__left_hanger_seat) source(porch_swing__left_hanger left_hanger_seat) target(porch_swing__seat left_hanger_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(porch_swing__right_hanger_seat) source(porch_swing__right_hanger right_hanger_seat) target(porch_swing__seat right_hanger_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(porch_swing__backrest_seat) source(porch_swing__backrest backrest_seat) target(porch_swing__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

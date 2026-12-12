@@ -1,0 +1,12 @@
+# Deliberate arity error. A two-parameter rule receives one argument.
+# ProGen3D gallery edition
+# Example: 10-invalid-arity
+# Source and validation details are in the gallery.
+
+Start -> Part(2 1)
+Part(a b) -> S(a b 1) I(Cube material(warmwhitematteplaster) 1 0.5)
+
+
+# Studio design study: Part · local Z scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Rule 'Part' expects 2 argument(s), but received 1.

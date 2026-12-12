@@ -1,0 +1,60 @@
+# Weighted Voronoi (power) diagram | 12 seconds.
+# Raise the peak left-site weight advantage from 3.00 to 14.80.
+# The board domain is [-3.40,3.40] X [-2.55,2.55] in the XZ plane.
+# The two sites have half-separation 2.0. Badge area encodes site weight.
+Start -> Board(0.5-0.5*cos(radians(360*cycle(t,12))) 14.80)
+
+Board(u peakAdvantage) ->
+    [ T(0 -0.27 0) S(7.82 0.27 6.08)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    Geometry(radians(15+19*u) peakAdvantage*u)
+
+Geometry(angle advantage) ->
+    Badge(-2*cos(angle) 2*sin(angle) 2+advantage 0)
+    Badge(2*cos(angle) -2*sin(angle) 2 1)
+    Divider((advantage/8-2.55*sin(angle))/cos(angle)
+            (advantage/8+2.55*sin(angle))/cos(angle)
+            (3.4*cos(angle)-advantage/8)/sin(angle))
+
+Badge(x z weight ink) ->
+    [ T(x 0.066 z) S(0.17*sqrt(weight) 0.045 0.17*sqrt(weight))
+      I(Cylinder(segments(32)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(x 0.154 z) S(0.19 0.19 0.19) SiteInk(ink) ]
+
+SiteInk(ink) -> ?(ink==0) WarmSite : CoolSite
+WarmSite -> I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5)
+CoolSite -> I(Sphere(segments(20 12)) material(cyanneonglowingactive) 1 0.5)
+
+# Snap within 0.00001 of the corner to avoid near-duplicate polygon vertices.
+Divider(bottom top rightZ) ->
+    ?(abs(top-3.4)<=0.00001) Corner(bottom) : OutsideBand(bottom top rightZ)
+
+OutsideBand(bottom top rightZ) ->
+    ?(top>3.4) EdgeExit(bottom rightZ) : FullHeight(bottom top)
+
+FullHeight(bottom top) ->
+    I(AxialProfile(axis(y) profile(Left polygon(-3.4 -2.55 bottom -2.55 top 2.55 -3.4 2.55))
+                   at(0 Left) hold(0.066) cap(all)) material(ambermetalpolished) 1 0.5)
+    I(AxialProfile(axis(y) profile(Right polygon(bottom -2.55 3.4 -2.55 3.4 2.55 top 2.55))
+                   at(0 Right) hold(0.066) cap(all)) material(cyanneonglowingactive) 1 0.5)
+    Seam(bottom top 2.55)
+
+Corner(bottom) ->
+    I(AxialProfile(axis(y) profile(Left polygon(-3.4 -2.55 bottom -2.55 3.4 2.55 -3.4 2.55))
+                   at(0 Left) hold(0.066) cap(all)) material(ambermetalpolished) 1 0.5)
+    RightTriangle(bottom 2.55)
+    Seam(bottom 3.4 2.55)
+
+EdgeExit(bottom rightZ) ->
+    I(AxialProfile(axis(y) profile(Left polygon(-3.4 -2.55 bottom -2.55 3.4 rightZ 3.4 2.55 -3.4 2.55))
+                   at(0 Left) hold(0.066) cap(all)) material(ambermetalpolished) 1 0.5)
+    RightTriangle(bottom rightZ)
+    Seam(bottom 3.4 rightZ)
+
+RightTriangle(bottom rightZ) ->
+    I(AxialProfile(axis(y) profile(Right polygon(bottom -2.55 3.4 -2.55 3.4 rightZ))
+                   at(0 Right) hold(0.066) cap(all)) material(cyanneonglowingactive) 1 0.5)
+
+Seam(bottom topX topZ) ->
+    I(SweepDisk(path(bottom 0.086 -2.55 topX 0.086 topZ) radius(0.023) segments(10) cap(all))
+      material(warmwhitematteplaster) 1 0.5)

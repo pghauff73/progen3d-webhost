@@ -1,0 +1,8 @@
+Start -> Branch( 0.7 )
+Branch( amount ) -> ?( amount > 0.5 ) Tall : Short
+Tall -> T ( 0 (1*1.0) 0 ) I ( Cube chromeSurface 0.3 )
+Short -> T ( 0 0.4 0 ) I ( Cube brushedAluminum 0.3 )
+
+# Studio design study: Tall · Y offset.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Tall · Y offset using the tested comparison setting.

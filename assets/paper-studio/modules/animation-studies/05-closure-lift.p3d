@@ -1,0 +1,22 @@
+# Closure lift | period 10 s | exact geometric endpoint agreement
+# Each 3.4-unit bar rises by L*sin(theta). The platform follows two stages.
+Start -> Stage(lerp(16,68,smoother(pingpong(t,10))))
+
+Stage(angle) -> Lift(angle 1.7*cos(radians(angle)) 3.4*sin(radians(angle)))
+
+Lift(angle halfspan rise) ->
+    [ T(0 -0.21 0) S(5.0 0.21 3.25) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0.87) Ladder(angle halfspan rise) ]
+    [ T(0 0 -0.87) Ladder(angle halfspan rise) ]
+    [ T(0 rise*2 0) S(4.7 0.22 2.8) I(Cube material(pastelbluemattepaint) 1 0.5) ]
+    [ T(0 rise*2+0.22 0) S(1.0 0.85 1.0) I(Cube material(amberwarmwood) 1 0.5) ]
+
+Ladder(angle halfspan rise) ->
+    XStage(angle halfspan)
+    [ T(0 rise 0) XStage(angle halfspan) ]
+
+XStage(angle halfspan) ->
+    [ T(-halfspan 0 0.10) A(angle-90 2) S(0.17 3.4 0.13) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(halfspan 0 -0.10) A(90-angle 2) S(0.17 3.4 0.13) I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(-halfspan 0 0) S(0.28 0.28 0.44) I(Sphere material(silverbluepolishedmetal) 1 0.5) ]
+    [ T(halfspan 0 0) S(0.28 0.28 0.44) I(Sphere material(silverbluepolishedmetal) 1 0.5) ]

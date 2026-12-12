@@ -1,0 +1,54 @@
+# In-line slider-crank. Crank(radius rodLength periodSeconds).
+# Use L > r > 0 and a positive period. Example rig uses r=0.90.
+Start -> Crank(0.90 2.70 4)
+
+Crank(r L period) ->
+ [ Object(id(Exhibit) class(Mechanism) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+   [ [ Object(id(Stand) class(Bench) taxonomy(Study Mechanical Demonstrator) layer(Structure)) [ Bed(r L) ] ]
+     [ Object(id(Flywheel) class(Rotor) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+       [ A(360*t/period 1) Wheel(r) ] ]
+     [ Pose(L r*cos(6.28318530718*t/period) 0-r*sin(6.28318530718*t/period)) ] ] ]
+Pose(L x z) -> Linkage(L x z x+sqrt(L*L-z*z))
+Linkage(L x z w) ->
+ [ Object(id(CrankPin) class(Journal) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+   [ T(x 0.446 z) Pin(0.502) ] ]
+ [ Object(id(ConnectingRod) class(Coupler) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+   [ [ T(x 0.81 z) Eye(0.215) ] [ T(w 0.81 0) Eye(0.164) ]
+   [ Shank(x+0.18*(w-x)/L z-0.18*z/L w-0.14*(w-x)/L 0.14*z/L) ] ] ]
+ [ Object(id(WristPin) class(Journal) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+   [ T(w 0.676 0) Pin(0.272) ] ]
+ [ Object(id(Slider) class(Crosshead) taxonomy(Study Mechanical Demonstrator) layer(Equipment))
+   [ [ T(w 0.645 0) S(0.52 0.15 0.48) !I(Cube material(silverbrushedmetal) 1 0.28) ]
+   [ T(w 0.708 0.30) S(0.04 0.045 0.18) !I(Cube material(redmattepaint) 1 0.27) ] ] ]
+Eye(q) ->
+ [ !I(Revolve(profile(Polygon 0.104 0 q-0.02 0 q 0.019 q 0.11 q-0.015 0.13 0.104 0.13) angle(0 360) segments(48)) material(copperpolishedmetal) 1 0.25) ]
+Shank(a b c d) ->
+ [ !I(SweepProfile(profile(Rect 0.122 0.075) path(a 0.873 b c 0.873 d) up(0 1 0) cap(all)) material(silverbluepolishedmetal) 1 0.26) ]
+Pin(h) ->
+ [ S(0.194 h 0.194) !I(Cylinder material(goldbrushedmetal) 1 0.24) ]
+ [ T(0 h 0) S(0.238 0.035 0.238) !I(Cylinder material(goldbrushedmetal) 1 0.24) ]
+ [ T(0 h+0.037 0) S(0.114 0.006 0.022) !I(Cube material(charcoalmattemetal) 1 0.28) ]
+Bed(r L) ->
+ [ T(L/2 0.07 0) S(L+2*r+1.72 0.14 3.20) !I(Cube material(amberwarmwood) 1 0.31) ]
+ [ T(L/2 0.152 0) S(L+2*r+1.60 0.024 3.08) !I(Cube material(charcoalmattemetal) 1 0.31) ]
+ [ T(0 0.16 0) S(0.69 0.14 0.69) !I(Cylinder material(goldbrushedmetal) 1 0.26) ]
+ [ T(L 0 0) [ Guide(r 1) ] [ Guide(r -1) ] [ Graduations(21 r) ] ]
+Guide(r s) ->
+ [ T(r 0.28 0.385*s) S(0.50 0.232 0.34) !I(Cube material(bluegreymattepaint) 1 0.30) ]
+ [ T(0 0.475 0.385*s) S(2*r+0.89 0.162 0.34) !I(Cube material(bluegreymattepaint) 1 0.32) ]
+ [ T(0 0.604 0.382*s) S(2*r+0.89 0.124 0.27) !I(Cube material(goldbrushedmetal) 1 0.26) ]
+ [ T(0 0.54 0.216*s) S(2*r+0.89 0.056 0.13) !I(Cube material(silverbrushedmetal) 1 0.26) ]
+Graduations(n r) n ->
+ [ T(r*(Graduations_count-10)/10 0.67 0.45) S(0.014 0.008 0.065+0.045*(1-wrap(Graduations_count,0,2))) !I(Cube material(charcoalmattemetal) 1 0.26) ]
+Wheel(r) ->
+ [ !I(Revolve(profile(Polygon r+0.10 0.28 r+0.29 0.28 r+0.31 0.31 r+0.31 0.42 r+0.29 0.437 r+0.10 0.437) angle(0 360) segments(72)) material(bluegreymattepaint) 1 0.26) ]
+ [ Spokes(6 r) ]
+ [ T(0 0.272 0) S(0.50 0.164 0.50) !I(Cylinder material(goldbrushedmetal) 1 0.24) ]
+ [ T(r/2 0.456 0) S(r+0.25 0.07 0.225) !I(Cube material(copperpolishedmetal) 1 0.25) ]
+Spokes(n r) n ->
+ [ A(Spokes_count*360/n 1) T((r+0.30)/2 0.35 0) S(r+0.02 0.11 0.116) !I(Cube material(bluegreymattepaint) 1 0.30) ]
+
+
+# Studio design study: Eye · radial segments.
+# Nominal 48; comparison 46. The Gallery edition selector opens either version.
+# Explore Eye · radial segments using the tested comparison setting.

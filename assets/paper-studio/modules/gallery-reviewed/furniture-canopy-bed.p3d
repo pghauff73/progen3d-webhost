@@ -1,0 +1,143 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_canopy_bed
+
+FurnitureRule_canopy_bed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(canopy_bed) class(Furniture) taxonomy(Furniture sleeping bedstead canopy_bed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(canopy_bed__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.9175 0.317 -1.0925) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.9055 1.09 -1.0805) T(0 -1.09 0) S((0.065*1.0) 2.18 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_front) type(Mate) origin(-0.9175 0.317 1.0925) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.9055 1.09 1.0805) T(0 -1.09 0) S(0.065 2.18 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.9175 0.317 -1.0925) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.9055 1.09 -1.0805) T(0 -1.09 0) S(0.065 2.18 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_front) type(Mate) origin(0.9175 0.317 1.0925) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.9055 1.09 1.0805) T(0 -1.09 0) S(0.065 2.18 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_left_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.9175 0.317 -1.0925) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_left_front) type(Mate) origin(-0.9175 0.317 1.0925) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.9175 0.317 0) T(0 -0.038 0) S(0.065 0.076 2.185) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_right_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.9175 0.317 -1.0925) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_right_front) type(Mate) origin(0.9175 0.317 1.0925) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.9175 0.317 0) T(0 -0.038 0) S(0.065 0.076 2.185) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_1) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -1.010769231) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_2) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -0.842307692) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_3) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -0.673846154) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_4) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -0.505384615) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_5) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -0.336923077) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_6) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 -0.168461538) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_7) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_8) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0.168461538) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_9) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0.336923077) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_10) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0.505384615) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_11) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0.673846154) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_12) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 0.842307692) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_slat_13) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.345 1.010769231) T(0 -0.01 0) S(1.778 0.02 0.108684864) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__deck_mattress) class(FurniturePart) taxonomy(Furniture Part sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.4325 0) T(0 -0.0775 0) S(1.784 0.155 2.16) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__headboard) class(FurniturePart) taxonomy(Furniture Part headboard) layer(Furniture))
+        [
+          [ T(0 1.2675 -1.108) T(0 -0.9125 0) S(1.89 1.825 0.034) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__left_canopy_rail) class(FurniturePart) taxonomy(Furniture Part canopy_rail) layer(Furniture))
+        [
+          [ T(-0.9055 2.155 0) T(0 -0.025 0) S(0.045 0.05 2.225) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(canopy_bed__right_canopy_rail) class(FurniturePart) taxonomy(Furniture Part canopy_rail) layer(Furniture))
+        [
+          [ T(0.9055 2.155 0) T(0 -0.025 0) S(0.045 0.05 2.225) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      Connect(id(canopy_bed__deck_left_rear) source(canopy_bed__left_rear_leg deck_left_rear) target(canopy_bed__deck_left_rail deck_left_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(canopy_bed__deck_left_front) source(canopy_bed__left_front_leg deck_left_front) target(canopy_bed__deck_left_rail deck_left_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(canopy_bed__deck_right_rear) source(canopy_bed__right_rear_leg deck_right_rear) target(canopy_bed__deck_right_rail deck_right_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(canopy_bed__deck_right_front) source(canopy_bed__right_front_leg deck_right_front) target(canopy_bed__deck_right_rail deck_right_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_canopy_bed · local X scale.
+# Nominal 0.065; comparison 0.073125. The Gallery edition selector opens either version.
+# Explore FurnitureRule_canopy_bed · local X scale using the tested comparison setting.

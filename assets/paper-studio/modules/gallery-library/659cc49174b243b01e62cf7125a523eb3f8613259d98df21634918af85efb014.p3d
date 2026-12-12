@@ -1,0 +1,8 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    S(3 3 3)
+    !I(Sphere material(smokytransparentglass) 0.42 0.18)
+]

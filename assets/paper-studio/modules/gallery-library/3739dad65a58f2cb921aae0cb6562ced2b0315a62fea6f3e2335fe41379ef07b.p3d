@@ -1,0 +1,101 @@
+# SDF-1 | Port chest bay
+# Self-contained assembly in ship coordinates. +Y up, +Z forward, +X port.
+# t=0 cruiser, t=12 fortress, t=24 cruiser. Use Fit Extents after loading.
+
+Start -> Cycle(t 24 0)
+
+Cycle(seconds period cutaway) -> DisplayCycle(seconds period cutaway 0)
+
+DisplayCycle(seconds period cutaway glow) ->
+    [ Object(id(SDF1) class(SpaceFortress) taxonomy(Spacecraft Fortress) layer(Equipment))
+      [ Sequence(pingpong(seconds,period) cutaway glow) ] ]
+
+# Quintic easing gives each moving joint zero speed and acceleration at its endpoints.
+Sequence(phase cutaway glow) ->
+    Pose(smoother(clamp(phase/0.40,0,1))
+         smoother(clamp((phase-0.11)/0.72,0,1))
+         smoother(clamp((phase-0.19)/0.76,0,1))
+         smoother(clamp((phase-0.29)/0.62,0,1))
+         smoother(clamp((phase-0.55)/0.45,0,1)) cutaway glow)
+
+Pose(spread booms legs arms head cutaway glow) ->
+    Core(cutaway head glow)
+
+Core(cutaway deploy glow) ->
+    [ T(0.99+0.51*deploy 0.39 1.555) ChestEngineBay(1 glow) ]
+
+Dark(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(charcoalmattemetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(charcoalmattemetal) 1 0.4) ]
+
+Silver(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(silverbrushedmetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(silverbrushedmetal) 1 0.4) ]
+
+Amber(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(amberemissivepaint) 1 0.27) ]
+    : [ S(w h d) !I(Cube material(amberemissivepaint) 1 0.27) ]
+
+# Separate outboard armour plates reveal the backing only along their joints.
+
+# A belt interpolates the width, height and centre of two adjacent hull stations.
+# Its six sloping/vertical facets plus the crown and underside cover the whole section.
+# Plate relief is measured in model units. A deterministic phase offsets neighbouring crown seams.
+# The graphite-coloured backing is visible through the lateral and fore-aft expansion gaps.
+ChestEngineBay(side glow) ->
+    IntakeFairing
+    [ T(0 0 0.150) IntakeWell ]
+    EngineBayFrame
+    [ T(side*0.135 0.339 0.238) EnginePort(0.179 glow) ]
+    [ T(-side*0.153 0.139 0.238) EnginePort(0.118 glow) ]
+    [ T(-side*0.125 -0.173 0.238) EnginePort(0.151 glow) ]
+    [ T(side*0.132 -0.382 0.238) EnginePort(0.099 glow) ]
+    [ T(side*0.163 -0.035 0.242) Dark(0.052 0.134 0.017) ]
+    [ T(side*0.163 -0.035 0.253) ?(glow>0.5) [ Amber(0.031 0.114 0.011) ] : [ Silver(0.031 0.114 0.011) ] ]
+
+# Revolved annuli give a visible lip, a tapered inner wall, and a separate face at the back.
+EnginePort(radius glow) ->
+    [ A(90 0) S(radius radius radius) PortRim ]
+    [ A(90 0) S(radius radius radius) EngineFace(glow) ]
+
+PortRim ->
+    [ !I(Revolve(profile(Polygon 0.93 0 0.98 0 1 0.46 0.95 0.58 0.80 0.58 0.72 0.45 0.52 0.10 0.52 0.05) angle(0 360) segments(28) cap(all)) material(bluegreymetal) 1 0.32) ]
+    [ !I(Revolve(profile(Polygon 0.79 0.55 0.82 0.52 0.92 0.55 0.92 0.605 0.80 0.605) angle(0 360) segments(28) cap(all)) material(silverbrushedmetal) 1 0.30) ]
+
+EngineFace(glow) ->
+    ?(glow>0.5) [ !I(Revolve(profile(Polygon 0.005 0.04 0.54 0.04 0.55 0.08 0.45 0.13 0.005 0.15) angle(0 360) segments(28) cap(all)) material(amberemissivepaint) 1 0.28) ]
+    : [ !I(Revolve(profile(Polygon 0.005 0.04 0.54 0.04 0.55 0.08 0.45 0.13 0.005 0.15) angle(0 360) segments(28) cap(all)) material(blackroughmetal) 1 0.37) ]
+
+EngineBayFrame ->
+    [ !I(Loft(section(0.215 Polygon -0.350 -0.650 0.350 -0.650 0.294 -0.559 -0.294 -0.559)
+              section(0.377 Polygon -0.350 -0.650 0.350 -0.650 0.294 -0.559 -0.294 -0.559) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon 0.350 -0.650 0.480 -0.450 0.403 -0.387 0.294 -0.559)
+              section(0.377 Polygon 0.350 -0.650 0.480 -0.450 0.403 -0.387 0.294 -0.559) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon 0.480 -0.450 0.480 0.425 0.403 0.365 0.403 -0.387)
+              section(0.377 Polygon 0.480 -0.450 0.480 0.425 0.403 0.365 0.403 -0.387) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon 0.480 0.425 0.340 0.680 0.286 0.585 0.403 0.365)
+              section(0.377 Polygon 0.480 0.425 0.340 0.680 0.286 0.585 0.403 0.365) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon 0.340 0.680 -0.340 0.680 -0.286 0.585 0.286 0.585)
+              section(0.377 Polygon 0.340 0.680 -0.340 0.680 -0.286 0.585 0.286 0.585) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon -0.340 0.680 -0.480 0.425 -0.403 0.365 -0.286 0.585)
+              section(0.377 Polygon -0.340 0.680 -0.480 0.425 -0.403 0.365 -0.286 0.585) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon -0.480 0.425 -0.480 -0.450 -0.403 -0.387 -0.403 0.365)
+              section(0.377 Polygon -0.480 0.425 -0.480 -0.450 -0.403 -0.387 -0.403 0.365) cap(all)) material(blackmattepaint) 1 0.34) ]
+    [ !I(Loft(section(0.215 Polygon -0.480 -0.450 -0.350 -0.650 -0.294 -0.559 -0.403 -0.387)
+              section(0.377 Polygon -0.480 -0.450 -0.350 -0.650 -0.294 -0.559 -0.403 -0.387) cap(all)) material(blackmattepaint) 1 0.34) ]
+
+IntakeFairing ->
+    !I(Loft(section(-0.38 Polygon -0.312 -0.52 0.312 -0.52 0.39 -0.306 0.39 0.2558 0.2769 0.55 -0.2769 0.55 -0.39 0.2558 -0.39 -0.306)
+            section(-0.12 Polygon -0.408 -0.67 0.408 -0.67 0.51 -0.396 0.51 0.3232 0.3621 0.7 -0.3621 0.7 -0.51 0.3232 -0.51 -0.396)
+            section(0.16 Polygon -0.4 -0.67 0.4 -0.67 0.5 -0.397 0.5 0.3196 0.355 0.695 -0.355 0.695 -0.5 0.3196 -0.5 -0.397)
+            section(0.22 Polygon -0.384 -0.645 0.384 -0.645 0.48 -0.381 0.48 0.312 0.3408 0.675 -0.3408 0.675 -0.48 0.312 -0.48 -0.381) cap(all)) material(bluemattepaint) 1 0.34)
+
+IntakeWell ->
+    !I(Loft(section(-0.01 Polygon -0.312 -0.53 0.312 -0.53 0.39 -0.316 0.39 0.2458 0.2769 0.54 -0.2769 0.54 -0.39 0.2458 -0.39 -0.316)
+            section(0.082 Polygon -0.336 -0.561 0.336 -0.561 0.42 -0.3348 0.42 0.259 0.2982 0.57 -0.2982 0.57 -0.42 0.259 -0.42 -0.3348) cap(all)) material(navyblackglass) 1 0.34)

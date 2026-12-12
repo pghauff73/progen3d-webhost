@@ -1,0 +1,7 @@
+# EXPECTED INVALID: parser/semantic diagnostic fixture. Do not use as a valid scene.
+Start -> [ S(1 1 1) ] | [ T(1 0 0) ] | [ T(2 0 0) ] [ I(Cube material(warmwhitematteplaster) 1 0.4) ]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Rule 'Start' has too many '|' sections. At most three are supported.

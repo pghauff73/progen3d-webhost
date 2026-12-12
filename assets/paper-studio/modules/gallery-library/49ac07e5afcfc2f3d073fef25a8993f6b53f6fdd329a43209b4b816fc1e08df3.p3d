@@ -1,0 +1,9 @@
+Start -> [ Cane(3) ]
+         [ T(0.47 0 -0.30) A(-7 2) Cane(5) ]
+         [ T(-0.45 0 0.15) A(9 2) Cane(4) ]
+Cane(n) n ->
+  [ T(0 Cane_count*0.50 0)
+    [ S(0.14 0.50 0.14)
+      I(Cylinder material(reedgreen) 1 1) ]
+    [ T(0 0.45 0) S(0.18 0.05 0.18)
+      I(Cylinder material(palejoint) 1 1) ] ]

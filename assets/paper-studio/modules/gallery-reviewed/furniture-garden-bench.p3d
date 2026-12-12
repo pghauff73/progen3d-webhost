@@ -1,0 +1,93 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_garden_bench
+
+FurnitureRule_garden_bench ->
+  [ T(0 0 0) A(0 1)
+    Object(id(garden_bench) class(Furniture) taxonomy(Furniture seating group garden_bench) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(garden_bench__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.745 0.433 -0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.745 0.433 0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.745 0.433 -0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.745 0.433 0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.465 -0.3025) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.449 0) T(0 -0.016 0) S((1.58*1.0) 0.032 0.65) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_runner) type(Mate) origin(-0.745 0.036 -0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.745 0.433 -0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.745 0.2345 -0.28) T(0 -0.1985 0) S(0.046 0.397 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_runner) type(Mate) origin(-0.745 0.036 0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.745 0.433 0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.745 0.2345 0.28) T(0 -0.1985 0) S(0.046 0.397 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_runner) type(Mate) origin(0.745 0.036 -0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.745 0.433 -0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.745 0.2345 -0.28) T(0 -0.1985 0) S(0.046 0.397 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_runner) type(Mate) origin(0.745 0.036 0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.745 0.433 0.28) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.745 0.2345 0.28) T(0 -0.1985 0) S(0.046 0.397 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__left_runner) class(FurniturePart) taxonomy(Furniture Part runner) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_runner) type(Mate) origin(-0.745 0.036 -0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_runner) type(Mate) origin(-0.745 0.036 0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.745 0.018 0) T(0 -0.018 0) S(0.048 0.036 0.65) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__right_runner) class(FurniturePart) taxonomy(Furniture Part runner) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_runner) type(Mate) origin(0.745 0.036 -0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_runner) type(Mate) origin(0.745 0.036 0.28) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.745 0.018 0) T(0 -0.018 0) S(0.048 0.036 0.65) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.465 -0.3025) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.6825 -0.3025) T(0 -0.2175 0) S(1.566 0.435 0.045) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.745 0.575 0.01) T(0 -0.11 0) S(0.09 0.22 0.602) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(garden_bench__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.745 0.575 0.01) T(0 -0.11 0) S(0.09 0.22 0.602) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(garden_bench__left_rear_leg_runner) source(garden_bench__left_rear_leg left_rear_leg_runner) target(garden_bench__left_runner left_rear_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__left_front_leg_runner) source(garden_bench__left_front_leg left_front_leg_runner) target(garden_bench__left_runner left_front_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__right_rear_leg_runner) source(garden_bench__right_rear_leg right_rear_leg_runner) target(garden_bench__right_runner right_rear_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__right_front_leg_runner) source(garden_bench__right_front_leg right_front_leg_runner) target(garden_bench__right_runner right_front_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__left_rear_leg_joint) source(garden_bench__left_rear_leg left_rear_leg_joint) target(garden_bench__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__left_front_leg_joint) source(garden_bench__left_front_leg left_front_leg_joint) target(garden_bench__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__right_rear_leg_joint) source(garden_bench__right_rear_leg right_rear_leg_joint) target(garden_bench__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__right_front_leg_joint) source(garden_bench__right_front_leg right_front_leg_joint) target(garden_bench__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(garden_bench__backrest_seat) source(garden_bench__backrest backrest_seat) target(garden_bench__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_garden_bench · local X scale.
+# Nominal 1.58; comparison 1.7775. The Gallery edition selector opens either version.
+# Explore FurnitureRule_garden_bench · local X scale using the tested comparison setting.

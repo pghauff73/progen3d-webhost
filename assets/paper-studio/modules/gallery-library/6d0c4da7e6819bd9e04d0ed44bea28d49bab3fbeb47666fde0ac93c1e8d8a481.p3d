@@ -1,0 +1,1958 @@
+# ================================================================
+# MBT20v1 PROGEN3D TAXONOMY GRAMMAR
+# Taxonomy-complete rule skeleton for the MBT20v1 modern building.
+# Every named taxon in the taxonomy is represented in this file.
+# Semantic-only leaves terminate in SemanticLeaf().
+# BuildingGeometry() provides an executable coarse building realization.
+# ================================================================
+
+Start ->
+    BuildingGeometry()
+    MBT20_AllSystems()
+
+# ------------------------------------------------
+# PHYSICAL REALIZATION LAYER
+# ------------------------------------------------
+BuildingGeometry() ->
+    GeoSite()
+    GeoPodium()
+    GeoTower()
+    GeoRoof()
+
+GeoSite() ->
+[
+    T(0 -0.25 0)
+    S(34 0.25 26)
+    !I(Cube material(lightgreyroughconcrete) 1 0.45)
+]
+
+GeoPodium() ->
+[
+    T(0 0 0)
+    S(22 4.4 14)
+    !I(Cube material(darkslatesmoothstone) 1 0.42)
+]
+[
+    T(0 4.4 0)
+    S(20.8 0.35 12.8)
+    !I(Cube material(silverbluepolishedmetal) 1 0.25)
+]
+
+GeoTower() ->
+    GeoFloor(4.75)
+    GeoFloor(8.05)
+    GeoFloor(11.35)
+    GeoFloor(14.65)
+    GeoFloor(17.95)
+    GeoFloor(21.25)
+    GeoFloor(24.55)
+    GeoFloor(27.85)
+    GeoFloor(31.15)
+    GeoFloor(34.45)
+    GeoFloor(37.75)
+    GeoFloor(41.05)
+    GeoFloor(44.35)
+    GeoFloor(47.65)
+
+GeoFloor(y) ->
+[
+    T(0 y 0)
+    S(18 0.22 10)
+    !I(Cube material(darkslatesmoothstone) 1 0.34)
+]
+[
+    T(0 y+0.25 -5.02)
+    S(17.3 2.75 0.12)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.76 0.28)
+]
+[
+    T(0 y+0.25 5.02)
+    S(17.3 2.75 0.12)
+    !I(Cube material(smokytransparentglass) 0.70 0.28)
+]
+
+GeoRoof() ->
+[
+    T(0 50.95 0)
+    S(15 3 8)
+    !I(Cube material(charcoalroughmetal) 1 0.28)
+]
+[
+    T(0 53.95 0)
+    S(7 2 4)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.72 0.22)
+]
+[
+    T(0 55.95 0)
+    S(0.42 5.2 0.42)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.14)
+]
+
+# Semantic leaf: executable no-op.
+SemanticLeaf() -> T(0 0 0)
+
+# ------------------------------------------------
+# MBT20 ROOT
+# ------------------------------------------------
+MBT20_AllSystems() ->
+    MBT20_SiteAndCivil()
+    MBT20_Substructure()
+    MBT20_Superstructure()
+    MBT20_BuildingEnvelope()
+    MBT20_Roofing()
+    MBT20_InteriorArchitecture()
+    MBT20_Openings()
+    MBT20_HorizontalCirculation()
+    MBT20_VerticalTransportation()
+    MBT20_Plumbing()
+    MBT20_HVAC()
+    MBT20_ElectricalPower()
+    MBT20_Lighting()
+    MBT20_FireProtection()
+    MBT20_LifeSafety()
+    MBT20_Communications()
+    MBT20_Security()
+    MBT20_BuildingAutomation()
+    MBT20_EnergyGeneration()
+    MBT20_WaterManagement()
+    MBT20_AcousticSystems()
+    MBT20_Accessibility()
+    MBT20_FurnitureFixturesEquipment()
+    MBT20_Landscape()
+    MBT20_SignageWayfinding()
+    MBT20_CleaningMaintenanceAccess()
+    MBT20_EnvironmentalPerformance()
+    MBT20_DigitalBuildingSystems()
+    MBT20_DeepExamples()
+
+# L2 SiteAndCivil
+MBT20_SiteAndCivil() ->
+    MBT20_SiteAndCivil_PropertyBoundary()
+    MBT20_SiteAndCivil_SurveyControl()
+    MBT20_SiteAndCivil_ExistingTerrain()
+    MBT20_SiteAndCivil_Earthworks()
+    MBT20_SiteAndCivil_Roads()
+    MBT20_SiteAndCivil_VehicleAccess()
+    MBT20_SiteAndCivil_PedestrianAccess()
+    MBT20_SiteAndCivil_Parking()
+    MBT20_SiteAndCivil_Kerbs()
+    MBT20_SiteAndCivil_Pavements()
+    MBT20_SiteAndCivil_SiteDrainage()
+    MBT20_SiteAndCivil_Stormwater()
+    MBT20_SiteAndCivil_SewerConnection()
+    MBT20_SiteAndCivil_WaterConnection()
+    MBT20_SiteAndCivil_ElectricalConnection()
+    MBT20_SiteAndCivil_CommunicationsConnection()
+    MBT20_SiteAndCivil_ExternalLighting()
+    MBT20_SiteAndCivil_ExternalFurniture()
+    MBT20_SiteAndCivil_UtilityInfrastructure()
+
+MBT20_SiteAndCivil_PropertyBoundary() -> SemanticLeaf()
+MBT20_SiteAndCivil_SurveyControl() -> SemanticLeaf()
+MBT20_SiteAndCivil_ExistingTerrain() -> SemanticLeaf()
+MBT20_SiteAndCivil_Earthworks() ->
+    MBT20_SiteAndCivil_Earthworks_Excavation()
+    MBT20_SiteAndCivil_Earthworks_Fill()
+    MBT20_SiteAndCivil_Earthworks_Compaction()
+    MBT20_SiteAndCivil_Earthworks_Retaining()
+
+MBT20_SiteAndCivil_Earthworks_Excavation() -> SemanticLeaf()
+MBT20_SiteAndCivil_Earthworks_Fill() -> SemanticLeaf()
+MBT20_SiteAndCivil_Earthworks_Compaction() -> SemanticLeaf()
+MBT20_SiteAndCivil_Earthworks_Retaining() -> SemanticLeaf()
+
+MBT20_SiteAndCivil_Roads() -> SemanticLeaf()
+MBT20_SiteAndCivil_VehicleAccess() -> SemanticLeaf()
+MBT20_SiteAndCivil_PedestrianAccess() -> SemanticLeaf()
+MBT20_SiteAndCivil_Parking() -> SemanticLeaf()
+MBT20_SiteAndCivil_Kerbs() -> SemanticLeaf()
+MBT20_SiteAndCivil_Pavements() -> SemanticLeaf()
+MBT20_SiteAndCivil_SiteDrainage() -> SemanticLeaf()
+MBT20_SiteAndCivil_Stormwater() -> SemanticLeaf()
+MBT20_SiteAndCivil_SewerConnection() -> SemanticLeaf()
+MBT20_SiteAndCivil_WaterConnection() -> SemanticLeaf()
+MBT20_SiteAndCivil_ElectricalConnection() -> SemanticLeaf()
+MBT20_SiteAndCivil_CommunicationsConnection() -> SemanticLeaf()
+MBT20_SiteAndCivil_ExternalLighting() -> SemanticLeaf()
+MBT20_SiteAndCivil_ExternalFurniture() -> SemanticLeaf()
+MBT20_SiteAndCivil_UtilityInfrastructure() -> SemanticLeaf()
+
+# L2 Substructure
+MBT20_Substructure() ->
+    MBT20_Substructure_ExcavationSupport()
+    MBT20_Substructure_GroundImprovement()
+    MBT20_Substructure_Piles()
+    MBT20_Substructure_PileCaps()
+    MBT20_Substructure_RaftFoundation()
+    MBT20_Substructure_PadFootings()
+    MBT20_Substructure_StripFootings()
+    MBT20_Substructure_FoundationWalls()
+    MBT20_Substructure_BasementSlabs()
+    MBT20_Substructure_BasementWalls()
+    MBT20_Substructure_GroundBeams()
+    MBT20_Substructure_Waterproofing()
+    MBT20_Substructure_DampProofing()
+    MBT20_Substructure_SubsoilDrainage()
+    MBT20_Substructure_Penetrations()
+    MBT20_Substructure_FoundationConnections()
+
+MBT20_Substructure_ExcavationSupport() -> SemanticLeaf()
+MBT20_Substructure_GroundImprovement() -> SemanticLeaf()
+MBT20_Substructure_Piles() -> SemanticLeaf()
+MBT20_Substructure_PileCaps() -> SemanticLeaf()
+MBT20_Substructure_RaftFoundation() -> SemanticLeaf()
+MBT20_Substructure_PadFootings() -> SemanticLeaf()
+MBT20_Substructure_StripFootings() -> SemanticLeaf()
+MBT20_Substructure_FoundationWalls() -> SemanticLeaf()
+MBT20_Substructure_BasementSlabs() -> SemanticLeaf()
+MBT20_Substructure_BasementWalls() -> SemanticLeaf()
+MBT20_Substructure_GroundBeams() -> SemanticLeaf()
+MBT20_Substructure_Waterproofing() -> SemanticLeaf()
+MBT20_Substructure_DampProofing() -> SemanticLeaf()
+MBT20_Substructure_SubsoilDrainage() -> SemanticLeaf()
+MBT20_Substructure_Penetrations() -> SemanticLeaf()
+MBT20_Substructure_FoundationConnections() -> SemanticLeaf()
+
+# L2 Superstructure
+MBT20_Superstructure() ->
+    MBT20_Superstructure_ConcreteFrame()
+    MBT20_Superstructure_SteelFrame()
+    MBT20_Superstructure_CompositeStructure()
+    MBT20_Superstructure_TransferStructure()
+    MBT20_Superstructure_LongSpanStructure()
+    MBT20_Superstructure_Cantilevers()
+    MBT20_Superstructure_MovementJoints()
+    MBT20_Superstructure_StructuralBearings()
+    MBT20_Superstructure_StructuralFireProtection()
+
+MBT20_Superstructure_ConcreteFrame() ->
+    MBT20_Superstructure_ConcreteFrame_Columns()
+    MBT20_Superstructure_ConcreteFrame_Beams()
+    MBT20_Superstructure_ConcreteFrame_Slabs()
+    MBT20_Superstructure_ConcreteFrame_Walls()
+    MBT20_Superstructure_ConcreteFrame_Cores()
+
+MBT20_Superstructure_ConcreteFrame_Columns() -> SemanticLeaf()
+MBT20_Superstructure_ConcreteFrame_Beams() -> SemanticLeaf()
+MBT20_Superstructure_ConcreteFrame_Slabs() -> SemanticLeaf()
+MBT20_Superstructure_ConcreteFrame_Walls() -> SemanticLeaf()
+MBT20_Superstructure_ConcreteFrame_Cores() -> SemanticLeaf()
+
+MBT20_Superstructure_SteelFrame() ->
+    MBT20_Superstructure_SteelFrame_Columns()
+    MBT20_Superstructure_SteelFrame_Beams()
+    MBT20_Superstructure_SteelFrame_Bracing()
+    MBT20_Superstructure_SteelFrame_Trusses()
+    MBT20_Superstructure_SteelFrame_Connections()
+
+MBT20_Superstructure_SteelFrame_Columns() -> SemanticLeaf()
+MBT20_Superstructure_SteelFrame_Beams() -> SemanticLeaf()
+MBT20_Superstructure_SteelFrame_Bracing() -> SemanticLeaf()
+MBT20_Superstructure_SteelFrame_Trusses() -> SemanticLeaf()
+MBT20_Superstructure_SteelFrame_Connections() -> SemanticLeaf()
+
+MBT20_Superstructure_CompositeStructure() -> SemanticLeaf()
+MBT20_Superstructure_TransferStructure() -> SemanticLeaf()
+MBT20_Superstructure_LongSpanStructure() -> SemanticLeaf()
+MBT20_Superstructure_Cantilevers() -> SemanticLeaf()
+MBT20_Superstructure_MovementJoints() -> SemanticLeaf()
+MBT20_Superstructure_StructuralBearings() -> SemanticLeaf()
+MBT20_Superstructure_StructuralFireProtection() -> SemanticLeaf()
+
+# L2 BuildingEnvelope
+MBT20_BuildingEnvelope() ->
+    MBT20_BuildingEnvelope_CurtainWall()
+    MBT20_BuildingEnvelope_WindowWall()
+    MBT20_BuildingEnvelope_Rainscreen()
+    MBT20_BuildingEnvelope_MasonryFacade()
+    MBT20_BuildingEnvelope_PrecastFacade()
+    MBT20_BuildingEnvelope_InsulatedPanelFacade()
+    MBT20_BuildingEnvelope_StructuralGlazing()
+    MBT20_BuildingEnvelope_Louvres()
+    MBT20_BuildingEnvelope_Sunshades()
+    MBT20_BuildingEnvelope_ExternalFins()
+    MBT20_BuildingEnvelope_Parapets()
+    MBT20_BuildingEnvelope_Soffits()
+    MBT20_BuildingEnvelope_Flashings()
+    MBT20_BuildingEnvelope_Membranes()
+    MBT20_BuildingEnvelope_AirBarriers()
+    MBT20_BuildingEnvelope_VapourBarriers()
+    MBT20_BuildingEnvelope_Insulation()
+    MBT20_BuildingEnvelope_ThermalBreaks()
+    MBT20_BuildingEnvelope_FacadeAnchors()
+    MBT20_BuildingEnvelope_MovementJoints()
+    MBT20_BuildingEnvelope_Sealants()
+
+MBT20_BuildingEnvelope_CurtainWall() ->
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem()
+    MBT20_BuildingEnvelope_CurtainWall_MullionSystem()
+    MBT20_BuildingEnvelope_CurtainWall_TransomSystem()
+    MBT20_BuildingEnvelope_CurtainWall_GlazingSystem()
+    MBT20_BuildingEnvelope_CurtainWall_PressureEqualization()
+    MBT20_BuildingEnvelope_CurtainWall_DrainageSystem()
+    MBT20_BuildingEnvelope_CurtainWall_Gaskets()
+    MBT20_BuildingEnvelope_CurtainWall_Sealants()
+    MBT20_BuildingEnvelope_CurtainWall_FireStopping()
+    MBT20_BuildingEnvelope_CurtainWall_Anchors()
+    MBT20_BuildingEnvelope_CurtainWall_ThermalBreaks()
+
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem() ->
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_TypicalPanel()
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_CornerPanel()
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_SpandrelPanel()
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_VisionPanel()
+    MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_OperablePanel()
+
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_TypicalPanel() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_CornerPanel() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_SpandrelPanel() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_VisionPanel() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_UnitizedSystem_OperablePanel() -> SemanticLeaf()
+
+MBT20_BuildingEnvelope_CurtainWall_MullionSystem() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_TransomSystem() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_GlazingSystem() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_PressureEqualization() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_DrainageSystem() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_Gaskets() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_Sealants() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_FireStopping() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_Anchors() -> SemanticLeaf()
+MBT20_BuildingEnvelope_CurtainWall_ThermalBreaks() -> SemanticLeaf()
+
+MBT20_BuildingEnvelope_WindowWall() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Rainscreen() -> SemanticLeaf()
+MBT20_BuildingEnvelope_MasonryFacade() -> SemanticLeaf()
+MBT20_BuildingEnvelope_PrecastFacade() -> SemanticLeaf()
+MBT20_BuildingEnvelope_InsulatedPanelFacade() -> SemanticLeaf()
+MBT20_BuildingEnvelope_StructuralGlazing() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Louvres() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Sunshades() -> SemanticLeaf()
+MBT20_BuildingEnvelope_ExternalFins() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Parapets() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Soffits() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Flashings() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Membranes() -> SemanticLeaf()
+MBT20_BuildingEnvelope_AirBarriers() -> SemanticLeaf()
+MBT20_BuildingEnvelope_VapourBarriers() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Insulation() -> SemanticLeaf()
+MBT20_BuildingEnvelope_ThermalBreaks() -> SemanticLeaf()
+MBT20_BuildingEnvelope_FacadeAnchors() -> SemanticLeaf()
+MBT20_BuildingEnvelope_MovementJoints() -> SemanticLeaf()
+MBT20_BuildingEnvelope_Sealants() -> SemanticLeaf()
+
+# L2 Roofing
+MBT20_Roofing() ->
+    MBT20_Roofing_RoofStructure()
+    MBT20_Roofing_RoofDeck()
+    MBT20_Roofing_VapourControl()
+    MBT20_Roofing_Insulation()
+    MBT20_Roofing_WaterproofMembrane()
+    MBT20_Roofing_ProtectionLayer()
+    MBT20_Roofing_Ballast()
+    MBT20_Roofing_RoofPaving()
+    MBT20_Roofing_GreenRoof()
+    MBT20_Roofing_RoofDrainage()
+    MBT20_Roofing_Gutters()
+    MBT20_Roofing_Downpipes()
+    MBT20_Roofing_OverflowDrainage()
+    MBT20_Roofing_Parapets()
+    MBT20_Roofing_Flashings()
+    MBT20_Roofing_ExpansionJoints()
+    MBT20_Roofing_RoofHatches()
+    MBT20_Roofing_EquipmentSupports()
+    MBT20_Roofing_LightningProtection()
+    MBT20_Roofing_FallProtection()
+
+MBT20_Roofing_RoofStructure() -> SemanticLeaf()
+MBT20_Roofing_RoofDeck() -> SemanticLeaf()
+MBT20_Roofing_VapourControl() -> SemanticLeaf()
+MBT20_Roofing_Insulation() -> SemanticLeaf()
+MBT20_Roofing_WaterproofMembrane() -> SemanticLeaf()
+MBT20_Roofing_ProtectionLayer() -> SemanticLeaf()
+MBT20_Roofing_Ballast() -> SemanticLeaf()
+MBT20_Roofing_RoofPaving() -> SemanticLeaf()
+MBT20_Roofing_GreenRoof() -> SemanticLeaf()
+MBT20_Roofing_RoofDrainage() -> SemanticLeaf()
+MBT20_Roofing_Gutters() -> SemanticLeaf()
+MBT20_Roofing_Downpipes() -> SemanticLeaf()
+MBT20_Roofing_OverflowDrainage() -> SemanticLeaf()
+MBT20_Roofing_Parapets() -> SemanticLeaf()
+MBT20_Roofing_Flashings() -> SemanticLeaf()
+MBT20_Roofing_ExpansionJoints() -> SemanticLeaf()
+MBT20_Roofing_RoofHatches() -> SemanticLeaf()
+MBT20_Roofing_EquipmentSupports() -> SemanticLeaf()
+MBT20_Roofing_LightningProtection() -> SemanticLeaf()
+MBT20_Roofing_FallProtection() -> SemanticLeaf()
+
+# L2 InteriorArchitecture
+MBT20_InteriorArchitecture() ->
+    MBT20_InteriorArchitecture_Partitions()
+    MBT20_InteriorArchitecture_Linings()
+    MBT20_InteriorArchitecture_Ceilings()
+    MBT20_InteriorArchitecture_RaisedFloors()
+    MBT20_InteriorArchitecture_Screeds()
+    MBT20_InteriorArchitecture_FloorFinishes()
+    MBT20_InteriorArchitecture_WallFinishes()
+    MBT20_InteriorArchitecture_CeilingFinishes()
+    MBT20_InteriorArchitecture_Joinery()
+    MBT20_InteriorArchitecture_Casework()
+    MBT20_InteriorArchitecture_Counters()
+    MBT20_InteriorArchitecture_Skirtings()
+    MBT20_InteriorArchitecture_Trims()
+    MBT20_InteriorArchitecture_InternalGlazing()
+    MBT20_InteriorArchitecture_AcousticPanels()
+    MBT20_InteriorArchitecture_FeatureWalls()
+    MBT20_InteriorArchitecture_BathroomPartitions()
+    MBT20_InteriorArchitecture_ExpansionJoints()
+
+MBT20_InteriorArchitecture_Partitions() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Linings() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Ceilings() -> SemanticLeaf()
+MBT20_InteriorArchitecture_RaisedFloors() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Screeds() -> SemanticLeaf()
+MBT20_InteriorArchitecture_FloorFinishes() -> SemanticLeaf()
+MBT20_InteriorArchitecture_WallFinishes() -> SemanticLeaf()
+MBT20_InteriorArchitecture_CeilingFinishes() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Joinery() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Casework() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Counters() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Skirtings() -> SemanticLeaf()
+MBT20_InteriorArchitecture_Trims() -> SemanticLeaf()
+MBT20_InteriorArchitecture_InternalGlazing() -> SemanticLeaf()
+MBT20_InteriorArchitecture_AcousticPanels() -> SemanticLeaf()
+MBT20_InteriorArchitecture_FeatureWalls() -> SemanticLeaf()
+MBT20_InteriorArchitecture_BathroomPartitions() -> SemanticLeaf()
+MBT20_InteriorArchitecture_ExpansionJoints() -> SemanticLeaf()
+
+# L2 Openings
+MBT20_Openings() ->
+    MBT20_Openings_ExternalDoors()
+    MBT20_Openings_InternalDoors()
+    MBT20_Openings_FireDoors()
+    MBT20_Openings_SecurityDoors()
+    MBT20_Openings_SlidingDoors()
+    MBT20_Openings_RevolvingDoors()
+    MBT20_Openings_AutomaticDoors()
+    MBT20_Openings_Windows()
+    MBT20_Openings_OperableWindows()
+    MBT20_Openings_Skylights()
+    MBT20_Openings_Hatches()
+    MBT20_Openings_Frames()
+    MBT20_Openings_Thresholds()
+    MBT20_Openings_Hinges()
+    MBT20_Openings_Locks()
+    MBT20_Openings_Handles()
+    MBT20_Openings_Closers()
+    MBT20_Openings_Seals()
+    MBT20_Openings_AccessControlHardware()
+
+MBT20_Openings_ExternalDoors() -> SemanticLeaf()
+MBT20_Openings_InternalDoors() -> SemanticLeaf()
+MBT20_Openings_FireDoors() -> SemanticLeaf()
+MBT20_Openings_SecurityDoors() -> SemanticLeaf()
+MBT20_Openings_SlidingDoors() -> SemanticLeaf()
+MBT20_Openings_RevolvingDoors() -> SemanticLeaf()
+MBT20_Openings_AutomaticDoors() -> SemanticLeaf()
+MBT20_Openings_Windows() -> SemanticLeaf()
+MBT20_Openings_OperableWindows() -> SemanticLeaf()
+MBT20_Openings_Skylights() -> SemanticLeaf()
+MBT20_Openings_Hatches() -> SemanticLeaf()
+MBT20_Openings_Frames() -> SemanticLeaf()
+MBT20_Openings_Thresholds() -> SemanticLeaf()
+MBT20_Openings_Hinges() -> SemanticLeaf()
+MBT20_Openings_Locks() -> SemanticLeaf()
+MBT20_Openings_Handles() -> SemanticLeaf()
+MBT20_Openings_Closers() -> SemanticLeaf()
+MBT20_Openings_Seals() -> SemanticLeaf()
+MBT20_Openings_AccessControlHardware() -> SemanticLeaf()
+
+# L2 HorizontalCirculation
+MBT20_HorizontalCirculation() ->
+    MBT20_HorizontalCirculation_Corridors()
+    MBT20_HorizontalCirculation_Lobbies()
+    MBT20_HorizontalCirculation_Galleries()
+    MBT20_HorizontalCirculation_Bridges()
+    MBT20_HorizontalCirculation_Walkways()
+    MBT20_HorizontalCirculation_Ramps()
+    MBT20_HorizontalCirculation_Thresholds()
+    MBT20_HorizontalCirculation_Guardrails()
+    MBT20_HorizontalCirculation_Handrails()
+    MBT20_HorizontalCirculation_FloorTransitions()
+
+MBT20_HorizontalCirculation_Corridors() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Lobbies() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Galleries() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Bridges() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Walkways() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Ramps() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Thresholds() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Guardrails() -> SemanticLeaf()
+MBT20_HorizontalCirculation_Handrails() -> SemanticLeaf()
+MBT20_HorizontalCirculation_FloorTransitions() -> SemanticLeaf()
+
+# L2 VerticalTransportation
+MBT20_VerticalTransportation() ->
+    MBT20_VerticalTransportation_PassengerLifts()
+    MBT20_VerticalTransportation_GoodsLifts()
+    MBT20_VerticalTransportation_ServiceLifts()
+    MBT20_VerticalTransportation_FirefighterLifts()
+    MBT20_VerticalTransportation_Escalators()
+    MBT20_VerticalTransportation_MovingWalkways()
+    MBT20_VerticalTransportation_Stairs()
+    MBT20_VerticalTransportation_Ladders()
+    MBT20_VerticalTransportation_LiftMachineSystems()
+
+MBT20_VerticalTransportation_PassengerLifts() -> SemanticLeaf()
+MBT20_VerticalTransportation_GoodsLifts() -> SemanticLeaf()
+MBT20_VerticalTransportation_ServiceLifts() -> SemanticLeaf()
+MBT20_VerticalTransportation_FirefighterLifts() -> SemanticLeaf()
+MBT20_VerticalTransportation_Escalators() -> SemanticLeaf()
+MBT20_VerticalTransportation_MovingWalkways() -> SemanticLeaf()
+MBT20_VerticalTransportation_Stairs() -> SemanticLeaf()
+MBT20_VerticalTransportation_Ladders() -> SemanticLeaf()
+MBT20_VerticalTransportation_LiftMachineSystems() -> SemanticLeaf()
+
+# L2 Plumbing
+MBT20_Plumbing() ->
+    MBT20_Plumbing_PotableColdWater()
+    MBT20_Plumbing_HotWater()
+    MBT20_Plumbing_HotWaterReturn()
+    MBT20_Plumbing_SanitaryDrainage()
+    MBT20_Plumbing_Venting()
+    MBT20_Plumbing_TradeWaste()
+    MBT20_Plumbing_Gas()
+    MBT20_Plumbing_Fixtures()
+    MBT20_Plumbing_Pumps()
+    MBT20_Plumbing_Tanks()
+    MBT20_Plumbing_Valves()
+    MBT20_Plumbing_BackflowPrevention()
+    MBT20_Plumbing_PipeSupports()
+    MBT20_Plumbing_Insulation()
+    MBT20_Plumbing_WaterTreatment()
+
+MBT20_Plumbing_PotableColdWater() -> SemanticLeaf()
+MBT20_Plumbing_HotWater() -> SemanticLeaf()
+MBT20_Plumbing_HotWaterReturn() -> SemanticLeaf()
+MBT20_Plumbing_SanitaryDrainage() -> SemanticLeaf()
+MBT20_Plumbing_Venting() -> SemanticLeaf()
+MBT20_Plumbing_TradeWaste() -> SemanticLeaf()
+MBT20_Plumbing_Gas() -> SemanticLeaf()
+MBT20_Plumbing_Fixtures() -> SemanticLeaf()
+MBT20_Plumbing_Pumps() -> SemanticLeaf()
+MBT20_Plumbing_Tanks() -> SemanticLeaf()
+MBT20_Plumbing_Valves() -> SemanticLeaf()
+MBT20_Plumbing_BackflowPrevention() -> SemanticLeaf()
+MBT20_Plumbing_PipeSupports() -> SemanticLeaf()
+MBT20_Plumbing_Insulation() -> SemanticLeaf()
+MBT20_Plumbing_WaterTreatment() -> SemanticLeaf()
+
+# L2 HVAC
+MBT20_HVAC() ->
+    MBT20_HVAC_ChilledWater()
+    MBT20_HVAC_HeatingWater()
+    MBT20_HVAC_Refrigerant()
+    MBT20_HVAC_AirHandling()
+    MBT20_HVAC_OutsideAir()
+    MBT20_HVAC_SupplyAir()
+    MBT20_HVAC_ReturnAir()
+    MBT20_HVAC_ExhaustAir()
+    MBT20_HVAC_SmokeControl()
+    MBT20_HVAC_FanSystems()
+    MBT20_HVAC_Ductwork()
+    MBT20_HVAC_Dampers()
+    MBT20_HVAC_Diffusers()
+    MBT20_HVAC_Grilles()
+    MBT20_HVAC_VAVBoxes()
+    MBT20_HVAC_FanCoils()
+    MBT20_HVAC_HeatPumps()
+    MBT20_HVAC_Sensors()
+    MBT20_HVAC_Filters()
+    MBT20_HVAC_Controls()
+
+MBT20_HVAC_ChilledWater() -> SemanticLeaf()
+MBT20_HVAC_HeatingWater() -> SemanticLeaf()
+MBT20_HVAC_Refrigerant() -> SemanticLeaf()
+MBT20_HVAC_AirHandling() -> SemanticLeaf()
+MBT20_HVAC_OutsideAir() -> SemanticLeaf()
+MBT20_HVAC_SupplyAir() -> SemanticLeaf()
+MBT20_HVAC_ReturnAir() -> SemanticLeaf()
+MBT20_HVAC_ExhaustAir() -> SemanticLeaf()
+MBT20_HVAC_SmokeControl() -> SemanticLeaf()
+MBT20_HVAC_FanSystems() -> SemanticLeaf()
+MBT20_HVAC_Ductwork() -> SemanticLeaf()
+MBT20_HVAC_Dampers() -> SemanticLeaf()
+MBT20_HVAC_Diffusers() -> SemanticLeaf()
+MBT20_HVAC_Grilles() -> SemanticLeaf()
+MBT20_HVAC_VAVBoxes() -> SemanticLeaf()
+MBT20_HVAC_FanCoils() -> SemanticLeaf()
+MBT20_HVAC_HeatPumps() -> SemanticLeaf()
+MBT20_HVAC_Sensors() -> SemanticLeaf()
+MBT20_HVAC_Filters() -> SemanticLeaf()
+MBT20_HVAC_Controls() -> SemanticLeaf()
+
+# L2 ElectricalPower
+MBT20_ElectricalPower() ->
+    MBT20_ElectricalPower_UtilitySupply()
+    MBT20_ElectricalPower_Transformers()
+    MBT20_ElectricalPower_MainSwitchboards()
+    MBT20_ElectricalPower_DistributionBoards()
+    MBT20_ElectricalPower_Busways()
+    MBT20_ElectricalPower_Feeders()
+    MBT20_ElectricalPower_FinalSubcircuits()
+    MBT20_ElectricalPower_Cabling()
+    MBT20_ElectricalPower_CableTray()
+    MBT20_ElectricalPower_Conduit()
+    MBT20_ElectricalPower_JunctionBoxes()
+    MBT20_ElectricalPower_Switches()
+    MBT20_ElectricalPower_Receptacles()
+    MBT20_ElectricalPower_Earthing()
+    MBT20_ElectricalPower_SurgeProtection()
+    MBT20_ElectricalPower_LightningProtection()
+    MBT20_ElectricalPower_UPS()
+    MBT20_ElectricalPower_EmergencyPower()
+
+MBT20_ElectricalPower_UtilitySupply() -> SemanticLeaf()
+MBT20_ElectricalPower_Transformers() -> SemanticLeaf()
+MBT20_ElectricalPower_MainSwitchboards() -> SemanticLeaf()
+MBT20_ElectricalPower_DistributionBoards() -> SemanticLeaf()
+MBT20_ElectricalPower_Busways() -> SemanticLeaf()
+MBT20_ElectricalPower_Feeders() -> SemanticLeaf()
+MBT20_ElectricalPower_FinalSubcircuits() -> SemanticLeaf()
+MBT20_ElectricalPower_Cabling() -> SemanticLeaf()
+MBT20_ElectricalPower_CableTray() -> SemanticLeaf()
+MBT20_ElectricalPower_Conduit() -> SemanticLeaf()
+MBT20_ElectricalPower_JunctionBoxes() -> SemanticLeaf()
+MBT20_ElectricalPower_Switches() -> SemanticLeaf()
+MBT20_ElectricalPower_Receptacles() -> SemanticLeaf()
+MBT20_ElectricalPower_Earthing() -> SemanticLeaf()
+MBT20_ElectricalPower_SurgeProtection() -> SemanticLeaf()
+MBT20_ElectricalPower_LightningProtection() -> SemanticLeaf()
+MBT20_ElectricalPower_UPS() -> SemanticLeaf()
+MBT20_ElectricalPower_EmergencyPower() -> SemanticLeaf()
+
+# L2 Lighting
+MBT20_Lighting() ->
+    MBT20_Lighting_GeneralLighting()
+    MBT20_Lighting_TaskLighting()
+    MBT20_Lighting_FeatureLighting()
+    MBT20_Lighting_EmergencyLighting()
+    MBT20_Lighting_ExitLighting()
+    MBT20_Lighting_ExteriorLighting()
+    MBT20_Lighting_FacadeLighting()
+    MBT20_Lighting_LightingControls()
+    MBT20_Lighting_Sensors()
+    MBT20_Lighting_Drivers()
+    MBT20_Lighting_Luminaires()
+
+MBT20_Lighting_GeneralLighting() -> SemanticLeaf()
+MBT20_Lighting_TaskLighting() -> SemanticLeaf()
+MBT20_Lighting_FeatureLighting() -> SemanticLeaf()
+MBT20_Lighting_EmergencyLighting() -> SemanticLeaf()
+MBT20_Lighting_ExitLighting() -> SemanticLeaf()
+MBT20_Lighting_ExteriorLighting() -> SemanticLeaf()
+MBT20_Lighting_FacadeLighting() -> SemanticLeaf()
+MBT20_Lighting_LightingControls() -> SemanticLeaf()
+MBT20_Lighting_Sensors() -> SemanticLeaf()
+MBT20_Lighting_Drivers() -> SemanticLeaf()
+MBT20_Lighting_Luminaires() -> SemanticLeaf()
+
+# L2 FireProtection
+MBT20_FireProtection() ->
+    MBT20_FireProtection_Sprinklers()
+    MBT20_FireProtection_Hydrants()
+    MBT20_FireProtection_HoseReels()
+    MBT20_FireProtection_FirePumps()
+    MBT20_FireProtection_WaterStorage()
+    MBT20_FireProtection_FireDetection()
+    MBT20_FireProtection_FireAlarm()
+    MBT20_FireProtection_SmokeDetection()
+    MBT20_FireProtection_HeatDetection()
+    MBT20_FireProtection_FireStopping()
+    MBT20_FireProtection_FireDampers()
+    MBT20_FireProtection_SmokeDampers()
+    MBT20_FireProtection_SuppressionSystems()
+    MBT20_FireProtection_FireExtinguishers()
+
+MBT20_FireProtection_Sprinklers() -> SemanticLeaf()
+MBT20_FireProtection_Hydrants() -> SemanticLeaf()
+MBT20_FireProtection_HoseReels() -> SemanticLeaf()
+MBT20_FireProtection_FirePumps() -> SemanticLeaf()
+MBT20_FireProtection_WaterStorage() -> SemanticLeaf()
+MBT20_FireProtection_FireDetection() -> SemanticLeaf()
+MBT20_FireProtection_FireAlarm() -> SemanticLeaf()
+MBT20_FireProtection_SmokeDetection() -> SemanticLeaf()
+MBT20_FireProtection_HeatDetection() -> SemanticLeaf()
+MBT20_FireProtection_FireStopping() -> SemanticLeaf()
+MBT20_FireProtection_FireDampers() -> SemanticLeaf()
+MBT20_FireProtection_SmokeDampers() -> SemanticLeaf()
+MBT20_FireProtection_SuppressionSystems() -> SemanticLeaf()
+MBT20_FireProtection_FireExtinguishers() -> SemanticLeaf()
+
+# L2 LifeSafety
+MBT20_LifeSafety() ->
+    MBT20_LifeSafety_MeansOfEgress()
+    MBT20_LifeSafety_ExitRoutes()
+    MBT20_LifeSafety_FireStairs()
+    MBT20_LifeSafety_RefugeAreas()
+    MBT20_LifeSafety_SmokeCompartments()
+    MBT20_LifeSafety_FireCompartments()
+    MBT20_LifeSafety_EmergencySigns()
+    MBT20_LifeSafety_EmergencyLighting()
+    MBT20_LifeSafety_Pressurisation()
+    MBT20_LifeSafety_EvacuationSystems()
+
+MBT20_LifeSafety_MeansOfEgress() -> SemanticLeaf()
+MBT20_LifeSafety_ExitRoutes() -> SemanticLeaf()
+MBT20_LifeSafety_FireStairs() -> SemanticLeaf()
+MBT20_LifeSafety_RefugeAreas() -> SemanticLeaf()
+MBT20_LifeSafety_SmokeCompartments() -> SemanticLeaf()
+MBT20_LifeSafety_FireCompartments() -> SemanticLeaf()
+MBT20_LifeSafety_EmergencySigns() -> SemanticLeaf()
+MBT20_LifeSafety_EmergencyLighting() -> SemanticLeaf()
+MBT20_LifeSafety_Pressurisation() -> SemanticLeaf()
+MBT20_LifeSafety_EvacuationSystems() -> SemanticLeaf()
+
+# L2 Communications
+MBT20_Communications() ->
+    MBT20_Communications_StructuredCabling()
+    MBT20_Communications_FibreNetwork()
+    MBT20_Communications_CopperNetwork()
+    MBT20_Communications_WiFi()
+    MBT20_Communications_Cellular()
+    MBT20_Communications_PublicAddress()
+    MBT20_Communications_Intercom()
+    MBT20_Communications_AV()
+    MBT20_Communications_IPTV()
+    MBT20_Communications_ClockSystems()
+    MBT20_Communications_DataRooms()
+    MBT20_Communications_Racks()
+    MBT20_Communications_PatchPanels()
+
+MBT20_Communications_StructuredCabling() -> SemanticLeaf()
+MBT20_Communications_FibreNetwork() -> SemanticLeaf()
+MBT20_Communications_CopperNetwork() -> SemanticLeaf()
+MBT20_Communications_WiFi() -> SemanticLeaf()
+MBT20_Communications_Cellular() -> SemanticLeaf()
+MBT20_Communications_PublicAddress() -> SemanticLeaf()
+MBT20_Communications_Intercom() -> SemanticLeaf()
+MBT20_Communications_AV() -> SemanticLeaf()
+MBT20_Communications_IPTV() -> SemanticLeaf()
+MBT20_Communications_ClockSystems() -> SemanticLeaf()
+MBT20_Communications_DataRooms() -> SemanticLeaf()
+MBT20_Communications_Racks() -> SemanticLeaf()
+MBT20_Communications_PatchPanels() -> SemanticLeaf()
+
+# L2 Security
+MBT20_Security() ->
+    MBT20_Security_AccessControl()
+    MBT20_Security_CCTV()
+    MBT20_Security_IntrusionDetection()
+    MBT20_Security_Intercom()
+    MBT20_Security_Duress()
+    MBT20_Security_VehicleControl()
+    MBT20_Security_SecurityDoors()
+    MBT20_Security_Locks()
+    MBT20_Security_CardReaders()
+    MBT20_Security_Biometrics()
+    MBT20_Security_SecurityNetwork()
+
+MBT20_Security_AccessControl() -> SemanticLeaf()
+MBT20_Security_CCTV() -> SemanticLeaf()
+MBT20_Security_IntrusionDetection() -> SemanticLeaf()
+MBT20_Security_Intercom() -> SemanticLeaf()
+MBT20_Security_Duress() -> SemanticLeaf()
+MBT20_Security_VehicleControl() -> SemanticLeaf()
+MBT20_Security_SecurityDoors() -> SemanticLeaf()
+MBT20_Security_Locks() -> SemanticLeaf()
+MBT20_Security_CardReaders() -> SemanticLeaf()
+MBT20_Security_Biometrics() -> SemanticLeaf()
+MBT20_Security_SecurityNetwork() -> SemanticLeaf()
+
+# L2 BuildingAutomation
+MBT20_BuildingAutomation() ->
+    MBT20_BuildingAutomation_BMS()
+    MBT20_BuildingAutomation_HVACControl()
+    MBT20_BuildingAutomation_LightingControl()
+    MBT20_BuildingAutomation_Metering()
+    MBT20_BuildingAutomation_EnergyManagement()
+    MBT20_BuildingAutomation_WaterMonitoring()
+    MBT20_BuildingAutomation_AlarmMonitoring()
+    MBT20_BuildingAutomation_OccupancyDetection()
+    MBT20_BuildingAutomation_EnvironmentalSensors()
+    MBT20_BuildingAutomation_Controllers()
+    MBT20_BuildingAutomation_Gateways()
+    MBT20_BuildingAutomation_Actuators()
+    MBT20_BuildingAutomation_FieldNetworks()
+
+MBT20_BuildingAutomation_BMS() -> SemanticLeaf()
+MBT20_BuildingAutomation_HVACControl() -> SemanticLeaf()
+MBT20_BuildingAutomation_LightingControl() -> SemanticLeaf()
+MBT20_BuildingAutomation_Metering() -> SemanticLeaf()
+MBT20_BuildingAutomation_EnergyManagement() -> SemanticLeaf()
+MBT20_BuildingAutomation_WaterMonitoring() -> SemanticLeaf()
+MBT20_BuildingAutomation_AlarmMonitoring() -> SemanticLeaf()
+MBT20_BuildingAutomation_OccupancyDetection() -> SemanticLeaf()
+MBT20_BuildingAutomation_EnvironmentalSensors() -> SemanticLeaf()
+MBT20_BuildingAutomation_Controllers() -> SemanticLeaf()
+MBT20_BuildingAutomation_Gateways() -> SemanticLeaf()
+MBT20_BuildingAutomation_Actuators() -> SemanticLeaf()
+MBT20_BuildingAutomation_FieldNetworks() -> SemanticLeaf()
+
+# L2 EnergyGeneration
+MBT20_EnergyGeneration() ->
+    MBT20_EnergyGeneration_Photovoltaics()
+    MBT20_EnergyGeneration_SolarThermal()
+    MBT20_EnergyGeneration_BatteryStorage()
+    MBT20_EnergyGeneration_Cogeneration()
+    MBT20_EnergyGeneration_HeatRecovery()
+    MBT20_EnergyGeneration_Regeneration()
+    MBT20_EnergyGeneration_EVCharging()
+    MBT20_EnergyGeneration_EnergyMetering()
+    MBT20_EnergyGeneration_GridInterface()
+
+MBT20_EnergyGeneration_Photovoltaics() -> SemanticLeaf()
+MBT20_EnergyGeneration_SolarThermal() -> SemanticLeaf()
+MBT20_EnergyGeneration_BatteryStorage() -> SemanticLeaf()
+MBT20_EnergyGeneration_Cogeneration() -> SemanticLeaf()
+MBT20_EnergyGeneration_HeatRecovery() -> SemanticLeaf()
+MBT20_EnergyGeneration_Regeneration() -> SemanticLeaf()
+MBT20_EnergyGeneration_EVCharging() -> SemanticLeaf()
+MBT20_EnergyGeneration_EnergyMetering() -> SemanticLeaf()
+MBT20_EnergyGeneration_GridInterface() -> SemanticLeaf()
+
+# L2 WaterManagement
+MBT20_WaterManagement() ->
+    MBT20_WaterManagement_RainwaterHarvesting()
+    MBT20_WaterManagement_Greywater()
+    MBT20_WaterManagement_Stormwater()
+    MBT20_WaterManagement_Detention()
+    MBT20_WaterManagement_Retention()
+    MBT20_WaterManagement_Bioswales()
+    MBT20_WaterManagement_WaterTreatment()
+    MBT20_WaterManagement_IrrigationSupply()
+    MBT20_WaterManagement_LeakDetection()
+
+MBT20_WaterManagement_RainwaterHarvesting() -> SemanticLeaf()
+MBT20_WaterManagement_Greywater() -> SemanticLeaf()
+MBT20_WaterManagement_Stormwater() -> SemanticLeaf()
+MBT20_WaterManagement_Detention() -> SemanticLeaf()
+MBT20_WaterManagement_Retention() -> SemanticLeaf()
+MBT20_WaterManagement_Bioswales() -> SemanticLeaf()
+MBT20_WaterManagement_WaterTreatment() -> SemanticLeaf()
+MBT20_WaterManagement_IrrigationSupply() -> SemanticLeaf()
+MBT20_WaterManagement_LeakDetection() -> SemanticLeaf()
+
+# L2 AcousticSystems
+MBT20_AcousticSystems() ->
+    MBT20_AcousticSystems_FacadeAcoustics()
+    MBT20_AcousticSystems_WallAcoustics()
+    MBT20_AcousticSystems_CeilingAcoustics()
+    MBT20_AcousticSystems_FloorAcoustics()
+    MBT20_AcousticSystems_MechanicalAttenuation()
+    MBT20_AcousticSystems_DuctSilencers()
+    MBT20_AcousticSystems_VibrationIsolation()
+    MBT20_AcousticSystems_AcousticDoors()
+    MBT20_AcousticSystems_AcousticSeals()
+    MBT20_AcousticSystems_AcousticAbsorption()
+
+MBT20_AcousticSystems_FacadeAcoustics() -> SemanticLeaf()
+MBT20_AcousticSystems_WallAcoustics() -> SemanticLeaf()
+MBT20_AcousticSystems_CeilingAcoustics() -> SemanticLeaf()
+MBT20_AcousticSystems_FloorAcoustics() -> SemanticLeaf()
+MBT20_AcousticSystems_MechanicalAttenuation() -> SemanticLeaf()
+MBT20_AcousticSystems_DuctSilencers() -> SemanticLeaf()
+MBT20_AcousticSystems_VibrationIsolation() -> SemanticLeaf()
+MBT20_AcousticSystems_AcousticDoors() -> SemanticLeaf()
+MBT20_AcousticSystems_AcousticSeals() -> SemanticLeaf()
+MBT20_AcousticSystems_AcousticAbsorption() -> SemanticLeaf()
+
+# L2 Accessibility
+MBT20_Accessibility() ->
+    MBT20_Accessibility_AccessibleRoutes()
+    MBT20_Accessibility_AccessibleEntries()
+    MBT20_Accessibility_AccessibleDoors()
+    MBT20_Accessibility_Ramps()
+    MBT20_Accessibility_Handrails()
+    MBT20_Accessibility_TactileIndicators()
+    MBT20_Accessibility_AccessibleLifts()
+    MBT20_Accessibility_AccessibleBathrooms()
+    MBT20_Accessibility_HearingAugmentation()
+    MBT20_Accessibility_AccessibleSignage()
+    MBT20_Accessibility_Clearances()
+
+MBT20_Accessibility_AccessibleRoutes() -> SemanticLeaf()
+MBT20_Accessibility_AccessibleEntries() -> SemanticLeaf()
+MBT20_Accessibility_AccessibleDoors() -> SemanticLeaf()
+MBT20_Accessibility_Ramps() -> SemanticLeaf()
+MBT20_Accessibility_Handrails() -> SemanticLeaf()
+MBT20_Accessibility_TactileIndicators() -> SemanticLeaf()
+MBT20_Accessibility_AccessibleLifts() -> SemanticLeaf()
+MBT20_Accessibility_AccessibleBathrooms() -> SemanticLeaf()
+MBT20_Accessibility_HearingAugmentation() -> SemanticLeaf()
+MBT20_Accessibility_AccessibleSignage() -> SemanticLeaf()
+MBT20_Accessibility_Clearances() -> SemanticLeaf()
+
+# L2 FurnitureFixturesEquipment
+MBT20_FurnitureFixturesEquipment() ->
+    MBT20_FurnitureFixturesEquipment_FixedFurniture()
+    MBT20_FurnitureFixturesEquipment_LooseFurniture()
+    MBT20_FurnitureFixturesEquipment_KitchenEquipment()
+    MBT20_FurnitureFixturesEquipment_BathroomFixtures()
+    MBT20_FurnitureFixturesEquipment_LaboratoryEquipment()
+    MBT20_FurnitureFixturesEquipment_OfficeEquipment()
+    MBT20_FurnitureFixturesEquipment_Storage()
+    MBT20_FurnitureFixturesEquipment_Appliances()
+    MBT20_FurnitureFixturesEquipment_SpecialtyEquipment()
+    MBT20_FurnitureFixturesEquipment_Artwork()
+
+MBT20_FurnitureFixturesEquipment_FixedFurniture() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_LooseFurniture() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_KitchenEquipment() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_BathroomFixtures() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_LaboratoryEquipment() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_OfficeEquipment() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_Storage() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_Appliances() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_SpecialtyEquipment() -> SemanticLeaf()
+MBT20_FurnitureFixturesEquipment_Artwork() -> SemanticLeaf()
+
+# L2 Landscape
+MBT20_Landscape() ->
+    MBT20_Landscape_Trees()
+    MBT20_Landscape_Shrubs()
+    MBT20_Landscape_Groundcover()
+    MBT20_Landscape_Turf()
+    MBT20_Landscape_Planters()
+    MBT20_Landscape_Soil()
+    MBT20_Landscape_Irrigation()
+    MBT20_Landscape_Drainage()
+    MBT20_Landscape_Hardscape()
+    MBT20_Landscape_RetainingElements()
+    MBT20_Landscape_ExteriorFurniture()
+    MBT20_Landscape_LandscapeLighting()
+
+MBT20_Landscape_Trees() -> SemanticLeaf()
+MBT20_Landscape_Shrubs() -> SemanticLeaf()
+MBT20_Landscape_Groundcover() -> SemanticLeaf()
+MBT20_Landscape_Turf() -> SemanticLeaf()
+MBT20_Landscape_Planters() -> SemanticLeaf()
+MBT20_Landscape_Soil() -> SemanticLeaf()
+MBT20_Landscape_Irrigation() -> SemanticLeaf()
+MBT20_Landscape_Drainage() -> SemanticLeaf()
+MBT20_Landscape_Hardscape() -> SemanticLeaf()
+MBT20_Landscape_RetainingElements() -> SemanticLeaf()
+MBT20_Landscape_ExteriorFurniture() -> SemanticLeaf()
+MBT20_Landscape_LandscapeLighting() -> SemanticLeaf()
+
+# L2 SignageWayfinding
+MBT20_SignageWayfinding() ->
+    MBT20_SignageWayfinding_BuildingIdentification()
+    MBT20_SignageWayfinding_DirectionalSigns()
+    MBT20_SignageWayfinding_RoomSigns()
+    MBT20_SignageWayfinding_ExitSigns()
+    MBT20_SignageWayfinding_RegulatorySigns()
+    MBT20_SignageWayfinding_AccessibilitySigns()
+    MBT20_SignageWayfinding_DigitalSigns()
+    MBT20_SignageWayfinding_FloorDirectories()
+    MBT20_SignageWayfinding_ExternalSignage()
+
+MBT20_SignageWayfinding_BuildingIdentification() -> SemanticLeaf()
+MBT20_SignageWayfinding_DirectionalSigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_RoomSigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_ExitSigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_RegulatorySigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_AccessibilitySigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_DigitalSigns() -> SemanticLeaf()
+MBT20_SignageWayfinding_FloorDirectories() -> SemanticLeaf()
+MBT20_SignageWayfinding_ExternalSignage() -> SemanticLeaf()
+
+# L2 CleaningMaintenanceAccess
+MBT20_CleaningMaintenanceAccess() ->
+    MBT20_CleaningMaintenanceAccess_FacadeAccess()
+    MBT20_CleaningMaintenanceAccess_BMU()
+    MBT20_CleaningMaintenanceAccess_RoofAnchors()
+    MBT20_CleaningMaintenanceAccess_Lifelines()
+    MBT20_CleaningMaintenanceAccess_MaintenancePlatforms()
+    MBT20_CleaningMaintenanceAccess_AccessHatches()
+    MBT20_CleaningMaintenanceAccess_PlantAccess()
+    MBT20_CleaningMaintenanceAccess_ServiceClearances()
+    MBT20_CleaningMaintenanceAccess_CleaningZones()
+    MBT20_CleaningMaintenanceAccess_ReplacementPaths()
+
+MBT20_CleaningMaintenanceAccess_FacadeAccess() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_BMU() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_RoofAnchors() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_Lifelines() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_MaintenancePlatforms() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_AccessHatches() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_PlantAccess() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_ServiceClearances() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_CleaningZones() -> SemanticLeaf()
+MBT20_CleaningMaintenanceAccess_ReplacementPaths() -> SemanticLeaf()
+
+# L2 EnvironmentalPerformance
+MBT20_EnvironmentalPerformance() ->
+    MBT20_EnvironmentalPerformance_ThermalPerformance()
+    MBT20_EnvironmentalPerformance_SolarPerformance()
+    MBT20_EnvironmentalPerformance_Daylighting()
+    MBT20_EnvironmentalPerformance_AirTightness()
+    MBT20_EnvironmentalPerformance_MoistureControl()
+    MBT20_EnvironmentalPerformance_IndoorAirQuality()
+    MBT20_EnvironmentalPerformance_EnergyPerformance()
+    MBT20_EnvironmentalPerformance_WaterPerformance()
+    MBT20_EnvironmentalPerformance_EmbodiedCarbon()
+    MBT20_EnvironmentalPerformance_OperationalCarbon()
+    MBT20_EnvironmentalPerformance_AcousticPerformance()
+    MBT20_EnvironmentalPerformance_Durability()
+
+MBT20_EnvironmentalPerformance_ThermalPerformance() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_SolarPerformance() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_Daylighting() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_AirTightness() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_MoistureControl() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_IndoorAirQuality() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_EnergyPerformance() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_WaterPerformance() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_EmbodiedCarbon() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_OperationalCarbon() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_AcousticPerformance() -> SemanticLeaf()
+MBT20_EnvironmentalPerformance_Durability() -> SemanticLeaf()
+
+# L2 DigitalBuildingSystems
+MBT20_DigitalBuildingSystems() ->
+    MBT20_DigitalBuildingSystems_DigitalTwin()
+    MBT20_DigitalBuildingSystems_BIMIdentity()
+    MBT20_DigitalBuildingSystems_AssetRegister()
+    MBT20_DigitalBuildingSystems_SensorIdentity()
+    MBT20_DigitalBuildingSystems_ControlIdentity()
+    MBT20_DigitalBuildingSystems_SpatialIdentity()
+    MBT20_DigitalBuildingSystems_GeometryIdentity()
+    MBT20_DigitalBuildingSystems_MaterialIdentity()
+    MBT20_DigitalBuildingSystems_MaintenanceIdentity()
+    MBT20_DigitalBuildingSystems_InspectionIdentity()
+    MBT20_DigitalBuildingSystems_RevisionIdentity()
+    MBT20_DigitalBuildingSystems_Provenance()
+
+MBT20_DigitalBuildingSystems_DigitalTwin() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_BIMIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_AssetRegister() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_SensorIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_ControlIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_SpatialIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_GeometryIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_MaterialIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_MaintenanceIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_InspectionIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_RevisionIdentity() -> SemanticLeaf()
+MBT20_DigitalBuildingSystems_Provenance() -> SemanticLeaf()
+
+# ================================================================
+# EXPLICIT 20-LEVEL PATHS FROM MBT20v1
+# ================================================================
+
+MBT20_DeepExamples() ->
+    MBT20_SitePavementJoint_L01()
+    MBT20_BoredPileReinforcement_L01()
+    MBT20_ConcreteSlabWeld_L01()
+    MBT20_SteelMomentThreadContact_L01()
+    MBT20_CurtainWallGlassBond_L01()
+    MBT20_CurtainWallMullionFastener_L01()
+    MBT20_RoofDrainSeal_L01()
+    MBT20_PartitionDrywallScrew_L01()
+    MBT20_DoorHingeBearing_L01()
+    MBT20_LiftDoorRoller_L01()
+    MBT20_TapCartridgeSeal_L01()
+    MBT20_VAVActuatorGearContact_L01()
+    MBT20_ReceptacleElectricalContact_L01()
+    MBT20_LEDEmitterRegion_L01()
+    MBT20_SprinklerThermalRegion_L01()
+    MBT20_FibreOpticalInterface_L01()
+    MBT20_CameraPixelRegion_L01()
+    MBT20_TemperatureMeasurementNode_L01()
+    MBT20_PVActiveRegion_L01()
+    MBT20_AccessibleHandrailAnchor_L01()
+    MBT20_IrrigationEmitterOrifice_L01()
+
+# PATH SitePavementJoint
+# L01 Taxon: ModernBuilding
+MBT20_SitePavementJoint_L01() -> MBT20_SitePavementJoint_L02()
+# L02 Taxon: SiteAndCivil
+MBT20_SitePavementJoint_L02() -> MBT20_SitePavementJoint_L03()
+# L03 Taxon: PedestrianAccess
+MBT20_SitePavementJoint_L03() -> MBT20_SitePavementJoint_L04()
+# L04 Taxon: Plaza
+MBT20_SitePavementJoint_L04() -> MBT20_SitePavementJoint_L05()
+# L05 Taxon: PavingSystem
+MBT20_SitePavementJoint_L05() -> MBT20_SitePavementJoint_L06()
+# L06 Taxon: PavingField
+MBT20_SitePavementJoint_L06() -> MBT20_SitePavementJoint_L07()
+# L07 Taxon: ExpansionZone
+MBT20_SitePavementJoint_L07() -> MBT20_SitePavementJoint_L08()
+# L08 Taxon: JointSystem
+MBT20_SitePavementJoint_L08() -> MBT20_SitePavementJoint_L09()
+# L09 Taxon: ExpansionJoint
+MBT20_SitePavementJoint_L09() -> MBT20_SitePavementJoint_L10()
+# L10 Taxon: JointAssembly
+MBT20_SitePavementJoint_L10() -> MBT20_SitePavementJoint_L11()
+# L11 Taxon: JointInsert
+MBT20_SitePavementJoint_L11() -> MBT20_SitePavementJoint_L12()
+# L12 Taxon: InsertEdge
+MBT20_SitePavementJoint_L12() -> MBT20_SitePavementJoint_L13()
+# L13 Taxon: InsertPaverInterface
+MBT20_SitePavementJoint_L13() -> MBT20_SitePavementJoint_L14()
+# L14 Taxon: BeddingInterfaceLayer
+MBT20_SitePavementJoint_L14() -> MBT20_SitePavementJoint_L15()
+# L15 Taxon: ElastomericSystem
+MBT20_SitePavementJoint_L15() -> MBT20_SitePavementJoint_L16()
+# L16 Taxon: EPDMMaterial
+MBT20_SitePavementJoint_L16() -> MBT20_SitePavementJoint_L17()
+# L17 Taxon: JointProfile
+MBT20_SitePavementJoint_L17() -> MBT20_SitePavementJoint_L18()
+# L18 Taxon: MechanicalFit
+MBT20_SitePavementJoint_L18() -> MBT20_SitePavementJoint_L19()
+# L19 Taxon: JointInspectionPoint
+MBT20_SitePavementJoint_L19() -> MBT20_SitePavementJoint_L20()
+# L20 Taxon: IndividualJointSegment
+MBT20_SitePavementJoint_L20() -> SemanticLeaf()
+
+# PATH BoredPileReinforcement
+# L01 Taxon: ModernBuilding
+MBT20_BoredPileReinforcement_L01() -> MBT20_BoredPileReinforcement_L02()
+# L02 Taxon: Substructure
+MBT20_BoredPileReinforcement_L02() -> MBT20_BoredPileReinforcement_L03()
+# L03 Taxon: DeepFoundation
+MBT20_BoredPileReinforcement_L03() -> MBT20_BoredPileReinforcement_L04()
+# L04 Taxon: BoredPileSystem
+MBT20_BoredPileReinforcement_L04() -> MBT20_BoredPileReinforcement_L05()
+# L05 Taxon: TypicalPile
+MBT20_BoredPileReinforcement_L05() -> MBT20_BoredPileReinforcement_L06()
+# L06 Taxon: ReinforcedPileAssembly
+MBT20_BoredPileReinforcement_L06() -> MBT20_BoredPileReinforcement_L07()
+# L07 Taxon: ReinforcementCage
+MBT20_BoredPileReinforcement_L07() -> MBT20_BoredPileReinforcement_L08()
+# L08 Taxon: LongitudinalReinforcement
+MBT20_BoredPileReinforcement_L08() -> MBT20_BoredPileReinforcement_L09()
+# L09 Taxon: ReinforcingBar
+MBT20_BoredPileReinforcement_L09() -> MBT20_BoredPileReinforcement_L10()
+# L10 Taxon: BarSegment
+MBT20_BoredPileReinforcement_L10() -> MBT20_BoredPileReinforcement_L11()
+# L11 Taxon: BarEndRegion
+MBT20_BoredPileReinforcement_L11() -> MBT20_BoredPileReinforcement_L12()
+# L12 Taxon: AnchorageFeature
+MBT20_BoredPileReinforcement_L12() -> MBT20_BoredPileReinforcement_L13()
+# L13 Taxon: SteelConcreteInterface
+MBT20_BoredPileReinforcement_L13() -> MBT20_BoredPileReinforcement_L14()
+# L14 Taxon: RibSurfaceLayer
+MBT20_BoredPileReinforcement_L14() -> MBT20_BoredPileReinforcement_L15()
+# L15 Taxon: ReinforcingSteel
+MBT20_BoredPileReinforcement_L15() -> MBT20_BoredPileReinforcement_L16()
+# L16 Taxon: SteelMatrix
+MBT20_BoredPileReinforcement_L16() -> MBT20_BoredPileReinforcement_L17()
+# L17 Taxon: DeformationRib
+MBT20_BoredPileReinforcement_L17() -> MBT20_BoredPileReinforcement_L18()
+# L18 Taxon: BondConnection
+MBT20_BoredPileReinforcement_L18() -> MBT20_BoredPileReinforcement_L19()
+# L19 Taxon: ReinforcementInspectionPoint
+MBT20_BoredPileReinforcement_L19() -> MBT20_BoredPileReinforcement_L20()
+# L20 Taxon: IndividualRibRegion
+MBT20_BoredPileReinforcement_L20() -> SemanticLeaf()
+
+# PATH ConcreteSlabWeld
+# L01 Taxon: ModernBuilding
+MBT20_ConcreteSlabWeld_L01() -> MBT20_ConcreteSlabWeld_L02()
+# L02 Taxon: Superstructure
+MBT20_ConcreteSlabWeld_L02() -> MBT20_ConcreteSlabWeld_L03()
+# L03 Taxon: ConcreteFrame
+MBT20_ConcreteSlabWeld_L03() -> MBT20_ConcreteSlabWeld_L04()
+# L04 Taxon: FloorStructure
+MBT20_ConcreteSlabWeld_L04() -> MBT20_ConcreteSlabWeld_L05()
+# L05 Taxon: ReinforcedConcreteSlab
+MBT20_ConcreteSlabWeld_L05() -> MBT20_ConcreteSlabWeld_L06()
+# L06 Taxon: TypicalFloorSlab
+MBT20_ConcreteSlabWeld_L06() -> MBT20_ConcreteSlabWeld_L07()
+# L07 Taxon: ReinforcementZone
+MBT20_ConcreteSlabWeld_L07() -> MBT20_ConcreteSlabWeld_L08()
+# L08 Taxon: TopReinforcement
+MBT20_ConcreteSlabWeld_L08() -> MBT20_ConcreteSlabWeld_L09()
+# L09 Taxon: ReinforcingMesh
+MBT20_ConcreteSlabWeld_L09() -> MBT20_ConcreteSlabWeld_L10()
+# L10 Taxon: LongitudinalWire
+MBT20_ConcreteSlabWeld_L10() -> MBT20_ConcreteSlabWeld_L11()
+# L11 Taxon: WireSegment
+MBT20_ConcreteSlabWeld_L11() -> MBT20_ConcreteSlabWeld_L12()
+# L12 Taxon: WireIntersection
+MBT20_ConcreteSlabWeld_L12() -> MBT20_ConcreteSlabWeld_L13()
+# L13 Taxon: WireWireInterface
+MBT20_ConcreteSlabWeld_L13() -> MBT20_ConcreteSlabWeld_L14()
+# L14 Taxon: WeldZone
+MBT20_ConcreteSlabWeld_L14() -> MBT20_ConcreteSlabWeld_L15()
+# L15 Taxon: ReinforcingSteel
+MBT20_ConcreteSlabWeld_L15() -> MBT20_ConcreteSlabWeld_L16()
+# L16 Taxon: SteelConstituent
+MBT20_ConcreteSlabWeld_L16() -> MBT20_ConcreteSlabWeld_L17()
+# L17 Taxon: WeldGeometry
+MBT20_ConcreteSlabWeld_L17() -> MBT20_ConcreteSlabWeld_L18()
+# L18 Taxon: WeldConnection
+MBT20_ConcreteSlabWeld_L18() -> MBT20_ConcreteSlabWeld_L19()
+# L19 Taxon: WeldInspectionPoint
+MBT20_ConcreteSlabWeld_L19() -> MBT20_ConcreteSlabWeld_L20()
+# L20 Taxon: IndividualWeldNode
+MBT20_ConcreteSlabWeld_L20() -> SemanticLeaf()
+
+# PATH SteelMomentThreadContact
+# L01 Taxon: ModernBuilding
+MBT20_SteelMomentThreadContact_L01() -> MBT20_SteelMomentThreadContact_L02()
+# L02 Taxon: Superstructure
+MBT20_SteelMomentThreadContact_L02() -> MBT20_SteelMomentThreadContact_L03()
+# L03 Taxon: SteelFrame
+MBT20_SteelMomentThreadContact_L03() -> MBT20_SteelMomentThreadContact_L04()
+# L04 Taxon: BeamColumnSystem
+MBT20_SteelMomentThreadContact_L04() -> MBT20_SteelMomentThreadContact_L05()
+# L05 Taxon: MomentConnection
+MBT20_SteelMomentThreadContact_L05() -> MBT20_SteelMomentThreadContact_L06()
+# L06 Taxon: BeamColumnJoint
+MBT20_SteelMomentThreadContact_L06() -> MBT20_SteelMomentThreadContact_L07()
+# L07 Taxon: EndPlateAssembly
+MBT20_SteelMomentThreadContact_L07() -> MBT20_SteelMomentThreadContact_L08()
+# L08 Taxon: FastenerGroup
+MBT20_SteelMomentThreadContact_L08() -> MBT20_SteelMomentThreadContact_L09()
+# L09 Taxon: StructuralBolt
+MBT20_SteelMomentThreadContact_L09() -> MBT20_SteelMomentThreadContact_L10()
+# L10 Taxon: BoltAssembly
+MBT20_SteelMomentThreadContact_L10() -> MBT20_SteelMomentThreadContact_L11()
+# L11 Taxon: BoltShank
+MBT20_SteelMomentThreadContact_L11() -> MBT20_SteelMomentThreadContact_L12()
+# L12 Taxon: ThreadedRegion
+MBT20_SteelMomentThreadContact_L12() -> MBT20_SteelMomentThreadContact_L13()
+# L13 Taxon: BoltNutInterface
+MBT20_SteelMomentThreadContact_L13() -> MBT20_SteelMomentThreadContact_L14()
+# L14 Taxon: ThreadContactLayer
+MBT20_SteelMomentThreadContact_L14() -> MBT20_SteelMomentThreadContact_L15()
+# L15 Taxon: HighStrengthSteel
+MBT20_SteelMomentThreadContact_L15() -> MBT20_SteelMomentThreadContact_L16()
+# L16 Taxon: SteelAlloy
+MBT20_SteelMomentThreadContact_L16() -> MBT20_SteelMomentThreadContact_L17()
+# L17 Taxon: ThreadCrest
+MBT20_SteelMomentThreadContact_L17() -> MBT20_SteelMomentThreadContact_L18()
+# L18 Taxon: ThreadEngagement
+MBT20_SteelMomentThreadContact_L18() -> MBT20_SteelMomentThreadContact_L19()
+# L19 Taxon: TorqueInspectionPoint
+MBT20_SteelMomentThreadContact_L19() -> MBT20_SteelMomentThreadContact_L20()
+# L20 Taxon: IndividualThreadContact
+MBT20_SteelMomentThreadContact_L20() -> SemanticLeaf()
+
+# PATH CurtainWallGlassBond
+# L01 Taxon: ModernBuilding
+MBT20_CurtainWallGlassBond_L01() -> MBT20_CurtainWallGlassBond_L02()
+# L02 Taxon: BuildingEnvelope
+MBT20_CurtainWallGlassBond_L02() -> MBT20_CurtainWallGlassBond_L03()
+# L03 Taxon: CurtainWall
+MBT20_CurtainWallGlassBond_L03() -> MBT20_CurtainWallGlassBond_L04()
+# L04 Taxon: UnitizedCurtainWall
+MBT20_CurtainWallGlassBond_L04() -> MBT20_CurtainWallGlassBond_L05()
+# L05 Taxon: TypicalFacadeUnit
+MBT20_CurtainWallGlassBond_L05() -> MBT20_CurtainWallGlassBond_L06()
+# L06 Taxon: VisionBay
+MBT20_CurtainWallGlassBond_L06() -> MBT20_CurtainWallGlassBond_L07()
+# L07 Taxon: TransparentZone
+MBT20_CurtainWallGlassBond_L07() -> MBT20_CurtainWallGlassBond_L08()
+# L08 Taxon: GlazingSystem
+MBT20_CurtainWallGlassBond_L08() -> MBT20_CurtainWallGlassBond_L09()
+# L09 Taxon: InsulatedGlassUnit
+MBT20_CurtainWallGlassBond_L09() -> MBT20_CurtainWallGlassBond_L10()
+# L10 Taxon: OuterLite
+MBT20_CurtainWallGlassBond_L10() -> MBT20_CurtainWallGlassBond_L11()
+# L11 Taxon: LaminatedGlass
+MBT20_CurtainWallGlassBond_L11() -> MBT20_CurtainWallGlassBond_L12()
+# L12 Taxon: GlassEdge
+MBT20_CurtainWallGlassBond_L12() -> MBT20_CurtainWallGlassBond_L13()
+# L13 Taxon: SpacerInterface
+MBT20_CurtainWallGlassBond_L13() -> MBT20_CurtainWallGlassBond_L14()
+# L14 Taxon: EdgeSealLayer
+MBT20_CurtainWallGlassBond_L14() -> MBT20_CurtainWallGlassBond_L15()
+# L15 Taxon: StructuralSilicone
+MBT20_CurtainWallGlassBond_L15() -> MBT20_CurtainWallGlassBond_L16()
+# L16 Taxon: SiliconeCompound
+MBT20_CurtainWallGlassBond_L16() -> MBT20_CurtainWallGlassBond_L17()
+# L17 Taxon: SealantBead
+MBT20_CurtainWallGlassBond_L17() -> MBT20_CurtainWallGlassBond_L18()
+# L18 Taxon: GlassSealBond
+MBT20_CurtainWallGlassBond_L18() -> MBT20_CurtainWallGlassBond_L19()
+# L19 Taxon: BondInspectionRegion
+MBT20_CurtainWallGlassBond_L19() -> MBT20_CurtainWallGlassBond_L20()
+# L20 Taxon: IndividualBondSurface
+MBT20_CurtainWallGlassBond_L20() -> SemanticLeaf()
+
+# PATH CurtainWallMullionFastener
+# L01 Taxon: ModernBuilding
+MBT20_CurtainWallMullionFastener_L01() -> MBT20_CurtainWallMullionFastener_L02()
+# L02 Taxon: BuildingEnvelope
+MBT20_CurtainWallMullionFastener_L02() -> MBT20_CurtainWallMullionFastener_L03()
+# L03 Taxon: CurtainWall
+MBT20_CurtainWallMullionFastener_L03() -> MBT20_CurtainWallMullionFastener_L04()
+# L04 Taxon: UnitizedCurtainWall
+MBT20_CurtainWallMullionFastener_L04() -> MBT20_CurtainWallMullionFastener_L05()
+# L05 Taxon: MullionAssembly
+MBT20_CurtainWallMullionFastener_L05() -> MBT20_CurtainWallMullionFastener_L06()
+# L06 Taxon: VerticalMullion
+MBT20_CurtainWallMullionFastener_L06() -> MBT20_CurtainWallMullionFastener_L07()
+# L07 Taxon: MullionJoint
+MBT20_CurtainWallMullionFastener_L07() -> MBT20_CurtainWallMullionFastener_L08()
+# L08 Taxon: MechanicalConnection
+MBT20_CurtainWallMullionFastener_L08() -> MBT20_CurtainWallMullionFastener_L09()
+# L09 Taxon: FastenerAssembly
+MBT20_CurtainWallMullionFastener_L09() -> MBT20_CurtainWallMullionFastener_L10()
+# L10 Taxon: Screw
+MBT20_CurtainWallMullionFastener_L10() -> MBT20_CurtainWallMullionFastener_L11()
+# L11 Taxon: ScrewShank
+MBT20_CurtainWallMullionFastener_L11() -> MBT20_CurtainWallMullionFastener_L12()
+# L12 Taxon: Thread
+MBT20_CurtainWallMullionFastener_L12() -> MBT20_CurtainWallMullionFastener_L13()
+# L13 Taxon: AluminiumThreadInterface
+MBT20_CurtainWallMullionFastener_L13() -> MBT20_CurtainWallMullionFastener_L14()
+# L14 Taxon: ContactSurface
+MBT20_CurtainWallMullionFastener_L14() -> MBT20_CurtainWallMullionFastener_L15()
+# L15 Taxon: StainlessSteel
+MBT20_CurtainWallMullionFastener_L15() -> MBT20_CurtainWallMullionFastener_L16()
+# L16 Taxon: SteelAlloy
+MBT20_CurtainWallMullionFastener_L16() -> MBT20_CurtainWallMullionFastener_L17()
+# L17 Taxon: ThreadFlank
+MBT20_CurtainWallMullionFastener_L17() -> MBT20_CurtainWallMullionFastener_L18()
+# L18 Taxon: ThreadEngagement
+MBT20_CurtainWallMullionFastener_L18() -> MBT20_CurtainWallMullionFastener_L19()
+# L19 Taxon: FastenerInspectionPoint
+MBT20_CurtainWallMullionFastener_L19() -> MBT20_CurtainWallMullionFastener_L20()
+# L20 Taxon: IndividualThreadInterface
+MBT20_CurtainWallMullionFastener_L20() -> SemanticLeaf()
+
+# PATH RoofDrainSeal
+# L01 Taxon: ModernBuilding
+MBT20_RoofDrainSeal_L01() -> MBT20_RoofDrainSeal_L02()
+# L02 Taxon: Roofing
+MBT20_RoofDrainSeal_L02() -> MBT20_RoofDrainSeal_L03()
+# L03 Taxon: RoofDrainage
+MBT20_RoofDrainSeal_L03() -> MBT20_RoofDrainSeal_L04()
+# L04 Taxon: PrimaryDrainageSystem
+MBT20_RoofDrainSeal_L04() -> MBT20_RoofDrainSeal_L05()
+# L05 Taxon: RoofDrainAssembly
+MBT20_RoofDrainSeal_L05() -> MBT20_RoofDrainSeal_L06()
+# L06 Taxon: DrainBody
+MBT20_RoofDrainSeal_L06() -> MBT20_RoofDrainSeal_L07()
+# L07 Taxon: OutletConnection
+MBT20_RoofDrainSeal_L07() -> MBT20_RoofDrainSeal_L08()
+# L08 Taxon: PipeInterface
+MBT20_RoofDrainSeal_L08() -> MBT20_RoofDrainSeal_L09()
+# L09 Taxon: CompressionJoint
+MBT20_RoofDrainSeal_L09() -> MBT20_RoofDrainSeal_L10()
+# L10 Taxon: SealAssembly
+MBT20_RoofDrainSeal_L10() -> MBT20_RoofDrainSeal_L11()
+# L11 Taxon: O_Ring
+MBT20_RoofDrainSeal_L11() -> MBT20_RoofDrainSeal_L12()
+# L12 Taxon: O_RingContactSurface
+MBT20_RoofDrainSeal_L12() -> MBT20_RoofDrainSeal_L13()
+# L13 Taxon: SealPipeInterface
+MBT20_RoofDrainSeal_L13() -> MBT20_RoofDrainSeal_L14()
+# L14 Taxon: CompressionLayer
+MBT20_RoofDrainSeal_L14() -> MBT20_RoofDrainSeal_L15()
+# L15 Taxon: EPDMSeal
+MBT20_RoofDrainSeal_L15() -> MBT20_RoofDrainSeal_L16()
+# L16 Taxon: EPDMCompound
+MBT20_RoofDrainSeal_L16() -> MBT20_RoofDrainSeal_L17()
+# L17 Taxon: CircularSealProfile
+MBT20_RoofDrainSeal_L17() -> MBT20_RoofDrainSeal_L18()
+# L18 Taxon: CompressionConnection
+MBT20_RoofDrainSeal_L18() -> MBT20_RoofDrainSeal_L19()
+# L19 Taxon: LeakInspectionPoint
+MBT20_RoofDrainSeal_L19() -> MBT20_RoofDrainSeal_L20()
+# L20 Taxon: IndividualSealContact
+MBT20_RoofDrainSeal_L20() -> SemanticLeaf()
+
+# PATH PartitionDrywallScrew
+# L01 Taxon: ModernBuilding
+MBT20_PartitionDrywallScrew_L01() -> MBT20_PartitionDrywallScrew_L02()
+# L02 Taxon: InteriorArchitecture
+MBT20_PartitionDrywallScrew_L02() -> MBT20_PartitionDrywallScrew_L03()
+# L03 Taxon: Partitions
+MBT20_PartitionDrywallScrew_L03() -> MBT20_PartitionDrywallScrew_L04()
+# L04 Taxon: MetalStudPartition
+MBT20_PartitionDrywallScrew_L04() -> MBT20_PartitionDrywallScrew_L05()
+# L05 Taxon: WallAssembly
+MBT20_PartitionDrywallScrew_L05() -> MBT20_PartitionDrywallScrew_L06()
+# L06 Taxon: PlasterboardLining
+MBT20_PartitionDrywallScrew_L06() -> MBT20_PartitionDrywallScrew_L07()
+# L07 Taxon: BoardFixingSystem
+MBT20_PartitionDrywallScrew_L07() -> MBT20_PartitionDrywallScrew_L08()
+# L08 Taxon: ScrewPattern
+MBT20_PartitionDrywallScrew_L08() -> MBT20_PartitionDrywallScrew_L09()
+# L09 Taxon: DrywallScrew
+MBT20_PartitionDrywallScrew_L09() -> MBT20_PartitionDrywallScrew_L10()
+# L10 Taxon: ScrewBody
+MBT20_PartitionDrywallScrew_L10() -> MBT20_PartitionDrywallScrew_L11()
+# L11 Taxon: ThreadedShank
+MBT20_PartitionDrywallScrew_L11() -> MBT20_PartitionDrywallScrew_L12()
+# L12 Taxon: ThreadFeature
+MBT20_PartitionDrywallScrew_L12() -> MBT20_PartitionDrywallScrew_L13()
+# L13 Taxon: ScrewStudInterface
+MBT20_PartitionDrywallScrew_L13() -> MBT20_PartitionDrywallScrew_L14()
+# L14 Taxon: ThreadContact
+MBT20_PartitionDrywallScrew_L14() -> MBT20_PartitionDrywallScrew_L15()
+# L15 Taxon: HardenedSteel
+MBT20_PartitionDrywallScrew_L15() -> MBT20_PartitionDrywallScrew_L16()
+# L16 Taxon: SteelConstituent
+MBT20_PartitionDrywallScrew_L16() -> MBT20_PartitionDrywallScrew_L17()
+# L17 Taxon: ThreadFlank
+MBT20_PartitionDrywallScrew_L17() -> MBT20_PartitionDrywallScrew_L18()
+# L18 Taxon: MechanicalEngagement
+MBT20_PartitionDrywallScrew_L18() -> MBT20_PartitionDrywallScrew_L19()
+# L19 Taxon: FixingInspectionPoint
+MBT20_PartitionDrywallScrew_L19() -> MBT20_PartitionDrywallScrew_L20()
+# L20 Taxon: IndividualThreadContact
+MBT20_PartitionDrywallScrew_L20() -> SemanticLeaf()
+
+# PATH DoorHingeBearing
+# L01 Taxon: ModernBuilding
+MBT20_DoorHingeBearing_L01() -> MBT20_DoorHingeBearing_L02()
+# L02 Taxon: Openings
+MBT20_DoorHingeBearing_L02() -> MBT20_DoorHingeBearing_L03()
+# L03 Taxon: DoorSystem
+MBT20_DoorHingeBearing_L03() -> MBT20_DoorHingeBearing_L04()
+# L04 Taxon: InternalDoor
+MBT20_DoorHingeBearing_L04() -> MBT20_DoorHingeBearing_L05()
+# L05 Taxon: DoorAssembly
+MBT20_DoorHingeBearing_L05() -> MBT20_DoorHingeBearing_L06()
+# L06 Taxon: DoorLeaf
+MBT20_DoorHingeBearing_L06() -> MBT20_DoorHingeBearing_L07()
+# L07 Taxon: HingeSystem
+MBT20_DoorHingeBearing_L07() -> MBT20_DoorHingeBearing_L08()
+# L08 Taxon: ButtHinge
+MBT20_DoorHingeBearing_L08() -> MBT20_DoorHingeBearing_L09()
+# L09 Taxon: HingeAssembly
+MBT20_DoorHingeBearing_L09() -> MBT20_DoorHingeBearing_L10()
+# L10 Taxon: HingeLeaf
+MBT20_DoorHingeBearing_L10() -> MBT20_DoorHingeBearing_L11()
+# L11 Taxon: Knuckle
+MBT20_DoorHingeBearing_L11() -> MBT20_DoorHingeBearing_L12()
+# L12 Taxon: BearingSurface
+MBT20_DoorHingeBearing_L12() -> MBT20_DoorHingeBearing_L13()
+# L13 Taxon: KnucklePinInterface
+MBT20_DoorHingeBearing_L13() -> MBT20_DoorHingeBearing_L14()
+# L14 Taxon: LubricationLayer
+MBT20_DoorHingeBearing_L14() -> MBT20_DoorHingeBearing_L15()
+# L15 Taxon: StainlessSteel
+MBT20_DoorHingeBearing_L15() -> MBT20_DoorHingeBearing_L16()
+# L16 Taxon: SteelAlloy
+MBT20_DoorHingeBearing_L16() -> MBT20_DoorHingeBearing_L17()
+# L17 Taxon: CylindricalBearingSurface
+MBT20_DoorHingeBearing_L17() -> MBT20_DoorHingeBearing_L18()
+# L18 Taxon: RotationalConnection
+MBT20_DoorHingeBearing_L18() -> MBT20_DoorHingeBearing_L19()
+# L19 Taxon: WearInspectionPoint
+MBT20_DoorHingeBearing_L19() -> MBT20_DoorHingeBearing_L20()
+# L20 Taxon: IndividualBearingRegion
+MBT20_DoorHingeBearing_L20() -> SemanticLeaf()
+
+# PATH LiftDoorRoller
+# L01 Taxon: ModernBuilding
+MBT20_LiftDoorRoller_L01() -> MBT20_LiftDoorRoller_L02()
+# L02 Taxon: VerticalTransportation
+MBT20_LiftDoorRoller_L02() -> MBT20_LiftDoorRoller_L03()
+# L03 Taxon: PassengerLift
+MBT20_LiftDoorRoller_L03() -> MBT20_LiftDoorRoller_L04()
+# L04 Taxon: LandingDoorSystem
+MBT20_LiftDoorRoller_L04() -> MBT20_LiftDoorRoller_L05()
+# L05 Taxon: SlidingDoorAssembly
+MBT20_LiftDoorRoller_L05() -> MBT20_LiftDoorRoller_L06()
+# L06 Taxon: DoorLeafMovement
+MBT20_LiftDoorRoller_L06() -> MBT20_LiftDoorRoller_L07()
+# L07 Taxon: HangerAssembly
+MBT20_LiftDoorRoller_L07() -> MBT20_LiftDoorRoller_L08()
+# L08 Taxon: RollerSystem
+MBT20_LiftDoorRoller_L08() -> MBT20_LiftDoorRoller_L09()
+# L09 Taxon: HangerRoller
+MBT20_LiftDoorRoller_L09() -> MBT20_LiftDoorRoller_L10()
+# L10 Taxon: RollerAssembly
+MBT20_LiftDoorRoller_L10() -> MBT20_LiftDoorRoller_L11()
+# L11 Taxon: Wheel
+MBT20_LiftDoorRoller_L11() -> MBT20_LiftDoorRoller_L12()
+# L12 Taxon: RunningSurface
+MBT20_LiftDoorRoller_L12() -> MBT20_LiftDoorRoller_L13()
+# L13 Taxon: WheelRailInterface
+MBT20_LiftDoorRoller_L13() -> MBT20_LiftDoorRoller_L14()
+# L14 Taxon: ContactLayer
+MBT20_LiftDoorRoller_L14() -> MBT20_LiftDoorRoller_L15()
+# L15 Taxon: PolymerWheelMaterial
+MBT20_LiftDoorRoller_L15() -> MBT20_LiftDoorRoller_L16()
+# L16 Taxon: PolymerCompound
+MBT20_LiftDoorRoller_L16() -> MBT20_LiftDoorRoller_L17()
+# L17 Taxon: CurvedRunningSurface
+MBT20_LiftDoorRoller_L17() -> MBT20_LiftDoorRoller_L18()
+# L18 Taxon: RollingConnection
+MBT20_LiftDoorRoller_L18() -> MBT20_LiftDoorRoller_L19()
+# L19 Taxon: WearInspectionPoint
+MBT20_LiftDoorRoller_L19() -> MBT20_LiftDoorRoller_L20()
+# L20 Taxon: IndividualContactPatch
+MBT20_LiftDoorRoller_L20() -> SemanticLeaf()
+
+# PATH TapCartridgeSeal
+# L01 Taxon: ModernBuilding
+MBT20_TapCartridgeSeal_L01() -> MBT20_TapCartridgeSeal_L02()
+# L02 Taxon: Plumbing
+MBT20_TapCartridgeSeal_L02() -> MBT20_TapCartridgeSeal_L03()
+# L03 Taxon: PotableWater
+MBT20_TapCartridgeSeal_L03() -> MBT20_TapCartridgeSeal_L04()
+# L04 Taxon: FixtureDistribution
+MBT20_TapCartridgeSeal_L04() -> MBT20_TapCartridgeSeal_L05()
+# L05 Taxon: BasinAssembly
+MBT20_TapCartridgeSeal_L05() -> MBT20_TapCartridgeSeal_L06()
+# L06 Taxon: MixerTap
+MBT20_TapCartridgeSeal_L06() -> MBT20_TapCartridgeSeal_L07()
+# L07 Taxon: FlowControlSystem
+MBT20_TapCartridgeSeal_L07() -> MBT20_TapCartridgeSeal_L08()
+# L08 Taxon: Cartridge
+MBT20_TapCartridgeSeal_L08() -> MBT20_TapCartridgeSeal_L09()
+# L09 Taxon: CeramicCartridge
+MBT20_TapCartridgeSeal_L09() -> MBT20_TapCartridgeSeal_L10()
+# L10 Taxon: ValvePlate
+MBT20_TapCartridgeSeal_L10() -> MBT20_TapCartridgeSeal_L11()
+# L11 Taxon: CeramicDisc
+MBT20_TapCartridgeSeal_L11() -> MBT20_TapCartridgeSeal_L12()
+# L12 Taxon: FlowPort
+MBT20_TapCartridgeSeal_L12() -> MBT20_TapCartridgeSeal_L13()
+# L13 Taxon: DiscDiscInterface
+MBT20_TapCartridgeSeal_L13() -> MBT20_TapCartridgeSeal_L14()
+# L14 Taxon: SlidingContactLayer
+MBT20_TapCartridgeSeal_L14() -> MBT20_TapCartridgeSeal_L15()
+# L15 Taxon: TechnicalCeramic
+MBT20_TapCartridgeSeal_L15() -> MBT20_TapCartridgeSeal_L16()
+# L16 Taxon: CeramicMatrix
+MBT20_TapCartridgeSeal_L16() -> MBT20_TapCartridgeSeal_L17()
+# L17 Taxon: PolishedSurface
+MBT20_TapCartridgeSeal_L17() -> MBT20_TapCartridgeSeal_L18()
+# L18 Taxon: SlidingSealConnection
+MBT20_TapCartridgeSeal_L18() -> MBT20_TapCartridgeSeal_L19()
+# L19 Taxon: LeakInspectionPoint
+MBT20_TapCartridgeSeal_L19() -> MBT20_TapCartridgeSeal_L20()
+# L20 Taxon: IndividualSealingRegion
+MBT20_TapCartridgeSeal_L20() -> SemanticLeaf()
+
+# PATH VAVActuatorGearContact
+# L01 Taxon: ModernBuilding
+MBT20_VAVActuatorGearContact_L01() -> MBT20_VAVActuatorGearContact_L02()
+# L02 Taxon: HVAC
+MBT20_VAVActuatorGearContact_L02() -> MBT20_VAVActuatorGearContact_L03()
+# L03 Taxon: AirDistribution
+MBT20_VAVActuatorGearContact_L03() -> MBT20_VAVActuatorGearContact_L04()
+# L04 Taxon: VariableAirVolume
+MBT20_VAVActuatorGearContact_L04() -> MBT20_VAVActuatorGearContact_L05()
+# L05 Taxon: VAVTerminal
+MBT20_VAVActuatorGearContact_L05() -> MBT20_VAVActuatorGearContact_L06()
+# L06 Taxon: AirflowControl
+MBT20_VAVActuatorGearContact_L06() -> MBT20_VAVActuatorGearContact_L07()
+# L07 Taxon: DamperAssembly
+MBT20_VAVActuatorGearContact_L07() -> MBT20_VAVActuatorGearContact_L08()
+# L08 Taxon: DamperDrive
+MBT20_VAVActuatorGearContact_L08() -> MBT20_VAVActuatorGearContact_L09()
+# L09 Taxon: ElectricActuator
+MBT20_VAVActuatorGearContact_L09() -> MBT20_VAVActuatorGearContact_L10()
+# L10 Taxon: GearTrain
+MBT20_VAVActuatorGearContact_L10() -> MBT20_VAVActuatorGearContact_L11()
+# L11 Taxon: OutputGear
+MBT20_VAVActuatorGearContact_L11() -> MBT20_VAVActuatorGearContact_L12()
+# L12 Taxon: GearTooth
+MBT20_VAVActuatorGearContact_L12() -> MBT20_VAVActuatorGearContact_L13()
+# L13 Taxon: GearMeshInterface
+MBT20_VAVActuatorGearContact_L13() -> MBT20_VAVActuatorGearContact_L14()
+# L14 Taxon: LubricationFilm
+MBT20_VAVActuatorGearContact_L14() -> MBT20_VAVActuatorGearContact_L15()
+# L15 Taxon: EngineeringPolymer
+MBT20_VAVActuatorGearContact_L15() -> MBT20_VAVActuatorGearContact_L16()
+# L16 Taxon: PolymerMatrix
+MBT20_VAVActuatorGearContact_L16() -> MBT20_VAVActuatorGearContact_L17()
+# L17 Taxon: ToothFlank
+MBT20_VAVActuatorGearContact_L17() -> MBT20_VAVActuatorGearContact_L18()
+# L18 Taxon: RotationalMesh
+MBT20_VAVActuatorGearContact_L18() -> MBT20_VAVActuatorGearContact_L19()
+# L19 Taxon: ActuatorInspectionPoint
+MBT20_VAVActuatorGearContact_L19() -> MBT20_VAVActuatorGearContact_L20()
+# L20 Taxon: IndividualToothContact
+MBT20_VAVActuatorGearContact_L20() -> SemanticLeaf()
+
+# PATH ReceptacleElectricalContact
+# L01 Taxon: ModernBuilding
+MBT20_ReceptacleElectricalContact_L01() -> MBT20_ReceptacleElectricalContact_L02()
+# L02 Taxon: ElectricalPower
+MBT20_ReceptacleElectricalContact_L02() -> MBT20_ReceptacleElectricalContact_L03()
+# L03 Taxon: FinalSubcircuit
+MBT20_ReceptacleElectricalContact_L03() -> MBT20_ReceptacleElectricalContact_L04()
+# L04 Taxon: GeneralPowerCircuit
+MBT20_ReceptacleElectricalContact_L04() -> MBT20_ReceptacleElectricalContact_L05()
+# L05 Taxon: ReceptacleAssembly
+MBT20_ReceptacleElectricalContact_L05() -> MBT20_ReceptacleElectricalContact_L06()
+# L06 Taxon: SocketOutlet
+MBT20_ReceptacleElectricalContact_L06() -> MBT20_ReceptacleElectricalContact_L07()
+# L07 Taxon: TerminalSystem
+MBT20_ReceptacleElectricalContact_L07() -> MBT20_ReceptacleElectricalContact_L08()
+# L08 Taxon: ActiveTerminal
+MBT20_ReceptacleElectricalContact_L08() -> MBT20_ReceptacleElectricalContact_L09()
+# L09 Taxon: TerminalClamp
+MBT20_ReceptacleElectricalContact_L09() -> MBT20_ReceptacleElectricalContact_L10()
+# L10 Taxon: ClampScrew
+MBT20_ReceptacleElectricalContact_L10() -> MBT20_ReceptacleElectricalContact_L11()
+# L11 Taxon: ScrewTip
+MBT20_ReceptacleElectricalContact_L11() -> MBT20_ReceptacleElectricalContact_L12()
+# L12 Taxon: ContactFace
+MBT20_ReceptacleElectricalContact_L12() -> MBT20_ReceptacleElectricalContact_L13()
+# L13 Taxon: ScrewConductorInterface
+MBT20_ReceptacleElectricalContact_L13() -> MBT20_ReceptacleElectricalContact_L14()
+# L14 Taxon: ElectricalContactLayer
+MBT20_ReceptacleElectricalContact_L14() -> MBT20_ReceptacleElectricalContact_L15()
+# L15 Taxon: CopperConductor
+MBT20_ReceptacleElectricalContact_L15() -> MBT20_ReceptacleElectricalContact_L16()
+# L16 Taxon: CopperMaterial
+MBT20_ReceptacleElectricalContact_L16() -> MBT20_ReceptacleElectricalContact_L17()
+# L17 Taxon: ConductorSurface
+MBT20_ReceptacleElectricalContact_L17() -> MBT20_ReceptacleElectricalContact_L18()
+# L18 Taxon: CompressionConnection
+MBT20_ReceptacleElectricalContact_L18() -> MBT20_ReceptacleElectricalContact_L19()
+# L19 Taxon: ElectricalInspectionPoint
+MBT20_ReceptacleElectricalContact_L19() -> MBT20_ReceptacleElectricalContact_L20()
+# L20 Taxon: IndividualElectricalContact
+MBT20_ReceptacleElectricalContact_L20() -> SemanticLeaf()
+
+# PATH LEDEmitterRegion
+# L01 Taxon: ModernBuilding
+MBT20_LEDEmitterRegion_L01() -> MBT20_LEDEmitterRegion_L02()
+# L02 Taxon: Lighting
+MBT20_LEDEmitterRegion_L02() -> MBT20_LEDEmitterRegion_L03()
+# L03 Taxon: GeneralLighting
+MBT20_LEDEmitterRegion_L03() -> MBT20_LEDEmitterRegion_L04()
+# L04 Taxon: CeilingLighting
+MBT20_LEDEmitterRegion_L04() -> MBT20_LEDEmitterRegion_L05()
+# L05 Taxon: LEDLuminaire
+MBT20_LEDEmitterRegion_L05() -> MBT20_LEDEmitterRegion_L06()
+# L06 Taxon: OpticalAssembly
+MBT20_LEDEmitterRegion_L06() -> MBT20_LEDEmitterRegion_L07()
+# L07 Taxon: LEDModule
+MBT20_LEDEmitterRegion_L07() -> MBT20_LEDEmitterRegion_L08()
+# L08 Taxon: EmitterArray
+MBT20_LEDEmitterRegion_L08() -> MBT20_LEDEmitterRegion_L09()
+# L09 Taxon: LEDPackage
+MBT20_LEDEmitterRegion_L09() -> MBT20_LEDEmitterRegion_L10()
+# L10 Taxon: SemiconductorAssembly
+MBT20_LEDEmitterRegion_L10() -> MBT20_LEDEmitterRegion_L11()
+# L11 Taxon: LEDDie
+MBT20_LEDEmitterRegion_L11() -> MBT20_LEDEmitterRegion_L12()
+# L12 Taxon: EmittingJunction
+MBT20_LEDEmitterRegion_L12() -> MBT20_LEDEmitterRegion_L13()
+# L13 Taxon: PNJunctionInterface
+MBT20_LEDEmitterRegion_L13() -> MBT20_LEDEmitterRegion_L14()
+# L14 Taxon: ActiveLayer
+MBT20_LEDEmitterRegion_L14() -> MBT20_LEDEmitterRegion_L15()
+# L15 Taxon: SemiconductorMaterial
+MBT20_LEDEmitterRegion_L15() -> MBT20_LEDEmitterRegion_L16()
+# L16 Taxon: SemiconductorCrystal
+MBT20_LEDEmitterRegion_L16() -> MBT20_LEDEmitterRegion_L17()
+# L17 Taxon: JunctionRegion
+MBT20_LEDEmitterRegion_L17() -> MBT20_LEDEmitterRegion_L18()
+# L18 Taxon: ElectricalOpticalInterface
+MBT20_LEDEmitterRegion_L18() -> MBT20_LEDEmitterRegion_L19()
+# L19 Taxon: OutputTestPoint
+MBT20_LEDEmitterRegion_L19() -> MBT20_LEDEmitterRegion_L20()
+# L20 Taxon: IndividualEmitterRegion
+MBT20_LEDEmitterRegion_L20() -> SemanticLeaf()
+
+# PATH SprinklerThermalRegion
+# L01 Taxon: ModernBuilding
+MBT20_SprinklerThermalRegion_L01() -> MBT20_SprinklerThermalRegion_L02()
+# L02 Taxon: FireProtection
+MBT20_SprinklerThermalRegion_L02() -> MBT20_SprinklerThermalRegion_L03()
+# L03 Taxon: SprinklerSystem
+MBT20_SprinklerThermalRegion_L03() -> MBT20_SprinklerThermalRegion_L04()
+# L04 Taxon: AutomaticSprinklerNetwork
+MBT20_SprinklerThermalRegion_L04() -> MBT20_SprinklerThermalRegion_L05()
+# L05 Taxon: SprinklerHead
+MBT20_SprinklerThermalRegion_L05() -> MBT20_SprinklerThermalRegion_L06()
+# L06 Taxon: TriggerAssembly
+MBT20_SprinklerThermalRegion_L06() -> MBT20_SprinklerThermalRegion_L07()
+# L07 Taxon: ThermalElement
+MBT20_SprinklerThermalRegion_L07() -> MBT20_SprinklerThermalRegion_L08()
+# L08 Taxon: GlassBulb
+MBT20_SprinklerThermalRegion_L08() -> MBT20_SprinklerThermalRegion_L09()
+# L09 Taxon: BulbAssembly
+MBT20_SprinklerThermalRegion_L09() -> MBT20_SprinklerThermalRegion_L10()
+# L10 Taxon: GlassEnvelope
+MBT20_SprinklerThermalRegion_L10() -> MBT20_SprinklerThermalRegion_L11()
+# L11 Taxon: BulbWall
+MBT20_SprinklerThermalRegion_L11() -> MBT20_SprinklerThermalRegion_L12()
+# L12 Taxon: FractureRegion
+MBT20_SprinklerThermalRegion_L12() -> MBT20_SprinklerThermalRegion_L13()
+# L13 Taxon: GlassFluidInterface
+MBT20_SprinklerThermalRegion_L13() -> MBT20_SprinklerThermalRegion_L14()
+# L14 Taxon: ThermalTransferLayer
+MBT20_SprinklerThermalRegion_L14() -> MBT20_SprinklerThermalRegion_L15()
+# L15 Taxon: GlassMaterial
+MBT20_SprinklerThermalRegion_L15() -> MBT20_SprinklerThermalRegion_L16()
+# L16 Taxon: GlassMatrix
+MBT20_SprinklerThermalRegion_L16() -> MBT20_SprinklerThermalRegion_L17()
+# L17 Taxon: LocalWallGeometry
+MBT20_SprinklerThermalRegion_L17() -> MBT20_SprinklerThermalRegion_L18()
+# L18 Taxon: ThermalFractureMechanism
+MBT20_SprinklerThermalRegion_L18() -> MBT20_SprinklerThermalRegion_L19()
+# L19 Taxon: InspectionPoint
+MBT20_SprinklerThermalRegion_L19() -> MBT20_SprinklerThermalRegion_L20()
+# L20 Taxon: IndividualBulbRegion
+MBT20_SprinklerThermalRegion_L20() -> SemanticLeaf()
+
+# PATH FibreOpticalInterface
+# L01 Taxon: ModernBuilding
+MBT20_FibreOpticalInterface_L01() -> MBT20_FibreOpticalInterface_L02()
+# L02 Taxon: Communications
+MBT20_FibreOpticalInterface_L02() -> MBT20_FibreOpticalInterface_L03()
+# L03 Taxon: DataNetwork
+MBT20_FibreOpticalInterface_L03() -> MBT20_FibreOpticalInterface_L04()
+# L04 Taxon: FibreBackbone
+MBT20_FibreOpticalInterface_L04() -> MBT20_FibreOpticalInterface_L05()
+# L05 Taxon: FibreLink
+MBT20_FibreOpticalInterface_L05() -> MBT20_FibreOpticalInterface_L06()
+# L06 Taxon: TerminationAssembly
+MBT20_FibreOpticalInterface_L06() -> MBT20_FibreOpticalInterface_L07()
+# L07 Taxon: OpticalConnector
+MBT20_FibreOpticalInterface_L07() -> MBT20_FibreOpticalInterface_L08()
+# L08 Taxon: FerruleAssembly
+MBT20_FibreOpticalInterface_L08() -> MBT20_FibreOpticalInterface_L09()
+# L09 Taxon: Ferrule
+MBT20_FibreOpticalInterface_L09() -> MBT20_FibreOpticalInterface_L10()
+# L10 Taxon: FibreChannel
+MBT20_FibreOpticalInterface_L10() -> MBT20_FibreOpticalInterface_L11()
+# L11 Taxon: FibreEnd
+MBT20_FibreOpticalInterface_L11() -> MBT20_FibreOpticalInterface_L12()
+# L12 Taxon: PolishedEndFace
+MBT20_FibreOpticalInterface_L12() -> MBT20_FibreOpticalInterface_L13()
+# L13 Taxon: FibreFibreInterface
+MBT20_FibreOpticalInterface_L13() -> MBT20_FibreOpticalInterface_L14()
+# L14 Taxon: OpticalContactRegion
+MBT20_FibreOpticalInterface_L14() -> MBT20_FibreOpticalInterface_L15()
+# L15 Taxon: SilicaGlass
+MBT20_FibreOpticalInterface_L15() -> MBT20_FibreOpticalInterface_L16()
+# L16 Taxon: GlassMaterial
+MBT20_FibreOpticalInterface_L16() -> MBT20_FibreOpticalInterface_L17()
+# L17 Taxon: OpticalCore
+MBT20_FibreOpticalInterface_L17() -> MBT20_FibreOpticalInterface_L18()
+# L18 Taxon: OpticalCoupling
+MBT20_FibreOpticalInterface_L18() -> MBT20_FibreOpticalInterface_L19()
+# L19 Taxon: OpticalTestPoint
+MBT20_FibreOpticalInterface_L19() -> MBT20_FibreOpticalInterface_L20()
+# L20 Taxon: IndividualOpticalInterface
+MBT20_FibreOpticalInterface_L20() -> SemanticLeaf()
+
+# PATH CameraPixelRegion
+# L01 Taxon: ModernBuilding
+MBT20_CameraPixelRegion_L01() -> MBT20_CameraPixelRegion_L02()
+# L02 Taxon: Security
+MBT20_CameraPixelRegion_L02() -> MBT20_CameraPixelRegion_L03()
+# L03 Taxon: CCTV
+MBT20_CameraPixelRegion_L03() -> MBT20_CameraPixelRegion_L04()
+# L04 Taxon: CameraNetwork
+MBT20_CameraPixelRegion_L04() -> MBT20_CameraPixelRegion_L05()
+# L05 Taxon: FixedCamera
+MBT20_CameraPixelRegion_L05() -> MBT20_CameraPixelRegion_L06()
+# L06 Taxon: CameraAssembly
+MBT20_CameraPixelRegion_L06() -> MBT20_CameraPixelRegion_L07()
+# L07 Taxon: ImagingSystem
+MBT20_CameraPixelRegion_L07() -> MBT20_CameraPixelRegion_L08()
+# L08 Taxon: ImageSensor
+MBT20_CameraPixelRegion_L08() -> MBT20_CameraPixelRegion_L09()
+# L09 Taxon: SensorArray
+MBT20_CameraPixelRegion_L09() -> MBT20_CameraPixelRegion_L10()
+# L10 Taxon: PixelArray
+MBT20_CameraPixelRegion_L10() -> MBT20_CameraPixelRegion_L11()
+# L11 Taxon: Pixel
+MBT20_CameraPixelRegion_L11() -> MBT20_CameraPixelRegion_L12()
+# L12 Taxon: PhotosensitiveRegion
+MBT20_CameraPixelRegion_L12() -> MBT20_CameraPixelRegion_L13()
+# L13 Taxon: PhotonSensorInterface
+MBT20_CameraPixelRegion_L13() -> MBT20_CameraPixelRegion_L14()
+# L14 Taxon: SemiconductorLayer
+MBT20_CameraPixelRegion_L14() -> MBT20_CameraPixelRegion_L15()
+# L15 Taxon: SiliconSystem
+MBT20_CameraPixelRegion_L15() -> MBT20_CameraPixelRegion_L16()
+# L16 Taxon: SiliconMaterial
+MBT20_CameraPixelRegion_L16() -> MBT20_CameraPixelRegion_L17()
+# L17 Taxon: PhotodiodeRegion
+MBT20_CameraPixelRegion_L17() -> MBT20_CameraPixelRegion_L18()
+# L18 Taxon: ElectroOpticalConversion
+MBT20_CameraPixelRegion_L18() -> MBT20_CameraPixelRegion_L19()
+# L19 Taxon: PixelCalibrationPoint
+MBT20_CameraPixelRegion_L19() -> MBT20_CameraPixelRegion_L20()
+# L20 Taxon: IndividualPixelRegion
+MBT20_CameraPixelRegion_L20() -> SemanticLeaf()
+
+# PATH TemperatureMeasurementNode
+# L01 Taxon: ModernBuilding
+MBT20_TemperatureMeasurementNode_L01() -> MBT20_TemperatureMeasurementNode_L02()
+# L02 Taxon: BuildingAutomation
+MBT20_TemperatureMeasurementNode_L02() -> MBT20_TemperatureMeasurementNode_L03()
+# L03 Taxon: EnvironmentalMonitoring
+MBT20_TemperatureMeasurementNode_L03() -> MBT20_TemperatureMeasurementNode_L04()
+# L04 Taxon: TemperatureMonitoring
+MBT20_TemperatureMeasurementNode_L04() -> MBT20_TemperatureMeasurementNode_L05()
+# L05 Taxon: RoomSensor
+MBT20_TemperatureMeasurementNode_L05() -> MBT20_TemperatureMeasurementNode_L06()
+# L06 Taxon: SensorAssembly
+MBT20_TemperatureMeasurementNode_L06() -> MBT20_TemperatureMeasurementNode_L07()
+# L07 Taxon: TemperatureMeasurement
+MBT20_TemperatureMeasurementNode_L07() -> MBT20_TemperatureMeasurementNode_L08()
+# L08 Taxon: SensingElement
+MBT20_TemperatureMeasurementNode_L08() -> MBT20_TemperatureMeasurementNode_L09()
+# L09 Taxon: Thermistor
+MBT20_TemperatureMeasurementNode_L09() -> MBT20_TemperatureMeasurementNode_L10()
+# L10 Taxon: ResistiveBody
+MBT20_TemperatureMeasurementNode_L10() -> MBT20_TemperatureMeasurementNode_L11()
+# L11 Taxon: SensingRegion
+MBT20_TemperatureMeasurementNode_L11() -> MBT20_TemperatureMeasurementNode_L12()
+# L12 Taxon: ElectrodeRegion
+MBT20_TemperatureMeasurementNode_L12() -> MBT20_TemperatureMeasurementNode_L13()
+# L13 Taxon: ElectrodeSemiconductorInterface
+MBT20_TemperatureMeasurementNode_L13() -> MBT20_TemperatureMeasurementNode_L14()
+# L14 Taxon: ConductiveLayer
+MBT20_TemperatureMeasurementNode_L14() -> MBT20_TemperatureMeasurementNode_L15()
+# L15 Taxon: SemiconductorMaterial
+MBT20_TemperatureMeasurementNode_L15() -> MBT20_TemperatureMeasurementNode_L16()
+# L16 Taxon: MaterialMatrix
+MBT20_TemperatureMeasurementNode_L16() -> MBT20_TemperatureMeasurementNode_L17()
+# L17 Taxon: ActiveGeometry
+MBT20_TemperatureMeasurementNode_L17() -> MBT20_TemperatureMeasurementNode_L18()
+# L18 Taxon: ElectricalMeasurementInterface
+MBT20_TemperatureMeasurementNode_L18() -> MBT20_TemperatureMeasurementNode_L19()
+# L19 Taxon: CalibrationPoint
+MBT20_TemperatureMeasurementNode_L19() -> MBT20_TemperatureMeasurementNode_L20()
+# L20 Taxon: IndividualMeasurementNode
+MBT20_TemperatureMeasurementNode_L20() -> SemanticLeaf()
+
+# PATH PVActiveRegion
+# L01 Taxon: ModernBuilding
+MBT20_PVActiveRegion_L01() -> MBT20_PVActiveRegion_L02()
+# L02 Taxon: EnergyGeneration
+MBT20_PVActiveRegion_L02() -> MBT20_PVActiveRegion_L03()
+# L03 Taxon: Photovoltaics
+MBT20_PVActiveRegion_L03() -> MBT20_PVActiveRegion_L04()
+# L04 Taxon: RooftopPVSystem
+MBT20_PVActiveRegion_L04() -> MBT20_PVActiveRegion_L05()
+# L05 Taxon: PVArray
+MBT20_PVActiveRegion_L05() -> MBT20_PVActiveRegion_L06()
+# L06 Taxon: PVModule
+MBT20_PVActiveRegion_L06() -> MBT20_PVActiveRegion_L07()
+# L07 Taxon: CellAssembly
+MBT20_PVActiveRegion_L07() -> MBT20_PVActiveRegion_L08()
+# L08 Taxon: SolarCell
+MBT20_PVActiveRegion_L08() -> MBT20_PVActiveRegion_L09()
+# L09 Taxon: SemiconductorCell
+MBT20_PVActiveRegion_L09() -> MBT20_PVActiveRegion_L10()
+# L10 Taxon: SiliconWafer
+MBT20_PVActiveRegion_L10() -> MBT20_PVActiveRegion_L11()
+# L11 Taxon: ActiveRegion
+MBT20_PVActiveRegion_L11() -> MBT20_PVActiveRegion_L12()
+# L12 Taxon: Junction
+MBT20_PVActiveRegion_L12() -> MBT20_PVActiveRegion_L13()
+# L13 Taxon: PNInterface
+MBT20_PVActiveRegion_L13() -> MBT20_PVActiveRegion_L14()
+# L14 Taxon: PassivationLayer
+MBT20_PVActiveRegion_L14() -> MBT20_PVActiveRegion_L15()
+# L15 Taxon: SiliconMaterial
+MBT20_PVActiveRegion_L15() -> MBT20_PVActiveRegion_L16()
+# L16 Taxon: CrystalStructure
+MBT20_PVActiveRegion_L16() -> MBT20_PVActiveRegion_L17()
+# L17 Taxon: ChargeGenerationRegion
+MBT20_PVActiveRegion_L17() -> MBT20_PVActiveRegion_L18()
+# L18 Taxon: ElectricalCollectionInterface
+MBT20_PVActiveRegion_L18() -> MBT20_PVActiveRegion_L19()
+# L19 Taxon: CellTestPoint
+MBT20_PVActiveRegion_L19() -> MBT20_PVActiveRegion_L20()
+# L20 Taxon: IndividualActiveRegion
+MBT20_PVActiveRegion_L20() -> SemanticLeaf()
+
+# PATH AccessibleHandrailAnchor
+# L01 Taxon: ModernBuilding
+MBT20_AccessibleHandrailAnchor_L01() -> MBT20_AccessibleHandrailAnchor_L02()
+# L02 Taxon: Accessibility
+MBT20_AccessibleHandrailAnchor_L02() -> MBT20_AccessibleHandrailAnchor_L03()
+# L03 Taxon: AccessibleRoute
+MBT20_AccessibleHandrailAnchor_L03() -> MBT20_AccessibleHandrailAnchor_L04()
+# L04 Taxon: RampSystem
+MBT20_AccessibleHandrailAnchor_L04() -> MBT20_AccessibleHandrailAnchor_L05()
+# L05 Taxon: HandrailSystem
+MBT20_AccessibleHandrailAnchor_L05() -> MBT20_AccessibleHandrailAnchor_L06()
+# L06 Taxon: WallMountedHandrail
+MBT20_AccessibleHandrailAnchor_L06() -> MBT20_AccessibleHandrailAnchor_L07()
+# L07 Taxon: SupportAssembly
+MBT20_AccessibleHandrailAnchor_L07() -> MBT20_AccessibleHandrailAnchor_L08()
+# L08 Taxon: HandrailBracket
+MBT20_AccessibleHandrailAnchor_L08() -> MBT20_AccessibleHandrailAnchor_L09()
+# L09 Taxon: WallAnchor
+MBT20_AccessibleHandrailAnchor_L09() -> MBT20_AccessibleHandrailAnchor_L10()
+# L10 Taxon: AnchorAssembly
+MBT20_AccessibleHandrailAnchor_L10() -> MBT20_AccessibleHandrailAnchor_L11()
+# L11 Taxon: ExpansionSleeve
+MBT20_AccessibleHandrailAnchor_L11() -> MBT20_AccessibleHandrailAnchor_L12()
+# L12 Taxon: ExpansionSurface
+MBT20_AccessibleHandrailAnchor_L12() -> MBT20_AccessibleHandrailAnchor_L13()
+# L13 Taxon: SleeveConcreteInterface
+MBT20_AccessibleHandrailAnchor_L13() -> MBT20_AccessibleHandrailAnchor_L14()
+# L14 Taxon: FrictionContactLayer
+MBT20_AccessibleHandrailAnchor_L14() -> MBT20_AccessibleHandrailAnchor_L15()
+# L15 Taxon: SteelAnchor
+MBT20_AccessibleHandrailAnchor_L15() -> MBT20_AccessibleHandrailAnchor_L16()
+# L16 Taxon: SteelAlloy
+MBT20_AccessibleHandrailAnchor_L16() -> MBT20_AccessibleHandrailAnchor_L17()
+# L17 Taxon: ExpansionGeometry
+MBT20_AccessibleHandrailAnchor_L17() -> MBT20_AccessibleHandrailAnchor_L18()
+# L18 Taxon: MechanicalAnchorage
+MBT20_AccessibleHandrailAnchor_L18() -> MBT20_AccessibleHandrailAnchor_L19()
+# L19 Taxon: AnchorInspectionPoint
+MBT20_AccessibleHandrailAnchor_L19() -> MBT20_AccessibleHandrailAnchor_L20()
+# L20 Taxon: IndividualContactRegion
+MBT20_AccessibleHandrailAnchor_L20() -> SemanticLeaf()
+
+# PATH IrrigationEmitterOrifice
+# L01 Taxon: ModernBuilding
+MBT20_IrrigationEmitterOrifice_L01() -> MBT20_IrrigationEmitterOrifice_L02()
+# L02 Taxon: Landscape
+MBT20_IrrigationEmitterOrifice_L02() -> MBT20_IrrigationEmitterOrifice_L03()
+# L03 Taxon: Irrigation
+MBT20_IrrigationEmitterOrifice_L03() -> MBT20_IrrigationEmitterOrifice_L04()
+# L04 Taxon: DripIrrigation
+MBT20_IrrigationEmitterOrifice_L04() -> MBT20_IrrigationEmitterOrifice_L05()
+# L05 Taxon: LateralPipeSystem
+MBT20_IrrigationEmitterOrifice_L05() -> MBT20_IrrigationEmitterOrifice_L06()
+# L06 Taxon: EmitterAssembly
+MBT20_IrrigationEmitterOrifice_L06() -> MBT20_IrrigationEmitterOrifice_L07()
+# L07 Taxon: Dripper
+MBT20_IrrigationEmitterOrifice_L07() -> MBT20_IrrigationEmitterOrifice_L08()
+# L08 Taxon: FlowRegulator
+MBT20_IrrigationEmitterOrifice_L08() -> MBT20_IrrigationEmitterOrifice_L09()
+# L09 Taxon: ElastomericDiaphragm
+MBT20_IrrigationEmitterOrifice_L09() -> MBT20_IrrigationEmitterOrifice_L10()
+# L10 Taxon: DiaphragmBody
+MBT20_IrrigationEmitterOrifice_L10() -> MBT20_IrrigationEmitterOrifice_L11()
+# L11 Taxon: FlexibleRegion
+MBT20_IrrigationEmitterOrifice_L11() -> MBT20_IrrigationEmitterOrifice_L12()
+# L12 Taxon: FlowControlSurface
+MBT20_IrrigationEmitterOrifice_L12() -> MBT20_IrrigationEmitterOrifice_L13()
+# L13 Taxon: WaterDiaphragmInterface
+MBT20_IrrigationEmitterOrifice_L13() -> MBT20_IrrigationEmitterOrifice_L14()
+# L14 Taxon: BoundaryLayer
+MBT20_IrrigationEmitterOrifice_L14() -> MBT20_IrrigationEmitterOrifice_L15()
+# L15 Taxon: Elastomer
+MBT20_IrrigationEmitterOrifice_L15() -> MBT20_IrrigationEmitterOrifice_L16()
+# L16 Taxon: PolymerCompound
+MBT20_IrrigationEmitterOrifice_L16() -> MBT20_IrrigationEmitterOrifice_L17()
+# L17 Taxon: OrificeGeometry
+MBT20_IrrigationEmitterOrifice_L17() -> MBT20_IrrigationEmitterOrifice_L18()
+# L18 Taxon: PressureFlowInterface
+MBT20_IrrigationEmitterOrifice_L18() -> MBT20_IrrigationEmitterOrifice_L19()
+# L19 Taxon: FlowInspectionPoint
+MBT20_IrrigationEmitterOrifice_L19() -> MBT20_IrrigationEmitterOrifice_L20()
+# L20 Taxon: IndividualEmitterOrifice
+MBT20_IrrigationEmitterOrifice_L20() -> SemanticLeaf()
+

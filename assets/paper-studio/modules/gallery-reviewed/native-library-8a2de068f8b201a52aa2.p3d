@@ -1,0 +1,16 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Column
+
+Column 7 ->
+[
+    T(0 Column_count*0.75 0)
+    S((1*1.0) 0.65 1)
+    !I(Cube material(offwhiteceramic) 1 0.3)
+]
+
+
+# Studio design study: Column · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Column · local X scale using the tested comparison setting.

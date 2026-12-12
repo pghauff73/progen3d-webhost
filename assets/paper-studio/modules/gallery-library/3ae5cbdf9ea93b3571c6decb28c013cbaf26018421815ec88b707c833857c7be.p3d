@@ -1,0 +1,22 @@
+# ProGen3D gallery edition
+# Example: 204 center offset lean
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-0.5 -0.5  0.5 -0.5  0.5 0.5  -0.5 0.5))
+            at(0 P center(0 0))
+            linear(5 P center(0.5 0.2))
+            linear(10 P center(1.1 0.5))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.3
+    )
+]

@@ -1,0 +1,26 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_wall_shelf
+
+FurnitureRule_wall_shelf ->
+  [ T(0 1.25 0) A(0 1)
+    Object(id(wall_shelf) class(Furniture) taxonomy(Furniture surfaces work wall_shelf) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 0.13 -0.155) normal(0 0 -1) tangent(0 -1 0) region(Point))
+      [ Object(id(wall_shelf__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          [ T(0 0.248 0) T(0 -0.012 0) S(1 0.024 0.31) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_shelf__left_bracket) class(FurniturePart) taxonomy(Furniture Part bracket) layer(Furniture))
+        [
+          [ T(-0.3 0.1944 -0.008) A(-90 1) A(-71.313877912 2) T(0 -0.129844368 0) S(0.038 0.259688737 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_shelf__right_bracket) class(FurniturePart) taxonomy(Furniture Part bracket) layer(Furniture))
+        [
+          [ T(0.3 0.1944 -0.008) A(-90 1) A(-71.313877912 2) T(0 -0.129844368 0) S(0.038 0.259688737 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+    ]
+  ]

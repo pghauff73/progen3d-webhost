@@ -1,0 +1,11 @@
+Start -> Body((1.5*1.0) 0.6 0.5)
+Body(span lift u) ->
+    I(SweepDisk(path(-span -lift*u span*u  span lift*u span*u)
+                radius(0.026) segments(8) cap(all)) material(tealmattemetal) 1 1)
+    I(SweepDisk(path(span*u -lift*u -span  span*u lift*u span)
+                radius(0.026) segments(8) cap(all)) material(copperbrushedmetal) 1 1)
+
+
+# Studio design study: Start · Body span.
+# Nominal 1.5; comparison 1.6875. The Gallery edition selector opens either version.
+# Added a callable entry point with explicit demonstration dimensions.

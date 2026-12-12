@@ -1,0 +1,15 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R* Mat(0 18) Sample(Mat)
+
+Sample(m) ->
+[
+    S((2*1.0) 2 2)
+    !I(Cube index(m) 1 0.35)
+]
+
+
+# Studio design study: Sample · local X scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore Sample · local X scale using the tested comparison setting.

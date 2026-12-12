@@ -1,0 +1,38 @@
+# Charging phone stand, adapted from GoAftens' cable-through design.
+# https://www.thingiverse.com/thing:2120591
+# Native reconstruction in metres. The two separate cradle fingers leave a clear cable path.
+# Set widthScale for wider phones; chargeGap is the unscaled gap between the two fingers.
+Start -> PhoneStand(1 .016)
+
+PhoneStand(widthScale chargeGap) ->
+    [ S(widthScale 1 1)
+      [ T(-.029 0 0) Cheek ] [ T(.029 0 0) Cheek ]
+      BackSupport
+      [ T(-.018-chargeGap/2 .014 .029) CradleFinger ]
+      [ T(.018+chargeGap/2 .014 .029) CradleFinger ]
+      [ T(0 .006 -.024) S(.077 .012 .034) !I(Cube material(tealbluematteplastic) 1 .45) ]
+    ]
+
+BackSupport ->
+    [ T(0 .046 -.012) A(-21 0) S(.080 .074 .008) !I(Cube material(tealbluematteplastic) 1 .45) ]
+    [ T(.040 .084 -.026) A(90 2) S(.008 .080 .008) !I(Cylinder material(tealbluematteplastic) 1 .45) ]
+
+CradleFinger ->
+    [ S(.036 .009 .036) !I(Cube material(tealbluematteplastic) 1 .45) ]
+    [ T(0 .004 .017) S(.036 .017 .006) !I(Cube material(tealbluematteplastic) 1 .45) ]
+
+Cheek ->
+    [
+      A(-90 2)
+      S(0.02 0.02 0.02)
+      !I(AxialProfile(
+        axis(y)
+        profile(Profile0 polygon(
+          0 -2.2   -0.3 -2.3   -1.05 -1.55   -4.2 -1.9   -4.35 -1.55
+          -2.9 -0.8   -1.25 0.7   -0.95 1.95   -0.65 2.2   -0.2 2.1
+        ))
+        at(-0.6 Profile0)
+        linear(0.6 Profile0)
+        cap(all)
+      ) material(tealbluematteplastic) 1 0.5)
+    ]

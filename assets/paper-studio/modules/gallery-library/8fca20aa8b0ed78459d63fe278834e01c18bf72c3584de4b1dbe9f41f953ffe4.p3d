@@ -1,0 +1,10 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(cos(radians(30))*2 0 sin(radians(30))*2)
+    A(degrees(radians(45)) 1)
+    S(2 0.5 0.5)
+    !I(Cube material(pastelbluemattepaint) 1 0.35)
+]

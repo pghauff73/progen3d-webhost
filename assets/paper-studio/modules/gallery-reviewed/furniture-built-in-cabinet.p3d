@@ -1,0 +1,92 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_built_in_cabinet
+
+FurnitureRule_built_in_cabinet ->
+  [ T(0 0 0) A(0 1)
+    Object(id(built_in_cabinet) class(Furniture) taxonomy(Furniture fittings mounted built_in_cabinet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(built_in_cabinet__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.1 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.05 0) T(0 -0.05 0) S((0.842*1.0) 0.1 0.575) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.421 0.8805 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.421 0.1095 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.436 0.495 0.3195) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.4305 0.495 0) T(0 -0.395 0) S(0.019 0.79 0.62) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.421 0.8805 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.421 0.1095 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_2_hinges) type(Hinge) origin(0.436 0.495 0.3195) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.4305 0.495 0) T(0 -0.395 0) S(0.019 0.79 0.62) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.1 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.421 0.1095 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.421 0.1095 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.1095 0) T(0 -0.0095 0) S(0.842 0.019 0.62) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.421 0.8805 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.421 0.8805 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.8805 0) T(0 -0.0095 0) S(0.842 0.019 0.62) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.495 -0.3005) T(0 -0.376 0) S(0.842 0.752 0.019) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__shelf_1) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.495 0) T(0 -0.0095 0) S(0.842 0.019 0.582) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.436 0.495 0.3195) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.219 0.495 0.3195) T(0 -0.391 0) S(0.434 0.782 0.019) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.038 0.495 0.337) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__door_2) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(0.436 0.495 0.3195) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.219 0.495 0.3195) T(0 -0.391 0) S(0.434 0.782 0.019) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(built_in_cabinet__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.038 0.495 0.337) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(built_in_cabinet__plinth_mount) source(built_in_cabinet__plinth plinth_mount) target(built_in_cabinet__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(built_in_cabinet__left_top) source(built_in_cabinet__left_side left_top) target(built_in_cabinet__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(built_in_cabinet__left_bottom) source(built_in_cabinet__left_side left_bottom) target(built_in_cabinet__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(built_in_cabinet__right_top) source(built_in_cabinet__right_side right_top) target(built_in_cabinet__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(built_in_cabinet__right_bottom) source(built_in_cabinet__right_side right_bottom) target(built_in_cabinet__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(built_in_cabinet__door_1_hinges) source(built_in_cabinet__left_side door_1_hinges) target(built_in_cabinet__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(built_in_cabinet__door_2_hinges) source(built_in_cabinet__right_side door_2_hinges) target(built_in_cabinet__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_built_in_cabinet · local X scale.
+# Nominal 0.842; comparison 0.94725. The Gallery edition selector opens either version.
+# Explore FurnitureRule_built_in_cabinet · local X scale using the tested comparison setting.

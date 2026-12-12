@@ -1,0 +1,5 @@
+// Raise the clipping plane to make a shallower closed cap.
+Start -> Cap
+Cap ->
+  I(SphereCap(axis(y) offset(0.35) side(positive)
+    segments(24 12) close(all)) material(copperpolishedmetal) 1 0.5)

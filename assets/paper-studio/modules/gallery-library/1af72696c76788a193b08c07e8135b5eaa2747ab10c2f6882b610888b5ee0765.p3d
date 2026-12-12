@@ -1,0 +1,7 @@
+# Repeat a rib around a ring
+model torus {
+  major_radius = 2.25
+  tube_radius = 0.87
+  ribs = 28
+  twist = 115
+}

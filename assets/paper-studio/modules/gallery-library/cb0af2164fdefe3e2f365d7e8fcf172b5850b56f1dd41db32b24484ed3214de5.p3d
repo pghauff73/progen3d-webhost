@@ -1,0 +1,242 @@
+# SDF-1 | Starboard engine leg and foot
+# Self-contained assembly in ship coordinates. +Y up, +Z forward, +X port.
+# t=0 cruiser, t=12 fortress, t=24 cruiser. Use Fit Extents after loading.
+
+Start -> Cycle(t 24 0)
+
+Cycle(seconds period cutaway) -> DisplayCycle(seconds period cutaway 0)
+
+DisplayCycle(seconds period cutaway glow) ->
+    [ Object(id(SDF1) class(SpaceFortress) taxonomy(Spacecraft Fortress) layer(Equipment))
+      [ Sequence(pingpong(seconds,period) cutaway glow) ] ]
+
+# Quintic easing gives each moving joint zero speed and acceleration at its endpoints.
+Sequence(phase cutaway glow) ->
+    Pose(smoother(clamp(phase/0.40,0,1))
+         smoother(clamp((phase-0.11)/0.72,0,1))
+         smoother(clamp((phase-0.19)/0.76,0,1))
+         smoother(clamp((phase-0.29)/0.62,0,1))
+         smoother(clamp((phase-0.55)/0.45,0,1)) cutaway glow)
+
+Pose(spread booms legs arms head cutaway glow) ->
+    Half(-1 spread booms legs arms)
+
+Half(side spread booms legs arms) ->
+    # Each root sits on a visible axle or sliding beam.
+    [ T(side*(1.04+0.15*legs) -0.38 -0.83) Axle ]
+    [ T(side*(1.04+0.15*legs) -0.38 -0.83) A(side*6.5*legs 2) A(-88*legs 0) S(1.15 1.05 1.32)
+      [ Object(id(StarboardEngineLeg) class(EngineBlock) taxonomy(Spacecraft SDF1 EngineBlock) layer(Equipment)) [ EngineLeg(side legs) ] ] ]
+
+EngineLeg(side legs) ->
+    [ T(0 -0.04 -1.02) KneeShield ]
+    [ T(0 -0.49 -1.72) A(180 0) KneeBoss ]
+    [ T(0 -0.04 -1.02) Thigh ]
+    [ T(0 0 -2.28) KneeAxle ]
+    [ T(0 -0.01 -2.28) A(7*legs 0) Shin(side legs) ]
+
+Shin(side legs) ->
+    ReferenceCalf
+    [ T(0 0 -1.84) GreaveGasket ]
+    [ T(0 0 -1.84) IvoryGreave ]
+    [ T(0 0 -3.38) CuffStripe ]
+    [ T(0 -0.008 -3.61) TailPlate ]
+    [ T(-0.28 0 -3.83) Exhaust ]
+    [ T(0.28 0 -3.83) Exhaust ]
+    [ T(0 0.49 -1.65) Grille(0.54 0.58 7) ]
+    [ T(0 -0.21 -2.71-1.26*legs) A(81*legs 0) T(0 -0.10 legs*0.16) Boot ]
+
+Exhaust ->
+    [ A(-90 0) BellAssembly ]
+
+Boot ->
+    # Side heel rails leave both exhaust mouths visible from below.
+    [ T(-0.646 -0.17 -0.25) Navy(0.105 0.12 0.90) ]
+    [ T(0.646 -0.17 -0.25) Navy(0.105 0.12 0.90) ]
+    BootSole
+    [ T(0 0.015 0) ToeDeck ]
+    [ T(-0.40 0.01 0.64) ToeCap ]
+    [ T(0.40 0.01 0.64) ToeCap ]
+    [ T(0 -0.270 0.89) SoleTread(5) ]
+
+Axle ->
+    [ A(-90 2) S(0.61 0.82 0.61) I(Cylinder material(silverbrushedmetal) 1 0.4) ]
+
+Thigh ->
+    ArmourBay(-1.37 -1.02 0.45 0.55 0.36 0.5 -0.02 -0.03 1 3 0 0.006)
+    ArmourBay(-1.02 0.37 0.55 0.53 0.5 0.49 -0.03 0 4 7 0 0.006)
+    ArmourBay(0.37 1.01 0.53 0.43 0.49 0.36 0 0 2 11 0 0.006)
+    !I(Loft(section(-1.37 Polygon -0.36 -0.38 0.36 -0.38 0.45 -0.236 0.45 0.142 0.32 0.34 -0.32 0.34 -0.45 0.142 -0.45 -0.236)
+            section(-1.02 Polygon -0.44 -0.53 0.44 -0.53 0.55 -0.33 0.55 0.195 0.391 0.47 -0.391 0.47 -0.55 0.195 -0.55 -0.33)
+            section(0.37 Polygon -0.424 -0.49 0.424 -0.49 0.53 -0.294 0.53 0.221 0.376 0.49 -0.376 0.49 -0.53 0.221 -0.53 -0.294)
+            section(1.01 Polygon -0.344 -0.36 0.344 -0.36 0.43 -0.216 0.43 0.162 0.305 0.36 -0.305 0.36 -0.43 0.162 -0.43 -0.216) cap(all)) material(greyroughmetal) 1 0.35)
+
+TailPlate ->
+    !I(Loft(section(-0.22 Polygon -0.456 -0.5 0.456 -0.5 0.57 -0.304 0.57 0.21 0.405 0.48 -0.405 0.48 -0.57 0.21 -0.57 -0.304)
+            section(-0.1 Polygon -0.512 -0.55 0.512 -0.55 0.64 -0.342 0.64 0.204 0.454 0.49 -0.454 0.49 -0.64 0.204 -0.64 -0.342)
+            section(0.23 Polygon -0.536 -0.56 0.536 -0.56 0.67 -0.348 0.67 0.209 0.476 0.5 -0.476 0.5 -0.67 0.209 -0.67 -0.348) cap(all)) material(ivorymattepaint) 1 0.35)
+
+Dark(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(charcoalmattemetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(charcoalmattemetal) 1 0.4) ]
+
+BellAssembly ->
+    HeatJackets(14)
+    [ !I(Revolve(profile(Polygon 0.128 0.014 0.205 0.014 0.237 0.295 0.244 0.343 0.218 0.343 0.196 0.295 0.145 0.098 0.128 0.065) angle(0 360) segments(32) cap(all)) material(charcoalroughmetal) 1 0.28) ]
+    [ !I(Revolve(profile(Polygon 0.235 0.287 0.242 0.284 0.250 0.339 0.243 0.351 0.215 0.351 0.216 0.342 0.240 0.335) angle(0 360) segments(32) cap(all)) material(copperbrushedmetal) 1 0.22) ]
+    [ !I(Revolve(profile(Polygon 0.218 0.341 0.244 0.341 0.245 0.351 0.216 0.351) angle(0 360) segments(32) cap(all)) material(silverbluepolishedmetal) 1 0.27) ]
+    [ T(0 0.014 0) S(0.264 0.019 0.264) !I(Cylinder material(charcoalmattemetal) 1 0.34) ]
+    LinerHoops(3)
+    LinerRibs(12)
+
+LinerHoops(n) n ->
+    [ T(0 0.111+LinerHoops_count*0.071 0) S(1+LinerHoops_count*0.122 1 1+LinerHoops_count*0.122)
+      !I(Revolve(profile(Polygon 0.145 0 0.153 0 0.156 0.014 0.147 0.014) angle(0 360) segments(32) cap(all)) material(bluegreymetal) 1 0.30) ]
+
+LinerRibs(n) n ->
+    [ A(360*LinerRibs_count/n 1) T(0.170 0.190 0) A(-14 2) Dark(0.009 0.193 0.012) ]
+
+# The deck edge changes width at each loft station. Each rail span has its own endpoints.
+PanelMetal(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(bluegreymattepaint) 1 0.39) ]
+    : [ S(w h d) !I(Cube material(bluegreymattepaint) 1 0.39) ]
+ArmourBay(z Z w W h H y Y n seed tint gap) n ->
+    OneBand(z Z w W h H y Y ArmourBay_count/n+0.022/n ArmourBay_count/n+0.978/n seed+ArmourBay_count tint gap)
+
+OneBand(z Z w W h H y Y a b index tint gap) ->
+    Skirt(z+(Z-z)*a z+(Z-z)*b w+(W-w)*a w+(W-w)*b h+(H-h)*a h+(H-h)*b y+(Y-y)*a y+(Y-y)*b index tint gap)
+
+Skirt(z Z w W h H y Y i tint gap) ->
+    [ T(0 0 z) SkinFaces(Z-z w W h H y Y i tint gap) ]
+
+SkinFaces(d w W h H y Y i tint gap) ->
+    # Each tile crosses its bay once. Displaced split joints give the crown a staggered seam.
+    RoofSplit(d w W h H y Y i tint gap -0.19+0.135*wrap(i,0,4))
+    SidePlates(1 d w W h H y Y i tint gap)
+    SidePlates(-1 d w W h H y Y i+7 tint gap)
+    SkinPanel(d -0.78*w y-h 0.78*w y-h -0.78*W Y-H 0.78*W Y-H 0 -1 gap i+3 tint)
+
+RoofSplit(d w W h H y Y i tint gap split) ->
+    SkinPanel(d -0.71*w y+h w*split y+h -0.71*W Y+H W*split Y+H 0 1 gap i tint)
+    SkinPanel(d w*split y+h 0.71*w y+h W*split Y+H 0.71*W Y+H 0 1 gap i+2 tint)
+
+SidePlates(s d w W h H y Y i tint gap) ->
+    SkinPanel(d s*0.71*w y+h s*w y+0.45*h s*0.71*W Y+H s*W Y+0.45*H s*0.80 0.60 gap i+4 tint)
+    SkinPanel(d s*w y+0.45*h s*w y-0.60*h s*W Y+0.45*H s*W Y-0.60*H s 0 gap i+2 tint)
+    SkinPanel(d s*w y-0.60*h s*0.80*w y-h s*W Y-0.60*H s*0.80*W Y-H s*0.83 -0.56 gap i+1 tint)
+
+# Trim both lateral edges. A shallow four-station bevel catches light on the plate edge.
+SkinPanel(d ax ay bx by cx cy dx dy nx ny gap i tint) ->
+    TileTone(d ax+(bx-ax)*0.020 ay+(by-ay)*0.020 bx+(ax-bx)*0.020 by+(ay-by)*0.020
+             cx+(dx-cx)*0.020 cy+(dy-cy)*0.020 dx+(cx-dx)*0.020 dy+(cy-dy)*0.020
+             nx*gap ny*gap i tint)
+
+TileTone(d a b c e f g j k x y i tint) ->
+    ?(tint<0.5) [ ?(wrap(i*7,0,13)<3) [ PatinaTile(d a b c e f g j k x y) ] : [ CeramicTile(d a b c e f g j k x y) ] ]
+    : [ ?(wrap(i*5,0,17)<3) [ SteelTile(d a b c e f g j k x y) ] : [ SlateTile(d a b c e f g j k x y) ] ]
+
+PatinaTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(bluegreymattepaint) 1 0.32) ]
+
+CeramicTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(warmwhitepaintmatte) 1 0.32) ]
+
+SteelTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(navybluemattepaint) 1 0.32) ]
+
+SlateTile(d a b c e f g j k x y) ->
+    [ !I(Loft(section(0 Polygon a b c e c+x*0.55 e+y*0.55 a+x*0.55 b+y*0.55)
+              section(d*0.025 Polygon a+(f-a)*0.025 b+(g-b)*0.025 c+(j-c)*0.025 e+(k-e)*0.025 c+(j-c)*0.025+x e+(k-e)*0.025+y a+(f-a)*0.025+x b+(g-b)*0.025+y)
+              section(d*0.975 Polygon f+(a-f)*0.025 g+(b-g)*0.025 j+(c-j)*0.025 k+(e-k)*0.025 j+(c-j)*0.025+x k+(e-k)*0.025+y f+(a-f)*0.025+x g+(b-g)*0.025+y)
+              section(d Polygon f g j k j+x*0.55 k+y*0.55 f+x*0.55 g+y*0.55) cap(all)) material(bluemattepaint) 1 0.32) ]
+
+# A partial revolution leaves an expansion joint between neighbouring jacket segments.
+HeatJackets(n) n ->
+    [ A(HeatJackets_count*360/n 1)
+      !I(Revolve(profile(Polygon 0.214 0.086 0.219 0.082 0.239 0.260 0.238 0.281 0.231 0.281 0.212 0.094) angle(0 360/n-1.7) segments(4) cap(all)) material(darkbrownmattemetal) 1 0.32) ]
+
+Grille(w d n) ->
+    [ Dark(w 0.014 d) ]
+    [ T(0 0.013 -d*0.39) GrilleSlats(w d n) ]
+
+GrilleSlats(w d n) n ->
+    [ T(0 0 GrilleSlats_count*0.78*d/(n-1)) A(13 0) PanelMetal(w*0.86 0.010 d*0.52/n) ]
+
+ReferenceCalf ->
+    ArmourBay(-3.81 -3.4 0.63 0.77 0.475 0.565 -0.025 -0.005 1 4 1 0.0045)
+    ArmourBay(-3.4 -3.08 0.77 0.775 0.565 0.59 -0.005 -0.01 1 8 1 0.0045)
+    ArmourBay(-3.08 -1.58 0.775 0.66 0.59 0.525 -0.01 -0.025 4 12 1 0.0045)
+    ArmourBay(-1.58 -0.48 0.66 0.515 0.525 0.414 -0.025 -0.016 3 16 1 0.0045)
+    ArmourBay(-0.48 0.1 0.515 0.45 0.414 0.36 -0.016 -0.01 2 20 1 0.0045)
+    !I(Loft(section(-3.81 Polygon -0.504 -0.5 0.504 -0.5 0.63 -0.31 0.63 0.1888 0.4473 0.45 -0.4473 0.45 -0.63 0.1888 -0.63 -0.31)
+            section(-3.4 Polygon -0.616 -0.57 0.616 -0.57 0.77 -0.344 0.77 0.2493 0.5467 0.56 -0.5467 0.56 -0.77 0.2493 -0.77 -0.344)
+            section(-3.08 Polygon -0.62 -0.6 0.62 -0.6 0.775 -0.364 0.775 0.2555 0.5503 0.58 -0.5503 0.58 -0.775 0.2555 -0.775 -0.364)
+            section(-1.58 Polygon -0.528 -0.55 0.528 -0.55 0.66 -0.34 0.66 0.2112 0.4686 0.5 -0.4686 0.5 -0.66 0.2112 -0.66 -0.34)
+            section(-0.48 Polygon -0.412 -0.43 0.412 -0.43 0.515 -0.2644 0.515 0.1703 0.3656 0.398 -0.3656 0.398 -0.515 0.1703 -0.515 -0.2644)
+            section(0.1 Polygon -0.36 -0.37 0.36 -0.37 0.45 -0.226 0.45 0.152 0.3195 0.35 -0.3195 0.35 -0.45 0.152 -0.45 -0.226) cap(all)) material(greyroughmetal) 1 0.34)
+
+GreaveGasket ->
+    !I(Loft(section(-1.42 Polygon -0.464 -0.624 0.464 -0.624 0.58 -0.5892 0.58 -0.4979 0.4118 -0.45 -0.4118 -0.45 -0.58 -0.4979 -0.58 -0.5892)
+            section(-1.27 Polygon -0.52 -0.644 0.52 -0.644 0.65 -0.6132 0.65 -0.5323 0.4615 -0.49 -0.4615 -0.49 -0.65 -0.5323 -0.65 -0.6132)
+            section(1.08 Polygon -0.376 -0.53 0.376 -0.53 0.47 -0.492 0.47 -0.3923 0.3337 -0.34 -0.3337 -0.34 -0.47 -0.3923 -0.47 -0.492)
+            section(1.45 Polygon -0.288 -0.48 0.288 -0.48 0.36 -0.438 0.36 -0.3277 0.2556 -0.27 -0.2556 -0.27 -0.36 -0.3277 -0.36 -0.438) cap(all)) material(charcoalmattemetal) 1 0.34)
+
+IvoryGreave ->
+    !I(Loft(section(-1.37 Polygon -0.416 -0.673 0.416 -0.673 0.52 -0.6494 0.52 -0.5875 0.3692 -0.555 -0.3692 -0.555 -0.52 -0.5875 -0.52 -0.6494)
+            section(-1.22 Polygon -0.476 -0.684 0.476 -0.684 0.595 -0.6572 0.595 -0.5868 0.4224 -0.55 -0.4224 -0.55 -0.595 -0.5868 -0.595 -0.6572)
+            section(1.04 Polygon -0.3528 -0.567 0.3528 -0.567 0.441 -0.5402 0.441 -0.4698 0.3131 -0.433 -0.3131 -0.433 -0.441 -0.4698 -0.441 -0.5402)
+            section(1.37 Polygon -0.28 -0.503 0.28 -0.503 0.35 -0.4816 0.35 -0.4254 0.2485 -0.396 -0.2485 -0.396 -0.35 -0.4254 -0.35 -0.4816) cap(all)) material(ivorymattepaint) 1 0.34)
+
+CuffStripe ->
+    !I(Loft(section(-0.065 Polygon -0.6136 -0.599 0.6136 -0.599 0.767 -0.3688 0.767 0.2355 0.5446 0.552 -0.5446 0.552 -0.767 0.2355 -0.767 -0.3688)
+            section(0.05 Polygon -0.6288 -0.602 0.6288 -0.602 0.786 -0.367 0.786 0.2499 0.5581 0.573 -0.5581 0.573 -0.786 0.2499 -0.786 -0.367) cap(all)) material(goldmattepaint) 1 0.34)
+
+BootSole ->
+    !I(Loft(section(0.04 Polygon -0.472 -0.29 0.472 -0.29 0.59 -0.266 0.59 -0.203 0.4189 -0.17 -0.4189 -0.17 -0.59 -0.203 -0.59 -0.266)
+            section(0.18 Polygon -0.608 -0.3 0.608 -0.3 0.76 -0.27 0.76 -0.1912 0.5396 -0.15 -0.5396 -0.15 -0.76 -0.1912 -0.76 -0.27)
+            section(0.72 Polygon -0.64 -0.29 0.64 -0.29 0.8 -0.26 0.8 -0.1812 0.568 -0.14 -0.568 -0.14 -0.8 -0.1812 -0.8 -0.26)
+            section(1.29 Polygon -0.576 -0.225 0.576 -0.225 0.72 -0.206 0.72 -0.1561 0.5112 -0.13 -0.5112 -0.13 -0.72 -0.1561 -0.72 -0.206) cap(all)) material(blackmattemetal) 1 0.34)
+
+ToeDeck ->
+    !I(Loft(section(0.04 Polygon -0.472 -0.19 0.472 -0.19 0.59 -0.118 0.59 0.071 0.4189 0.17 -0.4189 0.17 -0.59 0.071 -0.59 -0.118)
+            section(0.19 Polygon -0.576 -0.19 0.576 -0.19 0.72 -0.098 0.72 0.1435 0.5112 0.27 -0.5112 0.27 -0.72 0.1435 -0.72 -0.098)
+            section(0.48 Polygon -0.632 -0.2 0.632 -0.2 0.79 -0.142 0.79 0.0103 0.5609 0.09 -0.5609 0.09 -0.79 0.0103 -0.79 -0.142)
+            section(1.22 Polygon -0.552 -0.18 0.552 -0.18 0.69 -0.1544 0.69 -0.0872 0.4899 -0.052 -0.4899 -0.052 -0.69 -0.0872 -0.69 -0.1544) cap(all)) material(ivorymattepaint) 1 0.34)
+
+ToeCap ->
+    !I(Loft(section(-0.36 Polygon -0.196 -0.1 0.196 -0.1 0.245 -0.024 0.245 0.1755 0.1739 0.28 -0.1739 0.28 -0.245 0.1755 -0.245 -0.024)
+            section(-0.13 Polygon -0.216 -0.11 0.216 -0.11 0.27 -0.032 0.27 0.1728 0.1917 0.28 -0.1917 0.28 -0.27 0.1728 -0.27 -0.032)
+            section(0.25 Polygon -0.2048 -0.13 0.2048 -0.13 0.256 -0.078 0.256 0.0585 0.1818 0.13 -0.1818 0.13 -0.256 0.0585 -0.256 -0.078)
+            section(0.55 Polygon -0.1896 -0.13 0.1896 -0.13 0.237 -0.1076 0.237 -0.0488 0.1683 -0.018 -0.1683 -0.018 -0.237 -0.0488 -0.237 -0.1076) cap(all)) material(ivorymattepaint) 1 0.34)
+
+SoleTread(n) n -> [ T((SoleTread_count-2)*0.215 0 0) Dark(0.068 0.018 0.25) ]
+
+KneeShield ->
+    !I(Loft(section(-1.03 Polygon -0.344 -0.44 0.344 -0.44 0.43 -0.282 0.43 0.1328 0.3053 0.35 -0.3053 0.35 -0.43 0.1328 -0.43 -0.282)
+            section(-0.74 Polygon -0.416 -0.54 0.416 -0.54 0.52 -0.352 0.52 0.1415 0.3692 0.4 -0.3692 0.4 -0.52 0.1415 -0.52 -0.352)
+            section(0.34 Polygon -0.408 -0.51 0.408 -0.51 0.51 -0.326 0.51 0.157 0.3621 0.41 -0.3621 0.41 -0.51 0.157 -0.51 -0.326)
+            section(0.68 Polygon -0.296 -0.43 0.296 -0.43 0.37 -0.29 0.37 0.0775 0.2627 0.27 -0.2627 0.27 -0.37 0.0775 -0.37 -0.29) cap(all)) material(bluemattepaint) 1 0.34)
+
+KneeBoss ->
+    [ !I(Revolve(profile(Polygon 0.054 0 0.158 0 0.158 0.033 0.132 0.061 0.054 0.061) angle(0 360) segments(18) cap(all)) material(navybluemattepaint) 1 0.3) ]
+
+Navy(w h d) -> [ S(w h d) !I(Cube material(navybluemattepaint) 1 0.37) ]
+
+KneeAxle ->
+    [ T(-0.50 0 0) A(-90 2) S(0.44 1.00 0.44) !I(Cylinder material(navybluemattepaint) 1 0.35) ]
+    [ T(-0.52 0 0) A(-90 2) S(0.285 0.04 0.285) !I(Cylinder material(charcoalroughmetal) 1 0.37) ]
+    [ T(0.48 0 0) A(-90 2) S(0.285 0.04 0.285) !I(Cylinder material(charcoalroughmetal) 1 0.37) ]
+
+# The white ventral fairings are largely hidden in cruise and face forward when the prows open.

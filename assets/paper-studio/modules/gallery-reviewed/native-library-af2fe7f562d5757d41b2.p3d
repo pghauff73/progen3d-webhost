@@ -1,0 +1,17 @@
+Start -> Housing DeskWiring
+Housing -> [ T(0 2 0) S((1.8*1.0) 0.25 0.8) Case ]
+           [ T(0 1.82 0) S(1.5 0.10 0.6) Lens ]
+Case -> I(Cube material(charcoalroughmetal) 1 1)
+Lens -> I(Cube material(whiteglossyceramicplaster) 1 1)
+DeskWiring ->
+  LightSwitch(Wall type(Dimmer) height(1.1)
+    position(1 0 0) state(off) dimmer(0.5))
+  LightFixture(Task type(Pendant) emitter(TaskEmitter)
+    position(0 1.8 0) direction(0 -1 0) temperature(3000)
+    lumens(720) range(8) cone(22 36) shadow(on))
+  LightingCircuit(Desk controls(Wall) fixtures(Task) alwaysOn(off))
+
+
+# Studio design study: Housing · local X scale.
+# Nominal 1.8; comparison 2.025. The Gallery edition selector opens either version.
+# Explore Housing · local X scale using the tested comparison setting.

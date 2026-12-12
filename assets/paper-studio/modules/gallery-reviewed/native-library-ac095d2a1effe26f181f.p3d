@@ -1,0 +1,15 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 1 0)
+    A(120 1 -30 30)
+    S((3*1.0) 0.4 0.6)
+    !I(Cube material(amberwarmwood) 1 0.35)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 3; comparison 3.375. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

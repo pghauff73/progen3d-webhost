@@ -1,0 +1,10 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 1 0)
+    S(4 1 2)
+    D(1 1.8 1)
+    !I(CubeZ material(silverbluepolishedmetal) 1 0.28)
+]

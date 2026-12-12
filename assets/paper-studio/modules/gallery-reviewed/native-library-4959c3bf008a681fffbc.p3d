@@ -1,0 +1,9 @@
+Start -> [ Stem ] [ T(-0.65 2.5 0) Crown ]
+         [ T(0.65 2.8 0.15) Crown ] [ T(0 3.15 0) Crown ]
+Stem -> S((0.38*1.0) 2.8 0.38) I(Cylinder material(amberwarmwood) 1 1)
+Crown -> S(1.05 1.25 1.45) I(Sphere material(sagegreenmattepaint) 1 1)
+
+
+# Studio design study: Stem · local X scale.
+# Nominal 0.38; comparison 0.4275. The Gallery edition selector opens either version.
+# Explore Stem · local X scale using the tested comparison setting.

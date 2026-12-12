@@ -171,7 +171,7 @@
     let consoleH = Number(state.consolePx);
 
     if (!Number.isFinite(left) || !Number.isFinite(right) || left <= 0 || right <= 0 || !fromResize) {
-      left = Math.round(totalWidth * 0.64);
+      left = Math.round(totalWidth * 0.52);
       right = totalWidth - left;
     }
 
@@ -218,7 +218,7 @@
       const startState = loadState();
       const metrics = getWrapMetrics(wrap);
 
-      const startLeft = Number(startState.leftPx) || Math.round((metrics.width - SPLITTER_SIZE) * 0.64);
+      const startLeft = Number(startState.leftPx) || Math.round((metrics.width - SPLITTER_SIZE) * 0.52);
       const startViewer = Number(startState.viewerPx) || Math.round((metrics.height - SPLITTER_SIZE) * 0.72);
 
       document.body.classList.add("layout-resizing");

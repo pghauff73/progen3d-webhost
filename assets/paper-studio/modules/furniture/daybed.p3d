@@ -1,0 +1,128 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_daybed
+
+FurnitureRule_daybed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(daybed) class(Furniture) taxonomy(Furniture sleeping convertible daybed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(daybed__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.5275 0.327 -1.0425) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5155 0.1825 -1.0305) T(0 -0.1825 0) S(0.065 0.365 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_front) type(Mate) origin(-0.5275 0.327 1.0425) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5155 0.1825 1.0305) T(0 -0.1825 0) S(0.065 0.365 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.5275 0.327 -1.0425) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5155 0.1825 -1.0305) T(0 -0.1825 0) S(0.065 0.365 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_front) type(Mate) origin(0.5275 0.327 1.0425) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5155 0.1825 1.0305) T(0 -0.1825 0) S(0.065 0.365 0.065) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_left_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.5275 0.327 -1.0425) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_left_front) type(Mate) origin(-0.5275 0.327 1.0425) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.5275 0.327 0) T(0 -0.038 0) S(0.065 0.076 2.085) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_right_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.5275 0.327 -1.0425) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_right_front) type(Mate) origin(0.5275 0.327 1.0425) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.5275 0.327 0) T(0 -0.038 0) S(0.065 0.076 2.085) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_1) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 -0.9405) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_2) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 -0.7315) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_3) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 -0.5225) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_4) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 -0.3135) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_5) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 -0.1045) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_6) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 0.1045) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_7) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 0.3135) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_8) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 0.5225) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_9) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 0.7315) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_slat_10) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.355 0.9405) T(0 -0.01 0) S(0.998 0.02 0.13483871) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__deck_mattress) class(FurniturePart) taxonomy(Furniture Part sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.4425 0) T(0 -0.0775 0) S(1.004 0.155 2.06) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__headboard) class(FurniturePart) taxonomy(Furniture Part headboard) layer(Furniture))
+        [
+          [ T(0 0.6175 -1.058) T(0 -0.2525 0) S(1.11 0.505 0.034) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__rear_guard) class(FurniturePart) taxonomy(Furniture Part guard) layer(Furniture))
+        [
+          [ T(0 0.645 -1.03) T(0 -0.026 0) S(1.065 0.052 0.035) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__front_guard) class(FurniturePart) taxonomy(Furniture Part guard) layer(Furniture))
+        [
+          [ T(0 0.645 1.03) T(0 -0.026 0) S(1.065 0.052 0.035) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(daybed__side_guard) class(FurniturePart) taxonomy(Furniture Part guard) layer(Furniture))
+        [
+          [ T(-0.516 0.645 0) T(0 -0.026 0) S(0.035 0.052 2.078) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      Connect(id(daybed__deck_left_rear) source(daybed__left_rear_leg deck_left_rear) target(daybed__deck_left_rail deck_left_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(daybed__deck_left_front) source(daybed__left_front_leg deck_left_front) target(daybed__deck_left_rail deck_left_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(daybed__deck_right_rear) source(daybed__right_rear_leg deck_right_rear) target(daybed__deck_right_rail deck_right_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(daybed__deck_right_front) source(daybed__right_front_leg deck_right_front) target(daybed__deck_right_rail deck_right_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

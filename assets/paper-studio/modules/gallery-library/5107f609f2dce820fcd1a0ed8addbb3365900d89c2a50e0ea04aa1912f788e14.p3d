@@ -1,0 +1,6 @@
+Start -> Ra558245b48c0e44c2575_Body ( 3.4 2.4 )
+
+Ra558245b48c0e44c2575_Body( width height ) ->
+  [ T ( -width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 height+0.14 0 ) S ( width+0.28 0.28 0.42 ) I ( Cube material(grayStone) 1 1 ) ]

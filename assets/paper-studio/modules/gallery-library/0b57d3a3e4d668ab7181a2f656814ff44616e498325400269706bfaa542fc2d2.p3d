@@ -1,0 +1,57 @@
+# Spin echo | 12 s | fixed-seed spread, shared pulse and refocusing.
+# Change the pulse angle in Start from 180 to 90. Compare at 6 s.
+# World Y is the detuning axis. The pulse and initial polarization use +Z.
+Start -> Bench(6-abs(6-12*cycle(t,12)) 180)
+
+Bench(clock pulse) ->
+    [ T(0 -0.26 0.05) S(10.3 0.26 6.42)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 -0.67) S(0.81 0.20 0.81)
+      I(Cylinder(segments(32)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.20 -0.67) S(0.085 2.13 0.085) Steel ]
+    [ T(0 2.33 -0.67) Cage ]
+    [ T(0 0 2.49) S(9.12 0.10 1.01)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    Ensemble(7 smoother(clamp(clock/2.5,0,1))
+               pulse*smoother(clamp((clock-2.5)/1,0,1))
+               smoother(clamp((clock-3.5)/2.5,0,1)))
+
+Cage ->
+    Hoop
+    [ A(90 0) Hoop ]
+    [ A(90 2) Hoop ]
+    [ S(0.18 0.18 0.18) I(Sphere(segments(20 12)) material(steelshinyroughmetal) 1 0.5) ]
+
+Hoop ->
+    [ T(0 -0.014 0) S(4.22 0.028 4.22)
+      I(Cylinder(segments(72) radial(0.993 1) topology(shell) close(all))
+        material(darkslatesmoothstone) 1 0.5) ]
+
+Ensemble(n before flip after) n ->
+    Spin(Ensemble_count before flip after)
+
+Spin(id before flip after) ->
+    R DetuningJitter(-3.5 3.5)
+    Replay(id before flip after 46*id-138+DetuningJitter)
+
+Replay(id before flip after detuning) ->
+    [ T(0 2.33 -0.67) A(after*detuning 1) A(flip 2) A(before*detuning 1)
+      Vector(1.08+0.145*id 0.125 id) ]
+    [ T(1.28*(id-3) 0.10 2.49)
+      S(0.71 0.095 0.71)
+      I(Cylinder(segments(32)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(1.28*(id-3) 0.70 2.49) A(after*detuning 1) A(flip 2) A(before*detuning 1)
+      Vector(0.54 0.18 id) ]
+    # A fixed frequency mark on each pad preserves the seeded trait in geometry.
+    [ T(1.28*id-3.84+0.002*detuning 0.195 2.74) S(0.047 0.045 0.11) Steel ]
+
+Vector(length width id) ->
+    [ T(0 -0.016 0.5*length) S(0.031 0.032 length) Steel ]
+    [ T(0 0 length) S(width width width) SpinInk(id) ]
+
+SpinInk(id) -> ?(id<3) Cool : WarmOrCentre(id)
+WarmOrCentre(id) -> ?(id>3) Warm : Centre
+Cool -> I(Sphere(segments(20 12)) material(purplemattepaint) 1 0.5)
+Warm -> I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5)
+Centre -> I(Sphere(segments(20 12)) material(cyanneonglowingactive) 1 0.5)
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)

@@ -1,0 +1,10 @@
+Start -> [ T(2 0 0) S((5*1.0) 0.3 2) Bed ] Rib(5)
+Rib(n) n ->
+  [ T(Rib_count 1.15 0) S(0.2 2 2) Fin ]
+Bed -> I(Cube material(charcoalroughmetal) 1 0.5)
+Fin -> I(Cube material(copperroughmetal) 1 0.5)
+
+
+# Studio design study: Start · local X scale.
+# Nominal 5; comparison 5.625. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

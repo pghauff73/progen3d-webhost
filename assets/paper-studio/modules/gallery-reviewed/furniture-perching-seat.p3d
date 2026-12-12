@@ -1,0 +1,37 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_perching_seat
+
+FurnitureRule_perching_seat ->
+  [ T(0 0 0) A(0 1)
+    Object(id(perching_seat) class(Furniture) taxonomy(Furniture specialist body perching_seat) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(perching_seat__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S((0.4278*1.0) 0.056 0.4136) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(perching_seat__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(top_mount) type(Mate) origin(0 0.740166704 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.4315 0) T(0 -0.3765 0) S(0.06045 0.753 0.055) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(perching_seat__top) class(FurniturePart) taxonomy(Furniture Part workface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 0.740166704 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.756166704 0) A(-18 0) T(0 -0.016 0) S(0.42315 0.032 0.329) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      Connect(id(perching_seat__post_base) source(perching_seat__post post_base) target(perching_seat__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(perching_seat__top_mount) source(perching_seat__post top_mount) target(perching_seat__top top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_perching_seat · local X scale.
+# Nominal 0.4278; comparison 0.481275. The Gallery edition selector opens either version.
+# Explore FurnitureRule_perching_seat · local X scale using the tested comparison setting.

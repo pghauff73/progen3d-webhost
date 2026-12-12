@@ -1,0 +1,39 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_sofa_bed
+
+FurnitureRule_sofa_bed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(sofa_bed) class(Furniture) taxonomy(Furniture sleeping convertible sofa_bed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(sofa_bed__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0 0.152 0.1905) T(0 -0.152 0) S((1.815*1.0) 0.304 0.6558) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa_bed__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(back_pivot) type(Hinge) origin(0 0.416 -0.1524) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.36 0.1905) T(0 0.056 0) A(90 0) !I(Extrude(RoundedRect(1.88 0.6858 0.027) 0.112 cap(all)) material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ T(0 0.416 -0.1524) A(-90 0) T(0 -0.416 0.1524) Object(id(sofa_bed__back_pad) class(FurniturePart) taxonomy(Furniture Part sleep_extension) layer(Furniture))
+        [
+          Interface(id(back_pivot) type(Hinge) origin(0 0.416 -0.1524) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.68905 -0.2084) T(0 -0.27305 0) S(1.88 0.5461 0.112) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa_bed__rear_support) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0 0.152 -0.5588) T(0 -0.152 0) S(1.76 0.304 0.1) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(sofa_bed__back_pivot) source(sofa_bed__seat back_pivot) target(sofa_bed__back_pad back_pivot) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_sofa_bed · local X scale.
+# Nominal 1.815; comparison 2.041875. The Gallery edition selector opens either version.
+# Explore FurnitureRule_sofa_bed · local X scale using the tested comparison setting.

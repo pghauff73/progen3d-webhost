@@ -701,156 +701,19 @@ class DeformedCube {
 /* ============================================================
    Viewer
 ============================================================ */
-const canvas = document.getElementById("viewerCanvas");
-const ctx = canvas.getContext("2d");
+const studio = new PaperStudioHost(document.querySelector('.paper-studio-frame'));
+const viewerState = { result: null, runCount: 0, lastRunLabel: "" };
 
-const viewerState = {
-  yaw: 0.65,
-  pitch: -0.45,
-  zoom: 6.2,
-  dragging: false,
-  lastX: 0,
-  lastY: 0,
-  result: null,
-  runCount: 0,
-  lastRunLabel: ""
-};
-
-function resizeCanvas(){
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  canvas.width = Math.round(rect.width * dpr);
-  canvas.height = Math.round(rect.height * dpr);
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawScene();
-}
-window.addEventListener("resize", resizeCanvas);
-
-canvas.addEventListener("mousedown", (e)=>{
-  viewerState.dragging = true;
-  viewerState.lastX = e.clientX;
-  viewerState.lastY = e.clientY;
-});
-window.addEventListener("mouseup", ()=> viewerState.dragging = false);
-window.addEventListener("mousemove", (e)=>{
-  if(!viewerState.dragging) return;
-  const dx = e.clientX - viewerState.lastX;
-  const dy = e.clientY - viewerState.lastY;
-  viewerState.lastX = e.clientX;
-  viewerState.lastY = e.clientY;
-  viewerState.yaw += dx * 0.01;
-  viewerState.pitch += dy * 0.01;
-  document.getElementById("viewYaw").value = viewerState.yaw.toFixed(3);
-  document.getElementById("viewPitch").value = viewerState.pitch.toFixed(3);
-  drawScene();
-});
-canvas.addEventListener("wheel", (e)=>{
-  e.preventDefault();
-  viewerState.zoom *= (e.deltaY > 0 ? 1.08 : 0.92);
-  viewerState.zoom = Math.min(20, Math.max(1.2, viewerState.zoom));
-  document.getElementById("viewZoom").value = viewerState.zoom.toFixed(3);
-  drawScene();
-}, {passive:false});
-
-function worldToCamera(p){
-  let q = {...p};
-  q = rotateYVec(q, -viewerState.yaw);
-  q = rotateXVec(q, -viewerState.pitch);
-  q.z += viewerState.zoom;
-  return q;
+function drawScene() {
+  const result = viewerState.result?.result;
+  if (!result) return studio.show('', '');
+  const items = [result.cubeA, result.cubeB].map((cube, index) => ({
+    flat: cube.vertices.flatMap(v => [v.x, v.y, v.z]),
+    type: 'Cube', texIndex: index ? 'copper' : 'steel'
+  }));
+  studio.show('Deformed cube overlap', 'Start -> I(Cube steel) I(Cube copper)', {getAll: () => items});
 }
 
-function projectPoint(p, width, height, sceneScale){
-  const cam = worldToCamera(p);
-  const f = 420 / Math.max(0.2, cam.z);
-  return {
-    x: width*0.5 + cam.x * f * sceneScale,
-    y: height*0.5 - cam.y * f * sceneScale,
-    z: cam.z
-  };
-}
-
-function drawLine3D(a,b,color,width=1,alpha=1,sceneScale=1){
-  const rect = canvas.getBoundingClientRect();
-  const pa = projectPoint(a, rect.width, rect.height, sceneScale);
-  const pb = projectPoint(b, rect.width, rect.height, sceneScale);
-  ctx.save();
-  ctx.globalAlpha = alpha;
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.beginPath();
-  ctx.moveTo(pa.x, pa.y);
-  ctx.lineTo(pb.x, pb.y);
-  ctx.stroke();
-  ctx.restore();
-}
-
-function drawPoint3D(p,color,size=4,sceneScale=1){
-  const rect = canvas.getBoundingClientRect();
-  const pp = projectPoint(p, rect.width, rect.height, sceneScale);
-  ctx.save();
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(pp.x, pp.y, size, 0, Math.PI*2);
-  ctx.fill();
-  ctx.restore();
-}
-
-function collectScenePoints(result){
-  if(!result || !result.result || !result.result.cubeA || !result.result.cubeB) return [v3(-1,-1,-1), v3(1,1,1)];
-  return [...result.result.cubeA.vertices, ...result.result.cubeB.vertices];
-}
-
-function computeSceneScale(result){
-  const pts = collectScenePoints(result);
-  let aabb = computeAABB(pts);
-  const size = sub(aabb.max, aabb.min);
-  const maxDim = Math.max(size.x, size.y, size.z, 1);
-  return 2.6 / maxDim;
-}
-
-function drawAxes(sceneScale){
-  drawLine3D(v3(-2,0,0), v3(2,0,0), "#a855f7", 1, 0.55, sceneScale);
-  drawLine3D(v3(0,-2,0), v3(0,2,0), "#22c55e", 1, 0.55, sceneScale);
-  drawLine3D(v3(0,0,-2), v3(0,0,2), "#38bdf8", 1, 0.55, sceneScale);
-}
-
-function drawPolyhedron(poly, edgeColor, pointColor, sceneScale){
-  for(const e of poly.edges){
-    drawLine3D(poly.vertices[e[0]], poly.vertices[e[1]], edgeColor, 2, 0.95, sceneScale);
-  }
-  drawPoint3D(poly.centroid, pointColor, 4, sceneScale);
-}
-
-function drawScene(){
-  const rect = canvas.getBoundingClientRect();
-  ctx.clearRect(0,0,rect.width,rect.height);
-
-  const g = ctx.createLinearGradient(0,0,0,rect.height);
-  g.addColorStop(0,"#081022");
-  g.addColorStop(1,"#060a14");
-  ctx.fillStyle = g;
-  ctx.fillRect(0,0,rect.width,rect.height);
-
-  const sceneScale = computeSceneScale(viewerState.result);
-  drawAxes(sceneScale);
-
-  if(!viewerState.result || !viewerState.result.result){
-    ctx.fillStyle = "rgba(255,255,255,0.7)";
-    ctx.font = "14px Inter, sans-serif";
-    ctx.fillText("Press Go to generate and display the deformed cube overlap result.", 18, 28);
-    return;
-  }
-
-  const result = viewerState.result.result;
-  drawPolyhedron(result.cubeA, "#77b0ff", "#77b0ff", sceneScale);
-  drawPolyhedron(result.cubeB, "#ffb86c", "#ffb86c", sceneScale);
-  drawLine3D(result.cubeA.centroid, result.cubeB.centroid, "#ffffff", 1.5, 0.5, sceneScale);
-}
-
-/* ============================================================
-   UI
-============================================================ */
 function num(id){
   return parseFloat(document.getElementById(id).value);
 }
@@ -939,10 +802,6 @@ function runExample(options={}){
   if(newSeedButton) newSeedButton.disabled = true;
 
   try {
-    viewerState.yaw = num("viewYaw");
-    viewerState.pitch = num("viewPitch");
-    viewerState.zoom = num("viewZoom");
-
     const options = makeOptionsFromUI();
     const rng = mulberry32(options.seed >>> 0);
     options.randomFn = rng;
@@ -1093,18 +952,6 @@ function initDesignerPage() {
     runExample();
   });
 
-  ["viewYaw","viewPitch","viewZoom"].forEach(id=>{
-    document.getElementById(id).addEventListener("input", ()=>{
-      viewerState.yaw = num("viewYaw");
-      viewerState.pitch = num("viewPitch");
-      viewerState.zoom = num("viewZoom");
-      drawScene();
-    });
-  });
-
-  /* ============================================================
-     Initial draw
-  ============================================================ */
   setHud({
     status: "Idle",
     metric: "-",
@@ -1114,7 +961,7 @@ function initDesignerPage() {
     distance: "-"
   });
   logText("Press Go to generate two random deformed cubes, search for the requested overlap percentage, and display the result.");
-  resizeCanvas();
+
   runExample({ rerollSeed: false });
 }
 

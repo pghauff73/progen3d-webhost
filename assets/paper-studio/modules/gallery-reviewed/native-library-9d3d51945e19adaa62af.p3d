@@ -1,0 +1,18 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# W and H are sampled in Start. Each Sample() call rerolls both ranges once
+# before its body expands.
+Start -> R W(0.8 1.8) R H(2 5) Sample(-3) Sample(0) Sample(3)
+
+Sample(x) 1 W H ->
+[
+    T(x 0 0)
+    S(W H W)
+    !I(Cube material(silverbluepolishedmetal) 1 0.32)
+]
+
+
+# Studio design study: Sample · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Sample · local Y scale at emission using the tested comparison setting.

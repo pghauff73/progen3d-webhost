@@ -1,0 +1,18 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# In the current source snapshot P() density-derived mass applies to cube-like primitives.
+Start -> G(9.81 0 -1 0) DenseCube
+
+DenseCube ->
+[
+    T(0 4 0)
+    P(2.5)
+    S((2*1.0) 2 2)
+    I(Cube material(darkslatesmoothstone) 1 0.35)
+]
+
+
+# Studio design study: DenseCube · local X scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore DenseCube · local X scale using the tested comparison setting.

@@ -1,0 +1,21 @@
+Start -> Frame Tiers(3)
+Frame ->
+  [ T(-280 0 100) Steel(55 40 400) ]
+  [ T(280 0 100) Steel(55 40 400) ]
+  [ T(-280 40 0) Steel(40 900 40) ]
+  [ T(280 40 0) Steel(40 900 40) ]
+  [ T(0 50 0) Steel(520 40 40) ]
+Tiers(n) n ->
+  [ T(0 240+Tiers_count*240 0) Tier ]
+Tier ->
+  [ T(-280 0 145) Steel(30 30 250) ]
+  [ T(280 0 145) Steel(30 30 250) ]
+  [ T(0 30 145) S((640*1.0) 18 270)
+    I(CubeY material(amberwarmwood) 1 1) ]
+Steel(w h d) -> S(w h d)
+  I(CubeY material(charcoalroughmetal) 1 1)
+
+
+# Studio design study: Tier · local X scale.
+# Nominal 640; comparison 720. The Gallery edition selector opens either version.
+# Explore Tier · local X scale using the tested comparison setting.

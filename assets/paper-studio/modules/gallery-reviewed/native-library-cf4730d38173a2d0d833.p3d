@@ -1,0 +1,18 @@
+Start ->
+    G(9.81 0 -1 0)
+
+    [ T(0 -0.5 0)
+      S((12*1.0) 0.5 12)
+      !I(Cube material(lightgreyroughconcrete) 1 0.5) ]
+
+    [ T(0 4 0)
+      V(1 0 0)
+      VR(0 45 0)
+      M(2)
+      S(1 1 1)
+      I(Cube material(redmetalglossy) 1 0.5) ]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 12; comparison 13.5. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

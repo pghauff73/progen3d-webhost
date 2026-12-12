@@ -1,0 +1,72 @@
+# Cali Cat, from Dezign's original calibration figure.
+# Original page: https://www.thingiverse.com/thing:1545913
+# Reference dimensions: 20 mm body width/depth, 35 mm total height, 5 mm tail section.
+# This reconstruction builds the angular head, sloping chin, ears and raised tail
+# with editable native solids. The contour and tail routing are estimated.
+Start -> Cat((1*1.0))
+
+Cat(scaleFactor) ->
+    [ S(scaleFactor scaleFactor scaleFactor) Body Head EarPair Tail ]
+
+Body ->
+    [ T(0 0.0074 0) S(0.02 0.0148 0.02) !I(Cube material(orangeyellowmatteplastic) 1 0.45) ]
+    [ T(-0.0068 0.0021 0.0065) S(0.006 0.0042 0.007) !I(Cube material(orangeyellowmatteplastic) 1 0.45) ]
+    [ T(0.0068 0.0021 0.0065) S(0.006 0.0042 0.007) !I(Cube material(orangeyellowmatteplastic) 1 0.45) ]
+
+Head ->
+    [ T(0 0 .0015) AngularHead ]
+
+AngularHead ->
+    [
+      S(0.015 0.015 0.015)
+      !I(AxialProfile(
+        axis(y)
+        profile(Profile0 polygon(
+          -0.43333333 -0.38666667   0.43333333 -0.38666667   0.43333333 0.38666667   -0.43333333 0.38666667
+        ))
+        profile(Profile1 polygon(
+          -0.66666667 -0.5   0.66666667 -0.5   0.66666667 0.66666667   -0.66666667 0.66666667
+        ))
+        at(0.96666667 Profile0)
+        linear(1.26666667 Profile1)
+        linear(1.86666667 Profile1)
+        cap(all)
+      ) material(orangeyellowmatteplastic) 1 0.5)
+    ]
+
+EarPair ->
+    [ T(-.0052 0 .0006) Ear ]
+    [ T(.0052 0 .0006) Ear ]
+
+Ear ->
+    [
+      S(0.015 0.015 0.015)
+      !I(AxialProfile(
+        axis(y)
+        profile(Profile0 polygon(
+          -0.32 -0.25333333   0.32 -0.25333333   0.32 0.25333333   -0.32 0.25333333
+        ))
+        profile(Profile1 polygon(
+          -0.12 -0.12666667   0.12 -0.12666667   0.12 0.12666667   -0.12 0.12666667
+        ))
+        profile(Profile2 polygon(
+          -0.03 -0.05333333   0.03 -0.05333333   0.03 0.05333333   -0.03 0.05333333
+        ))
+        at(1.83333333 Profile0)
+        linear(2.28 Profile1)
+        linear(2.33333333 Profile2)
+        cap(all)
+      ) material(orangeyellowmatteplastic) 1 0.5)
+    ]
+
+Tail ->
+    [ T(0 .008 -.011) A(-45 0) TailRise ]
+    [ T(0 .0193 -.0223) S(.005 .005 .005) !I(Cube material(orangeyellowmatteplastic) 1 .45) ]
+
+TailRise ->
+    [ S(.005 .016 .005) !I(CubeY material(orangeyellowmatteplastic) 1 .45) ]
+
+
+# Studio design study: Start · Cat scaleFactor.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Start · Cat scaleFactor using the tested comparison setting.

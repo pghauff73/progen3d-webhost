@@ -1,0 +1,46 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_clothes_valet
+
+FurnitureRule_clothes_valet ->
+  [ T(0 0 0) A(0 1)
+    Object(id(clothes_valet) class(Furniture) taxonomy(Furniture storage hanging clothes_valet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(clothes_valet__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.231 0.5385 -0.1935) T(0 -0.5385 0) S(0.038 1.077 0.038) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.231 0.5385 0.1935) T(0 -0.5385 0) S(0.038 1.077 0.038) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.231 0.5385 -0.1935) T(0 -0.5385 0) S(0.038 1.077 0.038) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.231 0.5385 0.1935) T(0 -0.5385 0) S(0.038 1.077 0.038) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__clothes_rail) class(FurniturePart) taxonomy(Furniture Part hanging_rail) layer(Furniture))
+        [
+          [ T(0 1.075 -0.1935) A(-90 2) T(0 -0.24 0) S(0.03 0.48 0.03) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__garment_rest) class(FurniturePart) taxonomy(Furniture Part hanging_rail) layer(Furniture))
+        [
+          [ T(0 0.935 0) T(0 -0.025 0) S(0.515 0.05 0.072) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_valet__tray) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.6882 0.1045) T(0 -0.0125 0) S(0.4125 0.025 0.19) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+    ]
+  ]

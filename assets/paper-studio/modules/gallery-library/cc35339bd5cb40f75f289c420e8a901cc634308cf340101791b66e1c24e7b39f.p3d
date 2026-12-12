@@ -1,0 +1,9 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 oscillate(t,1,4,3) 0)
+    S(1.2 1.2 1.2)
+    !I(Sphere material(bluewhiteglossysmoothglass) 0.9 0.3)
+]

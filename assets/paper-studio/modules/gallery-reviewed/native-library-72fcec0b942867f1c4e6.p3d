@@ -1,0 +1,22 @@
+// A shared width drives the top, rails, shelf and end frames.
+// The 1.8 threshold is an example of a grammar decision.
+Start -> Bench( (2.1*1.0) )
+Bench( width ) ->
+  [ T ( 0 0.91 0 ) S ( width 0.08 0.72 ) I(Cube material(warmWood) 1 0.25) ]
+  EndFrame( 0-width/2+0.11 )
+  EndFrame( width/2-0.11 )
+  [ T ( 0 0.81 0.255 ) S ( width-0.22 0.12 0.07 ) I(Cube material(darkWood) 1 0.25) ]
+  [ T ( 0 0.81 0-0.255 ) S ( width-0.22 0.12 0.07 ) I(Cube material(darkWood) 1 0.25) ]
+  [ T ( 0 0.24 0 ) S ( width-0.13 0.045 0.55 ) I(Cube material(warmWood) 1 0.25) ]
+  OptionalCentre(width)
+OptionalCentre(w) -> ?(w>=1.8) EndFrame(0) : NoCentre
+NoCentre -> T(0 0 0)
+EndFrame( x ) ->
+  [ T ( x 0 0.255 ) S ( 0.09 0.87 0.09 ) I(CubeY material(steel) 1 0.25) ]
+  [ T ( x 0 0-0.255 ) S ( 0.09 0.87 0.09 ) I(CubeY material(steel) 1 0.25) ]
+  [ T ( x 0.185 0 ) S ( 0.09 0.065 0.6 ) I(Cube material(steel) 1 0.25) ]
+
+
+# Studio design study: Start · Bench width.
+# Nominal 2.1; comparison 2.3625. The Gallery edition selector opens either version.
+# Use the native repeat or conditional production and explicit material fields.

@@ -1,0 +1,16 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R* Floors(3 8) FloorStack(Floors)
+
+FloorStack(count) count ->
+[
+    T(0 FloorStack_count*0.8 0)
+    S((3*1.0) 0.72 3)
+    !I(Cube material(offwhiteceramic) 1 0.3)
+]
+
+
+# Studio design study: FloorStack · local X scale.
+# Nominal 3; comparison 3.375. The Gallery edition selector opens either version.
+# Explore FloorStack · local X scale using the tested comparison setting.

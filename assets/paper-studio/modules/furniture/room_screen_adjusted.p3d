@@ -1,0 +1,92 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_room_screen
+
+FurnitureRule_room_screen ->
+  [ T(0 0 0) A(0 1)
+    Object(id(room_screen) class(Furniture) taxonomy(Furniture fittings partition room_screen) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(room_screen__panel_1) class(FurniturePart) taxonomy(Furniture Part screen) layer(Furniture))
+        [
+          Interface(id(panel_1_hinge) type(Hinge) origin(-0.301666667 0.88 -0.002) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.603333333 0.88 0) T(0 -0.83 0) S(0.595333333 1.66 0.02) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_1_left) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(-0.891 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_1_left_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.8725 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_1_right) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(-0.315666667 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_1_right_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.334166667 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_2) class(FurniturePart) taxonomy(Furniture Part screen) layer(Furniture))
+        [
+          Interface(id(panel_1_hinge) type(Hinge) origin(-0.301666667 0.88 -0.002) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(panel_3_hinge) type(Hinge) origin(0.301666667 0.88 -0.002) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.88 0) T(0 -0.83 0) S(0.595333333 1.66 0.02) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_2_left) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(-0.287666667 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_2_left_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.269166667 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_2_right) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(0.287666667 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_2_right_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.269166667 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_3) class(FurniturePart) taxonomy(Furniture Part screen) layer(Furniture))
+        [
+          Interface(id(panel_3_hinge) type(Hinge) origin(0.301666667 0.88 -0.002) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.603333333 0.88 0) T(0 -0.83 0) S(0.595333333 1.66 0.02) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_3_left) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(0.315666667 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_3_left_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.334166667 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_3_right) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(0.891 0.88 -0.012) T(0 -0.83 0) S(0.02 1.66 0.022) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(room_screen__panel_3_right_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.8725 0.025 0) T(0 -0.025 0) S(0.038 0.05 0.415) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(room_screen__panel_1_hinge) source(room_screen__panel_2 panel_1_hinge) target(room_screen__panel_1 panel_1_hinge) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(room_screen__panel_3_hinge) source(room_screen__panel_2 panel_3_hinge) target(room_screen__panel_3 panel_3_hinge) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

@@ -1,0 +1,10 @@
+# Filament-drive hob. Illustrative geometry in metres. The nominal 11 mm envelope comes from the source.
+# Bore size, groove proportions and tooth count are assumed study values.
+Start -> DriveHob(24 0.0055 0.011 0.0025)
+DriveHob(teeth radius width bore) ->
+ [ S(0.001 0.001 0.001) Hub(radius*1000 width*1000 bore*1000) ] Lands(teeth radius width) [ T(0 0.33*width 0) IndexMark(radius width) ]
+Hub(r w bore) ->
+ !I(Revolve(profile(Polygon bore 0-w/2 r*0.93 0-w/2 r 0-w*0.43 r 0-w*0.25 r*0.79 0-w*0.11 r*0.75 0 r*0.79 w*0.11 r w*0.25 r w*0.43 r*0.93 w/2 bore w/2) angle(0 360) segments(64) cap(all)) material(goldbrushedmetal) 1 0.18)
+Lands(n r w) n -> [ A(360*Lands_count/n 1) T(0.805*r 0 0) A(13 0) Tooth(n r w) ]
+Tooth(n r w) -> S(0.13*r 0.32*w 2.2*r/n) !I(Cube material(goldbrushedmetal) 1 0.25)
+IndexMark(r w) -> [ T(0.99*r 0 0) S(0.025*r 0.08*w 0.1*r) !I(Cube material(charcoalmattemetal) 1 0.35) ]

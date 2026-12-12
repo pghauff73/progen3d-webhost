@@ -1,0 +1,13 @@
+# Exact lumped cooling solution for C=200 J/K, H=4 W/K; time in seconds.
+# Each 0.025 Y unit represents one degree Celsius above 20. The tall reference marks 60 C; the middle marks 40 C.
+Start -> Coupon(40*(2.718281828459^(0-t/50)))
+Coupon(excess) ->
+ [ S((1*1.0) 0.1 1) I(Cube material(copperbrushedmetal) 1 0.5) ]
+ [ T(0 0.05 0) S(0.18 0.025*excess 0.18) I(CubeY material(redmattemetal) 1 0.5) ]
+ [ T(0.25 0.55 0) S(0.25 0.015 0.04) I(Cube material(steel) 1 1) ]
+ [ T(0.25 1.05 0) S(0.25 0.015 0.04) I(Cube material(steel) 1 1) ]
+
+
+# Studio design study: Coupon · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Plots the closed-form solution of the authored constant-coefficient energy balance. The original BDF solver and event proposal remain accessible.

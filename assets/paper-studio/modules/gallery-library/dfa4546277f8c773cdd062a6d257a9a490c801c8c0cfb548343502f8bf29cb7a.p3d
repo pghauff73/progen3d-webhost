@@ -1,0 +1,12 @@
+Start -> [ Carcass ] [ T(0 342 0) Lid(0) ]
+Carcass ->
+  [ S(500 12 400) Ply ]
+  [ T(-241 12 0) S(18 330 400) Ply ]
+  [ T(241 12 0) S(18 330 400) Ply ]
+  [ T(0 12 -191) S(464 330 18) Ply ]
+  [ T(0 12 191) S(464 330 18) Ply ]
+Lid(lift) -> [ T(0 lift 0)
+  [ S(500 12 400) Ply ]
+  [ T(0 12 0) S(500 70 400) Pad ] ]
+Ply -> I(CubeY material(amberwarmwood) 1 1)
+Pad -> I(CubeY material(bluefabric) 1 1)

@@ -1,0 +1,11 @@
+// One width controls both post positions and the beam.
+Start -> Portal( (3.4*1.0) 2.4 )
+Portal( width height ) ->
+  [ T ( -width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY steel 0.25 ) ]
+  [ T ( width/2 0 0 ) S ( 0.28 height 0.32 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0 height+0.14 0 ) S ( width+0.28 0.28 0.42 ) I ( Cube grayStone 0.25 ) ]
+
+
+# Studio design study: Start · Portal width.
+# Nominal 3.4; comparison 3.825. The Gallery edition selector opens either version.
+# Explore Start · Portal width using the tested comparison setting.

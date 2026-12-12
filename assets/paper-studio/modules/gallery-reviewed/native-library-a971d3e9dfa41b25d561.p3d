@@ -1,0 +1,19 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+?(1)
+[
+    S((2*1.0) 1 2)
+    !I(Cube material(sagegreenmattepaint) 1 0.4)
+]
+:
+[
+    S(2 1 2)
+    !I(Cube material(softpinkmatteplaster) 1 0.4)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

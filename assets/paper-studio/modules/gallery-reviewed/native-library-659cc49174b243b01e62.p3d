@@ -1,0 +1,13 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    S((3*1.0) 3 3)
+    !I(Sphere material(smokytransparentglass) 0.42 0.18)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 3; comparison 3.375. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

@@ -1,0 +1,102 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_display_cabinet
+
+FurnitureRule_display_cabinet ->
+  [ T(0 0 0) A(0 1)
+    Object(id(display_cabinet) class(Furniture) taxonomy(Furniture display display display_cabinet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(display_cabinet__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S((0.882*1.0) 0.055 0.385) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.441 1.7405 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.441 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.456 0.9025 0.2245) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.4505 0.9025 0) T(0 -0.8475 0) S(0.019 1.695 0.43) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.441 1.7405 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.441 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_2_hinges) type(Hinge) origin(0.456 0.9025 0.2245) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.4505 0.9025 0) T(0 -0.8475 0) S(0.019 1.695 0.43) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.441 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.441 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(0.882 0.019 0.43) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.441 1.7405 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.441 1.7405 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.7405 0) T(0 -0.0095 0) S(0.882 0.019 0.43) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.9025 -0.2055) T(0 -0.8285 0) S(0.882 1.657 0.019) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__shelf_1) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.48825 0) T(0 -0.0095 0) S(0.882 0.019 0.392) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__shelf_2) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.9025 0) T(0 -0.0095 0) S(0.882 0.019 0.392) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__shelf_3) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 1.31675 0) T(0 -0.0095 0) S(0.882 0.019 0.392) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__door_1) class(FurniturePart) taxonomy(Furniture Part glazed_door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.456 0.9025 0.2245) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.229 0.9025 0.2245) T(0 -0.8435 0) S(0.454 1.687 0.019) !I(CubeY material(cleartransparentglass) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.038 0.9025 0.242) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__door_2) class(FurniturePart) taxonomy(Furniture Part glazed_door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(0.456 0.9025 0.2245) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.229 0.9025 0.2245) T(0 -0.8435 0) S(0.454 1.687 0.019) !I(CubeY material(cleartransparentglass) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_cabinet__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.038 0.9025 0.242) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      Connect(id(display_cabinet__plinth_mount) source(display_cabinet__plinth plinth_mount) target(display_cabinet__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_cabinet__left_top) source(display_cabinet__left_side left_top) target(display_cabinet__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_cabinet__left_bottom) source(display_cabinet__left_side left_bottom) target(display_cabinet__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_cabinet__right_top) source(display_cabinet__right_side right_top) target(display_cabinet__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_cabinet__right_bottom) source(display_cabinet__right_side right_bottom) target(display_cabinet__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_cabinet__door_1_hinges) source(display_cabinet__left_side door_1_hinges) target(display_cabinet__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(display_cabinet__door_2_hinges) source(display_cabinet__right_side door_2_hinges) target(display_cabinet__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_display_cabinet · local X scale.
+# Nominal 0.882; comparison 0.99225. The Gallery edition selector opens either version.
+# Explore FurnitureRule_display_cabinet · local X scale using the tested comparison setting.

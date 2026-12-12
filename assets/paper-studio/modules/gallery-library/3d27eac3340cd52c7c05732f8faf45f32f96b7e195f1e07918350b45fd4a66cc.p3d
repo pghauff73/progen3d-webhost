@@ -1,0 +1,5 @@
+Start -> Row(4 1.25)
+Row(n spacing) n ->
+  [ T(Row_count*spacing 0 0)
+    S(0.65 1.8 0.65)
+    I(CubeY material(plaster) 1 0.5) ]

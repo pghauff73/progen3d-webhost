@@ -1,0 +1,27 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Stack
+
+Stack 6 ->
+[
+    S((1.5*1.0) 0.2 1.5)
+    !I(Cube material(darkslatesmoothstone) 1 0.45)
+]
+|
+[
+    T(0 0.2+Stack_count*0.55 0)
+    S(1 0.5 1)
+    !I(Cube material(silverbluepolishedmetal) 1 0.28)
+]
+|
+[
+    T(0 3.5 0)
+    S(1.3 0.25 1.3)
+    !I(Cube material(bluewhiteshinysmoothmetal) 1 0.22)
+]
+
+
+# Studio design study: Stack · local X scale.
+# Nominal 1.5; comparison 1.6875. The Gallery edition selector opens either version.
+# Explore Stack · local X scale using the tested comparison setting.

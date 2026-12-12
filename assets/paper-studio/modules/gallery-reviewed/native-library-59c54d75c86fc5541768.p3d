@@ -1,0 +1,16 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Block(-2 0 1 2 1) Block(2 0 2 1 2)
+
+Block(x z sx sy sz) ->
+[
+    T(x 0 z)
+    S(sx sy sz)
+    !I(Cube material(lightgreyroughconcrete) 1 0.4)
+]
+
+
+# Studio design study: Block · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Block · local Y scale at emission using the tested comparison setting.

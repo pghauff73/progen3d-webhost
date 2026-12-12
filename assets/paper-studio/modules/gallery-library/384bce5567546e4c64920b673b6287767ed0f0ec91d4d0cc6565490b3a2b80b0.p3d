@@ -1,0 +1,18 @@
+// Rotate the parent frame about Y. Each bench keeps its own local offset.
+Start -> Planter Ring( 6 2.15 )
+Ring( seats radius ) seats -> | [ T ( 0 0 radius ) Seat ] A ( 360/seats 1 ) |
+Seat ->
+  [ T ( -0.33 0 0 ) S ( 0.16 0.4 0.34 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0.33 0 0 ) S ( 0.16 0.4 0.34 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0 0.425 0 ) S ( 0.94 0.05 0.38 ) I ( Cube warmWood 0.25 ) ]
+  [ T ( -0.33 0.4 0.15 ) S ( 0.045 0.29 0.045 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0.33 0.4 0.15 ) S ( 0.045 0.29 0.045 ) I ( CubeY steel 0.25 ) ]
+  [ T ( 0 0.65 0.15 ) S ( 0.94 0.1 0.05 ) I ( Cube warmWood 0.25 ) ]
+Planter ->
+  [ S ( 1.32 0.12 1.32 ) I ( CubeY grayStone 0.25 ) ]
+  [ T ( 0 0.12 0 ) S ( 1.17 0.34 1.17 ) I ( CubeY paleStone 0.25 ) ]
+  [ T ( 0 0.46 0 ) S ( 1.26 0.065 1.26 ) I ( CubeY grayStone 0.25 ) ]
+  [ T ( 0 0.525 0 ) S ( 1.06 0.05 1.06 ) I ( CubeY darkWood 0.25 ) ]
+  [ T ( -0.26 0.575 0.16 ) A ( 15 1 ) S ( 0.48 0.25 0.44 ) I ( CubeY sage 0.25 ) ]
+  [ T ( 0.24 0.575 0.13 ) A ( 28 1 ) S ( 0.47 0.28 0.42 ) I ( CubeY leafSage 0.25 ) ]
+  [ T ( -0.02 0.575 (-0.23) ) A ( 38 1 ) S ( 0.46 0.33 0.4 ) I ( CubeY green 0.25 ) ]

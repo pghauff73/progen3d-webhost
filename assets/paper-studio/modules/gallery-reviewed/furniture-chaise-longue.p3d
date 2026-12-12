@@ -1,0 +1,76 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_chaise_longue
+
+FurnitureRule_chaise_longue ->
+  [ T(0 0 0) A(0 1)
+    Object(id(chaise_longue) class(Furniture) taxonomy(Furniture seating lounge chaise_longue) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(chaise_longue__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.335 0.32 -0.695) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.335 0.32 0.695) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.335 0.32 -0.695) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.335 0.32 0.695) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.44 -0.6825) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.38 0) T(0 0.06 0) A(90 0) !I(Extrude(RoundedRect(0.76 1.48 0.037) 0.12 cap(all)) material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.335 0.32 -0.695) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.335 0.16 -0.695) T(0 -0.16 0) S((0.046*1.0) 0.32 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.335 0.32 0.695) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.335 0.16 0.695) T(0 -0.16 0) S(0.046 0.32 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.335 0.32 -0.695) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.335 0.16 -0.695) T(0 -0.16 0) S(0.046 0.32 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.335 0.32 0.695) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.335 0.16 0.695) T(0 -0.16 0) S(0.046 0.32 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.44 -0.6825) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.675 -0.6825) T(0 -0.235 0) S(0.746 0.47 0.115) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.335 0.55 0.01) T(0 -0.11 0) S(0.09 0.22 1.432) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.335 0.55 0.01) T(0 -0.11 0) S(0.09 0.22 1.432) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(chaise_longue__leg_cushion) class(FurniturePart) taxonomy(Furniture Part leg_support) layer(Furniture))
+        [
+          [ T(0 0.449 0.3996) T(0 -0.009 0) S(0.726 0.018 0.6364) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      Connect(id(chaise_longue__left_rear_leg_joint) source(chaise_longue__left_rear_leg left_rear_leg_joint) target(chaise_longue__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(chaise_longue__left_front_leg_joint) source(chaise_longue__left_front_leg left_front_leg_joint) target(chaise_longue__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(chaise_longue__right_rear_leg_joint) source(chaise_longue__right_rear_leg right_rear_leg_joint) target(chaise_longue__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(chaise_longue__right_front_leg_joint) source(chaise_longue__right_front_leg right_front_leg_joint) target(chaise_longue__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(chaise_longue__backrest_seat) source(chaise_longue__backrest backrest_seat) target(chaise_longue__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_chaise_longue · local X scale.
+# Nominal 0.046; comparison 0.05175. The Gallery edition selector opens either version.
+# Explore FurnitureRule_chaise_longue · local X scale using the tested comparison setting.

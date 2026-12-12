@@ -1,0 +1,14 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Building
+
+Building -> Foundation Floors Roof
+Foundation -> [ S((6*1.0) 0.5 4) !I(Cube material(lightgreyroughconcrete) 1 0.5) ]
+Floors 8 -> [ T(0 0.5+Floors_count*0.9 0) S(5 0.82 3.5) !I(Cube material(offwhiteceramic) 1 0.3) ]
+Roof -> [ T(0 7.7 0) S(5.6 0.35 4.1) !I(Cube material(charcoalroughmetal) 1 0.28) ]
+
+
+# Studio design study: Foundation · local X scale.
+# Nominal 6; comparison 6.75. The Gallery edition selector opens either version.
+# Explore Foundation · local X scale using the tested comparison setting.

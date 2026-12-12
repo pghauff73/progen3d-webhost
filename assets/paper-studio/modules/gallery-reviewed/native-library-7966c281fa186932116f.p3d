@@ -1,0 +1,60 @@
+# ProGen3D gallery edition
+# Desktop adaptation of the four-block NorthEstate test.
+Start ->
+    R* landX(8 15) R* landY(8 15)
+    [ T(0 -0.12 0) S(landX+13 (0.15*1.0) landY+11) I(Cube 2) ]
+    [ T(landX/2 0 landY/2) Block ]
+    [ T(-landX/2 0 landY/2) Block ]
+    [ T(-landX/2 0 -landY/2) Block ]
+    [ T(landX/2 0 -landY/2) Block ]
+
+Block ; 0.54 -> LowBlock -> TallBlock
+
+LowBlock ->
+    R* w(4 10) R* d(3 8) R* n(6 10) R gap(0.2 0.3)
+    Home(w d n gap)
+
+TallBlock ->
+    R* w(4 10) R* d(3 8) R* n(6 10) R gap(0.2 0.3)
+    Home(w d 2*n gap)
+
+Home(w d levels gap) ->
+    [ S(w+0.45 0.18 d+0.45) Deck ]
+    [ T(0 0.23 0) Levels(w d levels gap) ]
+    [ T(0 levels+0.23 0) S(w+0.42 0.2 d+0.42) Deck ]
+    [ T(0 0.12 d/2+0.38) S(w 0.15 1.0) Deck ]
+    [ T(-w/2+0.3 0.16 d/2+0.7) Rail(w-0.6) ]
+
+Levels(w d n gap) n ->
+    [ T(0 Levels_count+0.5 0)
+      [ S(w 0.085 d) Deck ]
+      [ T(-w/2 0 0) S(0.12 0.925 d) Wall ]
+      [ T(w/2 0 0) S(0.12 0.925 d) Wall ]
+      [ T(0 0 -d/2) S(w 0.925 0.12) Wall ]
+      [ T(-w/2+0.5 0 d/2) FacadeBays(w gap) ] ]
+
+FacadeBays(w gap) w ->
+    [ T(FacadeBays_count 0 0) Bay(gap) ]
+
+Bay(gap) ->
+    [ T(-0.4 0 0) S(0.2 0.91 0.12) Wall ]
+    [ T(0 0.35 0) S(0.8 0.2 0.12) Wall ]
+    [ T(0 -0.34 0) S(0.8 0.2 0.12) Wall ]
+    [ S(1-gap 0.47 0.06) WindowPane ]
+
+Rail(w) ->
+    [ T(w/2 0.49 0) S(w 0.05 0.05) Timber ]
+    [ RailPosts(w) ]
+
+RailPosts(w) 6 ->
+    [ T(RailPosts_count*w/5 0.25 0) S(0.05 0.5 0.05) Timber ]
+
+Deck -> !I(Cube material(lightgreyroughconcrete) 1 0.5)
+Wall -> !I(Cube material(warmterracottabrick) 1 0.5)
+WindowPane -> !I(Cube material(smokytransparentglass) 0.7 0.5)
+Timber -> !I(Cube material(amberwarmwood) 1 0.5)
+
+
+# Studio design study: Start · local Y scale.
+# Nominal 0.15; comparison 0.16875. The Gallery edition selector opens either version.
+# Uses the published four-block estate adaptation with explicit height and floor parameters.

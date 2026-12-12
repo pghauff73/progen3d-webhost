@@ -1,0 +1,16 @@
+# A two-pole-pair motor drives an elliptical flywheel against a grounded housing.
+# The oval silhouette reveals shaft rotation. Change VR to study generating operation.
+Start ->
+    
+    
+    
+    [ T(0 0.012 0) M(0.12) VR(0 0 0) 
+      
+      S((0.084*1.0) 0.014 0.048) I(Cylinder material(copperbrushedmetal) 1 1) ]
+    [ T(0 -0.012 0) 
+      S(0.1 0.012 0.065) !I(Cube material(charcoalmattemetal) 1 1) ]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 0.084; comparison 0.0945. The Gallery edition selector opens either version.
+# Uses the authored geometry. The original includes additional desktop declarations for MagnetWire, FieldCoil, ElectricMotor, BodyInertia, MotorShaft. This edition displays geometry and available authored motion.

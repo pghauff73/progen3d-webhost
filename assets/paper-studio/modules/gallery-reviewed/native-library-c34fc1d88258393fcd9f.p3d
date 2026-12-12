@@ -1,0 +1,16 @@
+Start -> [ S(0.055 2.8 0.055)
+           I(Cylinder material(olivegreen) 1 1) ] Pairs(8)
+Pairs(n) n ->
+  [ T(0 0.25+Pairs_count*0.32 0)
+    Pair(1-Pairs_count*0.08) ]
+Pair(k) -> [ A(62 2) S(k k k) Leaflet ]
+           [ A(-62 2) S(k k k) Leaflet ]
+Leaflet -> I(LeafBlade(profile(Lanceolate)
+  length(1.1) width(0.28) curvature(0.08)
+  camber(0.03) twist(4) thickness(0.008) segments(16 4))
+  material(sagegreenmattepaint) 1 0.2)
+
+
+# Studio design study: Leaflet · radial segments.
+# Nominal 16; comparison 14. The Gallery edition selector opens either version.
+# Explore Leaflet · radial segments using the tested comparison setting.

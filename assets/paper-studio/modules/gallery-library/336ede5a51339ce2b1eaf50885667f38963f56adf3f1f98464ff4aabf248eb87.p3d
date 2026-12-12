@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 1 0)
+    S(3 2 3)
+    DSX(0.55 1 1)
+    DSY(1 0.75 1)
+    DSZ(1 1 0.6)
+    !I(Cube material(silverbluepolishedmetal) 1 0.28)
+]

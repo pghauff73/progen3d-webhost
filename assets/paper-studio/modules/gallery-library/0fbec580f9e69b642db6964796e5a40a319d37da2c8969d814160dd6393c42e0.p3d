@@ -1,0 +1,63 @@
+# Rotating liquid | 12 s | quasi-static free surface in a vertical circular tank.
+# Start arguments: phase in degrees, peak quadratic head D before faceting correction. Try 3.20 instead of 1.50.
+# Radius 2.45, nominal mean depth .95, eight radial intervals, 64 angular sides.
+Start -> Basin(360*cycle(t,12) 1.50)
+
+Basin(theta peak) ->
+    [ T(0 -0.26 0) S(6.36 0.26 6.36)
+      I(Cylinder(segments(64)) material(charcoalroughmetal) 1 0.5) ]
+    [ S(4.90 0.085 4.90)
+      I(Cylinder(segments(64) radial(0.07959183673469388 1) topology(shell) close(all)) material(darkslatesmoothstone) 1 0.5) ]
+    [ S(0.39 0.085 0.39)
+      I(Cylinder(segments(64)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 2.63 0) S(5.13 0.042 5.13)
+      I(Cylinder(segments(64) radial(0.976 1) topology(shell) close(all))
+        material(steelshinyroughmetal) 1 0.5) ]
+    Supports(4)
+    State(0.24+(peak-0.24)*0.5*(1-cos(radians(theta))) theta)
+
+Supports(n) n ->
+    [ A(45+90*Supports_count 1) T(0 0 2.53) S(0.055 2.65 0.055)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+# Close the near-axis profile exactly at the dry threshold to avoid short edges.
+State(head theta) ->
+    ?(abs(head-1.90)<=0.00002) Dry(1.90 0 theta) : Away(head theta)
+Away(head theta) ->
+    ?(head<1.90) Wet(head 0.95/(0.95+head/384) theta) :
+    Dry(head 1*sqrt(max(0,1-sqrt(1.90/head))) theta)
+
+# The faceted profile correction scales all heights by the same factor.
+Wet(head scale theta) ->
+    WetProfile((0.95-head/2)*scale head*scale theta)
+
+WetProfile(c k theta) ->
+    [ T(0 0.085 0)
+      I(Revolve(profile(Polygon 0 0 2.45 0
+          2.45 c+k 2.14375 c+k*0.765625 1.8375 c+k*0.5625
+          1.53125 c+k*0.390625 1.225 c+k*0.25 0.91875 c+k*0.140625
+          0.6125 c+k*0.0625 0.30625 c+k*0.015625 0 c)
+          angle(0 360) segments(64) cap(all)) material(pastelbluemattepaint) 1 0.5) ]
+    Float(theta 1.8375 c+k*0.5625)
+
+Dry(head s theta) ->
+    DryStep(head s 0.125*(1-s) theta)
+
+DryStep(head s d theta) ->
+    DryProfile(s d head*d*0.95/(0.95+head*d*d*(1-s*s)/6) 2*s theta)
+
+# h_i = f*i*(g+i*d), measured from the inner contact line at r/R = s.
+DryProfile(s d f g theta) ->
+    [ T(0 0.085 0)
+      I(Revolve(profile(Polygon 2.45*s 0 2.45 0
+          2.45 8*f*(g+8*d) 2.45*(s+7*d) 7*f*(g+7*d)
+          2.45*(s+6*d) 6*f*(g+6*d) 2.45*(s+5*d) 5*f*(g+5*d)
+          2.45*(s+4*d) 4*f*(g+4*d) 2.45*(s+3*d) 3*f*(g+3*d)
+          2.45*(s+2*d) 2*f*(g+2*d) 2.45*(s+d) f*(g+d))
+          angle(0 360) segments(64) cap(all)) material(pastelbluemattepaint) 1 0.5) ]
+    Float(theta 2.45*(s+6*d) 6*f*(g+6*d))
+
+# The surface-height marker follows the sixth radial knot.
+Float(theta r h) ->
+    [ A(2*theta 1) T(0 0.165+h r) S(0.16 0.16 0.16)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]

@@ -1,0 +1,12 @@
+Start -> Bank(5)
+Bank(n) n ->
+  [ T(Bank_count*2.5 0 0) S(2 8 2) Pipe ]
+Pipe ->
+  I(Cylinder(radial(0.8 1) axial(0 1)
+    topology(shell) close(all) segments(32 1))
+    material(copperroughmetal) 1 1)
+
+
+# Studio design study: Pipe · radial segments.
+# Nominal 32; comparison 30. The Gallery edition selector opens either version.
+# Explore Pipe · radial segments using the tested comparison setting.

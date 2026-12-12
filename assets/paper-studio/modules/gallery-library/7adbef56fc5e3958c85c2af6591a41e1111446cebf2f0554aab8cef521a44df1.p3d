@@ -1,0 +1,20 @@
+# ProGen3D gallery edition
+# Example: 304 hollow hemisphere bowl
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Sphere(
+            radial(0.84 1)
+            clip(0 1 0 0 positive)
+            topology(shell)
+            close(none)
+        )
+        material(offwhiteceramic)
+        alpha(1)
+        texscale(0.3)
+    )
+]

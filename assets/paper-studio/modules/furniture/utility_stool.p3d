@@ -1,0 +1,48 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_utility_stool
+
+FurnitureRule_utility_stool ->
+  [ T(0 0 0) A(0 1)
+    Object(id(utility_stool) class(Furniture) taxonomy(Furniture seating upright utility_stool) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(utility_stool__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.1167 0.438 -0.1167) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.1167 0.438 0.1167) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.1167 0.438 -0.1167) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.1167 0.438 0.1167) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.454 0) T(0 -0.016 0) S(0.42 0.032 0.42) !I(Cylinder material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_stool__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.1167 0.438 -0.1167) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.1167 0.219 -0.1167) T(0 -0.219 0) S(0.046 0.438 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_stool__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.1167 0.438 0.1167) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.1167 0.219 0.1167) T(0 -0.219 0) S(0.046 0.438 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_stool__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.1167 0.438 -0.1167) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.1167 0.219 -0.1167) T(0 -0.219 0) S(0.046 0.438 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(utility_stool__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.1167 0.438 0.1167) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.1167 0.219 0.1167) T(0 -0.219 0) S(0.046 0.438 0.046) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(utility_stool__left_rear_leg_joint) source(utility_stool__left_rear_leg left_rear_leg_joint) target(utility_stool__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_stool__left_front_leg_joint) source(utility_stool__left_front_leg left_front_leg_joint) target(utility_stool__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_stool__right_rear_leg_joint) source(utility_stool__right_rear_leg right_rear_leg_joint) target(utility_stool__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(utility_stool__right_front_leg_joint) source(utility_stool__right_front_leg right_front_leg_joint) target(utility_stool__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

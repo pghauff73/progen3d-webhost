@@ -1,0 +1,7 @@
+Start -> Portal(6)
+Portal(span) ->
+    [ T(-span/2 1.5 0) Post ]
+    [ T(span/2 1.5 0) Post ]
+    [ T(0 3.25 0) S(span+0.5 0.5 0.5) Beam ]
+Post -> S(0.5 3 0.5) Beam
+Beam -> I(Cube material(amberwarmwood) 1 0.5)

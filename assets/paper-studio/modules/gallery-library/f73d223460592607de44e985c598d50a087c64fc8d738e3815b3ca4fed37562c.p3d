@@ -1,0 +1,1310 @@
+# =============================================================================
+# MVPv2.5 SPORT HATCHBACK AWD
+# DOORS + BONNET + REAR HATCH + CHASSIS + FINAL ASSEMBLY
+#
+# SOURCE BASIS
+# ------------
+# Derived from the supplied engineering design sheets generated in this
+# conversation:
+#
+#   1. Complete vehicle orthographic dimensional sheet
+#   2. Body shell with doors, bonnet and rear hatch removed
+#   3. Bonnet / hood orthographic sheet
+#   4. Front side door assembly orthographic sheet
+#   5. Rear hatch / tailgate orthographic sheet
+#   6. Chassis / BIW sheet with wheels removed
+#
+# IMAGE-SUPPORTED VEHICLE DIMENSIONS
+# ----------------------------------
+#   overall length          4350 mm
+#   overall width           1800 mm
+#   overall height          1430 mm
+#   wheelbase               2650 mm
+#   front track             1565 mm
+#   rear track              1555 mm
+#   ground clearance         135 mm
+#
+# IMAGE-SUPPORTED APERTURE DIMENSIONS
+# -----------------------------------
+#   front door opening min width       995 mm
+#   front door opening max height     1065 mm
+#   rear door opening min width        935 mm
+#   rear door opening max height       980 mm
+#   bonnet opening min width          1280 mm
+#   bonnet opening max depth           630 mm
+#   rear hatch opening min width      1010 mm
+#   rear hatch opening max height      720 mm
+#
+# IMAGE-SUPPORTED BONNET PANEL DIMENSIONS
+# ---------------------------------------
+#   overall length          1335 mm
+#   maximum width           1390 mm
+#   maximum height            85 mm
+#   rear edge width          410 mm   # retained exactly as shown on sheet
+#
+# IMAGE-SUPPORTED FRONT SIDE DOOR DIMENSIONS
+# ------------------------------------------
+#   overall height          1065 mm
+#   overall width           1025 mm
+#   overall thickness        125 mm
+#   panel width              965 mm
+#   handle centre height     310 mm
+#   window frame height      235 mm
+#   approximate mass        18.5 kg
+#
+# IMAGE-SUPPORTED REAR HATCH DIMENSIONS
+# -------------------------------------
+#   overall width           1550 mm
+#   overall height           980 mm
+#   depth                    270 mm
+#   glass width max         1330 mm
+#   glass height             350 mm
+#   spoiler height           110 mm
+#   glass thickness         4.85 mm
+#
+# IMPORTANT
+# ---------
+# This is an MVPv2.5 TARGET grammar.
+# It uses proposed automotive / FGKv1 primitives and is not current-parser
+# compatible.
+#
+# Rule names carry object identity. No Object(...) syntax is used.
+#
+# Coordinate system:
+#   +X right
+#   +Y up
+#   +Z front
+#   dimensions expressed in metres in geometry calls
+# =============================================================================
+
+
+Start ->
+    MVP25_FinalVehicle()
+
+
+MVP25_FinalVehicle() ->
+    MVP25_ReferenceFrame()
+    MVP25_VehiclePackage()
+    MVP25_ChassisAssembly()
+    MVP25_BodyShellFixedAssembly()
+    MVP25_FrontDoorAssemblies()
+    MVP25_RearDoorAssemblies()
+    MVP25_BonnetAssembly()
+    MVP25_RearHatchAssembly()
+    MVP25_GlassMotionSystems()
+    MVP25_FinalAssemblyInterfaces()
+    MVP25_FinalAssemblyJoints()
+    MVP25_FinalAssemblyState()
+    MVP25_FinalAssemblyConstraints()
+    MVP25_FinalAssemblyValidation()
+
+
+# =============================================================================
+# 1. REFERENCE FRAME / PACKAGE
+# =============================================================================
+
+MVP25_ReferenceFrame() ->
+    VehicleReferenceFrame(
+        longitudinalAxis(+Z)
+        lateralAxis(+X)
+        verticalAxis(+Y)
+        centrePlane(plane(X 0))
+        groundPlane(plane(Y 0))
+        origin(point(0 0 0))
+    )
+
+    VehicleDatum(FrontAxlePlane plane(Z 0.940))
+    VehicleDatum(RearAxlePlane plane(Z -1.710))
+
+    VehicleDatum(FrontWheelCentreL point(-0.7825 0.335 0.940))
+    VehicleDatum(FrontWheelCentreR point(0.7825 0.335 0.940))
+    VehicleDatum(RearWheelCentreL point(-0.7775 0.335 -1.710))
+    VehicleDatum(RearWheelCentreR point(0.7775 0.335 -1.710))
+
+
+MVP25_VehiclePackage() ->
+    VehiclePackage(
+        bodyStyle(FiveDoorSportHatchback)
+        driveLayout(AWD)
+
+        overallLength(4.350 source(ImageSheet))
+        overallWidth(1.800 source(ImageSheet))
+        overallHeight(1.430 source(ImageSheet))
+
+        wheelbase(2.650 source(ImageSheet))
+        frontTrack(1.565 source(ImageSheet))
+        rearTrack(1.555 source(ImageSheet))
+        groundClearance(0.135 source(ImageSheet))
+    )
+
+
+# =============================================================================
+# 2. CHASSIS / BODY-IN-WHITE
+# =============================================================================
+
+MVP25_ChassisAssembly() ->
+    MVP25_FloorPan()
+    MVP25_RockerL()
+    MVP25_RockerR()
+    MVP25_FrontRailL()
+    MVP25_FrontRailR()
+    MVP25_RearRailL()
+    MVP25_RearRailR()
+    MVP25_APillarL()
+    MVP25_APillarR()
+    MVP25_BPullarL()
+    MVP25_BPullarR()
+    MVP25_CPullarL()
+    MVP25_CPullarR()
+    MVP25_RoofRailL()
+    MVP25_RoofRailR()
+    MVP25_FrontCrossmember()
+    MVP25_CentreCrossmember()
+    MVP25_RearCrossmember()
+    MVP25_FrontSuspensionTowers()
+    MVP25_RearSuspensionTowers()
+    MVP25_ChassisWheelMountDatums()
+    MVP25_ChassisJoints()
+
+
+MVP25_FloorPan() ->
+    SheetPanel(
+        name(FloorPan)
+        referenceEnvelope(
+            length(4.350 source(ImageSheet))
+            width(1.800 source(ImageSheet))
+        )
+        thickness(0.0012 source(Inferred) confidence(0.25))
+        formedSurface(FloorPanSurface)
+        stampedFeatures(FloorPanStiffeningPattern)
+        output(FloorPan)
+    )
+
+
+MVP25_RockerL() ->
+    AutomotiveStructuralMember(
+        name(RockerL)
+        centreCurve(RockerPathL)
+        sectionStations(
+            Station(0.0 MultiCellSection(0.145 0.105 0.0018))
+            Station(0.5 MultiCellSection(0.165 0.120 0.0020))
+            Station(1.0 MultiCellSection(0.145 0.105 0.0018))
+        )
+        source(Inferred)
+        confidence(0.30)
+        output(RockerL)
+    )
+
+
+MVP25_RockerR() ->
+    MirrorShape(source(RockerL) plane(X 0) output(RockerR))
+
+
+MVP25_FrontRailL() ->
+    AutomotiveStructuralMember(
+        name(FrontRailL)
+        centreCurve(FrontRailPathL)
+        sectionStations(
+            Station(0.0 ClosedHatSection(0.090 0.075 0.0018))
+            Station(0.5 ClosedHatSection(0.105 0.085 0.0020))
+            Station(1.0 ClosedHatSection(0.095 0.080 0.0018))
+        )
+        source(Inferred)
+        confidence(0.25)
+        output(FrontRailL)
+    )
+
+
+MVP25_FrontRailR() ->
+    MirrorShape(source(FrontRailL) plane(X 0) output(FrontRailR))
+
+
+MVP25_RearRailL() ->
+    AutomotiveStructuralMember(
+        name(RearRailL)
+        centreCurve(RearRailPathL)
+        sectionStations(
+            Station(0.0 ClosedHatSection(0.085 0.070 0.0016))
+            Station(0.5 ClosedHatSection(0.100 0.080 0.0018))
+            Station(1.0 ClosedHatSection(0.085 0.070 0.0016))
+        )
+        source(Inferred)
+        confidence(0.25)
+        output(RearRailL)
+    )
+
+
+MVP25_RearRailR() ->
+    MirrorShape(source(RearRailL) plane(X 0) output(RearRailR))
+
+
+MVP25_APillarL() ->
+    AutomotiveStructuralMember(
+        name(APillarL)
+        centreCurve(APillarStructurePathL)
+        sectionStations(APillarSectionSet)
+        source(Inferred)
+        confidence(0.30)
+        output(APillarL)
+    )
+
+
+MVP25_APillarR() ->
+    MirrorShape(source(APillarL) plane(X 0) output(APillarR))
+
+
+MVP25_BPullarL() ->
+    AutomotiveStructuralMember(
+        name(BPillarL)
+        centreCurve(BPillarStructurePathL)
+        sectionStations(BPillarSectionSet)
+        source(Inferred)
+        confidence(0.30)
+        output(BPillarL)
+    )
+
+
+MVP25_BPullarR() ->
+    MirrorShape(source(BPillarL) plane(X 0) output(BPillarR))
+
+
+MVP25_CPullarL() ->
+    AutomotiveStructuralMember(
+        name(CPillarL)
+        centreCurve(CPillarStructurePathL)
+        sectionStations(CPillarSectionSet)
+        source(Inferred)
+        confidence(0.30)
+        output(CPillarL)
+    )
+
+
+MVP25_CPullarR() ->
+    MirrorShape(source(CPillarL) plane(X 0) output(CPillarR))
+
+
+MVP25_RoofRailL() ->
+    AutomotiveStructuralMember(
+        name(RoofRailL)
+        centreCurve(RoofRailStructurePathL)
+        sectionStations(RoofRailSectionSet)
+        source(Inferred)
+        confidence(0.30)
+        output(RoofRailL)
+    )
+
+
+MVP25_RoofRailR() ->
+    MirrorShape(source(RoofRailL) plane(X 0) output(RoofRailR))
+
+
+MVP25_FrontCrossmember() ->
+    AutomotiveStructuralMember(
+        name(FrontCrossmember)
+        centreCurve(FrontCrossmemberPath)
+        sectionStations(CrossmemberSectionSet)
+        source(Inferred)
+        confidence(0.25)
+        output(FrontCrossmember)
+    )
+
+
+MVP25_CentreCrossmember() ->
+    AutomotiveStructuralMember(
+        name(CentreCrossmember)
+        centreCurve(CentreCrossmemberPath)
+        sectionStations(CrossmemberSectionSet)
+        source(Inferred)
+        confidence(0.25)
+        output(CentreCrossmember)
+    )
+
+
+MVP25_RearCrossmember() ->
+    AutomotiveStructuralMember(
+        name(RearCrossmember)
+        centreCurve(RearCrossmemberPath)
+        sectionStations(CrossmemberSectionSet)
+        source(Inferred)
+        confidence(0.25)
+        output(RearCrossmember)
+    )
+
+
+MVP25_FrontSuspensionTowers() ->
+    SuspensionTower(
+        name(FrontTowerL)
+        datum(FrontWheelCentreL)
+        source(ImageAndInference)
+        confidence(0.45)
+        output(FrontTowerL)
+    )
+    MirrorShape(source(FrontTowerL) plane(X 0) output(FrontTowerR))
+
+
+MVP25_RearSuspensionTowers() ->
+    SuspensionTower(
+        name(RearTowerL)
+        datum(RearWheelCentreL)
+        source(ImageAndInference)
+        confidence(0.45)
+        output(RearTowerL)
+    )
+    MirrorShape(source(RearTowerL) plane(X 0) output(RearTowerR))
+
+
+MVP25_ChassisWheelMountDatums() ->
+    WheelMountDatum(FrontMountL position(-0.7825 0.335 0.940) source(ImageSheet))
+    WheelMountDatum(FrontMountR position(0.7825 0.335 0.940) source(ImageSheet))
+    WheelMountDatum(RearMountL position(-0.7775 0.335 -1.710) source(ImageSheet))
+    WheelMountDatum(RearMountR position(0.7775 0.335 -1.710) source(ImageSheet))
+
+
+MVP25_ChassisJoints() ->
+    BIWJoint(name(APillarRoofJointL) members(APillarL RoofRailL) joiningMethod(SpotWeldAndAdhesive))
+    BIWJoint(name(APillarRockerJointL) members(APillarL RockerL) joiningMethod(SpotWeldAndAdhesive))
+    BIWJoint(name(BPillarRoofJointL) members(BPillarL RoofRailL) joiningMethod(SpotWeldAndAdhesive))
+    BIWJoint(name(BPillarRockerJointL) members(BPillarL RockerL) joiningMethod(SpotWeldAndAdhesive))
+    BIWJoint(name(CPillarRoofJointL) members(CPillarL RoofRailL) joiningMethod(SpotWeldAndAdhesive))
+    BIWJoint(name(CPillarRockerJointL) members(CPillarL RockerL) joiningMethod(SpotWeldAndAdhesive))
+
+
+# =============================================================================
+# 3. FIXED BODY SHELL / APERTURES
+# =============================================================================
+
+MVP25_BodyShellFixedAssembly() ->
+    MVP25_FrontDoorApertureL()
+    MVP25_FrontDoorApertureR()
+    MVP25_RearDoorApertureL()
+    MVP25_RearDoorApertureR()
+    MVP25_BonnetAperture()
+    MVP25_RearHatchAperture()
+    MVP25_FixedBodySurface()
+    MVP25_FixedBodyFlanges()
+
+
+MVP25_FrontDoorApertureL() ->
+    BodySideAperture(
+        name(FrontDoorApertureL)
+
+        openingWidthMin(0.995 source(ImageSheet))
+        openingHeightMax(1.065 source(ImageSheet))
+
+        hingePillar(APillarL)
+        roofRail(RoofRailL)
+        rearPillar(BPillarL)
+        rocker(RockerL)
+
+        BLine(FrontDoorBLineL)
+        JSurface(FrontDoorJSurfaceL)
+
+        flangeDepth(0.028 source(Inferred) confidence(0.30))
+        sealSeatWidth(0.016 source(Inferred) confidence(0.30))
+
+        output(FrontDoorApertureL)
+    )
+
+
+MVP25_FrontDoorApertureR() ->
+    MirrorShape(source(FrontDoorApertureL) plane(X 0) output(FrontDoorApertureR))
+
+
+MVP25_RearDoorApertureL() ->
+    BodySideAperture(
+        name(RearDoorApertureL)
+
+        openingWidthMin(0.935 source(ImageSheet))
+        openingHeightMax(0.980 source(ImageSheet))
+
+        hingePillar(BPillarL)
+        roofRail(RoofRailL)
+        rearPillar(CPillarL)
+        dogleg(RearDoglegL)
+        rocker(RockerL)
+
+        BLine(RearDoorBLineL)
+        JSurface(RearDoorJSurfaceL)
+
+        flangeDepth(0.028 source(Inferred) confidence(0.30))
+        sealSeatWidth(0.016 source(Inferred) confidence(0.30))
+
+        output(RearDoorApertureL)
+    )
+
+
+MVP25_RearDoorApertureR() ->
+    MirrorShape(source(RearDoorApertureL) plane(X 0) output(RearDoorApertureR))
+
+
+MVP25_BonnetAperture() ->
+    BonnetAperture(
+        name(BonnetAperture)
+
+        minimumWidth(1.280 source(ImageSheet))
+        maximumDepth(0.630 source(ImageSheet))
+
+        rearHeader(CowlUpper)
+        leftRail(FrontFenderInnerL)
+        rightRail(FrontFenderInnerR)
+        frontHeader(UpperRadiatorSupport)
+
+        flangeDepth(0.024 source(Inferred) confidence(0.25))
+        sealSeatWidth(0.016 source(Inferred) confidence(0.25))
+
+        output(BonnetAperture)
+    )
+
+
+MVP25_RearHatchAperture() ->
+    HatchAperture(
+        name(RearHatchAperture)
+
+        minimumWidth(1.010 source(ImageSheet))
+        maximumHeight(0.720 source(ImageSheet))
+
+        roofHeader(RearRoofHeader)
+        sideGutterL(RearHatchGutterL)
+        sideGutterR(RearHatchGutterR)
+        lowerSill(RearHatchSill)
+
+        flangeDepth(0.030 source(Inferred) confidence(0.25))
+        sealSeatWidth(0.018 source(Inferred) confidence(0.25))
+
+        output(RearHatchAperture)
+    )
+
+
+MVP25_FixedBodySurface() ->
+    FixedBodySurface(
+        excludes(
+            FrontDoorApertureL
+            FrontDoorApertureR
+            RearDoorApertureL
+            RearDoorApertureR
+            BonnetAperture
+            RearHatchAperture
+        )
+        bodyEnvelope(
+            length(4.350)
+            width(1.800)
+            height(1.430)
+        )
+        output(FixedBodySurface)
+    )
+
+
+MVP25_FixedBodyFlanges() ->
+    ApertureFlange(aperture(FrontDoorApertureL) output(FrontDoorFlangeL))
+    ApertureFlange(aperture(FrontDoorApertureR) output(FrontDoorFlangeR))
+    ApertureFlange(aperture(RearDoorApertureL) output(RearDoorFlangeL))
+    ApertureFlange(aperture(RearDoorApertureR) output(RearDoorFlangeR))
+    ApertureFlange(aperture(BonnetAperture) output(BonnetFlange))
+    ApertureFlange(aperture(RearHatchAperture) output(RearHatchFlange))
+
+
+# =============================================================================
+# 4. FRONT DOOR ASSEMBLIES
+# =============================================================================
+
+MVP25_FrontDoorAssemblies() ->
+    MVP25_FrontDoorL()
+    MVP25_FrontDoorR()
+
+
+MVP25_FrontDoorL() ->
+    FrontSideDoorAssembly(
+        name(FrontDoorL)
+
+        dimensions(
+            overallHeight(1.065 source(ImageSheet))
+            overallWidth(1.025 source(ImageSheet))
+            overallThickness(0.125 source(ImageSheet))
+            panelWidth(0.965 source(ImageSheet))
+            handleCentreHeight(0.310 source(ImageSheet))
+            windowFrameHeight(0.235 source(ImageSheet))
+            approximateMassKg(18.5 source(ImageSheet))
+        )
+
+        outerSkin(
+            ClassASurfacePatch(
+                name(FrontDoorOuterSkinL)
+                boundary(FrontDoorBLineL)
+                hostReference(FixedBodySurface)
+            )
+        )
+
+        innerPanel(
+            StampedSheetPanel(
+                name(FrontDoorInnerPanelL)
+                thickness(0.00085 source(Inferred) confidence(0.25))
+                outerBoundary(FrontDoorInnerBoundaryL)
+                stampedFeatures(FrontDoorInnerStampingL)
+            )
+        )
+
+        windowFrame(
+            DoorWindowFrame(
+                height(0.235 source(ImageSheet))
+                frontRunChannel(WindowChannelFront_FL)
+                rearRunChannel(WindowChannelRear_FL)
+                upperRunChannel(WindowChannelUpper_FL)
+            )
+        )
+
+        intrusionBeam(
+            VariableSectionSweep(
+                path(FrontDoorIntrusionBeamPathL)
+                sectionStations(
+                    Station(0.0 RectProfile(0.040 0.022))
+                    Station(0.5 RectProfile(0.050 0.028))
+                    Station(1.0 RectProfile(0.040 0.022))
+                )
+                source(Inferred)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                upperHinge(FrontDoorHingeUpperL)
+                lowerHinge(FrontDoorHingeLowerL)
+                openingRange(0 68 source(Inferred))
+                solveRise(true)
+                source(Inferred)
+                confidence(0.30)
+            )
+        )
+
+        latch(FrontDoorLatchL)
+        striker(FrontDoorStrikerL)
+
+        panelGap(
+            AutomotivePanelGap(
+                seamCurve(FrontDoorBLineL)
+                gapWidth(Constant(0.004 source(Inferred)))
+                primaryRadius(Constant(0.0035 source(Inferred)))
+                secondaryRadius(Constant(0.0035 source(Inferred)))
+                primaryFlange(0.018)
+                secondaryFlange(0.018)
+            )
+        )
+
+        rolledEdge(
+            RolledEdge(
+                contactCurve(FrontDoorBLineL)
+                radius(0.0045 source(Inferred))
+                flangeLength(0.016 source(Inferred))
+                flangeAngle(178 source(Inferred))
+            )
+        )
+
+        seal(
+            VariableSealSweep(
+                path(FrontDoorSealPathL)
+                compressionTarget(0.25 source(Inferred))
+                bodyContact(FrontDoorApertureL)
+                closureContact(FrontDoorL)
+            )
+        )
+
+        state(doorFL)
+
+        output(FrontDoorL)
+    )
+
+
+MVP25_FrontDoorR() ->
+    MirrorClosure(
+        source(FrontDoorL)
+        plane(X 0)
+        state(doorFR)
+        output(FrontDoorR)
+    )
+
+
+# =============================================================================
+# 5. REAR DOOR ASSEMBLIES
+# =============================================================================
+
+MVP25_RearDoorAssemblies() ->
+    MVP25_RearDoorL()
+    MVP25_RearDoorR()
+
+
+MVP25_RearDoorL() ->
+    RearSideDoorAssembly(
+        name(RearDoorL)
+
+        apertureEvidence(
+            minimumOpeningWidth(0.935 source(ImageSheet))
+            maximumOpeningHeight(0.980 source(ImageSheet))
+        )
+
+        outerSkin(
+            ClassASurfacePatch(
+                name(RearDoorOuterSkinL)
+                boundary(RearDoorBLineL)
+                hostReference(FixedBodySurface)
+            )
+        )
+
+        innerPanel(
+            StampedSheetPanel(
+                name(RearDoorInnerPanelL)
+                thickness(0.00085 source(Inferred) confidence(0.25))
+                outerBoundary(RearDoorInnerBoundaryL)
+                stampedFeatures(RearDoorInnerStampingL)
+            )
+        )
+
+        windowFrame(
+            DoorWindowFrame(
+                frontRunChannel(WindowChannelFront_RL)
+                rearRunChannel(WindowChannelRear_RL)
+                upperRunChannel(WindowChannelUpper_RL)
+                source(Inferred)
+            )
+        )
+
+        intrusionBeam(
+            VariableSectionSweep(
+                path(RearDoorIntrusionBeamPathL)
+                sectionStations(
+                    Station(0.0 RectProfile(0.038 0.022))
+                    Station(0.5 RectProfile(0.048 0.027))
+                    Station(1.0 RectProfile(0.038 0.022))
+                )
+                source(Inferred)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                upperHinge(RearDoorHingeUpperL)
+                lowerHinge(RearDoorHingeLowerL)
+                openingRange(0 68 source(Inferred))
+                solveRise(true)
+                source(Inferred)
+                confidence(0.30)
+            )
+        )
+
+        latch(RearDoorLatchL)
+        striker(RearDoorStrikerL)
+
+        panelGap(
+            AutomotivePanelGap(
+                seamCurve(RearDoorBLineL)
+                gapWidth(Constant(0.004 source(Inferred)))
+                primaryRadius(Constant(0.0035 source(Inferred)))
+                secondaryRadius(Constant(0.0035 source(Inferred)))
+                primaryFlange(0.018)
+                secondaryFlange(0.018)
+            )
+        )
+
+        seal(
+            VariableSealSweep(
+                path(RearDoorSealPathL)
+                compressionTarget(0.25 source(Inferred))
+                bodyContact(RearDoorApertureL)
+                closureContact(RearDoorL)
+            )
+        )
+
+        state(doorRL)
+
+        output(RearDoorL)
+    )
+
+
+MVP25_RearDoorR() ->
+    MirrorClosure(
+        source(RearDoorL)
+        plane(X 0)
+        state(doorRR)
+        output(RearDoorR)
+    )
+
+
+# =============================================================================
+# 6. BONNET / HOOD ASSEMBLY
+# =============================================================================
+
+MVP25_BonnetAssembly() ->
+    BonnetAssembly(
+        name(Bonnet)
+
+        dimensions(
+            overallLength(1.335 source(ImageSheet))
+            maximumWidth(1.390 source(ImageSheet))
+            maximumHeight(0.085 source(ImageSheet))
+            rearEdgeWidth(0.410 source(ImageSheet))
+        )
+
+        outerSkin(
+            ClassASurfacePatch(
+                name(BonnetOuterSkin)
+                boundary(BonnetBLine)
+                crown(BonnetCrownCurve)
+                symmetryPlane(X 0)
+            )
+        )
+
+        innerPanel(
+            StampedSheetPanel(
+                name(BonnetInnerPanel)
+                thickness(0.00085 source(Inferred) confidence(0.25))
+                outerBoundary(BonnetInnerBoundary)
+                stampedFeatures(BonnetReinforcementRibs)
+                hingeReinforcement(BonnetHingeReinforcement)
+                latchReinforcement(BonnetLatchReinforcement)
+            )
+        )
+
+        rolledEdge(
+            RolledEdge(
+                contactCurve(BonnetBLine)
+                radius(0.004 source(Inferred))
+                flangeLength(0.018 source(Inferred))
+                flangeAngle(178 source(Inferred))
+            )
+        )
+
+        hingeSystem(
+            FourBarClosureJoint(
+                bodyMountA(BonnetBodyMountA)
+                bodyMountB(BonnetBodyMountB)
+                closureMountA(BonnetPanelMountA)
+                closureMountB(BonnetPanelMountB)
+                openingRange(0 62 source(Inferred))
+                source(Inferred)
+                confidence(0.25)
+            )
+        )
+
+        support(
+            TelescopingLink(
+                bodyMount(BonnetStrutBodyMount)
+                closureMount(BonnetStrutPanelMount)
+                source(Inferred)
+                confidence(0.20)
+            )
+        )
+
+        latch(BonnetLatch)
+        striker(BonnetStriker)
+
+        panelGap(
+            AutomotivePanelGap(
+                seamCurve(BonnetBLine)
+                gapWidth(Constant(0.004 source(Inferred)))
+                primaryRadius(Constant(0.003 source(Inferred)))
+                secondaryRadius(Constant(0.003 source(Inferred)))
+            )
+        )
+
+        seal(
+            VariableSealSweep(
+                path(BonnetSealPath)
+                compressionTarget(0.22 source(Inferred))
+                bodyContact(BonnetAperture)
+                closureContact(Bonnet)
+            )
+        )
+
+        state(bonnetOpen)
+
+        output(Bonnet)
+    )
+
+
+# =============================================================================
+# 7. REAR HATCH / TAILGATE ASSEMBLY
+# =============================================================================
+
+MVP25_RearHatchAssembly() ->
+    RearHatchAssembly(
+        name(RearHatch)
+
+        dimensions(
+            overallWidth(1.550 source(ImageSheet))
+            overallHeight(0.980 source(ImageSheet))
+            depth(0.270 source(ImageSheet))
+
+            glassWidthMaximum(1.330 source(ImageSheet))
+            glassHeight(0.350 source(ImageSheet))
+            spoilerHeight(0.110 source(ImageSheet))
+            glassThickness(0.00485 source(ImageSheet))
+        )
+
+        outerSkin(
+            ClassASurfacePatch(
+                name(RearHatchOuterSkin)
+                boundary(RearHatchBLine)
+                crown(RearHatchCrown)
+            )
+        )
+
+        innerPanel(
+            StampedSheetPanel(
+                name(RearHatchInnerPanel)
+                thickness(0.00085 source(Inferred) confidence(0.25))
+                outerBoundary(RearHatchInnerBoundary)
+                stampedFeatures(RearHatchReinforcementRibs)
+                hingeReinforcement(RearHatchHingeReinforcement)
+                latchReinforcement(RearHatchLatchReinforcement)
+            )
+        )
+
+        rearGlass(
+            CurvedPanel(
+                name(RearGlass)
+                maximumWidth(1.330 source(ImageSheet))
+                height(0.350 source(ImageSheet))
+                thickness(0.00485 source(ImageSheet))
+                supportSurface(RearGlassSupportSurface)
+                output(RearGlass)
+            )
+        )
+
+        spoiler(
+            AeroElement(
+                name(RearSpoiler)
+                height(0.110 source(ImageSheet))
+                role(RearStability)
+                geometry(RearSpoilerSurface)
+                output(RearSpoiler)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                hingeLeft(RearHatchHingeL)
+                hingeRight(RearHatchHingeR)
+                axis(X)
+                openingRange(0 72 source(Inferred))
+                source(Inferred)
+                confidence(0.30)
+            )
+        )
+
+        supports(
+            TelescopingLink(
+                bodyMount(RearHatchStrutBodyL)
+                closureMount(RearHatchStrutPanelL)
+                source(Inferred)
+            )
+
+            TelescopingLink(
+                bodyMount(RearHatchStrutBodyR)
+                closureMount(RearHatchStrutPanelR)
+                source(Inferred)
+            )
+        )
+
+        latch(RearHatchLatch)
+        striker(RearHatchStriker)
+
+        panelGap(
+            AutomotivePanelGap(
+                seamCurve(RearHatchBLine)
+                gapWidth(Constant(0.004 source(Inferred)))
+                primaryRadius(Constant(0.0035 source(Inferred)))
+                secondaryRadius(Constant(0.0035 source(Inferred)))
+            )
+        )
+
+        seal(
+            VariableSealSweep(
+                path(RearHatchSealPath)
+                compressionTarget(0.25 source(Inferred))
+                bodyContact(RearHatchAperture)
+                closureContact(RearHatch)
+            )
+        )
+
+        state(hatchOpen)
+
+        output(RearHatch)
+    )
+
+
+# =============================================================================
+# 8. MOVING SIDE GLASS
+# =============================================================================
+
+MVP25_GlassMotionSystems() ->
+    MVP25_WindowFL()
+    MVP25_WindowFR()
+    MVP25_WindowRL()
+    MVP25_WindowRR()
+
+
+MVP25_WindowFL() ->
+    HelicalGlassDrop(
+        name(WindowDropFL)
+
+        glass(
+            SideGlassSurface(
+                name(WindowFL)
+                host(FrontDoorL)
+                thickness(0.0040 source(Inferred))
+                output(WindowFL)
+            )
+        )
+
+        barrelSurface(
+            BarrelSurface(
+                source(WindowFL)
+                fitMode(MinimumDeviation)
+                output(WindowBarrelFL)
+            )
+        )
+
+        helixAxis(WindowDropAxisFL)
+        pitch(auto)
+        rotationRate(auto)
+        optimumDropAngle(auto)
+
+        frontChannel(WindowChannelFront_FL)
+        rearChannel(WindowChannelRear_FL)
+
+        upperLimit(1.0)
+        lowerLimit(0.0)
+
+        doorCavity(FrontDoorInternalVolumeL)
+
+        source(Inferred)
+        confidence(0.25)
+
+        state(windowFL)
+
+        output(WindowDropFL)
+    )
+
+
+MVP25_WindowFR() ->
+    MirrorGlassSystem(
+        source(WindowDropFL)
+        plane(X 0)
+        state(windowFR)
+        output(WindowDropFR)
+    )
+
+
+MVP25_WindowRL() ->
+    HelicalGlassDrop(
+        name(WindowDropRL)
+
+        glass(
+            SideGlassSurface(
+                name(WindowRL)
+                host(RearDoorL)
+                thickness(0.0040 source(Inferred))
+                output(WindowRL)
+            )
+        )
+
+        barrelSurface(
+            BarrelSurface(
+                source(WindowRL)
+                fitMode(MinimumDeviation)
+                output(WindowBarrelRL)
+            )
+        )
+
+        helixAxis(WindowDropAxisRL)
+        pitch(auto)
+        rotationRate(auto)
+        optimumDropAngle(auto)
+
+        frontChannel(WindowChannelFront_RL)
+        rearChannel(WindowChannelRear_RL)
+
+        upperLimit(1.0)
+        lowerLimit(0.0)
+
+        doorCavity(RearDoorInternalVolumeL)
+
+        source(Inferred)
+        confidence(0.25)
+
+        state(windowRL)
+
+        output(WindowDropRL)
+    )
+
+
+MVP25_WindowRR() ->
+    MirrorGlassSystem(
+        source(WindowDropRL)
+        plane(X 0)
+        state(windowRR)
+        output(WindowDropRR)
+    )
+
+
+# =============================================================================
+# 9. FINAL ASSEMBLY INTERFACES
+# =============================================================================
+
+MVP25_FinalAssemblyInterfaces() ->
+    Interface(Chassis.bodyDatum frame(VehicleReferenceFrame))
+
+    Interface(FrontDoorL.hingeAxis derivedFrom(FrontDoorHingeUpperL FrontDoorHingeLowerL))
+    Interface(FrontDoorR.hingeAxis mirrorOf(FrontDoorL.hingeAxis))
+
+    Interface(RearDoorL.hingeAxis derivedFrom(RearDoorHingeUpperL RearDoorHingeLowerL))
+    Interface(RearDoorR.hingeAxis mirrorOf(RearDoorL.hingeAxis))
+
+    Interface(Bonnet.hingeSystem system(FourBarClosureJoint))
+    Interface(RearHatch.hingeAxis axis(X))
+
+    Interface(WindowFL.guideSystem system(WindowDropFL))
+    Interface(WindowFR.guideSystem system(WindowDropFR))
+    Interface(WindowRL.guideSystem system(WindowDropRL))
+    Interface(WindowRR.guideSystem system(WindowDropRR))
+
+    Interface(FrontWheelMountL datum(FrontMountL))
+    Interface(FrontWheelMountR datum(FrontMountR))
+    Interface(RearWheelMountL datum(RearMountL))
+    Interface(RearWheelMountR datum(RearMountR))
+
+
+# =============================================================================
+# 10. FINAL ASSEMBLY JOINT GRAPH
+# =============================================================================
+
+MVP25_FinalAssemblyJoints() ->
+    Joint(FrontDoorL_to_Body closureSystem(FrontDoorL))
+    Joint(FrontDoorR_to_Body closureSystem(FrontDoorR))
+
+    Joint(RearDoorL_to_Body closureSystem(RearDoorL))
+    Joint(RearDoorR_to_Body closureSystem(RearDoorR))
+
+    Joint(Bonnet_to_Body closureSystem(Bonnet))
+    Joint(RearHatch_to_Body closureSystem(RearHatch))
+
+    Joint(WindowFL_to_FrontDoorL helicalGuide(WindowDropFL))
+    Joint(WindowFR_to_FrontDoorR helicalGuide(WindowDropFR))
+
+    Joint(WindowRL_to_RearDoorL helicalGuide(WindowDropRL))
+    Joint(WindowRR_to_RearDoorR helicalGuide(WindowDropRR))
+
+
+# =============================================================================
+# 11. FINAL ASSEMBLY STATE
+# =============================================================================
+
+MVP25_FinalAssemblyState() ->
+    VehicleState(
+        doorFL(0)
+        doorFR(0)
+        doorRL(0)
+        doorRR(0)
+
+        bonnetOpen(0)
+        hatchOpen(0)
+
+        windowFL(1)
+        windowFR(1)
+        windowRL(1)
+        windowRR(1)
+    )
+
+
+# =============================================================================
+# 12. FINAL ASSEMBLY CONSTRAINTS
+# =============================================================================
+
+MVP25_FinalAssemblyConstraints() ->
+    RequirePackageDimensions(
+        length(4.350)
+        width(1.800)
+        height(1.430)
+        wheelbase(2.650)
+        frontTrack(1.565)
+        rearTrack(1.555)
+        groundClearance(0.135)
+    )
+
+    RequireApertureDimension(
+        FrontDoorApertureL
+        widthMinimum(0.995)
+        heightMaximum(1.065)
+    )
+
+    RequireApertureDimension(
+        RearDoorApertureL
+        widthMinimum(0.935)
+        heightMaximum(0.980)
+    )
+
+    RequireApertureDimension(
+        BonnetAperture
+        widthMinimum(1.280)
+        depthMaximum(0.630)
+    )
+
+    RequireApertureDimension(
+        RearHatchAperture
+        widthMinimum(1.010)
+        heightMaximum(0.720)
+    )
+
+    RequireClosureFitsAperture(FrontDoorL FrontDoorApertureL)
+    RequireClosureFitsAperture(FrontDoorR FrontDoorApertureR)
+
+    RequireClosureFitsAperture(RearDoorL RearDoorApertureL)
+    RequireClosureFitsAperture(RearDoorR RearDoorApertureR)
+
+    RequireClosureFitsAperture(Bonnet BonnetAperture)
+    RequireClosureFitsAperture(RearHatch RearHatchAperture)
+
+    RequireNoCollisionDuringClosureSweep(FrontDoorL)
+    RequireNoCollisionDuringClosureSweep(FrontDoorR)
+    RequireNoCollisionDuringClosureSweep(RearDoorL)
+    RequireNoCollisionDuringClosureSweep(RearDoorR)
+    RequireNoCollisionDuringClosureSweep(Bonnet)
+    RequireNoCollisionDuringClosureSweep(RearHatch)
+
+    RequireContained(WindowFL FrontDoorInternalVolumeL when(windowFL=0))
+    RequireContained(WindowFR FrontDoorInternalVolumeR when(windowFR=0))
+
+    RequireContained(WindowRL RearDoorInternalVolumeL when(windowRL=0))
+    RequireContained(WindowRR RearDoorInternalVolumeR when(windowRR=0))
+
+    RequireNoCollisionThroughGlassTravel(WindowDropFL)
+    RequireNoCollisionThroughGlassTravel(WindowDropFR)
+    RequireNoCollisionThroughGlassTravel(WindowDropRL)
+    RequireNoCollisionThroughGlassTravel(WindowDropRR)
+
+    RequireChildTransform(WindowFL FrontDoorL)
+    RequireChildTransform(WindowFR FrontDoorR)
+    RequireChildTransform(WindowRL RearDoorL)
+    RequireChildTransform(WindowRR RearDoorR)
+
+    RequireChildTransform(RearGlass RearHatch)
+    RequireChildTransform(RearSpoiler RearHatch)
+
+
+# =============================================================================
+# 13. FINAL ASSEMBLY VALIDATION
+# =============================================================================
+
+MVP25_FinalAssemblyValidation() ->
+    MVP25_ValidateChassis()
+    MVP25_ValidateDoors()
+    MVP25_ValidateBonnet()
+    MVP25_ValidateRearHatch()
+    MVP25_ValidateMovingGlass()
+    MVP25_ValidateFinalAssembly()
+    CommitOnlyIfValid()
+
+
+MVP25_ValidateChassis() ->
+    RequireDimension(overallLength 4.350 tolerance(0.005))
+    RequireDimension(overallWidth 1.800 tolerance(0.005))
+    RequireDimension(overallHeight 1.430 tolerance(0.005))
+
+    RequireDatumDistance(FrontMountL RearMountL 2.650 tolerance(0.002))
+    RequireDatumDistance(FrontMountR RearMountR 2.650 tolerance(0.002))
+
+    RequireTrack(FrontMountL FrontMountR 1.565 tolerance(0.002))
+    RequireTrack(RearMountL RearMountR 1.555 tolerance(0.002))
+
+    RequireConnected(APillarL RoofRailL)
+    RequireConnected(APillarL RockerL)
+
+    RequireConnected(BPillarL RoofRailL)
+    RequireConnected(BPillarL RockerL)
+
+    RequireConnected(CPillarL RoofRailL)
+    RequireConnected(CPillarL RockerL)
+
+    RequireNoDisconnectedStructuralMember()
+
+
+MVP25_ValidateDoors() ->
+    RequireDimension(FrontDoorL.height 1.065 tolerance(0.005))
+    RequireDimension(FrontDoorL.width 1.025 tolerance(0.005))
+    RequireDimension(FrontDoorL.thickness 0.125 tolerance(0.005))
+
+    RequireDimension(FrontDoorL.panelWidth 0.965 tolerance(0.005))
+    RequireDimension(FrontDoorL.handleCentreHeight 0.310 tolerance(0.005))
+    RequireDimension(FrontDoorL.windowFrameHeight 0.235 tolerance(0.005))
+
+    RequireClosureFitsClosed(FrontDoorL tolerance(0.0015))
+    RequireClosureFitsClosed(FrontDoorR tolerance(0.0015))
+    RequireClosureFitsClosed(RearDoorL tolerance(0.0015))
+    RequireClosureFitsClosed(RearDoorR tolerance(0.0015))
+
+    RequireStateRange(doorFL 0 1)
+    RequireStateRange(doorFR 0 1)
+    RequireStateRange(doorRL 0 1)
+    RequireStateRange(doorRR 0 1)
+
+
+MVP25_ValidateBonnet() ->
+    RequireDimension(Bonnet.length 1.335 tolerance(0.005))
+    RequireDimension(Bonnet.maximumWidth 1.390 tolerance(0.005))
+    RequireDimension(Bonnet.maximumHeight 0.085 tolerance(0.005))
+    RequireDimension(Bonnet.rearEdgeWidth 0.410 tolerance(0.005))
+
+    RequireClosureFitsClosed(Bonnet tolerance(0.0015))
+    RequireNoCollisionDuringClosureSweep(Bonnet)
+    RequireStateRange(bonnetOpen 0 1)
+
+
+MVP25_ValidateRearHatch() ->
+    RequireDimension(RearHatch.overallWidth 1.550 tolerance(0.005))
+    RequireDimension(RearHatch.overallHeight 0.980 tolerance(0.005))
+    RequireDimension(RearHatch.depth 0.270 tolerance(0.005))
+
+    RequireDimension(RearGlass.maximumWidth 1.330 tolerance(0.005))
+    RequireDimension(RearGlass.height 0.350 tolerance(0.005))
+    RequireDimension(RearGlass.thickness 0.00485 tolerance(0.00025))
+
+    RequireDimension(RearSpoiler.height 0.110 tolerance(0.005))
+
+    RequireClosureFitsClosed(RearHatch tolerance(0.0015))
+    RequireNoCollisionDuringClosureSweep(RearHatch)
+    RequireStateRange(hatchOpen 0 1)
+
+
+MVP25_ValidateMovingGlass() ->
+    RequireHelicalGlassDropValid(WindowDropFL)
+    RequireHelicalGlassDropValid(WindowDropFR)
+    RequireHelicalGlassDropValid(WindowDropRL)
+    RequireHelicalGlassDropValid(WindowDropRR)
+
+    RequireStateRange(windowFL 0 1)
+    RequireStateRange(windowFR 0 1)
+    RequireStateRange(windowRL 0 1)
+    RequireStateRange(windowRR 0 1)
+
+    RequireNoCollisionThroughGlassTravel(WindowDropFL)
+    RequireNoCollisionThroughGlassTravel(WindowDropFR)
+    RequireNoCollisionThroughGlassTravel(WindowDropRL)
+    RequireNoCollisionThroughGlassTravel(WindowDropRR)
+
+
+MVP25_ValidateFinalAssembly() ->
+    RequireFiniteGeometry()
+    RequireValidIndices()
+    RequireNoDegenerateTriangles()
+    RequireValidNormals()
+    RequireManifoldWhereRequired()
+
+    RequireNoAssemblySelfIntersection(
+        excluding(
+            declaredContactSurfaces
+            seals
+            hinges
+            latches
+            structuralJoints
+        )
+    )
+
+    RequireDeterministicMeshHash()

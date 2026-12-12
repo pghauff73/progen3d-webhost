@@ -1,0 +1,11 @@
+# A continuous loop. The floor and screen provide other depth layers.
+Start -> Floor Screen Subject Back
+Floor -> [ T(0 -0.55 -0.8) S((6*1.0) 0.2 7) I(Cube material(concrete)) ]
+Screen -> [ T(-0.60 0.58 1.1) S(0.65 1.65 0.20) I(Cube material(plaster)) ]
+Subject -> [ T(1.25*cos(1.57079632679*t) 0.48 0.95*sin(1.57079632679*t)) S(0.65 0.65 0.65) I(Sphere material(steel)) ]
+Back -> [ T(0 0.5 -2.2) S(5.5 2.3 0.14) I(Cube material(timber)) ]
+
+
+# Studio design study: Floor · local X scale.
+# Nominal 6; comparison 6.75. The Gallery edition selector opens either version.
+# Explore Floor · local X scale using the tested comparison setting.

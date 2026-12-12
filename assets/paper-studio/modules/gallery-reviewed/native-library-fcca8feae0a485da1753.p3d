@@ -1,0 +1,52 @@
+# Parallel transport on a sphere | 16 s | four laps along a latitude.
+# Edit latitude sine from 0.25 to 0.75: one quarter-turn or three per lap.
+# Both rational latitude choices close the transported heading at 16 s.
+Start -> Stage(1440*cycle(t,16) 0.25)
+
+Stage(angle s) ->
+    [ T(0 -0.27 0) S(5.42 0.27 5.42)
+      I(Cylinder(segments(96)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0) S(5.18 0.046 5.18)
+      I(Cylinder(segments(96)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.045 0) S(0.58 0.54 0.58)
+      I(Cylinder(segments(40)) material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 2.65 0) Globe(angle s sqrt(1-s*s)) ]
+
+Globe(angle s c) ->
+    [ S(4.30 4.30 4.30)
+      I(Sphere(segments(64 32)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 -0.012 0) S(4.35 0.024 4.35) QuietRing ]
+    [ T(0 0.93 0) S(3.94 0.024 3.94) QuietRing ]
+    [ T(0 -0.95 0) S(3.94 0.024 3.94) QuietRing ]
+    [ T(0 2.17 0) S(0.105 0.105 0.105) Pole ]
+    [ T(0 -2.17 0) S(0.105 0.105 0.105) Pole ]
+    [ T(0 2.19*s-0.012 0) S(4.38*c 0.024 4.38*c)
+      I(Cylinder(segments(96) radial(0.992 1) topology(shell) close(all))
+        material(cyanneonglowingactive) 1 0.5) ]
+    [ T(2.19*c 2.19*s 0) S(0.112 0.112 0.112) Pole ]
+    [ A(-angle 1) T(2.32*c 2.32*s 0) Arrows(s c radians(-s*angle)) ]
+
+QuietRing ->
+    I(Cylinder(segments(96) radial(0.995 1) topology(shell) close(all))
+      material(steelshinyroughmetal) 1 0.5)
+Pole -> I(Sphere(segments(16 8)) material(steelshinyroughmetal) 1 0.5)
+
+Arrows(s c beta) ->
+    [ S(0.137 0.137 0.137)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]
+    I(SweepDisk(path(0 0 0 0 0 0.40) radius(0.018) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+    [ T(0 0 0.40) S(0.086 0.086 0.086)
+      I(Sphere(segments(16 8)) material(cyanneonglowingactive) 1 0.5) ]
+    Arrow(-0.66*s*sin(beta) 0.66*c*sin(beta) 0.66*cos(beta))
+
+Arrow(x y z) ->
+    I(SweepDisk(path(0 0 0 x y z) radius(0.032) segments(10) cap(all))
+      material(ambermetalpolished) 1 0.5)
+    [ T(x y z) S(0.146 0.146 0.146)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]
+
+
+# Studio design study: Stage · radial segments.
+# Nominal 96; comparison 94. The Gallery edition selector opens either version.
+# Explore Stage · radial segments using the tested comparison setting.

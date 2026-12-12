@@ -1,0 +1,17 @@
+# ProGen3D gallery edition
+# Example: 7 1 Parameters 266
+# Source and validation details are in the gallery.
+
+Start ->
+    R Width(3 6)
+    Panel(Width)       # preserves Width's random range metadata
+    T(7 0 0) Panel(Width*0.5)   # passes an immutable calculated value
+
+Panel(w) ->
+    S(w 1 1)
+    I(Cube material(warmwhitematteplaster) 1 0.5)
+
+
+# Studio design study: Panel · local Y scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Panel · local Y scale using the tested comparison setting.

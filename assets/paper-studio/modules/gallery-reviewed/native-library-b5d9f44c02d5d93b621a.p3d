@@ -1,0 +1,8 @@
+X -> T ( 0 0 2 ) S ( (1*1.0) 1 1 ) Main
+Main -> WallY
+WallY 20 -> [ T ( -0.5 0 0 ) [ Wall ] ] T ( 0 1 0 ) [ Wall ] T ( 0 1 0 )
+Wall 20 ->   T ( 1 0 0 ) [ S ( 0.95 0.95 0.05 ) I ( CubeX 2 0 1 ) ]
+
+# Studio design study: X · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore X · local X scale using the tested comparison setting.

@@ -1,0 +1,14 @@
+X -> Main
+Main -> Blade1 Blade2 Blade3 Blade4 [ S ( 0.6 0.25 0.25 ) A ( 90 2 ) Cylinder ]
+Blade1 20 ->  A ( 18 0 )  [ T ( 0 1 0 ) S ( 5 0.5 0.01 ) I ( Cube 2 0 1 ) ]
+Blade2 20 ->  A ( 18 0 )  [ T ( 0 1.35 0.1 ) A ( 15 0 ) S ( 5 0.25 0.1 ) I ( Cube 2 0 1 ) ]
+Blade3 20 ->  A ( 18 0 )  [ T ( 0 1.65 0.3 ) A ( 45 0 ) S ( 5 0.25 0.1 ) I ( Cube 2 0 1 ) ]
+Blade4 20 ->  A ( 18 0 )  [ T ( 0 1.55 1 ) A ( 85 0 ) S ( 5 0.25 0.1 ) I ( Cube 2 0 1 ) ]
+
+Cylinder -> T ( 0 0 2 ) S ( 1 10 1 ) CylinderMain
+CylinderMain 20 -> A ( 360/20.0 1 ) T ( 0.9 0 0 ) DS ( 1 0.8 1 ) [ A ( 180+10 1 ) A ( 270 2 ) I ( Cube 4 0 1.25 ) ]
+
+
+# Studio design study: Main · local X scale.
+# Nominal 0.6; comparison 0.675. The Gallery edition selector opens either version.
+# Explore Main · local X scale using the tested comparison setting.

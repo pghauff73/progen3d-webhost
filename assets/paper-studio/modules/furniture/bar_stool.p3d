@@ -1,0 +1,45 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_bar_stool
+
+FurnitureRule_bar_stool ->
+  [ T(0 0 0) A(0 1)
+    Object(id(bar_stool) class(Furniture) taxonomy(Furniture seating upright bar_stool) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(bar_stool__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(column_seat) type(Mate) origin(0 0.713 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.745 -0.2275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.729 0) T(0 -0.016 0) S(0.47 0.032 0.5) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(bar_stool__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(column_base) type(Mate) origin(0 0.03 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.015 0) T(0 -0.015 0) S(0.455 0.03 0.485) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(bar_stool__column) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(column_base) type(Mate) origin(0 0.03 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(column_seat) type(Mate) origin(0 0.713 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.3715 0) T(0 -0.3415 0) S(0.085 0.683 0.085) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(bar_stool__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.745 -0.2275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.8625 -0.2275) T(0 -0.1175 0) S(0.456 0.235 0.045) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(bar_stool__footrail) class(FurniturePart) taxonomy(Furniture Part footrest) layer(Furniture))
+        [
+          [ T(0 0.29055 0.201) T(0 -0.016 0) S(0.428 0.032 0.032) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(bar_stool__column_base) source(bar_stool__column column_base) target(bar_stool__base column_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(bar_stool__column_seat) source(bar_stool__column column_seat) target(bar_stool__seat column_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(bar_stool__backrest_seat) source(bar_stool__backrest backrest_seat) target(bar_stool__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

@@ -1,0 +1,41 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_garment_rack
+
+FurnitureRule_garment_rack ->
+  [ T(0 0 0) A(0 1)
+    Object(id(garment_rack) class(Furniture) taxonomy(Furniture storage hanging garment_rack) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(garment_rack__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.516 0.8185 -0.216) T(0 -0.8185 0) S((0.038*1.0) 1.637 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garment_rack__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.516 0.8185 0.216) T(0 -0.8185 0) S(0.038 1.637 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garment_rack__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.516 0.8185 -0.216) T(0 -0.8185 0) S(0.038 1.637 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garment_rack__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.516 0.8185 0.216) T(0 -0.8185 0) S(0.038 1.637 0.038) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(garment_rack__clothes_rail) class(FurniturePart) taxonomy(Furniture Part hanging_rail) layer(Furniture))
+        [
+          [ T(0 1.635 -0.216) A(-90 2) T(0 -0.525 0) S(0.03 1.05 0.03) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_garment_rack · local X scale.
+# Nominal 0.038; comparison 0.04275. The Gallery edition selector opens either version.
+# Explore FurnitureRule_garment_rack · local X scale using the tested comparison setting.

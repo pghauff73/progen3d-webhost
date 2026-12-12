@@ -1,0 +1,1856 @@
+# =============================================================================
+# MVPv2.5 RED SPORT HATCHBACK AWD
+# Multi-view automotive fitting / Class-A / closure-kinematic target grammar
+#
+# IMAGE BASIS
+# FRONT / REAR / LEFT / RIGHT / TOP sheet.
+#
+# Image/spec-supported values:
+#   length     4.350
+#   width      1.800
+#   height     1.430
+#   wheelbase  2.650
+#   drive      AWD
+#
+# Visible:
+# five-door red sporty hatchback, black roof, black wheels, red calipers,
+# swept lamps, large grille, splitter, side skirts, shoulder line,
+# wheel arches, rear spoiler, rear lamps, diffuser, quad exhaust.
+#
+# Inferred:
+# exact hinges, seals, B-lines/J-surfaces, window-drop helices, inner panels,
+# BIW, suspension hardpoints, driveline, interior details.
+#
+# Target MVPv2.5 syntax. No Object(...) call is used.
+# +X right, +Y up, +Z front.
+# =============================================================================
+
+Start ->
+    MVP25()
+
+MVP25() ->
+    Evidence()
+    ReferenceFrame()
+    Package()
+    ShapePrior()
+    Landmarks()
+    Wireframe()
+    CharacterCurves()
+    ClassABody()
+    Wheelhouses()
+    Closures()
+    GlassSystem()
+    ExteriorSystems()
+    BodyInWhite()
+    SuspensionSystem()
+    WheelBrakeSystem()
+    AWDSystem()
+    InteriorSystem()
+    InterfaceGraph()
+    JointGraph()
+    VehicleStates()
+    FitObjective()
+    Validation()
+
+
+# =============================================================================
+# EVIDENCE
+# =============================================================================
+
+Evidence() ->
+    ViewObservation(FrontView role(FrontProjection) confidence(0.92)
+        observed(silhouette lamps grille bumper wheelTrack hoodWidth mirrors))
+
+    ViewObservation(RearView role(RearProjection) confidence(0.91)
+        observed(silhouette tailLamps hatch spoiler diffuser quadExhaust rearTrack))
+
+    ViewObservation(LeftView role(LeftProjection) confidence(0.96)
+        observed(silhouette wheelbase doorSeams glassPerimeter roof shoulder rocker spoiler))
+
+    ViewObservation(RightView role(RightProjection) confidence(0.96)
+        observed(silhouette wheelbase doorSeams glassPerimeter roof shoulder rocker spoiler))
+
+    ViewObservation(TopView role(TopProjection) confidence(0.95)
+        observed(silhouette hoodTaper cabinWidth roofWidth rearTaper mirrorSpread spoilerWidth))
+
+    EvidenceWeight(FrontView 0.20)
+    EvidenceWeight(RearView 0.20)
+    EvidenceWeight(LeftView 0.22)
+    EvidenceWeight(RightView 0.22)
+    EvidenceWeight(TopView 0.16)
+
+
+# =============================================================================
+# REFERENCE + PACKAGE
+# =============================================================================
+
+ReferenceFrame() ->
+    VehicleReferenceFrame(
+        origin(0 0 0)
+        longitudinalAxis(+Z)
+        lateralAxis(+X)
+        verticalAxis(+Y)
+        groundPlane(Y 0)
+        centrePlane(X 0)
+    )
+
+    Datum(FrontAxle Z 0.940)
+    Datum(RearAxle Z -1.710)
+    Datum(RockerLine Y 0.305)
+    Datum(BeltLine Y 0.930)
+    Datum(RoofLine Y 1.405)
+
+Package() ->
+    VehiclePackage(
+        class(SportCompactHatchback)
+        bodyStyle(FiveDoorHatch)
+        driveLayout(AWD)
+
+        overallLength(4.350)
+        overallWidth(1.800)
+        overallHeight(1.430)
+
+        wheelbase(2.650)
+        frontTrack(1.565)
+        rearTrack(1.555)
+
+        frontOverhang(0.865)
+        rearOverhang(0.835)
+        groundClearance(0.135)
+
+        frontWheelRadius(0.335)
+        rearWheelRadius(0.335)
+        tireSectionWidth(0.235)
+        rimDiameter(0.480)
+
+        doors(5)
+        seats(5)
+    )
+
+    OccupantPackage(
+        driverHPoint(-0.345 0.515 -0.020)
+        passengerHPoint(0.345 0.515 -0.020)
+        rearHPointL(-0.320 0.500 -1.040)
+        rearHPointR(0.320 0.500 -1.040)
+        driverEyePoint(-0.345 1.120 -0.010)
+        driverHeelPoint(-0.345 0.170 0.470)
+    )
+
+ShapePrior() ->
+    VehicleShapePrior(
+        family(SportCompactHatchback)
+        weight(0.18)
+        stance(LowWide)
+        roofArc(LowFastback)
+        greenhouse(Compact)
+        beltRise(Moderate)
+        shoulderStrength(High)
+        rearHaunch(Strong)
+        wheelToBodyRatio(0.46)
+        surfaceTension(High)
+    )
+
+
+# =============================================================================
+# SEMANTIC LANDMARKS
+# =============================================================================
+
+Landmarks() ->
+    WheelLandmarks()
+    FrontLandmarks()
+    RoofLandmarks()
+    SideLandmarks()
+    RearLandmarks()
+    InferredClosureLandmarks()
+
+WheelLandmarks() ->
+    VehicleLandmark(FrontWheelCentreL (-0.7825 0.335 0.940) source(Package) hard(true))
+    VehicleLandmark(FrontWheelCentreR ( 0.7825 0.335 0.940) source(Package) hard(true))
+    VehicleLandmark(RearWheelCentreL  (-0.7775 0.335 -1.710) source(Package) hard(true))
+    VehicleLandmark(RearWheelCentreR  ( 0.7775 0.335 -1.710) source(Package) hard(true))
+
+    VehicleLandmark(FrontArchApexL (-0.835 0.735 0.940) confidence(0.88))
+    VehicleLandmark(FrontArchApexR ( 0.835 0.735 0.940) confidence(0.88))
+    VehicleLandmark(RearArchApexL  (-0.830 0.730 -1.710) confidence(0.88))
+    VehicleLandmark(RearArchApexR  ( 0.830 0.730 -1.710) confidence(0.88))
+
+FrontLandmarks() ->
+    VehicleLandmark(NoseUpper (0 0.785 2.150) confidence(0.82))
+    VehicleLandmark(NoseLower (0 0.190 2.175) confidence(0.82))
+    VehicleLandmark(HoodFrontCentre (0 0.825 1.980) confidence(0.88))
+    VehicleLandmark(HoodRearCentre (0 0.935 0.470) confidence(0.88))
+
+    VehicleLandmark(HeadlampInnerL (-0.245 0.760 2.070) confidence(0.90))
+    VehicleLandmark(HeadlampOuterL (-0.780 0.740 1.980) confidence(0.90))
+    VehicleLandmark(HeadlampInnerR ( 0.245 0.760 2.070) confidence(0.90))
+    VehicleLandmark(HeadlampOuterR ( 0.780 0.740 1.980) confidence(0.90))
+
+RoofLandmarks() ->
+    VehicleLandmark(WindshieldHeaderCentre (0 1.370 0.270) confidence(0.90))
+    VehicleLandmark(RoofApex (0 1.425 -0.430) confidence(0.92))
+    VehicleLandmark(RoofRearCentre (0 1.350 -1.470) confidence(0.90))
+    VehicleLandmark(SpoilerCentre (0 1.415 -1.970) confidence(0.86))
+
+    VehicleLandmark(APillarRoofL (-0.625 1.360 0.270) confidence(0.90))
+    VehicleLandmark(APillarRoofR ( 0.625 1.360 0.270) confidence(0.90))
+    VehicleLandmark(BPillarRoofL (-0.650 1.375 -0.560) confidence(0.88))
+    VehicleLandmark(BPillarRoofR ( 0.650 1.375 -0.560) confidence(0.88))
+    VehicleLandmark(CPillarRoofL (-0.590 1.300 -1.300) confidence(0.88))
+    VehicleLandmark(CPillarRoofR ( 0.590 1.300 -1.300) confidence(0.88))
+
+SideLandmarks() ->
+    VehicleLandmark(APillarBaseL (-0.790 0.920 0.350) confidence(0.90))
+    VehicleLandmark(APillarBaseR ( 0.790 0.920 0.350) confidence(0.90))
+    VehicleLandmark(BPillarBeltL (-0.825 0.950 -0.560) confidence(0.92))
+    VehicleLandmark(BPillarBeltR ( 0.825 0.950 -0.560) confidence(0.92))
+    VehicleLandmark(CPillarBeltL (-0.825 1.010 -1.300) confidence(0.90))
+    VehicleLandmark(CPillarBeltR ( 0.825 1.010 -1.300) confidence(0.90))
+
+RearLandmarks() ->
+    VehicleLandmark(TailLampInnerL (-0.250 0.905 -2.080) confidence(0.90))
+    VehicleLandmark(TailLampOuterL (-0.790 0.875 -2.020) confidence(0.90))
+    VehicleLandmark(TailLampInnerR ( 0.250 0.905 -2.080) confidence(0.90))
+    VehicleLandmark(TailLampOuterR ( 0.790 0.875 -2.020) confidence(0.90))
+    VehicleLandmark(HatchLowerCentre (0 0.505 -2.120) confidence(0.88))
+    VehicleLandmark(DiffuserCentre (0 0.195 -2.150) confidence(0.88))
+
+InferredClosureLandmarks() ->
+    VehicleLandmark(FrontHingeUpperL (-0.790 1.010 0.290) confidence(0.35) inferred(true))
+    VehicleLandmark(FrontHingeLowerL (-0.790 0.470 0.310) confidence(0.35) inferred(true))
+    VehicleLandmark(RearHingeUpperL (-0.815 1.010 -0.560) confidence(0.35) inferred(true))
+    VehicleLandmark(RearHingeLowerL (-0.815 0.470 -0.540) confidence(0.35) inferred(true))
+
+    VehicleLandmark(FrontHingeUpperR ( 0.790 1.010 0.290) confidence(0.35) inferred(true))
+    VehicleLandmark(FrontHingeLowerR ( 0.790 0.470 0.310) confidence(0.35) inferred(true))
+    VehicleLandmark(RearHingeUpperR ( 0.815 1.010 -0.560) confidence(0.35) inferred(true))
+    VehicleLandmark(RearHingeLowerR ( 0.815 0.470 -0.540) confidence(0.35) inferred(true))
+
+
+# =============================================================================
+# AUTOMOTIVE WIREFRAME
+# =============================================================================
+
+Wireframe() ->
+    AutomotiveWireframe(
+        topology(FiveDoorHatchTopology)
+
+        centreSpine(
+            NoseUpper
+            HoodFrontCentre
+            HoodRearCentre
+            WindshieldHeaderCentre
+            RoofApex
+            RoofRearCentre
+            SpoilerCentre
+            HatchLowerCentre
+        )
+
+        wheels(
+            FrontWheelCentreL
+            FrontWheelCentreR
+            RearWheelCentreL
+            RearWheelCentreR
+        )
+
+        pillars(
+            APillarBaseL APillarRoofL
+            BPillarBeltL BPillarRoofL
+            CPillarBeltL CPillarRoofL
+
+            APillarBaseR APillarRoofR
+            BPillarBeltR BPillarRoofR
+            CPillarBeltR CPillarRoofR
+        )
+    )
+
+
+# =============================================================================
+# CHARACTER CURVES
+# =============================================================================
+
+CharacterCurves() ->
+    RoofCurves()
+    HoodCurves()
+    BeltCurves()
+    ShoulderCurves()
+    RockerCurves()
+    FenderCurves()
+    HaunchCurves()
+    WindowBoundaryCurves()
+
+RoofCurves() ->
+    AutomotiveCharacterCurve(RoofCentre role(Primary)
+        curve(Bezier3(
+            (0 1.370 0.270)
+            (0 1.430 -0.100)
+            (0 1.445 -0.780)
+            (0 1.350 -1.470)
+        ))
+        evidence(LeftView RightView TopView)
+    )
+
+    AutomotiveCharacterCurve(RoofRailL role(Boundary)
+        curve(Bezier3(
+            (-0.625 1.360 0.270)
+            (-0.660 1.410 -0.150)
+            (-0.650 1.390 -0.850)
+            (-0.590 1.300 -1.300)
+        ))
+    )
+
+    AutomotiveCharacterCurve(RoofRailR role(Boundary) mirrorOf(RoofRailL))
+
+HoodCurves() ->
+    AutomotiveCharacterCurve(HoodCentre role(Primary)
+        curve(Bezier3(
+            (0 0.825 1.980)
+            (0 0.855 1.550)
+            (0 0.875 1.020)
+            (0 0.935 0.470)
+        ))
+        evidence(FrontView LeftView RightView TopView)
+    )
+
+    AutomotiveCharacterCurve(HoodOuterL role(Secondary)
+        curve(Bezier3(
+            (-0.420 0.790 1.980)
+            (-0.560 0.825 1.550)
+            (-0.675 0.870 1.000)
+            (-0.700 0.920 0.500)
+        ))
+    )
+
+    AutomotiveCharacterCurve(HoodOuterR role(Secondary) mirrorOf(HoodOuterL))
+
+BeltCurves() ->
+    AutomotiveCharacterCurve(BeltL role(Primary)
+        curve(Bezier3(
+            (-0.785 0.920 0.350)
+            (-0.810 0.940 -0.250)
+            (-0.830 0.985 -1.050)
+            (-0.790 1.030 -1.870)
+        ))
+    )
+    AutomotiveCharacterCurve(BeltR role(Primary) mirrorOf(BeltL))
+
+ShoulderCurves() ->
+    AutomotiveCharacterCurve(ShoulderL role(Primary)
+        curve(Bezier3(
+            (-0.830 0.760 1.450)
+            (-0.875 0.790 0.520)
+            (-0.900 0.830 -0.650)
+            (-0.860 0.835 -1.900)
+        ))
+    )
+    AutomotiveCharacterCurve(ShoulderR role(Primary) mirrorOf(ShoulderL))
+
+RockerCurves() ->
+    AutomotiveCharacterCurve(RockerL role(Primary)
+        curve(Bezier3(
+            (-0.830 0.315 1.320)
+            (-0.865 0.300 0.300)
+            (-0.875 0.305 -1.000)
+            (-0.825 0.320 -1.900)
+        ))
+    )
+    AutomotiveCharacterCurve(RockerR role(Primary) mirrorOf(RockerL))
+
+FenderCurves() ->
+    AutomotiveCharacterCurve(FrontFenderCrownL role(Feature)
+        curve(Bezier3(
+            (-0.690 0.810 1.430)
+            (-0.810 0.930 1.180)
+            (-0.865 0.980 0.940)
+            (-0.815 0.920 0.610)
+        ))
+    )
+    AutomotiveCharacterCurve(FrontFenderCrownR role(Feature) mirrorOf(FrontFenderCrownL))
+
+HaunchCurves() ->
+    AutomotiveCharacterCurve(RearHaunchL role(Feature)
+        curve(Bezier3(
+            (-0.800 0.810 -1.120)
+            (-0.875 0.900 -1.430)
+            (-0.900 0.960 -1.710)
+            (-0.790 0.900 -2.030)
+        ))
+    )
+    AutomotiveCharacterCurve(RearHaunchR role(Feature) mirrorOf(RearHaunchL))
+
+WindowBoundaryCurves() ->
+    AutomotiveCharacterCurve(WindowUpperL role(Boundary)
+        curve(CompositeCurve(APillarRoofL BPillarRoofL CPillarRoofL RoofRearCentre)))
+    AutomotiveCharacterCurve(WindowLowerL role(Boundary)
+        curve(CompositeCurve(APillarBaseL BPillarBeltL CPillarBeltL)))
+    AutomotiveCharacterCurve(WindowUpperR role(Boundary) mirrorOf(WindowUpperL))
+    AutomotiveCharacterCurve(WindowLowerR role(Boundary) mirrorOf(WindowLowerL))
+
+
+# =============================================================================
+# CLASS-A PATCH GRAPH
+# =============================================================================
+
+ClassABody() ->
+    HoodPatches()
+    FenderPatches()
+    RoofPatches()
+    DoorStylePatches()
+    QuarterPatches()
+    BumperPatches()
+    HatchPatch()
+    PatchContinuity()
+
+HoodPatches() ->
+    ClassASurfacePatch(HoodPatch
+        boundaries(HoodOuterL HoodOuterR HoodFrontBoundary HoodRearBoundary)
+        guides(HoodCentre)
+        degreeU(5)
+        degreeV(5)
+        spansU(1)
+        spansV(1)
+    )
+
+FenderPatches() ->
+    ClassASurfacePatch(FrontFenderPatchL
+        boundaries(FrontLampUpperL HoodOuterL FrontDoorFrontBoundaryL FrontArchBoundaryL)
+        guides(FrontFenderCrownL ShoulderL)
+        degreeU(5)
+        degreeV(5)
+    )
+    ClassASurfacePatch(FrontFenderPatchR mirrorOf(FrontFenderPatchL))
+
+RoofPatches() ->
+    ClassASurfacePatch(RoofPatch
+        boundaries(RoofRailL RoofRailR WindshieldHeaderBoundary RearRoofBoundary)
+        guides(RoofCentre)
+        degreeU(5)
+        degreeV(5)
+    )
+
+DoorStylePatches() ->
+    ClassASurfacePatch(FrontDoorStyleL
+        boundaries(FrontDoorFrontBoundaryL FrontDoorRearBoundaryL WindowLowerL RockerL)
+        guides(ShoulderL)
+        degreeU(5)
+        degreeV(5)
+    )
+    ClassASurfacePatch(FrontDoorStyleR mirrorOf(FrontDoorStyleL))
+
+    ClassASurfacePatch(RearDoorStyleL
+        boundaries(FrontDoorRearBoundaryL RearDoorRearBoundaryL WindowLowerL RockerL)
+        guides(ShoulderL)
+        degreeU(5)
+        degreeV(5)
+    )
+    ClassASurfacePatch(RearDoorStyleR mirrorOf(RearDoorStyleL))
+
+QuarterPatches() ->
+    ClassASurfacePatch(QuarterPatchL
+        boundaries(RearDoorRearBoundaryL RearLampOuterBoundaryL WindowUpperL RearArchBoundaryL)
+        guides(RearHaunchL ShoulderL)
+        degreeU(5)
+        degreeV(5)
+    )
+    ClassASurfacePatch(QuarterPatchR mirrorOf(QuarterPatchL))
+
+BumperPatches() ->
+    ClassASurfacePatch(FrontBumperPatch
+        boundaries(FrontBumperUpper FrontSplitterBoundary FrontBumperSideL FrontBumperSideR)
+        guides(FrontBumperCrown)
+        degreeU(4)
+        degreeV(4)
+    )
+
+    ClassASurfacePatch(RearBumperPatch
+        boundaries(RearHatchLowerBoundary RearDiffuserBoundary RearBumperSideL RearBumperSideR)
+        guides(RearBumperCrown)
+        degreeU(4)
+        degreeV(4)
+    )
+
+HatchPatch() ->
+    ClassASurfacePatch(RearHatchPatch
+        boundaries(RearRoofBoundary RearHatchLowerBoundary RearHatchSideL RearHatchSideR)
+        guides(RearHatchCrown)
+        degreeU(5)
+        degreeV(5)
+    )
+
+PatchContinuity() ->
+    PatchConnection(HoodPatch FrontFenderPatchL G2)
+    PatchConnection(HoodPatch FrontFenderPatchR G2)
+
+    PatchConnection(RoofPatch QuarterPatchL G2)
+    PatchConnection(RoofPatch QuarterPatchR G2)
+
+    PatchConnection(FrontFenderPatchL FrontDoorStyleL PanelGap)
+    PatchConnection(FrontFenderPatchR FrontDoorStyleR PanelGap)
+
+    PatchConnection(FrontDoorStyleL RearDoorStyleL PanelGap)
+    PatchConnection(FrontDoorStyleR RearDoorStyleR PanelGap)
+
+    PatchConnection(RearDoorStyleL QuarterPatchL PanelGap)
+    PatchConnection(RearDoorStyleR QuarterPatchR PanelGap)
+
+
+# =============================================================================
+# WHEELHOUSES
+# =============================================================================
+
+Wheelhouses() ->
+    WheelHouse_FL()
+    WheelHouse_FR()
+    WheelHouse_RL()
+    WheelHouse_RR()
+
+WheelHouse_FL() ->
+    WheelHouse(
+        name(WheelHouse_FL)
+        wheel(Wheel_FL)
+        sweptEnvelope(WheelEnvelope_FL)
+        clearance(0.025)
+        linerThickness(0.004)
+        archLip(
+            RolledEdge(
+                curve(FrontArchBoundaryL)
+                radius(0.006)
+                flangeLength(0.018)
+                flangeAngle(88)
+                continuity(G1)
+            )
+        )
+    )
+
+WheelHouse_FR() ->
+    MirrorShape(source(WheelHouse_FL) plane(X 0) output(WheelHouse_FR))
+
+WheelHouse_RL() ->
+    WheelHouse(
+        name(WheelHouse_RL)
+        wheel(Wheel_RL)
+        sweptEnvelope(WheelEnvelope_RL)
+        clearance(0.025)
+        linerThickness(0.004)
+        archLip(
+            RolledEdge(
+                curve(RearArchBoundaryL)
+                radius(0.006)
+                flangeLength(0.018)
+                flangeAngle(88)
+                continuity(G1)
+            )
+        )
+    )
+
+WheelHouse_RR() ->
+    MirrorShape(source(WheelHouse_RL) plane(X 0) output(WheelHouse_RR))
+
+
+# =============================================================================
+# CLOSURES
+# =============================================================================
+
+Closures() ->
+    FrontDoorL()
+    FrontDoorR()
+    RearDoorL()
+    RearDoorR()
+    Bonnet()
+    RearHatch()
+    FuelFlap()
+
+
+FrontDoorL() ->
+    BodySideAperture(
+        name(FrontDoorApertureL)
+        hingePillar(APillarL)
+        APillar(APillarL)
+        roofRail(RoofRailL)
+        BPillar(BPillarL)
+        rocker(RockerL)
+        BLine(FrontDoorBLineL)
+        JSurface(FrontDoorJSurfaceL)
+        sideGlass(FrontDoorGlassSurfaceL)
+        flangeDepth(0.028)
+        sealSeatWidth(0.016)
+    )
+
+    DoorEgressSurface(
+        name(FrontDoorEgressL)
+        BLine(FrontDoorBLineL)
+        sideGlass(FrontDoorGlassSurfaceL)
+        JSurface(FrontDoorJSurfaceL)
+        beltLine(WindowLowerL)
+    )
+
+    AutomotivePanelGap(
+        name(FrontDoorGapL)
+        seamCurve(FrontDoorBLineL)
+        gapWidth(Constant(0.004))
+        primaryRadius(Constant(0.0035))
+        secondaryRadius(Constant(0.0035))
+        primaryFlange(0.018)
+        secondaryFlange(0.018)
+        continuity(G1)
+        closeout(true)
+    )
+
+    AutomotiveClosure(
+        name(FrontDoorL)
+        outerSkin(FrontDoorStyleL)
+        innerPanel(SheetPanel(thickness(0.00085) formedFrom(FrontDoorJSurfaceL)))
+
+        rolledEdge(
+            RolledEdge(
+                curve(FrontDoorBLineL)
+                radius(0.0045)
+                flangeLength(0.016)
+                flangeAngle(178)
+                continuity(G1)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                upper(FrontHingeUpperL)
+                lower(FrontHingeLowerL)
+                openingRange(0 68)
+                solveRise(true)
+                sweptVolume(true)
+            )
+        )
+
+        latch(FrontDoorLatchL)
+
+        intrusionBeam(
+            VariableSectionSweep(
+                path(FrontDoorIntrusionPathL)
+                sectionStations(
+                    Station(0.0 RectProfile(0.040 0.022))
+                    Station(0.5 RectProfile(0.050 0.028))
+                    Station(1.0 RectProfile(0.040 0.022))
+                )
+            )
+        )
+
+        seal(
+            VariableSealSweep(
+                path(FrontDoorSealPathL)
+                compressionTarget(0.25)
+                bodyContact(FrontDoorApertureL)
+                closureContact(FrontDoorL)
+            )
+        )
+
+        state(doorFL)
+    )
+
+
+FrontDoorR() ->
+    MirrorClosure(source(FrontDoorL) plane(X 0) output(FrontDoorR) state(doorFR))
+
+
+RearDoorL() ->
+    BodySideAperture(
+        name(RearDoorApertureL)
+        hingePillar(BPillarL)
+        BPillar(BPillarL)
+        roofRail(RoofRailL)
+        CPillar(CPillarL)
+        dogleg(RearDoglegL)
+        rocker(RockerL)
+        BLine(RearDoorBLineL)
+        JSurface(RearDoorJSurfaceL)
+        sideGlass(RearDoorGlassSurfaceL)
+        flangeDepth(0.028)
+        sealSeatWidth(0.016)
+    )
+
+    DoorEgressSurface(
+        name(RearDoorEgressL)
+        BLine(RearDoorBLineL)
+        sideGlass(RearDoorGlassSurfaceL)
+        JSurface(RearDoorJSurfaceL)
+        beltLine(WindowLowerL)
+    )
+
+    AutomotivePanelGap(
+        name(RearDoorGapL)
+        seamCurve(RearDoorBLineL)
+        gapWidth(Constant(0.004))
+        primaryRadius(Constant(0.0035))
+        secondaryRadius(Constant(0.0035))
+        primaryFlange(0.018)
+        secondaryFlange(0.018)
+        continuity(G1)
+        closeout(true)
+    )
+
+    AutomotiveClosure(
+        name(RearDoorL)
+        outerSkin(RearDoorStyleL)
+        innerPanel(SheetPanel(thickness(0.00085) formedFrom(RearDoorJSurfaceL)))
+
+        rolledEdge(
+            RolledEdge(
+                curve(RearDoorBLineL)
+                radius(0.0045)
+                flangeLength(0.016)
+                flangeAngle(178)
+                continuity(G1)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                upper(RearHingeUpperL)
+                lower(RearHingeLowerL)
+                openingRange(0 68)
+                solveRise(true)
+                sweptVolume(true)
+            )
+        )
+
+        latch(RearDoorLatchL)
+
+        seal(
+            VariableSealSweep(
+                path(RearDoorSealPathL)
+                compressionTarget(0.25)
+                bodyContact(RearDoorApertureL)
+                closureContact(RearDoorL)
+            )
+        )
+
+        state(doorRL)
+    )
+
+
+RearDoorR() ->
+    MirrorClosure(source(RearDoorL) plane(X 0) output(RearDoorR) state(doorRR))
+
+
+Bonnet() ->
+    AutomotivePanelGap(
+        name(BonnetGap)
+        seamCurve(BonnetBLine)
+        gapWidth(Constant(0.004))
+        primaryRadius(Constant(0.003))
+        secondaryRadius(Constant(0.003))
+        primaryFlange(0.020)
+        secondaryFlange(0.020)
+        continuity(G1)
+    )
+
+    AutomotiveClosure(
+        name(Bonnet)
+        outerSkin(HoodPatch)
+
+        innerPanel(
+            StampedSheetPanel(
+                thickness(0.00085)
+                boundary(BonnetInnerBoundary)
+                ribs(BonnetInnerRibs)
+            )
+        )
+
+        hingeSystem(
+            FourBarClosureJoint(
+                bodyMountA(BonnetBodyMountA)
+                bodyMountB(BonnetBodyMountB)
+                closureMountA(BonnetPanelMountA)
+                closureMountB(BonnetPanelMountB)
+                openingRange(0 62)
+            )
+        )
+
+        support(
+            TelescopingLink(
+                bodyMount(BonnetStrutBodyMount)
+                closureMount(BonnetStrutPanelMount)
+                bodyRadius(0.012)
+                rodRadius(0.006)
+            )
+        )
+
+        latch(BonnetLatch)
+
+        seal(
+            VariableSealSweep(
+                path(BonnetSealPath)
+                compressionTarget(0.22)
+                bodyContact(EngineBayAperture)
+                closureContact(Bonnet)
+            )
+        )
+
+        state(bonnetOpen)
+    )
+
+
+RearHatch() ->
+    HatchAperture(
+        name(RearHatchAperture)
+        roofHeader(RearRoofBoundary)
+        sideGutterL(RearHatchSideL)
+        sideGutterR(RearHatchSideR)
+        lowerSill(RearHatchLowerBoundary)
+        flangeDepth(0.030)
+        sealSeatWidth(0.018)
+    )
+
+    AutomotivePanelGap(
+        name(RearHatchGap)
+        seamCurve(RearHatchBLine)
+        gapWidth(Constant(0.004))
+        primaryRadius(Constant(0.0035))
+        secondaryRadius(Constant(0.0035))
+        primaryFlange(0.020)
+        secondaryFlange(0.020)
+        continuity(G1)
+    )
+
+    AutomotiveClosure(
+        name(RearHatch)
+        outerSkin(RearHatchPatch)
+
+        innerPanel(
+            StampedSheetPanel(
+                thickness(0.00085)
+                boundary(RearHatchInnerBoundary)
+                ribs(RearHatchRibs)
+            )
+        )
+
+        hingeSystem(
+            ClosureHingeStudy(
+                upper(RearHatchHingeL)
+                lower(RearHatchHingeR)
+                axis(X)
+                openingRange(0 72)
+                solveRise(false)
+                sweptVolume(true)
+            )
+        )
+
+        support(
+            TelescopingLink(
+                bodyMount(RearHatchStrutBodyL)
+                closureMount(RearHatchStrutPanelL)
+                bodyRadius(0.012)
+                rodRadius(0.006)
+            )
+
+            TelescopingLink(
+                bodyMount(RearHatchStrutBodyR)
+                closureMount(RearHatchStrutPanelR)
+                bodyRadius(0.012)
+                rodRadius(0.006)
+            )
+        )
+
+        latch(RearHatchLatch)
+
+        seal(
+            VariableSealSweep(
+                path(RearHatchSealPath)
+                compressionTarget(0.25)
+                bodyContact(RearHatchAperture)
+                closureContact(RearHatch)
+            )
+        )
+
+        children(RearGlass RearSpoiler HighBrakeLamp)
+        state(hatchOpen)
+    )
+
+
+FuelFlap() ->
+    AutomotiveClosure(
+        name(FuelFlap)
+        outerSkin(FuelFlapPatch)
+        hingeSystem(RevoluteClosureJoint(axis(Y) openingRange(0 95)))
+        latch(FuelFlapLatch)
+        state(fuelFlapOpen)
+    )
+
+
+# =============================================================================
+# MOVING GLASS
+# =============================================================================
+
+GlassSystem() ->
+    Windshield()
+    Window_FL()
+    Window_FR()
+    Window_RL()
+    Window_RR()
+    QuarterGlassL()
+    QuarterGlassR()
+    RearGlass()
+    RoofGlass()
+
+
+Windshield() ->
+    CurvedPanel(
+        name(Windshield)
+        boundary(WindshieldBoundary)
+        supportSurface(WindshieldClassASurface)
+        thickness(0.0048)
+        laminateThickness(0.0010)
+        tint(0.10)
+    )
+
+
+Window_FL() ->
+    SideGlassSurface(
+        name(Window_FL)
+        boundary(FrontDoorGlassBoundaryL)
+        curvatureSource(FrontDoorGlassSurfaceL)
+        thickness(0.0040)
+        tint(0.28)
+    )
+
+    BarrelSurface(
+        name(WindowBarrel_FL)
+        source(Window_FL)
+        fitMode(MinimumDeviation)
+    )
+
+    GlassChannel(
+        name(WindowChannelFront_FL)
+        supportCurve(WindowFrontGuide_FL)
+        channelProfile(AutomotiveFlockedChannel)
+        clearance(0.0025)
+        sealProfile(GlassRunSeal)
+    )
+
+    GlassChannel(
+        name(WindowChannelRear_FL)
+        supportCurve(WindowRearGuide_FL)
+        channelProfile(AutomotiveFlockedChannel)
+        clearance(0.0025)
+        sealProfile(GlassRunSeal)
+    )
+
+    HelicalGlassDrop(
+        name(WindowDrop_FL)
+        glass(Window_FL)
+        barrelSurface(WindowBarrel_FL)
+        helixAxis(WindowDropAxis_FL)
+        pitch(auto)
+        rotationRate(auto)
+        optimumDropAngle(auto)
+        frontChannel(WindowChannelFront_FL)
+        rearChannel(WindowChannelRear_FL)
+        upperLimit(1)
+        lowerLimit(0)
+        doorCavity(FrontDoorInternalVolumeL)
+        state(windowFL)
+    )
+
+    BeltSeal(
+        owner(FrontDoorL)
+        outerPath(FrontDoorBeltOuterL)
+        innerPath(FrontDoorBeltInnerL)
+        glass(Window_FL)
+    )
+
+
+Window_FR() ->
+    MirrorGlassSystem(source(WindowDrop_FL) plane(X 0) output(WindowDrop_FR) state(windowFR))
+
+
+Window_RL() ->
+    SideGlassSurface(
+        name(Window_RL)
+        boundary(RearDoorGlassBoundaryL)
+        curvatureSource(RearDoorGlassSurfaceL)
+        thickness(0.0040)
+        tint(0.40)
+    )
+
+    BarrelSurface(
+        name(WindowBarrel_RL)
+        source(Window_RL)
+        fitMode(MinimumDeviation)
+    )
+
+    GlassChannel(
+        name(WindowChannelFront_RL)
+        supportCurve(WindowFrontGuide_RL)
+        channelProfile(AutomotiveFlockedChannel)
+        clearance(0.0025)
+        sealProfile(GlassRunSeal)
+    )
+
+    GlassChannel(
+        name(WindowChannelRear_RL)
+        supportCurve(WindowRearGuide_RL)
+        channelProfile(AutomotiveFlockedChannel)
+        clearance(0.0025)
+        sealProfile(GlassRunSeal)
+    )
+
+    HelicalGlassDrop(
+        name(WindowDrop_RL)
+        glass(Window_RL)
+        barrelSurface(WindowBarrel_RL)
+        helixAxis(WindowDropAxis_RL)
+        pitch(auto)
+        rotationRate(auto)
+        optimumDropAngle(auto)
+        frontChannel(WindowChannelFront_RL)
+        rearChannel(WindowChannelRear_RL)
+        upperLimit(1)
+        lowerLimit(0)
+        doorCavity(RearDoorInternalVolumeL)
+        state(windowRL)
+    )
+
+    BeltSeal(
+        owner(RearDoorL)
+        outerPath(RearDoorBeltOuterL)
+        innerPath(RearDoorBeltInnerL)
+        glass(Window_RL)
+    )
+
+
+Window_RR() ->
+    MirrorGlassSystem(source(WindowDrop_RL) plane(X 0) output(WindowDrop_RR) state(windowRR))
+
+
+QuarterGlassL() ->
+    CurvedPanel(
+        name(QuarterGlassL)
+        boundary(QuarterGlassBoundaryL)
+        supportSurface(QuarterGlassSupportL)
+        thickness(0.0040)
+        tint(0.46)
+    )
+
+QuarterGlassR() ->
+    MirrorShape(source(QuarterGlassL) plane(X 0) output(QuarterGlassR))
+
+RearGlass() ->
+    CurvedPanel(
+        name(RearGlass)
+        boundary(RearGlassBoundary)
+        supportSurface(RearGlassClassASurface)
+        thickness(0.0042)
+        tint(0.42)
+    )
+
+RoofGlass() ->
+    CurvedPanel(
+        name(RoofGlass)
+        boundary(RoofGlassBoundary)
+        supportSurface(RoofPatch)
+        thickness(0.0045)
+        tint(0.55)
+    )
+
+
+# =============================================================================
+# EXTERIOR SYSTEMS
+# =============================================================================
+
+ExteriorSystems() ->
+    Headlamps()
+    TailLamps()
+    Grille()
+    LowerIntakes()
+    FrontSplitter()
+    RearSpoiler()
+    RearDiffuser()
+    QuadExhaust()
+    Mirrors()
+    DoorHandles()
+
+
+Headlamps() ->
+    Headlamp(HeadlampL side(Left))
+    Headlamp(HeadlampR side(Right))
+
+Headlamp(name side) ->
+    CurvedPanel(
+        boundary(HeadlampLensBoundary(side))
+        curvature(0.025)
+        thickness(0.003)
+        output(name_Lens)
+    )
+
+    ShellLoft(
+        sections(
+            RoundedRect(0.48 0.14 0.025 at(0.00))
+            RoundedRect(0.41 0.12 0.024 at(-0.07))
+            RoundedRect(0.31 0.10 0.020 at(-0.15))
+        )
+        output(name_Housing)
+    )
+
+    Revolve(
+        profile(ProjectorLensProfile)
+        angle(360)
+        radialSegments(32)
+        output(name_Projector)
+    )
+
+    LightGuide(
+        path(HeadlampDRLPath(side))
+        crossSection(Circle 0.010)
+        output(name_DRL)
+    )
+
+
+TailLamps() ->
+    TailLamp(TailLampL side(Left))
+    TailLamp(TailLampR side(Right))
+
+TailLamp(name side) ->
+    CurvedPanel(
+        boundary(TailLampBoundary(side))
+        curvature(0.018)
+        thickness(0.003)
+        output(name_Lens)
+    )
+    LightGuide(
+        path(TailLampGuidePath(side))
+        crossSection(Circle 0.009)
+        output(name_Guide)
+    )
+
+
+Grille() ->
+    HostedOpening(host(FrontBumperPatch) boundary(GrilleBoundary) output(GrilleOpening))
+    SurfacePattern(
+        surface(GrilleOpening)
+        cell(Hexagon radius(0.028))
+        gap(0.008)
+        depth(0.020)
+        output(GrilleMesh)
+    )
+
+
+LowerIntakes() ->
+    HostedOpening(host(FrontBumperPatch) boundary(LowerIntakeBoundaryL) output(IntakeL))
+    HostedOpening(host(FrontBumperPatch) boundary(LowerIntakeBoundaryR) output(IntakeR))
+    SurfacePattern(surface(IntakeL) cell(Hexagon radius(0.018)) gap(0.006) depth(0.016))
+    SurfacePattern(surface(IntakeR) cell(Hexagon radius(0.018)) gap(0.006) depth(0.016))
+
+
+FrontSplitter() ->
+    AeroElement(
+        role(ReduceFrontLift)
+        geometry(SweepProfile(profile(SplitterProfile) path(FrontSplitterPath)))
+        output(FrontSplitter)
+    )
+
+
+RearSpoiler() ->
+    AeroElement(
+        role(RearStability)
+        geometry(
+            SurfaceLoft(
+                sections(
+                    Section(SpoilerRoot profile(SpoilerRootProfile))
+                    Section(SpoilerTip profile(SpoilerTipProfile))
+                )
+                guides(SpoilerUpperGuide SpoilerLowerGuide)
+                continuity(G1)
+            )
+        )
+        output(RearSpoiler)
+    )
+
+
+RearDiffuser() ->
+    DiffuserChannel(
+        boundary(RearDiffuserBoundary)
+        inletHeight(0.055)
+        outletHeight(0.135)
+        rampAngle(8)
+        channels(5)
+        finThickness(0.025)
+        output(RearDiffuser)
+    )
+
+
+QuadExhaust() ->
+    ExhaustTip(Exhaust_LL -0.66)
+    ExhaustTip(Exhaust_LR -0.47)
+    ExhaustTip(Exhaust_RL  0.47)
+    ExhaustTip(Exhaust_RR  0.66)
+
+ExhaustTip(name x) ->
+    Revolve(
+        profile(ExhaustTipProfile(outerRadius(0.048) innerRadius(0.032) length(0.14)))
+        radialSegments(32)
+        transform(T(x 0.255 -2.205) A(90 0 0))
+        output(name)
+    )
+
+
+Mirrors() ->
+    MirrorAssembly(MirrorL side(Left))
+    MirrorAssembly(MirrorR side(Right))
+
+MirrorAssembly(name side) ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.22 0.080 0.025 at(0.00))
+            RoundedRect(0.24 0.095 0.028 at(0.05))
+            RoundedRect(0.20 0.070 0.022 at(0.11))
+        )
+        output(name_Housing)
+    )
+
+    CurvedPanel(
+        boundary(RoundedRectBoundary(0.18 0.065 radius(0.014)))
+        curvature(0.006)
+        thickness(0.002)
+        output(name_Glass)
+    )
+
+    SweepProfile(
+        profile(RectProfile(0.032 0.025))
+        path(MirrorStalkPath(side))
+        output(name_Stalk)
+    )
+
+
+DoorHandles() ->
+    HostedFeature(host(FrontDoorL) boundary(FrontHandleBoundaryL) output(Handle_FL))
+    HostedFeature(host(FrontDoorR) boundary(FrontHandleBoundaryR) output(Handle_FR))
+    HostedFeature(host(RearDoorL) boundary(RearHandleBoundaryL) output(Handle_RL))
+    HostedFeature(host(RearDoorR) boundary(RearHandleBoundaryR) output(Handle_RR))
+
+
+# =============================================================================
+# BODY-IN-WHITE
+# =============================================================================
+
+BodyInWhite() ->
+    FrontRails()
+    Rockers()
+    Pillars()
+    RoofRails()
+    FloorStructure()
+    RearRails()
+    BIWJoints()
+
+FrontRails() ->
+    AutomotiveStructuralMember(
+        name(FrontRailL)
+        centreCurve(FrontRailPathL)
+        sectionStations(
+            Station(0.0 ClosedHatSection(0.090 0.075 0.0018))
+            Station(0.5 ClosedHatSection(0.105 0.085 0.0020))
+            Station(1.0 ClosedHatSection(0.095 0.080 0.0018))
+        )
+        inferred(true)
+    )
+    AutomotiveStructuralMember(name(FrontRailR) mirrorOf(FrontRailL))
+
+Rockers() ->
+    AutomotiveStructuralMember(
+        name(StructuralRockerL)
+        centreCurve(StructuralRockerPathL)
+        sectionStations(
+            Station(0.0 MultiCellSection(0.150 0.110 0.0018))
+            Station(0.5 MultiCellSection(0.165 0.120 0.0020))
+            Station(1.0 MultiCellSection(0.150 0.110 0.0018))
+        )
+        inferred(true)
+    )
+    AutomotiveStructuralMember(name(StructuralRockerR) mirrorOf(StructuralRockerL))
+
+Pillars() ->
+    AutomotiveStructuralMember(name(APillarL) centreCurve(APillarStructureL) sectionStations(PillarSectionA) inferred(true))
+    AutomotiveStructuralMember(name(APillarR) mirrorOf(APillarL))
+    AutomotiveStructuralMember(name(BPillarL) centreCurve(BPillarStructureL) sectionStations(PillarSectionB) inferred(true))
+    AutomotiveStructuralMember(name(BPillarR) mirrorOf(BPillarL))
+    AutomotiveStructuralMember(name(CPillarL) centreCurve(CPillarStructureL) sectionStations(PillarSectionC) inferred(true))
+    AutomotiveStructuralMember(name(CPillarR) mirrorOf(CPillarL))
+
+RoofRails() ->
+    AutomotiveStructuralMember(name(RoofRailStructL) centreCurve(RoofRailStructureL) sectionStations(RoofRailSections) inferred(true))
+    AutomotiveStructuralMember(name(RoofRailStructR) mirrorOf(RoofRailStructL))
+
+FloorStructure() ->
+    SheetPanel(
+        name(FloorPan)
+        thickness(0.0012)
+        formedFrom(FloorPanSurface)
+        stampedFeatures(FloorChannels)
+        inferred(true)
+    )
+    AutomotiveStructuralMember(name(FrontCrossmember) centreCurve(FrontCrossmemberPath) sectionStations(CrossmemberSections) inferred(true))
+    AutomotiveStructuralMember(name(CentreCrossmember) centreCurve(CentreCrossmemberPath) sectionStations(CrossmemberSections) inferred(true))
+    AutomotiveStructuralMember(name(RearCrossmember) centreCurve(RearCrossmemberPath) sectionStations(CrossmemberSections) inferred(true))
+
+RearRails() ->
+    AutomotiveStructuralMember(name(RearRailL) centreCurve(RearRailPathL) sectionStations(RearRailSections) inferred(true))
+    AutomotiveStructuralMember(name(RearRailR) mirrorOf(RearRailL))
+
+BIWJoints() ->
+    BIWJoint(APillarRoofL members(APillarL RoofRailStructL) inferred(true))
+    BIWJoint(APillarRockerL members(APillarL StructuralRockerL) inferred(true))
+    BIWJoint(BPillarRoofL members(BPillarL RoofRailStructL) inferred(true))
+    BIWJoint(BPillarRockerL members(BPillarL StructuralRockerL) inferred(true))
+    BIWJoint(CPillarRoofL members(CPillarL RoofRailStructL) inferred(true))
+    BIWJoint(CPillarRockerL members(CPillarL StructuralRockerL) inferred(true))
+
+    MirrorJoint(source(APillarRoofL) plane(X 0))
+    MirrorJoint(source(APillarRockerL) plane(X 0))
+    MirrorJoint(source(BPillarRoofL) plane(X 0))
+    MirrorJoint(source(BPillarRockerL) plane(X 0))
+    MirrorJoint(source(CPillarRoofL) plane(X 0))
+    MirrorJoint(source(CPillarRockerL) plane(X 0))
+
+
+# =============================================================================
+# SUSPENSION + KINEMATICS
+# =============================================================================
+
+SuspensionSystem() ->
+    FrontHardpointsL()
+    FrontHardpointsR()
+    RearHardpointsL()
+    RearHardpointsR()
+
+    FrontSuspensionL()
+    FrontSuspensionR()
+    RearSuspensionL()
+    RearSuspensionR()
+
+    WheelPoseSolvers()
+    WheelEnvelopes()
+
+
+FrontHardpointsL() ->
+    SuspensionHardpoint(FL_StrutTop (-0.610 0.910 0.905) inferred(true))
+    SuspensionHardpoint(FL_LCA_Front (-0.410 0.300 0.980) inferred(true))
+    SuspensionHardpoint(FL_LCA_Rear (-0.420 0.300 0.720) inferred(true))
+    SuspensionHardpoint(FL_BallJoint (-0.735 0.315 0.940) inferred(true))
+    SuspensionHardpoint(FL_TieRodInner (-0.360 0.365 0.800) inferred(true))
+    SuspensionHardpoint(FL_TieRodOuter (-0.720 0.390 0.860) inferred(true))
+    SuspensionHardpoint(FL_Hub (-0.7825 0.335 0.940) source(Package))
+
+FrontHardpointsR() ->
+    MirrorHardpoints(source(FL) plane(X 0) renamePrefix(FR))
+
+RearHardpointsL() ->
+    SuspensionHardpoint(RL_UpperInner (-0.420 0.560 -1.620) inferred(true))
+    SuspensionHardpoint(RL_UpperOuter (-0.730 0.530 -1.690) inferred(true))
+    SuspensionHardpoint(RL_LowerFrontInner (-0.400 0.300 -1.570) inferred(true))
+    SuspensionHardpoint(RL_LowerRearInner (-0.400 0.300 -1.820) inferred(true))
+    SuspensionHardpoint(RL_LowerOuter (-0.735 0.320 -1.710) inferred(true))
+    SuspensionHardpoint(RL_ToeInner (-0.350 0.380 -1.780) inferred(true))
+    SuspensionHardpoint(RL_ToeOuter (-0.720 0.385 -1.750) inferred(true))
+    SuspensionHardpoint(RL_DamperTop (-0.620 0.880 -1.620) inferred(true))
+    SuspensionHardpoint(RL_Hub (-0.7775 0.335 -1.710) source(Package))
+
+RearHardpointsR() ->
+    MirrorHardpoints(source(RL) plane(X 0) renamePrefix(RR))
+
+
+FrontSuspensionL() ->
+    SuspensionCorner(
+        name(Susp_FL)
+        type(MacPherson)
+        controlArm(KinematicLink(points(FL_LCA_Front FL_LCA_Rear FL_BallJoint)))
+        strut(Damper(top(FL_StrutTop) bottom(FL_BallJoint)))
+        tieRod(KinematicLink(points(FL_TieRodInner FL_TieRodOuter)))
+        hub(FL_Hub)
+        inferred(true)
+    )
+
+FrontSuspensionR() ->
+    MirrorSuspension(source(Susp_FL) plane(X 0) output(Susp_FR))
+
+RearSuspensionL() ->
+    SuspensionCorner(
+        name(Susp_RL)
+        type(MultiLink)
+        upperLink(KinematicLink(points(RL_UpperInner RL_UpperOuter)))
+        lowerLinkFront(KinematicLink(points(RL_LowerFrontInner RL_LowerOuter)))
+        lowerLinkRear(KinematicLink(points(RL_LowerRearInner RL_LowerOuter)))
+        toeLink(KinematicLink(points(RL_ToeInner RL_ToeOuter)))
+        damper(Damper(top(RL_DamperTop) bottom(RL_LowerOuter)))
+        hub(RL_Hub)
+        inferred(true)
+    )
+
+RearSuspensionR() ->
+    MirrorSuspension(source(Susp_RL) plane(X 0) output(Susp_RR))
+
+
+WheelPoseSolvers() ->
+    WheelPoseSolver(WheelPose_FL suspension(Susp_FL) steer(steeringAngle) travel(suspensionTravelFL))
+    WheelPoseSolver(WheelPose_FR suspension(Susp_FR) steer(steeringAngle) travel(suspensionTravelFR))
+    WheelPoseSolver(WheelPose_RL suspension(Susp_RL) steer(0) travel(suspensionTravelRL))
+    WheelPoseSolver(WheelPose_RR suspension(Susp_RR) steer(0) travel(suspensionTravelRR))
+
+WheelEnvelopes() ->
+    WheelSweptEnvelope(WheelEnvelope_FL wheel(Wheel_FL) pose(WheelPose_FL) steerRange(-32 32) travelRange(-0.070 0.060) clearance(0.025))
+    WheelSweptEnvelope(WheelEnvelope_FR wheel(Wheel_FR) pose(WheelPose_FR) steerRange(-32 32) travelRange(-0.070 0.060) clearance(0.025))
+    WheelSweptEnvelope(WheelEnvelope_RL wheel(Wheel_RL) pose(WheelPose_RL) steerRange(0 0) travelRange(-0.070 0.060) clearance(0.025))
+    WheelSweptEnvelope(WheelEnvelope_RR wheel(Wheel_RR) pose(WheelPose_RR) steerRange(0 0) travelRange(-0.070 0.060) clearance(0.025))
+
+
+# =============================================================================
+# WHEELS + BRAKES
+# =============================================================================
+
+WheelBrakeSystem() ->
+    WheelAssembly(Wheel_FL FrontWheelCentreL)
+    WheelAssembly(Wheel_FR FrontWheelCentreR)
+    WheelAssembly(Wheel_RL RearWheelCentreL)
+    WheelAssembly(Wheel_RR RearWheelCentreR)
+
+WheelAssembly(name datum) ->
+    CompoundShape(
+        transform(AtDatum(datum))
+
+        TireGeometry(
+            sectionWidth(0.235)
+            aspectRatio(0.40)
+            rimDiameter(0.480)
+            crownRadius(0.265)
+            shoulderRadius(0.030)
+            sidewallBulge(0.012)
+            treadThickness(0.008)
+            unloadedRadius(0.335)
+            loadedRadius(0.325)
+            tread(TreadPattern(SportDirectional blockPitch(0.032) grooveDepth(0.006) repeat(64)))
+        )
+
+        Rim(
+            barrel(Revolve(profile(RimBarrelProfile(0.480 0.205 0.016)) radialSegments(56)))
+            spokes(
+                RadialArray(
+                    object(
+                        SurfaceLoft(
+                            sections(
+                                Section(SpokeRoot profile(RoundedRectProfile(0.055 0.024 0.006)))
+                                Section(SpokeMid profile(RoundedRectProfile(0.045 0.018 0.005)))
+                                Section(SpokeTip profile(RoundedRectProfile(0.026 0.014 0.004)))
+                            )
+                            continuity(G1)
+                        )
+                    )
+                    count(10)
+                    phase(9)
+                )
+            )
+        )
+
+        BrakeDisc(
+            Revolve(
+                profile(BrakeRotorProfile(0.070 0.172 0.020))
+                radialSegments(48)
+            )
+        )
+
+        Caliper(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.105 0.045 0.015 at(0.00))
+                    RoundedRect(0.145 0.065 0.020 at(0.05))
+                    RoundedRect(0.128 0.055 0.018 at(0.11))
+                )
+            )
+        )
+
+        output(name)
+    )
+
+
+# =============================================================================
+# AWD
+# =============================================================================
+
+AWDSystem() ->
+    FrontDifferential()
+    RearDifferential()
+    PropShaft()
+    HalfShafts()
+
+FrontDifferential() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.34 0.25 0.04 at(0.00))
+            RoundedRect(0.40 0.30 0.05 at(0.12))
+            RoundedRect(0.34 0.25 0.04 at(0.24))
+        )
+        transform(T(0 0.34 0.94))
+        inferred(true)
+        output(FrontDifferential)
+    )
+
+RearDifferential() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.32 0.23 0.04 at(0.00))
+            RoundedRect(0.38 0.28 0.05 at(0.11))
+            RoundedRect(0.32 0.23 0.04 at(0.22))
+        )
+        transform(T(0 0.34 -1.71))
+        inferred(true)
+        output(RearDifferential)
+    )
+
+PropShaft() ->
+    SweepDisk(
+        path(Line3(0 0.30 0.76, 0 0.30 -1.53))
+        radius(0.025)
+        inferred(true)
+        output(PropShaft)
+    )
+
+HalfShafts() ->
+    SweepDisk(path(Line3(0 0.34 0.94, -0.72 0.34 0.94)) radius(0.018) inferred(true) output(HalfShaft_FL))
+    SweepDisk(path(Line3(0 0.34 0.94,  0.72 0.34 0.94)) radius(0.018) inferred(true) output(HalfShaft_FR))
+    SweepDisk(path(Line3(0 0.34 -1.71, -0.72 0.34 -1.71)) radius(0.018) inferred(true) output(HalfShaft_RL))
+    SweepDisk(path(Line3(0 0.34 -1.71,  0.72 0.34 -1.71)) radius(0.018) inferred(true) output(HalfShaft_RR))
+
+
+# =============================================================================
+# INTERIOR
+# =============================================================================
+
+InteriorSystem() ->
+    SeatAssembly(DriverSeat position(-0.34 0.30 0.02))
+    SeatAssembly(PassengerSeat position(0.34 0.30 0.02))
+    RearBench()
+    Dashboard()
+    SteeringWheel()
+    CentreConsole()
+
+RearBench() ->
+    SeatAssembly(
+        name(RearBench)
+        position(0 0.30 -1.02)
+        width(1.20)
+        inferred(true)
+    )
+
+Dashboard() ->
+    SurfaceLoft(
+        sections(
+            Section(DashLeft profile(RoundedRectProfile(0.45 0.20 0.04)))
+            Section(DashCentre profile(RoundedRectProfile(0.52 0.24 0.05)))
+            Section(DashRight profile(RoundedRectProfile(0.45 0.20 0.04)))
+        )
+        continuity(G1)
+        inferred(true)
+        output(Dashboard)
+    )
+
+SteeringWheel() ->
+    CompoundShape(
+        SweepDisk(path(CirclePath(radius(0.17))) radius(0.015))
+        RadialArray(object(Spoke profile(RectProfile(0.025 0.015)) length(0.11)) count(3) phase(30))
+        transform(T(-0.34 0.82 0.45))
+        inferred(true)
+        output(SteeringWheel)
+    )
+
+CentreConsole() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.20 0.48 0.05 at(0.00))
+            RoundedRect(0.22 0.52 0.06 at(0.18))
+            RoundedRect(0.18 0.42 0.05 at(0.42))
+        )
+        transform(T(0 0.32 -0.10))
+        inferred(true)
+        output(CentreConsole)
+    )
+
+
+# =============================================================================
+# INTERFACES / JOINTS / STATES
+# =============================================================================
+
+InterfaceGraph() ->
+    Interface(Wheel_FL.axis axis(X))
+    Interface(Wheel_FR.axis axis(X))
+    Interface(Wheel_RL.axis axis(X))
+    Interface(Wheel_RR.axis axis(X))
+
+    Interface(FrontDoorL.hingeAxis derivedFrom(FrontHingeUpperL FrontHingeLowerL))
+    Interface(FrontDoorR.hingeAxis derivedFrom(FrontHingeUpperR FrontHingeLowerR))
+    Interface(RearDoorL.hingeAxis derivedFrom(RearHingeUpperL RearHingeLowerL))
+    Interface(RearDoorR.hingeAxis derivedFrom(RearHingeUpperR RearHingeLowerR))
+
+    Interface(Bonnet.hinge system(FourBar))
+    Interface(RearHatch.hinge axis(X))
+
+    Interface(Window_FL.guide system(WindowDrop_FL))
+    Interface(Window_FR.guide system(WindowDrop_FR))
+    Interface(Window_RL.guide system(WindowDrop_RL))
+    Interface(Window_RR.guide system(WindowDrop_RR))
+
+JointGraph() ->
+    Joint(Wheel_FL_to_Hub revolute axis(X))
+    Joint(Wheel_FR_to_Hub revolute axis(X))
+    Joint(Wheel_RL_to_Hub revolute axis(X))
+    Joint(Wheel_RR_to_Hub revolute axis(X))
+
+    Joint(FrontDoorL_to_Body closure(FrontDoorL))
+    Joint(FrontDoorR_to_Body closure(FrontDoorR))
+    Joint(RearDoorL_to_Body closure(RearDoorL))
+    Joint(RearDoorR_to_Body closure(RearDoorR))
+
+    Joint(Bonnet_to_Body closure(Bonnet))
+    Joint(RearHatch_to_Body closure(RearHatch))
+
+    Joint(Window_FL_to_FrontDoorL helicalGuide(WindowDrop_FL))
+    Joint(Window_FR_to_FrontDoorR helicalGuide(WindowDrop_FR))
+    Joint(Window_RL_to_RearDoorL helicalGuide(WindowDrop_RL))
+    Joint(Window_RR_to_RearDoorR helicalGuide(WindowDrop_RR))
+
+VehicleStates() ->
+    VehicleState(
+        steeringAngle(0)
+
+        wheelRotationFL(0)
+        wheelRotationFR(0)
+        wheelRotationRL(0)
+        wheelRotationRR(0)
+
+        suspensionTravelFL(0)
+        suspensionTravelFR(0)
+        suspensionTravelRL(0)
+        suspensionTravelRR(0)
+
+        doorFL(0)
+        doorFR(0)
+        doorRL(0)
+        doorRR(0)
+
+        bonnetOpen(0)
+        hatchOpen(0)
+        fuelFlapOpen(0)
+
+        windowFL(1)
+        windowFR(1)
+        windowRL(1)
+        windowRR(1)
+    )
+
+
+# =============================================================================
+# FIT OBJECTIVE
+# =============================================================================
+
+FitObjective() ->
+    FitObjective(
+        parameters(FreeParameters)
+
+        terms(
+            LandmarkReprojectionError(weight(1.00))
+            SilhouetteProjectionError(weight(1.00))
+            CharacterCurveProjectionError(weight(0.85))
+            PackageConstraintError(weight(1.00))
+            ClosureFitError(weight(0.75))
+            KinematicClearanceError(weight(0.90))
+            ClassAContinuityError(weight(0.70))
+            HighlightFlowError(weight(0.55))
+            ShapePriorError(weight(0.18))
+            GeometryComplexityPenalty(weight(0.20))
+        )
+
+        hardConstraints(
+            packageDimensions
+            wheelCentres
+            vehicleSymmetry
+            closureClosedFit
+            glassDoorContainment
+            tyreWheelhouseContainment
+            finiteGeometry
+        )
+
+        solver(
+            method(ConstrainedNonlinearLeastSquares)
+            deterministic(true)
+            maxIterations(250)
+            tolerance(0.0001)
+        )
+    )
+
+FreeParameters() ->
+    ParameterSet(
+        classAControlPoints
+        characterCurveControlPoints
+        doorBLineControlPoints
+        roofCrown
+        hoodCrown
+        shoulderDepth
+        rearHaunchDepth
+        glassCurvature
+        windowHelixPitch
+        windowHelixRotation
+        hingeOffsets
+        bonnetFourBarLengths
+        hatchHingeOffset
+    )
+
+
+# =============================================================================
+# VALIDATION
+# =============================================================================
+
+Validation() ->
+    ValidateEvidence()
+    ValidatePackage()
+    ValidateClassA()
+    ValidateClosures()
+    ValidateGlass()
+    ValidateBIW()
+    ValidateSuspension()
+    ValidateWheels()
+    ValidateAWD()
+    ValidateStates()
+    ValidateFit()
+    ValidateMeshes()
+    CommitOnlyIfValid()
+
+ValidateEvidence() ->
+    RequireViewPresent(FrontView)
+    RequireViewPresent(RearView)
+    RequireViewPresent(LeftView)
+    RequireViewPresent(RightView)
+    RequireViewPresent(TopView)
+    RequireEvidenceConfidence(minimum(0.30))
+
+ValidatePackage() ->
+    RequirePositive(overallLength overallWidth overallHeight wheelbase frontTrack rearTrack)
+    RequireRelation(overallLength = frontOverhang + wheelbase + rearOverhang)
+    RequireRelation(wheelbase < overallLength)
+    RequireGroundClearance(minimum(0.120))
+    RequireWheelCentresMatchAxleDatums()
+
+ValidateClassA() ->
+    RequireFiniteSurface(HoodPatch)
+    RequireFiniteSurface(FrontFenderPatchL)
+    RequireFiniteSurface(FrontFenderPatchR)
+    RequireFiniteSurface(RoofPatch)
+    RequireFiniteSurface(QuarterPatchL)
+    RequireFiniteSurface(QuarterPatchR)
+
+    RequirePatchContinuity(HoodPatch FrontFenderPatchL G2 tolerance(0.08))
+    RequirePatchContinuity(HoodPatch FrontFenderPatchR G2 tolerance(0.08))
+    RequirePatchContinuity(RoofPatch QuarterPatchL G2 tolerance(0.08))
+    RequirePatchContinuity(RoofPatch QuarterPatchR G2 tolerance(0.08))
+
+    HighlightFlowValidator(
+        surfaces(HoodPatch FrontFenderPatchL FrontFenderPatchR RoofPatch QuarterPatchL QuarterPatchR)
+        maximumRipple(0.08)
+        maximumNormalJump(2.0)
+    )
+
+ValidateClosures() ->
+    RequireClosureFitsClosed(FrontDoorL tolerance(0.0015))
+    RequireClosureFitsClosed(FrontDoorR tolerance(0.0015))
+    RequireClosureFitsClosed(RearDoorL tolerance(0.0015))
+    RequireClosureFitsClosed(RearDoorR tolerance(0.0015))
+    RequireClosureFitsClosed(Bonnet tolerance(0.0015))
+    RequireClosureFitsClosed(RearHatch tolerance(0.0015))
+
+    RequirePanelGap(FrontDoorGapL target(0.004) tolerance(0.001))
+    RequirePanelGap(RearDoorGapL target(0.004) tolerance(0.001))
+    RequirePanelGap(BonnetGap target(0.004) tolerance(0.001))
+    RequirePanelGap(RearHatchGap target(0.004) tolerance(0.001))
+
+    RequireNoCollisionDuringClosureSweep(FrontDoorL)
+    RequireNoCollisionDuringClosureSweep(FrontDoorR)
+    RequireNoCollisionDuringClosureSweep(RearDoorL)
+    RequireNoCollisionDuringClosureSweep(RearDoorR)
+    RequireNoCollisionDuringClosureSweep(Bonnet)
+    RequireNoCollisionDuringClosureSweep(RearHatch)
+
+ValidateGlass() ->
+    RequireHelicalGlassDropValid(WindowDrop_FL)
+    RequireHelicalGlassDropValid(WindowDrop_FR)
+    RequireHelicalGlassDropValid(WindowDrop_RL)
+    RequireHelicalGlassDropValid(WindowDrop_RR)
+
+    RequireGlassContainedAtLowerLimit(Window_FL FrontDoorInternalVolumeL)
+    RequireGlassContainedAtLowerLimit(Window_FR FrontDoorInternalVolumeR)
+    RequireGlassContainedAtLowerLimit(Window_RL RearDoorInternalVolumeL)
+    RequireGlassContainedAtLowerLimit(Window_RR RearDoorInternalVolumeR)
+
+    RequireNoCollisionThroughGlassTravel(WindowDrop_FL)
+    RequireNoCollisionThroughGlassTravel(WindowDrop_FR)
+    RequireNoCollisionThroughGlassTravel(WindowDrop_RL)
+    RequireNoCollisionThroughGlassTravel(WindowDrop_RR)
+
+ValidateBIW() ->
+    RequireConnected(APillarL RoofRailStructL)
+    RequireConnected(APillarL StructuralRockerL)
+    RequireConnected(BPillarL RoofRailStructL)
+    RequireConnected(BPillarL StructuralRockerL)
+    RequireConnected(CPillarL RoofRailStructL)
+    RequireConnected(CPillarL StructuralRockerL)
+
+    RequireConnected(APillarR RoofRailStructR)
+    RequireConnected(APillarR StructuralRockerR)
+    RequireConnected(BPillarR RoofRailStructR)
+    RequireConnected(BPillarR StructuralRockerR)
+    RequireConnected(CPillarR RoofRailStructR)
+    RequireConnected(CPillarR StructuralRockerR)
+
+ValidateSuspension() ->
+    RequireHardpointTopology(Susp_FL MacPherson)
+    RequireHardpointTopology(Susp_FR MacPherson)
+    RequireHardpointTopology(Susp_RL MultiLink)
+    RequireHardpointTopology(Susp_RR MultiLink)
+    RequireWheelPoseFinite(WheelPose_FL)
+    RequireWheelPoseFinite(WheelPose_FR)
+    RequireWheelPoseFinite(WheelPose_RL)
+    RequireWheelPoseFinite(WheelPose_RR)
+
+ValidateWheels() ->
+    RequireEnvelopeInside(WheelEnvelope_FL WheelHouse_FL)
+    RequireEnvelopeInside(WheelEnvelope_FR WheelHouse_FR)
+    RequireEnvelopeInside(WheelEnvelope_RL WheelHouse_RL)
+    RequireEnvelopeInside(WheelEnvelope_RR WheelHouse_RR)
+
+ValidateAWD() ->
+    RequireConnected(FrontDifferential HalfShaft_FL)
+    RequireConnected(FrontDifferential HalfShaft_FR)
+    RequireConnected(RearDifferential HalfShaft_RL)
+    RequireConnected(RearDifferential HalfShaft_RR)
+    RequireConnected(FrontDifferential PropShaft)
+    RequireConnected(RearDifferential PropShaft)
+
+ValidateStates() ->
+    RequireStateRange(doorFL 0 1)
+    RequireStateRange(doorFR 0 1)
+    RequireStateRange(doorRL 0 1)
+    RequireStateRange(doorRR 0 1)
+    RequireStateRange(bonnetOpen 0 1)
+    RequireStateRange(hatchOpen 0 1)
+    RequireStateRange(windowFL 0 1)
+    RequireStateRange(windowFR 0 1)
+    RequireStateRange(windowRL 0 1)
+    RequireStateRange(windowRR 0 1)
+    RequireStateRange(steeringAngle -32 32)
+
+ValidateFit() ->
+    RequireReprojectionResidual(maximum(0.025))
+    RequireSilhouetteResidual(maximum(0.030))
+    RequireCharacterCurveResidual(maximum(0.020))
+    RequireEvidenceWeightedResidual(maximum(0.030))
+
+ValidateMeshes() ->
+    RequireFiniteVertices()
+    RequireValidIndices()
+    RequireNoDegenerateTriangles()
+    RequireValidNormals()
+    RequireValidTangents()
+    RequireManifoldWhereRequired()
+    RequireDeterministicMeshHash()

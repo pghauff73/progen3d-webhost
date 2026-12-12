@@ -1,0 +1,4 @@
+Start ->
+    [ T(0 oscillate(t,0,3,4) 0)
+      A(swing(t,-25,25,3) 2 -25 25)
+      I(Cube material(cyanneonglowing) 1 0.5) ]

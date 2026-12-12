@@ -1,0 +1,12 @@
+X -> Vars
+Vars -> R InnerRadius ( 1.7 1.7 ) R rt ( 2.3 3.4 ) R N ( 20 40 ) Axis Init
+
+Init 1 N InnerRadius rt -> Main
+Main N ->  [ T ( 0 0 InnerRadius+rt/2 ) Wedge ]  A ( 360.0/N 1 ) 
+Wedge ->   [ ScaleWedge ]
+ScaleWedge -> S ( 2.0*3.14159254*(rt+InnerRadius)/(N*1.0) 1 rt ) A ( 90 1 )  A ( 90 0 ) I ( Cube 4 0 1.25 ) 
+Axis -> [ I ( Cube 1 0 2.0 ) S ( (0.01*1.0) 10 0.01 ) I ( CubeX 1 0 2.0 ) ]
+
+# Studio design study: Axis · local X scale.
+# Nominal 0.01; comparison 0.01125. The Gallery edition selector opens either version.
+# Explore Axis · local X scale using the tested comparison setting.

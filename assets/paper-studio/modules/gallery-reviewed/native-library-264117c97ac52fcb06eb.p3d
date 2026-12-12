@@ -1,0 +1,62 @@
+# Cycloid plotter | 8 s | one clockwise turn out and one anticlockwise turn back
+# Start arguments: wheel angle in degrees, wheel radius, stylus throw.
+# Change 1.30 (the last argument) to 0.82 for a curtate cycloid.
+# Throw should be positive and no larger than wheel radius for this plot.
+Start -> Plotter(360*smoother(pingpong(t,8)) 1.30 1.30)
+
+Plotter(angle radius throw) ->
+    Rack(radius)
+    Trace(40 angle radius throw)
+    [ T(radius*(radians(angle)-radians(180)) radius 0)
+      A(-angle 2) Drum(radius throw) ]
+
+Rack(radius) ->
+    [ T(0 -0.32 -0.31) S(9.75 0.32 1.44)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    Gauges(9 radius)
+
+Gauges(n radius) n ->
+    [ T(radius*radians(Gauges_count*45-180) -0.23 0.42)
+      S(0.025 0.16 0.035) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+Trace(n angle radius throw) n ->
+    Chord(Trace_count*360/n (Trace_count+1)*360/n angle radius throw)
+
+Chord(startAngle endAngle angle radius throw) ->
+    Ink((radius*(radians(startAngle)-radians(180))-throw*sin(radians(startAngle)))
+        radius-throw*cos(radians(startAngle))
+        (radius*(radians(endAngle)-radians(180))-throw*sin(radians(endAngle)))
+        radius-throw*cos(radians(endAngle))
+        endAngle angle)
+
+Ink(x0 y0 x1 y1 endAngle angle) ->
+    ?(angle>=endAngle) Marked(x0 y0 x1 y1) : Unmarked(x0 y0 x1 y1)
+Marked(x0 y0 x1 y1) ->
+    I(SweepDisk(path(x0 y0 0.88 x1 y1 0.88) radius(0.030) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+Unmarked(x0 y0 x1 y1) ->
+    I(SweepDisk(path(x0 y0 0.88 x1 y1 0.88) radius((0.030*1.0)) segments(8) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+
+Drum(radius throw) ->
+    [ T(0 0 -0.37) A(90 0) S(2*radius 0.74 2*radius)
+      I(Cylinder(topology(shell) radial(0.86 1) close(all) segments(96))
+        material(pastelbluemattepaint) 1 0.5) ]
+    Spokes(4 radius)
+    [ T(0 0 -0.32) A(90 0) S(0.54 0.82 0.54)
+      I(Cylinder(segments(32)) material(silverbluepolishedmetal) 1 0.5) ]
+    [ A(180 2) T(0 0 0.44) S(0.12 throw 0.11)
+      I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(0 -throw 0.45) A(90 0) S(0.20 0.52 0.20)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 radius-0.105 0.36) A(90 0) S(0.15 0.065 0.15)
+      I(Cylinder(segments(16)) material(purplemattepaint) 1 0.5) ]
+
+Spokes(n radius) n ->
+    [ A(Spokes_count*90+45 2) T(0 0 -0.08) S(0.16 radius*0.94 0.20)
+      I(Cube material(pastelbluemattepaint) 1 0.5) ]
+
+
+# Studio design study: Unmarked · radius.
+# Nominal 0.030; comparison 0.03375. The Gallery edition selector opens either version.
+# Explore Unmarked · radius using the tested comparison setting.

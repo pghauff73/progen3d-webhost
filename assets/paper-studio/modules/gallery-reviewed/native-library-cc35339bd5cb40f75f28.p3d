@@ -1,0 +1,14 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 oscillate(t,1,4,3) 0)
+    S((1.2*1.0) 1.2 1.2)
+    !I(Sphere material(bluewhiteglossysmoothglass) 0.9 0.3)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 1.2; comparison 1.35. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

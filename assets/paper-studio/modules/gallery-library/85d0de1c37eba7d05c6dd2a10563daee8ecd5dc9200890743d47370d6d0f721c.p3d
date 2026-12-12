@@ -1,0 +1,54 @@
+# Fourier plotter | 8 s | three nested rotating arms and a trailing ink window.
+# Change the last number in Start from 4 to -4 to reverse the final rotor.
+# All rates are integer turns per loop. The final rate must differ from 1 and -2
+# if comparing against the independent-harmonic formulas in the study.
+Start -> Plotter(360*cycle(t,8) 1.55 0.73 0.65 4)
+
+Plotter(angle r1 r2 r3 rate) ->
+    Cabinet
+    [ T(0 3.05 0) Trace(96 angle r1 r2 r3 rate) ]
+    [ T(0 3.05 0.17) A(angle 2) First(angle r1 r2 r3 rate) ]
+
+Cabinet ->
+    [ T(0 -0.23 0.03) S(6.91 0.23 2.10) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 -0.23) S(6.22 6.10 0.22) I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 3.040 -0.085) S(5.98 0.020 0.025) Axis ]
+    [ T(0 0.06 -0.085) S(0.020 5.98 0.025) Axis ]
+    Ticks(11)
+
+Axis -> I(Cube material(pastelbluemattepaint) 1 0.5)
+Ticks(n) n ->
+    [ T(0.50*(Ticks_count-5) 2.993 -0.060) S(0.015 0.114 0.018) Axis ]
+    [ T(0 1*(0.50*(Ticks_count-5)+3.043) -0.060) S(0.114 0.015 0.018) Axis ]
+
+Trace(n angle r1 r2 r3 rate) n ->
+    Chord(Trace_count*360/n (Trace_count+1)*360/n angle r1 r2 r3 rate)
+Chord(a b angle r1 r2 r3 rate) ->
+    Curve(1*(r1*cos(radians(a))+r2*cos(radians(-2*a))+r3*cos(radians(rate*a)))
+          1*(r1*sin(radians(a))+r2*sin(radians(-2*a))+r3*sin(radians(rate*a)))
+          1*(r1*cos(radians(b))+r2*cos(radians(-2*b))+r3*cos(radians(rate*b)))
+          1*(r1*sin(radians(b))+r2*sin(radians(-2*b))+r3*sin(radians(rate*b)))
+          cycle((angle-0.5*(a+b)+360)/360,1))
+Curve(x y nextX nextY lag) ->
+    ?(lag<0.1875) Active(x y nextX nextY) : Inactive(x y nextX nextY)
+Active(x y nextX nextY) ->
+    I(SweepDisk(path(x y 0 nextX nextY 0) radius(0.028) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+Inactive(x y nextX nextY) ->
+    I(SweepDisk(path(x y 0 nextX nextY 0) radius(0.021) segments(8) cap(all))
+      material(pastelbluemattepaint) 1 0.5)
+
+First(angle r1 r2 r3 rate) ->
+    [ S(0.19 0.19 0.13) Pivot ]
+    [ T(r1/2 -0.058 0) S(r1 0.116 0.079) I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(r1 0 0.105) A(-3*angle 2) Second(angle r2 r3 rate) ]
+Second(angle r2 r3 rate) ->
+    [ S(0.14 0.14 0.13) Pivot ]
+    [ T(r2/2 -0.049 0) S(r2 0.098 0.072) I(Cube material(purplemattepaint) 1 0.5) ]
+    [ T(r2 0 0.105) A((rate+2)*angle 2) Third(r3) ]
+Third(r3) ->
+    [ S(0.12 0.12 0.13) Pivot ]
+    [ T(r3/2 -0.041 0) S(r3 0.082 0.069) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(r3 0 0) S(0.154 0.154 0.135)
+      I(Sphere(segments(20 12)) material(cyanneonglowingactive) 1 0.5) ]
+Pivot -> I(Sphere(segments(20 12)) material(steelshinyroughmetal) 1 0.5)

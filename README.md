@@ -10,6 +10,24 @@ This package wraps the modular ProGen3D grammar editor in a small PHP site with:
 - grammar reference page
 - copy-ready examples page
 
+## Paper Studio 0.82
+
+The integrated editor, modular editor, gallery, public viewer, designer and overlap utility
+embed `assets/paper-studio/workshop.html`. The web assets come from
+[Paper Studio 0.82](https://github.com/pghauff73/ProGen3d-Paper-Studio/tree/b022c94160489a8952e78e521bc6fb4ac2068378/assets).
+Keep the bundled notices and serve the entire directory, including the JavaScript workers,
+WebAssembly files and examples. Use the same origin as the PHP pages and serve
+`.wasm` as `application/wasm`.
+
+- `host.js` passes site documents and compiled cube geometry into the viewer.
+- `embed.js` connects Studio edits to the site buffer. Save and Publish remain site actions.
+  Embedded views skip Studio's standalone draft storage. The Studio gallery is local to
+  the browser and the site gallery contains published files.
+- Public and designer previews allow inspection and display read-only source.
+  `site-grammar-worker.js` expands published site grammars separately from the UI thread.
+- When updating Studio, retain the site hooks in `workshop.html`, including the texture
+  atlas shader, and rerun the viewer checks below.
+
 ## Run locally
 
 ```bash
@@ -29,6 +47,9 @@ Run the active editor/runtime guardrails from the project root:
 ```bash
 npm run test:syntax
 npm run test:grammar
+npm run test:regressions
+npm run test:pages
+npm run test:buildings
 ```
 
 What they cover:

@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# !I creates immovable geometry; pending velocity is not applied to it.
+Start ->
+[
+    T(0 1 0)
+    V(5 0 0)
+    VR(0 90 0)
+    S(3 0.5 3)
+    !I(Cube material(lightgreyroughconcrete) 1 0.4)
+]

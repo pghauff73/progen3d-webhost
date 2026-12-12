@@ -1,0 +1,49 @@
+# Eclipse bench | 10 s | point-source projection and a three-state detector
+# Edit the blocker radius in Start from 0.78 to 0.60.
+# The lower face of the blocker defines the optical plane. Four guide rays
+# run from the source through its rim to corresponding points on the shadow.
+Start -> Bench(cycle(t,10)*360 0.78)
+
+Bench(clock blockerRadius) ->
+    [ T(0 -0.38 -0.22) S(11.20 0.38 8.10) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0) S(10.42 0.15 6.40) I(Cube material(warmwhitematteplaster) 1 0.5) ]
+    [ T(0 0 -3.56) S(1.12 0.22 0.89) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.22 -3.56) S(0.28 5.32 0.28) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 5.54 -1.76) S(0.25 0.18 3.78) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    Optics(1.66*cos(radians(clock)) 0.28+0.145*sin(radians(clock))
+           blockerRadius 5.37 2.77 0.17 1.05)
+
+Optics(x z radius sourceY blockerY planeY detectorRadius) ->
+    [ T(0 sourceY 0) S(0.35 0.35 0.35)
+      I(Sphere(segments(24 16)) material(ambermetalpolished) 1 0.5) ]
+    [ T(x blockerY z) S(2*radius 0.14 2*radius)
+      I(Cylinder(segments(64)) material(purplemattepaint) 1 0.5) ]
+    Projection((sourceY-planeY)/(sourceY-blockerY) x z radius sourceY planeY detectorRadius)
+
+Projection(magnification x z radius sourceY planeY detectorRadius) ->
+    [ T(0 0.15 0) S(2*detectorRadius 0.012 2*detectorRadius)
+      I(Cylinder(segments(64)) material(pastelbluemattepaint) 1 0.5) ]
+    [ T(0 0.155 0) S(2*detectorRadius 0.011 2*detectorRadius)
+      I(Cylinder(topology(shell) radial(0.933 1) close(all) segments(64)) material(cyanneonglowingactive) 1 0.5) ]
+    [ T(x*magnification planeY z*magnification) S(2*radius*magnification 0.018 2*radius*magnification)
+      I(Cylinder(segments(64)) material(darkslatesmoothstone) 1 0.5) ]
+    RayFan(4 x z radius sourceY planeY magnification)
+    [ T(4.55 0.15 2.55) S(0.79 0.085 0.79) I(Cylinder(segments(24)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(4.55 0.235 2.55) S(0.60 0.14 0.60)
+      ReadDetector(sqrt(x*x+z*z)*magnification radius*magnification detectorRadius) ]
+
+RayFan(n x z radius sourceY planeY magnification) n ->
+    Ray(magnification*(x+radius*cos(radians(45+RayFan_count*90)))
+        magnification*(z+radius*sin(radians(45+RayFan_count*90))) sourceY planeY)
+
+Ray(screenX screenZ sourceY planeY) ->
+    I(SweepDisk(path(0 sourceY 0 screenX planeY screenZ) radius(0.019) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+
+ReadDetector(distance shadowRadius detectorRadius) ->
+    ?(distance>=shadowRadius+detectorRadius) Clear : Overlap(distance shadowRadius detectorRadius)
+Overlap(distance shadowRadius detectorRadius) ->
+    ?(distance+detectorRadius<=shadowRadius) Full : Partial
+Clear -> I(Cylinder(segments(24)) material(cyanneonglowingactive) 1 0.5)
+Partial -> I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5)
+Full -> I(Cylinder(segments(24)) material(purplemattepaint) 1 0.5)

@@ -1,0 +1,1525 @@
+# ============================================================================
+# MVPv1 SPORT HATCHBACK AWD — FULL MVPv1 PRIMITIVE GRAMMAR
+#
+# Source basis:
+#   FRONT / BACK / RIGHT SIDE / LEFT SIDE / TOP reference sheet
+#
+# Image/specification datums:
+#   overall length  = 4.350 m
+#   overall width   = 1.800 m
+#   overall height  = 1.430 m
+#   wheelbase       = 2.650 m
+#   drive           = AWD
+#
+# Coordinate convention:
+#   +X right
+#   +Y up
+#   +Z front
+#
+# IMPORTANT:
+#   This is a target/reference grammar for the FULL MVPv1 + FGKv1 stack.
+#   It is intentionally richer than the current Progen3D parser.
+#   Rule names provide object identity; no Object-call syntax is used.
+#
+# MVPv1 primitives represented here:
+#   VehiclePackage
+#   VehicleDatum
+#   VehicleStyleState
+#   BodySection
+#   GuideCurve
+#   SurfaceLoft
+#   MirrorShape / SymmetryPlane
+#   BodyShell / ShellOffset
+#   SurfaceCrease
+#   WheelArch
+#   PanelCut / PanelGap
+#   CurvedPanel
+#   HeadLamp / TailLamp / LightGuide
+#   BumperAssembly / SurfacePattern / AeroElement
+#   Tire / Rim / RadialArray / TreadPattern
+#   BrakeDisc / Caliper
+#   SuspensionCorner / ControlArm / Spring / Damper / SteeringSystem
+#   AWD driveline
+#   Interior package / SeatAssembly / Dashboard / Console
+#   Interfaces
+#   Joint graph
+#   State
+#   Collision / clearance constraints
+#   Validation
+# ============================================================================
+
+Start ->
+    MVPv1()
+
+MVPv1() ->
+    MVPv1_Package()
+    MVPv1_Datums()
+    MVPv1_StyleState()
+    MVPv1_BodySystem()
+    MVPv1_PanelSystem()
+    MVPv1_GlazingSystem()
+    MVPv1_FrontExterior()
+    MVPv1_RearExterior()
+    MVPv1_SideAndRoofTrim()
+    MVPv1_WheelBrakeSystem()
+    MVPv1_SuspensionSystem()
+    MVPv1_SteeringSystem()
+    MVPv1_AWDDriveline()
+    MVPv1_InteriorSystem()
+    MVPv1_InterfaceSystem()
+    MVPv1_JointSystem()
+    MVPv1_StateSystem()
+    MVPv1_SpatialConstraints()
+    MVPv1_Validation()
+
+
+# ============================================================================
+# 1. PACKAGE
+# ============================================================================
+
+MVPv1_Package() ->
+    VehiclePackage(
+        vehicleClass(SportCompactHatchback)
+        bodyStyle(FiveDoorFastbackHatch)
+        driveLayout(AWD)
+        seats(5)
+        doors(5)
+
+        overallLength(4.350)
+        overallWidth(1.800)
+        overallHeight(1.430)
+
+        wheelbase(2.650)
+        frontTrack(1.565)
+        rearTrack(1.555)
+
+        frontOverhang(0.865)
+        rearOverhang(0.835)
+        groundClearance(0.135)
+
+        frontWheelRadius(0.335)
+        rearWheelRadius(0.335)
+        tireSectionWidth(0.235)
+        rimDiameter(0.480)
+
+        cabinEnvelope(
+            min(-0.720 0.420 -1.080)
+            max( 0.720 1.390  0.820)
+        )
+
+        powertrainEnvelope(
+            min(-0.610 0.210 0.700)
+            max( 0.610 0.900 1.780)
+        )
+
+        luggageEnvelope(
+            min(-0.640 0.260 -2.000)
+            max( 0.640 0.980 -1.240)
+        )
+    )
+
+
+# ============================================================================
+# 2. DATUMS
+# ============================================================================
+
+MVPv1_Datums() ->
+    VehicleDatum(CentrePlane plane(X 0.000))
+    VehicleDatum(GroundPlane plane(Y 0.000))
+
+    VehicleDatum(FrontAxle plane(Z 0.940))
+    VehicleDatum(RearAxle  plane(Z -1.710))
+
+    VehicleDatum(FrontWheelLeft  point(-0.7825 0.335 0.940))
+    VehicleDatum(FrontWheelRight point( 0.7825 0.335 0.940))
+    VehicleDatum(RearWheelLeft   point(-0.7775 0.335 -1.710))
+    VehicleDatum(RearWheelRight  point( 0.7775 0.335 -1.710))
+
+    VehicleDatum(RockerLine Y 0.305)
+    VehicleDatum(BeltLine   Y 0.930)
+    VehicleDatum(HoodLine   Y 0.835)
+    VehicleDatum(RoofLine   Y 1.405)
+
+    VehicleDatum(APillarPlane plane(Z 0.270))
+    VehicleDatum(BPillarPlane plane(Z -0.560))
+    VehicleDatum(CPillarPlane plane(Z -1.300))
+
+    VehicleDatum(DriverHPoint point(-0.345 0.515 -0.020))
+    VehicleDatum(PassengerHPoint point(0.345 0.515 -0.020))
+
+
+# ============================================================================
+# 3. STYLE STATE
+# ============================================================================
+
+MVPv1_StyleState() ->
+    VehicleStyleState(
+        family(SportCompact)
+        bodyColor(MetallicRed)
+        roofColor(GlossBlack)
+        trimColor(SatinBlack)
+        wheelColor(GlossBlack)
+        brakeColor(SportRed)
+
+        stance(LowWide)
+        wheelBodyRatio(0.46)
+        greenhouseRatio(0.31)
+        beltlineSlope(0.052)
+        hoodHeightRatio(0.49)
+
+        shoulderStrength(0.86)
+        rearHaunchStrength(0.82)
+        hoodCrown(0.58)
+        surfaceTension(0.88)
+
+        frontGraphic(WideHexMesh)
+        lampSignature(SharpWingLED)
+        sideGraphic(RisingShoulder)
+        rearGraphic(WideTailLampQuadExhaust)
+    )
+
+
+# ============================================================================
+# 4. BODY SYSTEM
+# ============================================================================
+
+MVPv1_BodySystem() ->
+    MVPv1_BodySections()
+    MVPv1_GuideCurves()
+    MVPv1_HalfBodySurface()
+    MVPv1_BodySymmetry()
+    MVPv1_BodyShell()
+    MVPv1_WheelArches()
+    MVPv1_SurfaceCreases()
+
+MVPv1_HalfBodySurface() ->
+    SurfaceLoft(
+        output(MVPv1_HalfBodySurface)
+        sections(
+            MVPv1_Section_NoseTip
+            MVPv1_Section_FrontFace
+            MVPv1_Section_BumperRear
+            MVPv1_Section_FenderLead
+            MVPv1_Section_FrontAxle
+            MVPv1_Section_HoodRear
+            MVPv1_Section_APillar
+            MVPv1_Section_FrontCabin
+            MVPv1_Section_BPassenger
+            MVPv1_Section_RearCabin
+            MVPv1_Section_RearAxle
+            MVPv1_Section_TailUpper
+            MVPv1_Section_TailFace
+        )
+        guides(
+            MVPv1_Guide_Roof
+            MVPv1_Guide_HoodCentre
+            MVPv1_Guide_HoodEdge
+            MVPv1_Guide_Belt
+            MVPv1_Guide_Shoulder
+            MVPv1_Guide_Rocker
+            MVPv1_Guide_FrontFender
+            MVPv1_Guide_RearHaunch
+        )
+        continuity(C1)
+        sectionSamples(48)
+        longitudinalSamples(128)
+    )
+
+MVPv1_BodySymmetry() ->
+    SymmetryPlane(X 0)
+    MirrorShape(
+        source(MVPv1_HalfBodySurface)
+        plane(X 0)
+        weldSeam(true)
+        output(MVPv1_FullBodySurface)
+    )
+
+MVPv1_BodyShell() ->
+    BodyShell(
+        outerSurface(MVPv1_FullBodySurface)
+        shell(
+            ShellOffset(
+                source(MVPv1_FullBodySurface)
+                thickness(0.0012)
+                direction(Inward)
+                closeBoundaries(true)
+            )
+        )
+        material(redmetallicpaint)
+        output(MVPv1_BodyShell)
+    )
+
+
+# --- body sections ---
+
+MVPv1_BodySections() ->
+    MVPv1_Section_NoseTip()
+    MVPv1_Section_FrontFace()
+    MVPv1_Section_BumperRear()
+    MVPv1_Section_FenderLead()
+    MVPv1_Section_FrontAxle()
+    MVPv1_Section_HoodRear()
+    MVPv1_Section_APillar()
+    MVPv1_Section_FrontCabin()
+    MVPv1_Section_BPassenger()
+    MVPv1_Section_RearCabin()
+    MVPv1_Section_RearAxle()
+    MVPv1_Section_TailUpper()
+    MVPv1_Section_TailFace()
+
+
+MVPv1_Section_NoseTip() ->
+    BodySection(
+        name(MVPv1_Section_NoseTip)
+        stationZ(2.175)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.180)
+                (0.260 0.190)
+                (0.520 0.245)
+                (0.720 0.390)
+                (0.820 0.565)
+                (0.760 0.705)
+                (0.470 0.780)
+                (0.000 0.805)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_FrontFace() ->
+    BodySection(
+        name(MVPv1_Section_FrontFace)
+        stationZ(2.020)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.155)
+                (0.300 0.160)
+                (0.600 0.220)
+                (0.815 0.360)
+                (0.885 0.590)
+                (0.790 0.770)
+                (0.470 0.850)
+                (0.000 0.880)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_BumperRear() ->
+    BodySection(
+        name(MVPv1_Section_BumperRear)
+        stationZ(1.750)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.160)
+                (0.330 0.165)
+                (0.640 0.225)
+                (0.855 0.390)
+                (0.895 0.635)
+                (0.785 0.820)
+                (0.470 0.895)
+                (0.000 0.920)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_FenderLead() ->
+    BodySection(
+        name(MVPv1_Section_FenderLead)
+        stationZ(1.380)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.170)
+                (0.350 0.170)
+                (0.675 0.230)
+                (0.890 0.410)
+                (0.900 0.720)
+                (0.770 0.900)
+                (0.450 0.970)
+                (0.000 1.000)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_FrontAxle() ->
+    BodySection(
+        name(MVPv1_Section_FrontAxle)
+        stationZ(0.940)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.180)
+                (0.380 0.185)
+                (0.700 0.250)
+                (0.895 0.460)
+                (0.900 0.785)
+                (0.760 0.985)
+                (0.420 1.050)
+                (0.000 1.080)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_HoodRear() ->
+    BodySection(
+        name(MVPv1_Section_HoodRear)
+        stationZ(0.470)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.185)
+                (0.400 0.190)
+                (0.720 0.270)
+                (0.880 0.520)
+                (0.870 0.880)
+                (0.710 1.100)
+                (0.390 1.250)
+                (0.000 1.310)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_APillar() ->
+    BodySection(
+        name(MVPv1_Section_APillar)
+        stationZ(0.270)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.190)
+                (0.410 0.190)
+                (0.735 0.275)
+                (0.870 0.540)
+                (0.845 0.965)
+                (0.660 1.230)
+                (0.340 1.375)
+                (0.000 1.410)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_FrontCabin() ->
+    BodySection(
+        name(MVPv1_Section_FrontCabin)
+        stationZ(-0.120)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.190)
+                (0.415 0.190)
+                (0.750 0.280)
+                (0.875 0.550)
+                (0.830 1.000)
+                (0.625 1.275)
+                (0.315 1.395)
+                (0.000 1.420)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_BPassenger() ->
+    BodySection(
+        name(MVPv1_Section_BPassenger)
+        stationZ(-0.560)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.190)
+                (0.420 0.190)
+                (0.755 0.280)
+                (0.880 0.545)
+                (0.825 1.000)
+                (0.610 1.275)
+                (0.300 1.390)
+                (0.000 1.410)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_RearCabin() ->
+    BodySection(
+        name(MVPv1_Section_RearCabin)
+        stationZ(-1.060)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.185)
+                (0.415 0.190)
+                (0.755 0.280)
+                (0.890 0.540)
+                (0.845 0.980)
+                (0.655 1.235)
+                (0.345 1.330)
+                (0.000 1.345)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_RearAxle() ->
+    BodySection(
+        name(MVPv1_Section_RearAxle)
+        stationZ(-1.710)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.175)
+                (0.385 0.180)
+                (0.710 0.245)
+                (0.890 0.445)
+                (0.900 0.770)
+                (0.780 0.980)
+                (0.455 1.090)
+                (0.000 1.130)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_TailUpper() ->
+    BodySection(
+        name(MVPv1_Section_TailUpper)
+        stationZ(-1.980)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.175)
+                (0.350 0.180)
+                (0.660 0.245)
+                (0.835 0.420)
+                (0.835 0.700)
+                (0.750 0.900)
+                (0.430 1.060)
+                (0.000 1.100)
+                )
+            )
+        )
+    )
+
+
+MVPv1_Section_TailFace() ->
+    BodySection(
+        name(MVPv1_Section_TailFace)
+        stationZ(-2.175)
+        profile(
+            Profile2D(
+                spline(
+                (0.000 0.170)
+                (0.330 0.175)
+                (0.600 0.225)
+                (0.790 0.380)
+                (0.800 0.650)
+                (0.700 0.860)
+                (0.390 1.010)
+                (0.000 1.045)
+                )
+            )
+        )
+    )
+
+
+# --- guide curves ---
+
+MVPv1_GuideCurves() ->
+    MVPv1_Guide_Roof()
+    MVPv1_Guide_HoodCentre()
+    MVPv1_Guide_HoodEdge()
+    MVPv1_Guide_Belt()
+    MVPv1_Guide_Shoulder()
+    MVPv1_Guide_Rocker()
+    MVPv1_Guide_FrontFender()
+    MVPv1_Guide_RearHaunch()
+
+
+MVPv1_Guide_Roof() ->
+    GuideCurve(
+        name(MVPv1_Guide_Roof)
+        curve(Bezier3((0.000 1.410 0.250) (0.000 1.435 -0.150) (0.000 1.410 -0.950) (0.000 1.180 -1.900)))
+    )
+
+
+MVPv1_Guide_HoodCentre() ->
+    GuideCurve(
+        name(MVPv1_Guide_HoodCentre)
+        curve(Bezier3((0.000 0.805 2.060) (0.000 0.850 1.650) (0.000 0.865 1.050) (0.000 0.940 0.480)))
+    )
+
+
+MVPv1_Guide_HoodEdge() ->
+    GuideCurve(
+        name(MVPv1_Guide_HoodEdge)
+        curve(Bezier3((0.420 0.740 2.020) (0.570 0.800 1.580) (0.680 0.860 1.050) (0.720 0.930 0.520)))
+    )
+
+
+MVPv1_Guide_Belt() ->
+    GuideCurve(
+        name(MVPv1_Guide_Belt)
+        curve(Bezier3((0.810 0.910 0.450) (0.830 0.945 -0.150) (0.860 0.990 -1.000) (0.800 1.030 -1.900)))
+    )
+
+
+MVPv1_Guide_Shoulder() ->
+    GuideCurve(
+        name(MVPv1_Guide_Shoulder)
+        curve(Bezier3((0.840 0.745 1.450) (0.880 0.785 0.500) (0.900 0.825 -0.700) (0.860 0.820 -1.900)))
+    )
+
+
+MVPv1_Guide_Rocker() ->
+    GuideCurve(
+        name(MVPv1_Guide_Rocker)
+        curve(Bezier3((0.720 0.300 1.300) (0.770 0.285 0.250) (0.790 0.290 -1.050) (0.730 0.310 -1.900)))
+    )
+
+
+MVPv1_Guide_FrontFender() ->
+    GuideCurve(
+        name(MVPv1_Guide_FrontFender)
+        curve(Bezier3((0.700 0.800 1.450) (0.820 0.930 1.200) (0.890 0.990 0.940) (0.820 0.920 0.620)))
+    )
+
+
+MVPv1_Guide_RearHaunch() ->
+    GuideCurve(
+        name(MVPv1_Guide_RearHaunch)
+        curve(Bezier3((0.800 0.800 -1.100) (0.880 0.900 -1.400) (0.900 0.965 -1.700) (0.790 0.900 -2.030)))
+    )
+
+
+MVPv1_WheelArches() ->
+    WheelArch(FL centre(-0.7825 0.335 0.940) tireRadius(0.335) clearance(0.030) flare(0.035))
+    WheelArch(FR centre( 0.7825 0.335 0.940) tireRadius(0.335) clearance(0.030) flare(0.035))
+    WheelArch(RL centre(-0.7775 0.335 -1.710) tireRadius(0.335) clearance(0.030) flare(0.030))
+    WheelArch(RR centre( 0.7775 0.335 -1.710) tireRadius(0.335) clearance(0.030) flare(0.030))
+
+MVPv1_SurfaceCreases() ->
+    SurfaceCrease(HoodCentre source(MVPv1_BodyShell) curve(MVPv1_Guide_HoodCentre) depth(0.008) sharpness(0.75))
+    SurfaceCrease(HoodEdgeL source(MVPv1_BodyShell) curve(MVPv1_Guide_HoodEdge) depth(0.010) sharpness(0.80))
+    SurfaceCrease(HoodEdgeR source(MVPv1_BodyShell) curve(MirrorX(MVPv1_Guide_HoodEdge)) depth(0.010) sharpness(0.80))
+    SurfaceCrease(ShoulderL source(MVPv1_BodyShell) curve(MVPv1_Guide_Shoulder) depth(0.012) sharpness(0.86))
+    SurfaceCrease(ShoulderR source(MVPv1_BodyShell) curve(MirrorX(MVPv1_Guide_Shoulder)) depth(0.012) sharpness(0.86))
+    SurfaceCrease(RockerL source(MVPv1_BodyShell) curve(MVPv1_Guide_Rocker) depth(0.009) sharpness(0.78))
+    SurfaceCrease(RockerR source(MVPv1_BodyShell) curve(MirrorX(MVPv1_Guide_Rocker)) depth(0.009) sharpness(0.78))
+
+
+# ============================================================================
+# 5. PANELS / GAPS
+# ============================================================================
+
+MVPv1_PanelSystem() ->
+    MVPv1_HoodPanel()
+    MVPv1_FrontDoorL()
+    MVPv1_FrontDoorR()
+    MVPv1_RearDoorL()
+    MVPv1_RearDoorR()
+    MVPv1_Tailgate()
+    MVPv1_FuelFlap()
+    MVPv1_PanelGaps()
+
+MVPv1_HoodPanel() ->
+    PanelCut(
+        host(MVPv1_BodyShell)
+        boundary(HoodSeam)
+        gapWidth(0.004)
+        gapDepth(0.003)
+        extractPanel(true)
+        output(MVPv1_HoodPanel)
+    )
+
+MVPv1_FrontDoorL() ->
+    MVPv1_DoorPanel(FrontDoorL boundary(FrontDoorBoundaryL) hinge(FrontDoorHingeL) latch(FrontDoorLatchL))
+
+MVPv1_FrontDoorR() ->
+    MVPv1_DoorPanel(FrontDoorR boundary(FrontDoorBoundaryR) hinge(FrontDoorHingeR) latch(FrontDoorLatchR))
+
+MVPv1_RearDoorL() ->
+    MVPv1_DoorPanel(RearDoorL boundary(RearDoorBoundaryL) hinge(RearDoorHingeL) latch(RearDoorLatchL))
+
+MVPv1_RearDoorR() ->
+    MVPv1_DoorPanel(RearDoorR boundary(RearDoorBoundaryR) hinge(RearDoorHingeR) latch(RearDoorLatchR))
+
+MVPv1_DoorPanel(name boundary hinge latch) ->
+    PanelCut(
+        host(MVPv1_BodyShell)
+        boundary(boundary)
+        gapWidth(0.004)
+        gapDepth(0.003)
+        extractPanel(true)
+        output(name)
+    )
+    ShellOffset(source(name) thickness(0.0008) direction(Inward) output(name_Inner))
+    SweepProfile(profile(RectProfile(0.045 0.026)) path(DoorCrashBeamPath(name)) material(charcoalroughmetal) output(name_CrashBeam))
+    SealPath(owner(name) path(DoorPerimeter(name)) profile(EPDM_DoorSeal))
+
+MVPv1_Tailgate() ->
+    PanelCut(
+        host(MVPv1_BodyShell)
+        boundary(TailgateSeam)
+        gapWidth(0.004)
+        gapDepth(0.003)
+        extractPanel(true)
+        output(MVPv1_Tailgate)
+    )
+
+MVPv1_FuelFlap() ->
+    PanelCut(
+        host(MVPv1_BodyShell)
+        boundary(RectOnSurface(0.20 0.18 centre(-0.86 0.78 -1.55)))
+        gapWidth(0.003)
+        gapDepth(0.002)
+        extractPanel(true)
+        output(MVPv1_FuelFlap)
+    )
+
+MVPv1_PanelGaps() ->
+    PanelGap(owner(MVPv1_HoodPanel) path(HoodSeam) width(0.004) depth(0.003))
+    PanelGap(owner(FrontDoorL) path(FrontDoorBoundaryL) width(0.004) depth(0.003))
+    PanelGap(owner(FrontDoorR) path(FrontDoorBoundaryR) width(0.004) depth(0.003))
+    PanelGap(owner(RearDoorL) path(RearDoorBoundaryL) width(0.004) depth(0.003))
+    PanelGap(owner(RearDoorR) path(RearDoorBoundaryR) width(0.004) depth(0.003))
+    PanelGap(owner(MVPv1_Tailgate) path(TailgateSeam) width(0.004) depth(0.003))
+
+
+# ============================================================================
+# 6. GLAZING
+# ============================================================================
+
+MVPv1_GlazingSystem() ->
+    MVPv1_Windshield()
+    MVPv1_FrontDoorGlassL()
+    MVPv1_FrontDoorGlassR()
+    MVPv1_RearDoorGlassL()
+    MVPv1_RearDoorGlassR()
+    MVPv1_QuarterGlassL()
+    MVPv1_QuarterGlassR()
+    MVPv1_RearGlass()
+    MVPv1_BlackRoof()
+    MVPv1_RoofGlass()
+
+MVPv1_Windshield() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(WindshieldBoundary) thickness(0.0048) laminate(0.0010) tint(0.10) material(bluewhiteglossysmoothglass) output(MVPv1_Windshield))
+
+MVPv1_FrontDoorGlassL() ->
+    CurvedPanel(source(FrontDoorL) boundary(FrontDoorGlassBoundaryL) thickness(0.0040) tint(0.28) output(MVPv1_FrontDoorGlassL))
+
+MVPv1_FrontDoorGlassR() ->
+    CurvedPanel(source(FrontDoorR) boundary(FrontDoorGlassBoundaryR) thickness(0.0040) tint(0.28) output(MVPv1_FrontDoorGlassR))
+
+MVPv1_RearDoorGlassL() ->
+    CurvedPanel(source(RearDoorL) boundary(RearDoorGlassBoundaryL) thickness(0.0040) tint(0.40) output(MVPv1_RearDoorGlassL))
+
+MVPv1_RearDoorGlassR() ->
+    CurvedPanel(source(RearDoorR) boundary(RearDoorGlassBoundaryR) thickness(0.0040) tint(0.40) output(MVPv1_RearDoorGlassR))
+
+MVPv1_QuarterGlassL() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(QuarterGlassBoundaryL) thickness(0.0040) tint(0.46) output(MVPv1_QuarterGlassL))
+
+MVPv1_QuarterGlassR() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(QuarterGlassBoundaryR) thickness(0.0040) tint(0.46) output(MVPv1_QuarterGlassR))
+
+MVPv1_RearGlass() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(RearGlassBoundary) thickness(0.0042) tint(0.42) material(bluewhiteglossysmoothglass) output(MVPv1_RearGlass))
+    InstanceArray(object(DefrosterLine width(0.0015)) count(12) alongSurface(MVPv1_RearGlass) direction(U) spacing(0.035))
+
+MVPv1_BlackRoof() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(RoofBlackoutBoundary) thickness(0.0010) material(glossblackpaint) output(MVPv1_BlackRoof))
+
+MVPv1_RoofGlass() ->
+    CurvedPanel(source(MVPv1_FullBodySurface) boundary(RoofGlassBoundary) thickness(0.0045) tint(0.55) output(MVPv1_RoofGlass))
+
+
+# ============================================================================
+# 7. FRONT EXTERIOR
+# ============================================================================
+
+MVPv1_FrontExterior() ->
+    MVPv1_HeadlampL()
+    MVPv1_HeadlampR()
+    MVPv1_MainGrille()
+    MVPv1_LowerIntakeL()
+    MVPv1_LowerIntakeR()
+    MVPv1_FrontSplitter()
+    MVPv1_FrontBadge()
+
+MVPv1_HeadlampL() ->
+    MVPv1_Headlamp(HeadlampL side(Left))
+
+MVPv1_HeadlampR() ->
+    MVPv1_Headlamp(HeadlampR side(Right))
+
+MVPv1_Headlamp(name side) ->
+    CurvedPanel(boundary(HeadlampLensBoundary(side)) curvature(0.025) thickness(0.0030) material(bluewhiteglossysmoothglass) output(name_Lens))
+    ShellLoft(
+        sections(
+            RoundedRect(0.48 0.14 0.025 at(0.00))
+            RoundedRect(0.41 0.12 0.024 at(-0.07))
+            RoundedRect(0.31 0.10 0.020 at(-0.15))
+        )
+        material(charcoalroughmetal)
+        output(name_Housing)
+    )
+    Revolve(profile(ProjectorLensProfile) angle(360) radialSegments(32) material(bluewhiteglossysmoothglass) output(name_Projector))
+    LightGuide(path(HeadlampDRLPath(side)) crossSection(Circle 0.010) material(whiteemissive) output(name_DRL))
+
+MVPv1_MainGrille() ->
+    HostedOpening(host(MVPv1_BodyShell) boundary(GrilleBoundary) output(MVPv1_GrilleOpening))
+    SurfacePattern(surface(MVPv1_GrilleOpening) cell(Hexagon radius(0.028)) gap(0.008) depth(0.020) material(charcoalroughmetal) output(MVPv1_GrilleMesh))
+    SweepProfile(profile(RectProfile(0.022 0.020)) path(GrillePerimeterPath) material(glossblackpaint) output(MVPv1_GrilleFrame))
+
+MVPv1_LowerIntakeL() ->
+    MVPv1_LowerIntake(LowerIntakeL side(Left))
+
+MVPv1_LowerIntakeR() ->
+    MVPv1_LowerIntake(LowerIntakeR side(Right))
+
+MVPv1_LowerIntake(name side) ->
+    HostedOpening(host(MVPv1_BodyShell) boundary(LowerIntakeBoundary(side)) output(name_Opening))
+    SurfacePattern(surface(name_Opening) cell(Hexagon radius(0.018)) gap(0.006) depth(0.016) material(charcoalroughmetal) output(name_Mesh))
+
+MVPv1_FrontSplitter() ->
+    SweepProfile(profile(SplitterProfile) path(FrontSplitterPath) material(glossblackpaint) output(MVPv1_FrontSplitter))
+
+MVPv1_FrontBadge() ->
+    ExtrudeProfile(profile(DiamondProfile(width(0.10) height(0.12))) depth(0.012) material(silverbluepolishedmetal) output(MVPv1_FrontBadge))
+
+
+# ============================================================================
+# 8. REAR EXTERIOR
+# ============================================================================
+
+MVPv1_RearExterior() ->
+    MVPv1_TailLampL()
+    MVPv1_TailLampR()
+    MVPv1_RearSpoiler()
+    MVPv1_RearDiffuser()
+    MVPv1_QuadExhaust()
+    MVPv1_RearBadge()
+
+MVPv1_TailLampL() ->
+    MVPv1_TailLamp(TailLampL side(Left))
+
+MVPv1_TailLampR() ->
+    MVPv1_TailLamp(TailLampR side(Right))
+
+MVPv1_TailLamp(name side) ->
+    CurvedPanel(boundary(TailLampBoundary(side)) curvature(0.018) thickness(0.003) material(redtransparentglass) output(name_Lens))
+    LightGuide(path(TailLampGuidePath(side)) crossSection(Circle 0.009) material(redemissive) output(name_LightGuide))
+
+MVPv1_RearSpoiler() ->
+    AirfoilSection(name(MVPv1_SpoilerSection) chord(0.28) thicknessRatio(0.08) camber(0.02))
+    SurfaceLoft(
+        sections(
+            Section(SpoilerRoot stationZ(-1.88) profile(MVPv1_SpoilerSection))
+            Section(SpoilerTip  stationZ(-2.12) profile(ScaleProfile(MVPv1_SpoilerSection 1.06 0.85)))
+        )
+        guides(
+            Guide(Upper curve(SpoilerUpperGuide))
+            Guide(Lower curve(SpoilerLowerGuide))
+        )
+        continuity(C1)
+        material(glossblackpaint)
+        output(MVPv1_RearSpoiler)
+    )
+
+MVPv1_RearDiffuser() ->
+    DiffuserChannel(
+        boundary(RearDiffuserBoundary)
+        inletHeight(0.055)
+        outletHeight(0.135)
+        rampAngle(8)
+        channels(5)
+        finThickness(0.025)
+        material(glossblackpaint)
+        output(MVPv1_RearDiffuser)
+    )
+
+MVPv1_QuadExhaust() ->
+    MVPv1_ExhaustTip(Exhaust_LL x(-0.66))
+    MVPv1_ExhaustTip(Exhaust_LR x(-0.47))
+    MVPv1_ExhaustTip(Exhaust_RL x(0.47))
+    MVPv1_ExhaustTip(Exhaust_RR x(0.66))
+
+MVPv1_ExhaustTip(name x) ->
+    Revolve(profile(ExhaustTipProfile outerRadius(0.048) innerRadius(0.032) length(0.14)) radialSegments(32) transform(T(x 0.255 -2.205) A(90 0 0)) material(silverbluepolishedmetal) output(name))
+
+MVPv1_RearBadge() ->
+    ExtrudeProfile(profile(DiamondProfile(width(0.085) height(0.10))) depth(0.010) material(silverbluepolishedmetal) transform(T(0 0.84 -2.11)) output(MVPv1_RearBadge))
+
+
+# ============================================================================
+# 9. SIDE + ROOF TRIM
+# ============================================================================
+
+MVPv1_SideAndRoofTrim() ->
+    MVPv1_SideSkirtL()
+    MVPv1_SideSkirtR()
+    MVPv1_WindowSurround()
+    MVPv1_DoorHandles()
+    MVPv1_MirrorL()
+    MVPv1_MirrorR()
+    MVPv1_SharkFin()
+
+MVPv1_SideSkirtL() ->
+    SweepProfile(profile(SideSkirtProfile) path(SideSkirtPath(Left)) material(glossblackpaint) output(MVPv1_SideSkirtL))
+
+MVPv1_SideSkirtR() ->
+    SweepProfile(profile(SideSkirtProfile) path(SideSkirtPath(Right)) material(glossblackpaint) output(MVPv1_SideSkirtR))
+
+MVPv1_WindowSurround() ->
+    SweepProfile(profile(RectProfile(0.018 0.024)) path(WindowPerimeterPath) material(glossblackpaint) output(MVPv1_WindowSurround))
+
+MVPv1_DoorHandles() ->
+    MVPv1_DoorHandle(Handle_FL position(-0.885 0.900 0.020))
+    MVPv1_DoorHandle(Handle_FR position(0.885 0.900 0.020))
+    MVPv1_DoorHandle(Handle_RL position(-0.885 0.920 -0.880))
+    MVPv1_DoorHandle(Handle_RR position(0.885 0.920 -0.880))
+
+MVPv1_DoorHandle(name position) ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.18 0.035 0.012 at(0.00))
+            RoundedRect(0.20 0.040 0.014 at(0.018))
+            RoundedRect(0.18 0.035 0.012 at(0.036))
+        )
+        transform(T(position))
+        material(redmetallicpaint)
+        output(name)
+    )
+
+MVPv1_MirrorL() ->
+    MVPv1_Mirror(MirrorL side(Left))
+
+MVPv1_MirrorR() ->
+    MVPv1_Mirror(MirrorR side(Right))
+
+MVPv1_Mirror(name side) ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.22 0.080 0.025 at(0.00))
+            RoundedRect(0.24 0.095 0.028 at(0.05))
+            RoundedRect(0.20 0.070 0.022 at(0.11))
+        )
+        material(glossblackpaint)
+        output(name_Housing)
+    )
+    CurvedPanel(boundary(RoundedRectBoundary(0.18 0.065 radius(0.014))) curvature(0.006) thickness(0.002) material(bluewhiteglossysmoothglass) output(name_Glass))
+    SweepProfile(profile(RectProfile(0.032 0.025)) path(MirrorStalkPath(side)) material(glossblackpaint) output(name_Stalk))
+
+MVPv1_SharkFin() ->
+    SurfaceLoft(
+        sections(
+            Section(Base stationZ(-1.10) profile(RoundedRectProfile(0.12 0.06 0.02)))
+            Section(Tip stationZ(-1.28) profile(RoundedRectProfile(0.03 0.02 0.005)))
+        )
+        material(glossblackpaint)
+        output(MVPv1_SharkFin)
+    )
+
+
+# ============================================================================
+# 10. WHEEL / BRAKE SYSTEM
+# ============================================================================
+
+MVPv1_WheelBrakeSystem() ->
+    MVPv1_Wheel_FL()
+    MVPv1_Wheel_FR()
+    MVPv1_Wheel_RL()
+    MVPv1_Wheel_RR()
+
+MVPv1_Wheel_FL() ->
+    MVPv1_WheelAssembly(Wheel_FL position(-0.7825 0.335 0.940))
+
+MVPv1_Wheel_FR() ->
+    MVPv1_WheelAssembly(Wheel_FR position(0.7825 0.335 0.940))
+
+MVPv1_Wheel_RL() ->
+    MVPv1_WheelAssembly(Wheel_RL position(-0.7775 0.335 -1.710))
+
+MVPv1_Wheel_RR() ->
+    MVPv1_WheelAssembly(Wheel_RR position(0.7775 0.335 -1.710))
+
+MVPv1_WheelAssembly(name position) ->
+    CompoundShape(
+        transform(T(position))
+
+        Tire(
+            Revolve(profile(TireProfile(sectionWidth(0.235) aspectRatio(0.40) rimDiameter(0.480) shoulderRadius(0.030))) radialSegments(64) material(charcoalroughrubber))
+            TreadPattern(pattern(SportDirectional) blockPitch(0.032) grooveDepth(0.006) repeat(64))
+        )
+
+        Rim(
+            Revolve(profile(RimBarrelProfile(diameter(0.480) width(0.205) flange(0.016))) radialSegments(56) material(glossblackmetal))
+            RadialArray(
+                object(
+                    SurfaceLoft(
+                        sections(
+                            Section(SpokeRoot stationZ(0.00) profile(RoundedRectProfile(0.055 0.024 0.006)))
+                            Section(SpokeMid stationZ(0.09) profile(RoundedRectProfile(0.045 0.018 0.005)))
+                            Section(SpokeTip stationZ(0.18) profile(RoundedRectProfile(0.026 0.014 0.004)))
+                        )
+                        continuity(C1)
+                        material(glossblackmetal)
+                    )
+                )
+                count(10)
+                phase(9)
+            )
+        )
+
+        Hub(
+            Revolve(profile(HubProfile(radius(0.080) depth(0.040))) radialSegments(40) material(glossblackmetal))
+        )
+
+        WheelFasteners(
+            RadialArray(
+                object(Revolve(profile(WheelBoltProfile(radius(0.014) depth(0.018))) radialSegments(16) material(silverbluepolishedmetal)))
+                count(5)
+                radius(0.045)
+            )
+        )
+
+        BrakeDisc(
+            Revolve(profile(BrakeRotorProfile(innerRadius(0.070) outerRadius(0.172) thickness(0.020))) radialSegments(48) material(silverbluepolishedmetal))
+            RadialArray(object(Cylinder(radius(0.004) length(0.010))) count(32) radius(0.125))
+        )
+
+        Caliper(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.105 0.045 0.015 at(0.00))
+                    RoundedRect(0.145 0.065 0.020 at(0.05))
+                    RoundedRect(0.128 0.055 0.018 at(0.11))
+                )
+                material(sportredpaint)
+            )
+        )
+
+        output(name)
+    )
+
+
+# ============================================================================
+# 11. SUSPENSION
+# ============================================================================
+
+MVPv1_SuspensionSystem() ->
+    MVPv1_Suspension_FL()
+    MVPv1_Suspension_FR()
+    MVPv1_Suspension_RL()
+    MVPv1_Suspension_RR()
+
+MVPv1_Suspension_FL() ->
+    MVPv1_FrontSuspension(Susp_FL wheel(Wheel_FL))
+
+MVPv1_Suspension_FR() ->
+    MVPv1_FrontSuspension(Susp_FR wheel(Wheel_FR))
+
+MVPv1_Suspension_RL() ->
+    MVPv1_RearSuspension(Susp_RL wheel(Wheel_RL))
+
+MVPv1_Suspension_RR() ->
+    MVPv1_RearSuspension(Susp_RR wheel(Wheel_RR))
+
+MVPv1_FrontSuspension(name wheel) ->
+    SuspensionCorner(
+        type(MacPherson)
+
+        upright(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.10 0.05 0.012 at(0.00))
+                    RoundedRect(0.12 0.06 0.014 at(0.12))
+                    RoundedRect(0.09 0.04 0.010 at(0.24))
+                )
+                material(charcoalroughmetal)
+            )
+        )
+
+        controlArm(
+            ControlArm(
+                path(LowerControlArmPath(name))
+                profile(RectProfile(0.030 0.050))
+                material(charcoalroughmetal)
+            )
+        )
+
+        spring(
+            CoilSpring(
+                path(HelixCurve(radius(0.075) pitch(0.055) turns(6.5)))
+                wireRadius(0.008)
+                material(charcoalroughmetal)
+            )
+        )
+
+        damper(
+            Damper(
+                body(Revolve(profile(DamperBodyProfile) material(silverbluepolishedmetal)))
+                rod(Revolve(profile(DamperRodProfile) material(silverbluepolishedmetal)))
+            )
+        )
+
+        tieRod(SweepDisk(path(TieRodPath(name)) radius(0.010) material(silverbluepolishedmetal)))
+        hubInterface(wheel)
+        output(name)
+    )
+
+MVPv1_RearSuspension(name wheel) ->
+    SuspensionCorner(
+        type(MultiLink)
+        upright(ShellLoft(sections(RoundedRect(0.10 0.05 0.012 at(0.00)) RoundedRect(0.12 0.06 0.014 at(0.12)) RoundedRect(0.09 0.04 0.010 at(0.24))) material(charcoalroughmetal)))
+        controlLinks(
+            ControlArm(path(RearLinkPath1(name)) profile(RoundProfile(0.020)))
+            ControlArm(path(RearLinkPath2(name)) profile(RoundProfile(0.020)))
+            ControlArm(path(RearLinkPath3(name)) profile(RoundProfile(0.018)))
+        )
+        spring(CoilSpring(path(HelixCurve(radius(0.070) pitch(0.052) turns(6.0))) wireRadius(0.008)))
+        damper(Damper(body(Revolve(profile(DamperBodyProfile))) rod(Revolve(profile(DamperRodProfile)))))
+        hubInterface(wheel)
+        output(name)
+    )
+
+
+# ============================================================================
+# 12. STEERING
+# ============================================================================
+
+MVPv1_SteeringSystem() ->
+    SteeringSystem(
+        steeringWheel(MVPv1_SteeringWheel)
+        column(MVPv1_SteeringColumn)
+        rack(MVPv1_SteeringRack)
+        tieRodLeft(TieRodPath(Susp_FL))
+        tieRodRight(TieRodPath(Susp_FR))
+        maxSteerAngle(32)
+        ackermann(true)
+        output(MVPv1_SteeringSystem)
+    )
+
+MVPv1_SteeringColumn() ->
+    SweepDisk(path(Line3(-0.34 0.82 0.38, -0.34 0.58 0.56)) radius(0.016) material(silverbluepolishedmetal) output(MVPv1_SteeringColumn))
+
+MVPv1_SteeringRack() ->
+    CompoundShape(
+        SweepDisk(path(Line3(-0.58 0.36 0.80, 0.58 0.36 0.80)) radius(0.018) material(silverbluepolishedmetal))
+        Housing(ExtrudeProfile(profile(RoundedRectProfile(0.26 0.10 0.025)) depth(0.10) material(charcoalroughmetal)))
+        output(MVPv1_SteeringRack)
+    )
+
+
+# ============================================================================
+# 13. AWD DRIVELINE
+# ============================================================================
+
+MVPv1_AWDDriveline() ->
+    MVPv1_FrontDifferential()
+    MVPv1_RearDifferential()
+    MVPv1_PropShaft()
+    MVPv1_HalfShaft_FL()
+    MVPv1_HalfShaft_FR()
+    MVPv1_HalfShaft_RL()
+    MVPv1_HalfShaft_RR()
+
+MVPv1_FrontDifferential() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.34 0.25 0.04 at(0.00))
+            RoundedRect(0.40 0.30 0.05 at(0.12))
+            RoundedRect(0.34 0.25 0.04 at(0.24))
+        )
+        transform(T(0 0.34 0.94))
+        material(charcoalroughmetal)
+        output(MVPv1_FrontDifferential)
+    )
+
+MVPv1_RearDifferential() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.32 0.23 0.04 at(0.00))
+            RoundedRect(0.38 0.28 0.05 at(0.11))
+            RoundedRect(0.32 0.23 0.04 at(0.22))
+        )
+        transform(T(0 0.34 -1.71))
+        material(charcoalroughmetal)
+        output(MVPv1_RearDifferential)
+    )
+
+MVPv1_PropShaft() ->
+    SweepDisk(path(Line3(0 0.30 0.76, 0 0.30 -1.53)) radius(0.025) material(silverbluepolishedmetal) output(MVPv1_PropShaft))
+
+MVPv1_HalfShaft_FL() ->
+    SweepDisk(path(Line3(0 0.34 0.94, -0.72 0.34 0.94)) radius(0.018) material(silverbluepolishedmetal) output(MVPv1_HalfShaft_FL))
+
+MVPv1_HalfShaft_FR() ->
+    SweepDisk(path(Line3(0 0.34 0.94, 0.72 0.34 0.94)) radius(0.018) material(silverbluepolishedmetal) output(MVPv1_HalfShaft_FR))
+
+MVPv1_HalfShaft_RL() ->
+    SweepDisk(path(Line3(0 0.34 -1.71, -0.72 0.34 -1.71)) radius(0.018) material(silverbluepolishedmetal) output(MVPv1_HalfShaft_RL))
+
+MVPv1_HalfShaft_RR() ->
+    SweepDisk(path(Line3(0 0.34 -1.71, 0.72 0.34 -1.71)) radius(0.018) material(silverbluepolishedmetal) output(MVPv1_HalfShaft_RR))
+
+
+# ============================================================================
+# 14. INTERIOR
+# ============================================================================
+
+MVPv1_InteriorSystem() ->
+    MVPv1_DriverSeat()
+    MVPv1_PassengerSeat()
+    MVPv1_RearBench()
+    MVPv1_Dashboard()
+    MVPv1_SteeringWheel()
+    MVPv1_CentreConsole()
+    MVPv1_DoorTrim_FL()
+    MVPv1_DoorTrim_FR()
+    MVPv1_DoorTrim_RL()
+    MVPv1_DoorTrim_RR()
+    MVPv1_SeatBelts()
+
+MVPv1_DriverSeat() ->
+    MVPv1_Seat(DriverSeat position(-0.34 0.30 0.02))
+
+MVPv1_PassengerSeat() ->
+    MVPv1_Seat(PassengerSeat position(0.34 0.30 0.02))
+
+MVPv1_Seat(name position) ->
+    SeatAssembly(
+        transform(T(position))
+        seatFrame(
+            SweepProfile(
+                profile(RectProfile(0.025 0.020))
+                path(SeatFramePath)
+                material(charcoalroughmetal)
+            )
+        )
+        cushion(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.48 0.48 0.06 at(0.00))
+                    RoundedRect(0.52 0.50 0.08 at(0.10))
+                    RoundedRect(0.48 0.47 0.06 at(0.18))
+                )
+                material(charcoalfabric)
+            )
+        )
+        backrest(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.47 0.11 0.05 at(0.00))
+                    RoundedRect(0.50 0.13 0.06 at(0.42))
+                    RoundedRect(0.42 0.10 0.05 at(0.78))
+                )
+                tilt(-12)
+                material(charcoalfabric)
+            )
+        )
+        headrest(
+            ShellLoft(
+                sections(
+                    RoundedRect(0.24 0.10 0.04 at(0.00))
+                    RoundedRect(0.27 0.12 0.05 at(0.12))
+                    RoundedRect(0.24 0.10 0.04 at(0.24))
+                )
+                material(charcoalfabric)
+            )
+        )
+        rails(
+            SweepProfile(
+                profile(RectProfile(0.020 0.018))
+                path(ParallelRails(width(0.38) length(0.42)))
+                material(silverbluepolishedmetal)
+            )
+        )
+        output(name)
+    )
+
+MVPv1_RearBench() ->
+    SeatAssembly(
+        transform(T(0 0.30 -1.02))
+        cushion(ShellLoft(sections(RoundedRect(1.20 0.48 0.06 at(0.00)) RoundedRect(1.26 0.51 0.08 at(0.11)) RoundedRect(1.20 0.47 0.06 at(0.19))) material(charcoalfabric)))
+        backrest(ShellLoft(sections(RoundedRect(1.18 0.12 0.05 at(0.00)) RoundedRect(1.22 0.14 0.06 at(0.38)) RoundedRect(1.12 0.10 0.05 at(0.70))) tilt(-10) material(charcoalfabric)))
+        output(MVPv1_RearBench)
+    )
+
+MVPv1_Dashboard() ->
+    SurfaceLoft(
+        sections(
+            Section(DashLeft stationZ(0.52) profile(RoundedRectProfile(0.45 0.20 0.04)))
+            Section(DashCentre stationZ(0.42) profile(RoundedRectProfile(0.52 0.24 0.05)))
+            Section(DashRight stationZ(0.32) profile(RoundedRectProfile(0.45 0.20 0.04)))
+        )
+        continuity(C1)
+        material(charcoalsofttouch)
+        output(MVPv1_Dashboard)
+    )
+    CurvedPanel(boundary(RoundedRectBoundary(0.34 0.20 0.018)) curvature(0.004) thickness(0.012) material(glossblackglass) output(MVPv1_CentreDisplay))
+
+MVPv1_SteeringWheel() ->
+    CompoundShape(
+        SweepDisk(path(CirclePath(radius(0.17))) radius(0.015) material(charcoalroughmetal))
+        RadialArray(object(Spoke profile(RectProfile(0.025 0.015)) length(0.11)) count(3) phase(30))
+        Hub(ShellLoft(sections(RoundedRect(0.09 0.06 0.02 at(0.00)) RoundedRect(0.11 0.08 0.025 at(0.035)) RoundedRect(0.09 0.06 0.02 at(0.070))) material(charcoalroughmetal)))
+        transform(T(-0.34 0.82 0.45))
+        output(MVPv1_SteeringWheel)
+    )
+
+MVPv1_CentreConsole() ->
+    ShellLoft(
+        sections(
+            RoundedRect(0.20 0.48 0.05 at(0.00))
+            RoundedRect(0.22 0.52 0.06 at(0.18))
+            RoundedRect(0.18 0.42 0.05 at(0.42))
+        )
+        material(charcoalsofttouch)
+        transform(T(0 0.32 -0.10))
+        output(MVPv1_CentreConsole)
+    )
+
+MVPv1_DoorTrim_FL() ->
+    CurvedPanel(source(FrontDoorL) boundary(InteriorDoorTrimBoundary) thickness(0.012) material(charcoalsofttouch) output(MVPv1_DoorTrim_FL))
+
+MVPv1_DoorTrim_FR() ->
+    CurvedPanel(source(FrontDoorR) boundary(InteriorDoorTrimBoundary) thickness(0.012) material(charcoalsofttouch) output(MVPv1_DoorTrim_FR))
+
+MVPv1_DoorTrim_RL() ->
+    CurvedPanel(source(RearDoorL) boundary(InteriorDoorTrimBoundary) thickness(0.012) material(charcoalsofttouch) output(MVPv1_DoorTrim_RL))
+
+MVPv1_DoorTrim_RR() ->
+    CurvedPanel(source(RearDoorR) boundary(InteriorDoorTrimBoundary) thickness(0.012) material(charcoalsofttouch) output(MVPv1_DoorTrim_RR))
+
+MVPv1_SeatBelts() ->
+    RibbonSweep(path(DriverBeltPath) width(0.048) thickness(0.0012) material(charcoalfabric) output(MVPv1_DriverBelt))
+    RibbonSweep(path(PassengerBeltPath) width(0.048) thickness(0.0012) material(charcoalfabric) output(MVPv1_PassengerBelt))
+
+
+# ============================================================================
+# 15. INTERFACES
+# ============================================================================
+
+MVPv1_InterfaceSystem() ->
+    Interface(Wheel_FL.axis axis(X))
+    Interface(Wheel_FR.axis axis(X))
+    Interface(Wheel_RL.axis axis(X))
+    Interface(Wheel_RR.axis axis(X))
+
+    Interface(Wheel_FL.hubFace plane(X -0.7825))
+    Interface(Wheel_FR.hubFace plane(X 0.7825))
+    Interface(Wheel_RL.hubFace plane(X -0.7775))
+    Interface(Wheel_RR.hubFace plane(X 0.7775))
+
+    Interface(FrontDoorL.hingeAxis axis(Y))
+    Interface(FrontDoorR.hingeAxis axis(Y))
+    Interface(RearDoorL.hingeAxis axis(Y))
+    Interface(RearDoorR.hingeAxis axis(Y))
+
+    Interface(MVPv1_HoodPanel.hingeAxis axis(X))
+    Interface(MVPv1_Tailgate.hingeAxis axis(X))
+
+    Interface(MVPv1_Windshield.perimeter surface(WindshieldBoundary))
+    Interface(MVPv1_RearGlass.perimeter surface(RearGlassBoundary))
+
+    Interface(DriverSeat.railLeft axis(Z))
+    Interface(DriverSeat.railRight axis(Z))
+    Interface(PassengerSeat.railLeft axis(Z))
+    Interface(PassengerSeat.railRight axis(Z))
+
+
+# ============================================================================
+# 16. JOINTS
+# ============================================================================
+
+MVPv1_JointSystem() ->
+    Joint(Wheel_FL_to_Hub revolute axis(X) limits(unbounded))
+    Joint(Wheel_FR_to_Hub revolute axis(X) limits(unbounded))
+    Joint(Wheel_RL_to_Hub revolute axis(X) limits(unbounded))
+    Joint(Wheel_RR_to_Hub revolute axis(X) limits(unbounded))
+
+    Joint(FrontDoorL_to_Body revolute axis(FrontDoorL.hingeAxis) limits(0 68))
+    Joint(FrontDoorR_to_Body revolute axis(FrontDoorR.hingeAxis) limits(0 68))
+    Joint(RearDoorL_to_Body revolute axis(RearDoorL.hingeAxis) limits(0 68))
+    Joint(RearDoorR_to_Body revolute axis(RearDoorR.hingeAxis) limits(0 68))
+
+    Joint(Hood_to_Body revolute axis(MVPv1_HoodPanel.hingeAxis) limits(0 62))
+    Joint(Tailgate_to_Body revolute axis(MVPv1_Tailgate.hingeAxis) limits(0 72))
+
+    Joint(DriverSeat_to_Rails prismatic axis(Z) limits(-0.18 0.18))
+    Joint(PassengerSeat_to_Rails prismatic axis(Z) limits(-0.18 0.18))
+
+    Joint(SteeringWheel_to_Column revolute axis(MVPv1_SteeringColumn) limits(-540 540))
+
+
+# ============================================================================
+# 17. STATE
+# ============================================================================
+
+MVPv1_StateSystem() ->
+    VehicleState(
+        steeringAngle(0)
+
+        wheelRotationFL(0)
+        wheelRotationFR(0)
+        wheelRotationRL(0)
+        wheelRotationRR(0)
+
+        suspensionTravelFL(0)
+        suspensionTravelFR(0)
+        suspensionTravelRL(0)
+        suspensionTravelRR(0)
+
+        doorAngleFL(0)
+        doorAngleFR(0)
+        doorAngleRL(0)
+        doorAngleRR(0)
+
+        hoodAngle(0)
+        tailgateAngle(0)
+
+        driverSeatPosition(0)
+        passengerSeatPosition(0)
+    )
+
+
+# ============================================================================
+# 18. COLLISION / CLEARANCE CONSTRAINTS
+# ============================================================================
+
+MVPv1_SpatialConstraints() ->
+    PositionConstraint(Wheel_FL FrontWheelLeft alignAxis seatOnHub)
+    PositionConstraint(Wheel_FR FrontWheelRight alignAxis seatOnHub)
+    PositionConstraint(Wheel_RL RearWheelLeft alignAxis seatOnHub)
+    PositionConstraint(Wheel_RR RearWheelRight alignAxis seatOnHub)
+
+    PositionConstraint(MVPv1_Windshield WindshieldOpening centreInOpening clearance(0.004))
+    PositionConstraint(MVPv1_RearGlass RearGlassOpening centreInOpening clearance(0.004))
+
+    CollisionRule(Wheel_FL avoid(MVPv1_BodyShell) during(SteerAndTravelEnvelope))
+    CollisionRule(Wheel_FR avoid(MVPv1_BodyShell) during(SteerAndTravelEnvelope))
+    CollisionRule(Wheel_RL avoid(MVPv1_BodyShell) during(SuspensionTravelEnvelope))
+    CollisionRule(Wheel_RR avoid(MVPv1_BodyShell) during(SuspensionTravelEnvelope))
+
+    CollisionRule(FrontDoorL avoid(MVPv1_BodyShell) during(OpenSweep))
+    CollisionRule(FrontDoorR avoid(MVPv1_BodyShell) during(OpenSweep))
+    CollisionRule(RearDoorL avoid(MVPv1_BodyShell) during(OpenSweep))
+    CollisionRule(RearDoorR avoid(MVPv1_BodyShell) during(OpenSweep))
+
+    ClearanceRule(BrakeCaliper_FL Rim_FL minimum(0.004))
+    ClearanceRule(BrakeCaliper_FR Rim_FR minimum(0.004))
+    ClearanceRule(BrakeCaliper_RL Rim_RL minimum(0.004))
+    ClearanceRule(BrakeCaliper_RR Rim_RR minimum(0.004))
+
+
+# ============================================================================
+# 19. VALIDATION
+# ============================================================================
+
+MVPv1_Validation() ->
+    MVPv1_ValidatePackage()
+    MVPv1_ValidateBody()
+    MVPv1_ValidatePanels()
+    MVPv1_ValidateGlazing()
+    MVPv1_ValidateWheels()
+    MVPv1_ValidateSuspension()
+    MVPv1_ValidateAWD()
+    MVPv1_ValidateKinematics()
+    MVPv1_ValidateClearances()
+    MVPv1_ValidateMeshes()
+    CommitOnlyIfValid()
+
+MVPv1_ValidatePackage() ->
+    RequirePositive(overallLength overallWidth overallHeight wheelbase frontTrack rearTrack)
+    RequireRelation(overallLength = frontOverhang + wheelbase + rearOverhang)
+    RequireRelation(wheelbase < overallLength)
+    RequireGroundClearance(min 0.120)
+    RequireWheelCentresMatchAxleDatums()
+
+MVPv1_ValidateBody() ->
+    RequireFiniteSurface(MVPv1_FullBodySurface)
+    RequireNoSelfIntersection(MVPv1_FullBodySurface)
+    RequireContinuity(MVPv1_FullBodySurface C1 maxError(0.08))
+    RequireSymmetry(MVPv1_FullBodySurface plane(X 0) tolerance(0.003))
+
+MVPv1_ValidatePanels() ->
+    RequireValidPanelCut(MVPv1_HoodPanel)
+    RequireValidPanelCut(FrontDoorL)
+    RequireValidPanelCut(FrontDoorR)
+    RequireValidPanelCut(RearDoorL)
+    RequireValidPanelCut(RearDoorR)
+    RequireValidPanelCut(MVPv1_Tailgate)
+    RequireNoPanelGapOverlap()
+
+MVPv1_ValidateGlazing() ->
+    RequireContained(MVPv1_Windshield WindshieldOpening)
+    RequireContained(MVPv1_RearGlass RearGlassOpening)
+    RequireContained(MVPv1_FrontDoorGlassL FrontDoorL)
+    RequireContained(MVPv1_FrontDoorGlassR FrontDoorR)
+    RequireContained(MVPv1_RearDoorGlassL RearDoorL)
+    RequireContained(MVPv1_RearDoorGlassR RearDoorR)
+
+MVPv1_ValidateWheels() ->
+    RequireWheelAxisAligned()
+    RequireTireRimCompatibility()
+    RequireBrakeDiscInsideRim()
+    RequireCaliperClearance(0.004)
+
+MVPv1_ValidateSuspension() ->
+    RequireSuspensionConnected(Susp_FL Wheel_FL)
+    RequireSuspensionConnected(Susp_FR Wheel_FR)
+    RequireSuspensionConnected(Susp_RL Wheel_RL)
+    RequireSuspensionConnected(Susp_RR Wheel_RR)
+    RequireTravelLimits(-0.070 0.060)
+
+MVPv1_ValidateAWD() ->
+    RequireConnected(MVPv1_PropShaft MVPv1_FrontDifferential)
+    RequireConnected(MVPv1_PropShaft MVPv1_RearDifferential)
+    RequireConnected(MVPv1_FrontDifferential MVPv1_HalfShaft_FL)
+    RequireConnected(MVPv1_FrontDifferential MVPv1_HalfShaft_FR)
+    RequireConnected(MVPv1_RearDifferential MVPv1_HalfShaft_RL)
+    RequireConnected(MVPv1_RearDifferential MVPv1_HalfShaft_RR)
+
+MVPv1_ValidateKinematics() ->
+    RequireJointLimits(FrontDoorL_to_Body 0 68)
+    RequireJointLimits(FrontDoorR_to_Body 0 68)
+    RequireJointLimits(RearDoorL_to_Body 0 68)
+    RequireJointLimits(RearDoorR_to_Body 0 68)
+    RequireJointLimits(Hood_to_Body 0 62)
+    RequireJointLimits(Tailgate_to_Body 0 72)
+    RequireNoCollisionDuringJointSweep()
+
+MVPv1_ValidateClearances() ->
+    RequireWheelTravelClearance(Wheel_FL minimum(0.025))
+    RequireWheelTravelClearance(Wheel_FR minimum(0.025))
+    RequireWheelTravelClearance(Wheel_RL minimum(0.025))
+    RequireWheelTravelClearance(Wheel_RR minimum(0.025))
+    RequireBodyGroundClearance(MVPv1_BodyShell 0.120)
+
+MVPv1_ValidateMeshes() ->
+    RequireFiniteVertices()
+    RequireValidIndices()
+    RequireNoDegenerateTriangles()
+    RequireManifoldWhereRequired()
+    RequireValidNormals()
+    RequireDeterministicMeshHash()

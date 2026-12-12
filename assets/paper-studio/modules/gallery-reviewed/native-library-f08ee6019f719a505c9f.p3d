@@ -1,0 +1,7 @@
+Start ; 0.5 -> S(1 1 1) I(Cube material(warmwhitematteplaster) 1 0.4) -> OtherShape
+OtherShape ; 0.5 -> S((1*1.0) 1 1) I(Sphere material(warmwhitematteplaster) 1 0.4) -> S(1 1 1) I(Cylinder material(warmwhitematteplaster) 1 0.4)
+
+
+# Studio design study: OtherShape · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Rule has too many '->' clauses. Only one alternate production is supported.

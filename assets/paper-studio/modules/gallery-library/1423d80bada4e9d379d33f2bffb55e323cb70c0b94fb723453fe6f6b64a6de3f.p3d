@@ -1,0 +1,207 @@
+# SDF-1 | Internal city district
+# Self-contained assembly in ship coordinates. +Y up, +Z forward, +X port.
+# t=0 cruiser, t=12 fortress, t=24 cruiser. Use Fit Extents after loading.
+
+Start -> Cycle(t 24 0)
+
+Cycle(seconds period cutaway) -> DisplayCycle(seconds period cutaway 0)
+
+DisplayCycle(seconds period cutaway glow) ->
+    [ Object(id(SDF1) class(SpaceFortress) taxonomy(Spacecraft Fortress) layer(Equipment))
+      [ Sequence(pingpong(seconds,period) cutaway glow) ] ]
+
+# Quintic easing gives each moving joint zero speed and acceleration at its endpoints.
+Sequence(phase cutaway glow) ->
+    Pose(smoother(clamp(phase/0.40,0,1))
+         smoother(clamp((phase-0.11)/0.72,0,1))
+         smoother(clamp((phase-0.19)/0.76,0,1))
+         smoother(clamp((phase-0.29)/0.62,0,1))
+         smoother(clamp((phase-0.55)/0.45,0,1)) cutaway glow)
+
+Pose(spread booms legs arms head cutaway glow) ->
+    Core(cutaway head glow)
+
+Core(cutaway deploy glow) ->
+    CityStudy
+
+City ->
+    CityStreets
+    [ T(-0.066 0.077 0.19) Figure(0.039 0) ]
+    [ T(0.014 0.077 0.18) Figure(0.040 1) ]
+    [ T(0.072 0.077 0.20) Figure(0.038 0) ]
+    Dark(2.36 0.09 2.37)
+    [ T(-0.76 0.05 -0.83) CityBlock(3) ]
+    [ T(0.62 0.05 -0.83) CityBlock(3) ]
+    [ T(0 0.05 0) Roadbed(0.30 0.018 2.29) ]
+    [ T(0 0.062 0.20) Roadbed(2.28 0.018 0.19) ]
+    [ T(0.19 0.06 -0.78) CityTower(0.23 0.64) ]
+
+CityBlock(n) ->
+    CityTower(0.31 0.20+0.08*n)
+    [ T(0.34 0 0.16) CityTower(0.22 0.13+0.055*n) ]
+    ?(n>1) [ T(0 0 0.68) CityBlock(n-1) ] : [ ]
+
+CityTower(w h) ->
+    [ T(0 h+0.006 0) RoofParapet(w) ]
+    [ T(-w*0.16 h+0.083 w*0.12) RoofFan(w) ]
+    [ T(0 h*0.49 w*0.556) ?(h>0.33) [ Terrace(w) ] : [ ShopCanopy(w) ] ]
+    [ T(w*0.509 h*0.35 0) A(90 1) ?(h>0.29) [ Terrace(w*0.83) ] : [ ShopCanopy(w*0.70) ] ]
+    [ T(0 0.008 0) Concrete(w+0.032 0.016 w*1.08+0.035) ]
+    [ T(0 0 w*0.542) Facade(w h 0) ]
+    [ T(0 0 -w*0.542) A(180 1) Facade(w h 1) ]
+    [ T(-w*0.502 0 0) A(-90 1) Facade(w*1.08 h 2) ]
+    [ T(w*0.502 0 0) A(90 1) Facade(w*1.08 h 3) ]
+    [ T(-w*0.16 h+0.064 w*0.12) Dark(w*0.25 0.027 w*0.25) ]
+    [ T(w*0.18 h+0.064 -w*0.16) Silver(w*0.17 0.026 w*0.23) ]
+    [ T(0 h*0.5 0) Ivory(w h w*1.08) ]
+    [ T(0 h+0.025 0) Blue(w*0.76 0.05 w*0.79) ]
+
+Dark(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(charcoalmattemetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(charcoalmattemetal) 1 0.4) ]
+
+Ivory(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(ivorymattepaint) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(ivorymattepaint) 1 0.4) ]
+
+Blue(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(pastelbluemattepaint) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(pastelbluemattepaint) 1 0.4) ]
+
+Silver(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(silverbrushedmetal) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(silverbrushedmetal) 1 0.4) ]
+
+Red(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(redmattepaint) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(redmattepaint) 1 0.4) ]
+
+Teal(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(bluegreenpolishedglass) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(bluegreenpolishedglass) 1 0.4) ]
+
+Mark(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(warmwhitepaintmatte) 1 0.4) ]
+    : [ S(w h d) !I(Cube material(warmwhitepaintmatte) 1 0.4) ]
+
+# Roof hatches and hull plate rows. Gaps between neighbouring tiles expose the base material.
+CityStudy ->
+    [ Object(id(MacrossCity) class(CivilianDistrict) taxonomy(Spacecraft SDF1 CivilianDistrict) layer(Equipment)) [ T(0 0.08 -0.16) City ] ]
+
+CityStreets ->
+    [ T(0 0.061 -0.99) LanePaint(4) ]
+    [ T(0 0.061 0.49) LanePaint(2) ]
+    [ T(-1.08 0.072 0.20) A(90 1) LanePaint(4) ]
+    [ T(0.43 0.072 0.20) A(90 1) LanePaint(3) ]
+    [ T(-0.128 0.060 0) Concrete(0.031 0.010 2.26) ]
+    [ T(0.128 0.060 0) Concrete(0.031 0.010 2.26) ]
+    [ T(0 0.072 0.278) Concrete(2.26 0.010 0.023) ]
+    [ T(0 0.072 0.122) Concrete(2.26 0.010 0.023) ]
+    [ T(-0.086 0.070 -0.015) Crossing(5 0.043) ]
+    [ T(-0.086 0.075 0.366) Crossing(5 0.043) ]
+    [ T(-0.215 0.076 0.15) A(90 1) Crossing(4 0.033) ]
+    [ T(0.215 0.076 0.15) A(90 1) Crossing(4 0.033) ]
+    [ T(-0.13 0.065 -0.98) StreetLamps(4) ]
+    [ T(0.13 0.065 -0.83) StreetLamps(4) ]
+
+Crossing(n pitch) n ->
+    [ T(Crossing_count*pitch 0 0) Mark(pitch*0.55 0.004 0.085) ]
+
+StreetLamps(n) n ->
+    [ T(0 0 StreetLamps_count*0.58)
+      [ T(0 0.05 0) Dark(0.008 0.10 0.009) ]
+      [ T(0.012 0.100 0) Amber(0.035 0.008 0.016) ] ]
+
+Facade(w h aspect) ->
+    [ T(0 h*0.32 0.001) Dark(w*0.76 h*0.139 0.009) ]
+    [ T(0 h*0.74 0.003) Teal(w*0.85 h*0.105 0.009) ]
+    [ T(-w*0.17 h*0.74 0.010) Dark(0.007 h*0.11 0.006) ]
+    [ T(w*0.17 h*0.74 0.010) Dark(0.007 h*0.11 0.006) ]
+    [ T(0 0.030 0.004) Glass(w*0.26 0.052 0.009) ]
+    [ T(0 0.060 0.010) Silver(w*0.34 0.008 0.018) ]
+    [ T(-w*0.30 h*0.32 0.005) Windows(w h 3 aspect+floor(h*17)) ]
+    [ T(-w*0.30 h*0.53 0.005) Windows(w h 3 aspect+1+floor(h*17)) ]
+
+Windows(w h n offset) n ->
+    [ T(Windows_count*w*0.30 0 0)
+      ?(wrap(Windows_count*2+offset,0,5)<2)
+      [ Glass(w*0.130 h*0.107 0.010) ] : [ Amber(w*0.130 h*0.107 0.010) ] ]
+
+Figure(h jacket) ->
+    [ T(-h*0.19 h*0.64 0) A(-14 2) Dark(h*0.067 h*0.29 h*0.11) ]
+    [ T(h*0.19 h*0.64 h*0.018) A(14 2) Dark(h*0.067 h*0.29 h*0.11) ]
+    [ T(-h*0.081 h*0.22 0) Dark(h*0.095 h*0.44 h*0.12) ]
+    [ T(h*0.081 h*0.22 0) Dark(h*0.095 h*0.44 h*0.12) ]
+    [ T(0 h*0.635 0) ?(jacket>0.5) [ Red(h*0.34 h*0.43 h*0.18) ] : [ Blue(h*0.34 h*0.43 h*0.18) ] ]
+    [ T(0 h*0.91 0)
+      !I(Revolve(profile(Polygon h*0.034 -h*0.091 h*0.086 -h*0.039 h*0.090 h*0.040 h*0.045 h*0.092) angle(0 360) segments(8) cap(all)) material(whiteceramic) 1 0.34) ]
+
+# Optional scenic view. A spherical cap with a thin blue limb sits well below the moving ship.
+# Keep Start at Cycle(t 24 0) to frame the ship alone in geometry-fit viewers.
+PanelMetal(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(bluegreymattepaint) 1 0.39) ]
+    : [ S(w h d) !I(Cube material(bluegreymattepaint) 1 0.39) ]
+Concrete(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(palegreyplaster) 1 0.40) ]
+    : [ S(w h d) !I(Cube material(palegreyplaster) 1 0.40) ]
+Glass(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(navyblackglass) 1 0.26) ]
+    : [ S(w h d) !I(Cube material(navyblackglass) 1 0.26) ]
+Amber(w h d) ->
+    ?(w*h*d<0.000025)
+    [ !I(Loft(section(-d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5)
+              section(d*0.5 Polygon -w*0.5 -h*0.5 w*0.5 -h*0.5 w*0.5 h*0.5 -w*0.5 h*0.5) cap(all)) material(amberemissivepaint) 1 0.27) ]
+    : [ S(w h d) !I(Cube material(amberemissivepaint) 1 0.27) ]
+
+# Separate outboard armour plates reveal the backing only along their joints.
+
+# A belt interpolates the width, height and centre of two adjacent hull stations.
+# Its six sloping/vertical facets plus the crown and underside cover the whole section.
+# Plate relief is measured in model units. A deterministic phase offsets neighbouring crown seams.
+# The graphite-coloured backing is visible through the lateral and fore-aft expansion gaps.
+RoofParapet(w) ->
+    [ T(0 0.005 w*0.49) Concrete(w*0.97 0.023 0.008) ]
+    [ T(0 0.005 -w*0.49) Concrete(w*0.97 0.023 0.008) ]
+    [ T(w*0.47 0.005 0) Concrete(0.009 0.023 w*0.97) ]
+    [ T(-w*0.47 0.005 0) Concrete(0.009 0.023 w*0.97) ]
+
+RoofFan(w) ->
+    [ !I(Revolve(profile(Polygon w*0.016 0 w*0.095 0 w*0.095 0.007 w*0.087 0.009 w*0.016 0.009) angle(0 360) segments(14) cap(all)) material(charcoalroughmetal) 1 0.32) ]
+    [ T(0 0.009 0) Silver(w*0.136 0.004 0.006) ]
+
+Terrace(w) ->
+    [ T(0 0 0.013) Concrete(w*0.71 0.008 0.039) ]
+    [ T(0 0.016 0.030) Glass(w*0.68 0.028 0.005) ]
+    [ T(0 0.031 0.030) Silver(w*0.71 0.004 0.006) ]
+    [ T(-w*0.335 0.017 0.014) Dark(0.005 0.028 0.027) ]
+    [ T(w*0.335 0.017 0.014) Dark(0.005 0.028 0.027) ]
+
+ShopCanopy(w) ->
+    [ T(0 0.003 0.016) A(8 0) PanelMetal(w*0.67 0.007 0.050) ]
+    [ T(-w*0.24 -0.008 0.008) Dark(0.005 0.021 0.020) ]
+    [ T(w*0.24 -0.008 0.008) Dark(0.005 0.021 0.020) ]
+
+LanePaint(n) n ->
+    [ T(0 0 LanePaint_count*0.182) Mark(0.008 0.0025 0.079) ]
+
+Roadbed(w h d) -> [ S(w h d) !I(Cube material(asphaltplaster) 1 0.44) ]

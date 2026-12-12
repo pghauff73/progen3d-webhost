@@ -1,0 +1,80 @@
+# Discrete catenary | 12 seconds | 20 equal-length links and 19 equal point loads.
+# Last Start argument is maximum load-to-tension ratio. Try 2.35 instead of 1.40.
+# Endpoints stay at y=3.55. The middle joint changes colour below the y=0.85 line.
+Start -> Exhibit(0.5-0.5*cos(radians(360*cycle(t,12))) 1.40)
+
+Exhibit(amount peak) ->
+    [ T(0 -0.27 0) S(10.65 0.27 2.82)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 -0.08) S(10.0 0.075 0.33)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.075 -0.08) S(9.84 0.025 0.13)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(-4.92 0 -1.13) S(0.075 3.56 0.075) FrameInk ]
+    [ T(4.92 0 -1.13) S(0.075 3.56 0.075) FrameInk ]
+    [ T(0 3.55 -1.13) S(9.84 0.025 0.025) FrameInk ]
+    [ T(0 0.85 -1.13)
+      I(SweepDisk(path(-4.92 0 0 4.92 0 0) radius((0.014*1.0)) segments(8) cap(all))
+        material(purplemattepaint) 1 0.5) ]
+    Survey(0 10 0.47 lerp(0.38,peak,amount) 0 0)
+
+# Segment j has slope k*(j+1/2)/n. Survey the right half so the top y can stay fixed.
+Survey(j n link k run rise) ->
+    ?(j<n) SurveySlope(j n link k run rise k*(j+0.5)/n) : Install(n link k run rise)
+
+SurveySlope(j n link k run rise slope) ->
+    SurveyStep(j n link k run rise slope link/sqrt(1+slope*slope))
+
+SurveyStep(j n link k run rise slope dx) ->
+    Survey(j+1 n link k run+dx rise+dx*slope)
+
+Install(n link k run rise) ->
+    [ T(run 0 0) Support ]
+    [ T(-run 0 0) Support ]
+    [ T(0 3.55-rise 0) S(0.24 0.24 0.24) DepthSignal(3.55-rise) ]
+    Draw(0 n link k 0 3.55-rise)
+
+Support ->
+    [ S(0.65 0.22 0.72) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.22 0) S(0.115 3.33 0.115) I(Cube material(pastelbluemattepaint) 1 0.5) ]
+    [ T(0 3.55 0) S(0.27 0.27 0.27)
+      I(Sphere(segments(20 12)) material(steelshinyroughmetal) 1 0.5) ]
+
+# Use the same segment formula to emit both mirror halves from the low point.
+Draw(j n link k x y) ->
+    Difference(j n link k x y k*(j+0.5)/n)
+
+Difference(j n link k x y slope) ->
+    LinkEnds(j n link k x y slope link/sqrt(1+slope*slope))
+
+LinkEnds(j n link k x y slope dx) ->
+    Pair(j n link k x y x+dx y+slope*dx)
+
+Pair(j n link k x y nextX nextY) ->
+    Link(x y nextX nextY)
+    Link(-x y -nextX nextY)
+    ?(j+1<n) Continue(j n link k nextX nextY) : Ends
+
+Continue(j n link k x y) ->
+    [ T(x y 0) S(0.154 0.154 0.154) Weight ]
+    [ T(-x y 0) S(0.154 0.154 0.154) Weight ]
+    Draw(j+1 n link k x y)
+
+Ends ->
+    [ T(0 0.085 0.76) S(0.18 0.035 0.18)
+      I(Cylinder(segments(24)) material(steelshinyroughmetal) 1 0.5) ]
+
+Link(x0 y0 x1 y1) ->
+    I(SweepDisk(path(x0 y0 0 x1 y1 0) radius(0.043) segments(10) cap(all))
+      material(ambermetalpolished) 1 0.5)
+
+FrameInk -> I(Cube material(darkslatesmoothstone) 1 0.5)
+Weight -> I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5)
+DepthSignal(y) -> ?(y<0.85) Low : High
+Low -> I(Sphere(segments(20 12)) material(purplemattepaint) 1 0.5)
+High -> I(Sphere(segments(20 12)) material(cyanneonglowingactive) 1 0.5)
+
+
+# Studio design study: Exhibit · radius.
+# Nominal 0.014; comparison 0.01575. The Gallery edition selector opens either version.
+# Explore Exhibit · radius using the tested comparison setting.

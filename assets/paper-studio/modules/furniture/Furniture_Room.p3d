@@ -1,0 +1,294 @@
+# ProGen3D Furniture room. The room is a semantic container.
+Start -> [ Object(id(FurnitureRoom) class(FurnitureRoom) taxonomy(Furniture Layout) layer(Temporary)) [ FurnitureRule_work_desk FurnitureRule_task_seat FurnitureRule_clothes_case FurnitureRule_mobile_tray ] ]
+
+FurnitureRule_work_desk ->
+  [ T(1.18 0 0.38) A(0 1)
+    Object(id(work_desk) class(Furniture) taxonomy(Furniture surfaces work work_desk) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(work_desk__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.591 0.71 -0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.591 0.71 0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.591 0.71 -0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.591 0.71 0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.725 0) T(0 -0.015 0) S(1.28 0.03 0.64) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(work_desk__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.591 0.71 -0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.591 0.355 -0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(work_desk__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.591 0.71 0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.591 0.355 0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(work_desk__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.591 0.71 -0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.591 0.355 -0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(work_desk__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.591 0.71 0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.591 0.355 0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(work_desk__rear_apron) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 0.668 -0.265) T(0 -0.042 0) S(1.185 0.084 0.028) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(work_desk__left_rear_leg_joint) source(work_desk__left_rear_leg left_rear_leg_joint) target(work_desk__top left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(work_desk__left_front_leg_joint) source(work_desk__left_front_leg left_front_leg_joint) target(work_desk__top left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(work_desk__right_rear_leg_joint) source(work_desk__right_rear_leg right_rear_leg_joint) target(work_desk__top right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(work_desk__right_front_leg_joint) source(work_desk__right_front_leg right_front_leg_joint) target(work_desk__top right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+FurnitureRule_task_seat ->
+  [ T(1.18 0 1.66) A(180 1)
+    Object(id(task_seat) class(Furniture) taxonomy(Furniture seating upright task_seat) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(task_seat__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.28 0.407 -0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.28 0.407 0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.28 0.407 -0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.28 0.407 0.275) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.475 -0.2625) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.441 0) T(0 -0.034 0) S(0.65 0.068 0.64) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.28 0.407 -0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.2215 -0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.28 0.407 0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.2215 0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.28 0.407 -0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.2215 -0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.28 0.407 0.275) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.2215 0.275) T(0 -0.1855 0) S(0.046 0.371 0.046) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__left_rear_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(-0.28 0.018 -0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__left_front_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(-0.28 0.018 0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__right_rear_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(0.28 0.018 -0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__right_front_leg_castor) class(FurniturePart) taxonomy(Furniture Part wheel) layer(Furniture))
+        [
+          [ T(0.28 0.018 0.275) A(90 2) T(0 -0.018 0) S(0.036 0.036 0.036) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.475 -0.2625) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.7675 -0.2625) T(0 -0.2925 0) S(0.636 0.585 0.115) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.28 0.585 0.01) T(0 -0.11 0) S(0.09 0.22 0.592) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(task_seat__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.28 0.585 0.01) T(0 -0.11 0) S(0.09 0.22 0.592) !I(CubeY material(sagegreenfabric) 1 1) ]
+        ]
+      ]
+      Connect(id(task_seat__left_rear_leg_joint) source(task_seat__left_rear_leg left_rear_leg_joint) target(task_seat__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(task_seat__left_front_leg_joint) source(task_seat__left_front_leg left_front_leg_joint) target(task_seat__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(task_seat__right_rear_leg_joint) source(task_seat__right_rear_leg right_rear_leg_joint) target(task_seat__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(task_seat__right_front_leg_joint) source(task_seat__right_front_leg right_front_leg_joint) target(task_seat__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(task_seat__backrest_seat) source(task_seat__backrest backrest_seat) target(task_seat__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+FurnitureRule_clothes_case ->
+  [ T(4.02 0 0.565) A(0 1)
+    Object(id(clothes_case) class(Furniture) taxonomy(Furniture storage closed clothes_case) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(clothes_case__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0275 0) T(0 -0.0275 0) S(1.282 0.055 0.545) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.641 2.0305 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.641 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.656 1.0475 0.3045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.6505 1.0475 0) T(0 -0.9925 0) S(0.019 1.985 0.59) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.641 2.0305 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.641 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_2_hinges) type(Hinge) origin(0.656 1.0475 0.3045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.6505 1.0475 0) T(0 -0.9925 0) S(0.019 1.985 0.59) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(plinth_mount) type(Mate) origin(0 0.055 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.641 0.0645 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.641 0.0645 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0645 0) T(0 -0.0095 0) S(1.282 0.019 0.59) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.641 2.0305 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.641 2.0305 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 2.0305 0) T(0 -0.0095 0) S(1.282 0.019 0.59) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 1.0475 -0.2855) T(0 -0.9735 0) S(1.282 1.947 0.019) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.656 1.0475 0.3045) A(-95 1) T(0.656 -1.0475 -0.3045) Object(id(clothes_case__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.656 1.0475 0.3045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.329 1.0475 0.3045) T(0 -0.9885 0) S(0.654 1.977 0.019) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.656 1.0475 0.3045) A(-95 1) T(0.656 -1.0475 -0.3045) Object(id(clothes_case__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.038 1.0475 0.322) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(0.656 1.0475 0.3045) A(95 1) T(-0.656 -1.0475 -0.3045) Object(id(clothes_case__door_2) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(0.656 1.0475 0.3045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.329 1.0475 0.3045) T(0 -0.9885 0) S(0.654 1.977 0.019) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ T(0.656 1.0475 0.3045) A(95 1) T(-0.656 -1.0475 -0.3045) Object(id(clothes_case__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.038 1.0475 0.322) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(clothes_case__hanger_rail) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 1.79 0) A(-90 2) T(0 -0.641 0) S(0.026 1.282 0.026) !I(Cylinder material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      Connect(id(clothes_case__plinth_mount) source(clothes_case__plinth plinth_mount) target(clothes_case__bottom plinth_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(clothes_case__left_top) source(clothes_case__left_side left_top) target(clothes_case__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(clothes_case__left_bottom) source(clothes_case__left_side left_bottom) target(clothes_case__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(clothes_case__right_top) source(clothes_case__right_side right_top) target(clothes_case__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(clothes_case__right_bottom) source(clothes_case__right_side right_bottom) target(clothes_case__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(clothes_case__door_1_hinges) source(clothes_case__left_side door_1_hinges) target(clothes_case__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(clothes_case__door_2_hinges) source(clothes_case__right_side door_2_hinges) target(clothes_case__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]
+
+FurnitureRule_mobile_tray ->
+  [ T(4.05 0 1.81) A(180 1)
+    Object(id(mobile_tray) class(Furniture) taxonomy(Furniture transport trolley mobile_tray) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(mobile_tray__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 -0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.4765 -0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.4765 0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3295 0.07 -0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.4765 -0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3295 0.07 0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.4765 0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__left_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 -0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.035 -0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__left_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.035 0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__right_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3295 0.07 -0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.035 -0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__right_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3295 0.07 0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.035 0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__tray_1) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.2 0) T(0 -0.017 0) S(0.735 0.034 0.485) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__tray_2) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.882 0) T(0 -0.017 0) S(0.735 0.034 0.485) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(mobile_tray__handle) class(FurniturePart) taxonomy(Furniture Part handle) layer(Furniture))
+        [
+          [ T(0 0.885 -0.2705) A(-90 2) T(0 -0.3375 0) S(0.033 0.675 0.033) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(mobile_tray__left_rear_leg_wheel_mount) source(mobile_tray__left_rear_leg left_rear_leg_wheel_mount) target(mobile_tray__left_rear_leg_wheel left_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(mobile_tray__left_front_leg_wheel_mount) source(mobile_tray__left_front_leg left_front_leg_wheel_mount) target(mobile_tray__left_front_leg_wheel left_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(mobile_tray__right_rear_leg_wheel_mount) source(mobile_tray__right_rear_leg right_rear_leg_wheel_mount) target(mobile_tray__right_rear_leg_wheel right_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(mobile_tray__right_front_leg_wheel_mount) source(mobile_tray__right_front_leg right_front_leg_wheel_mount) target(mobile_tray__right_front_leg_wheel right_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

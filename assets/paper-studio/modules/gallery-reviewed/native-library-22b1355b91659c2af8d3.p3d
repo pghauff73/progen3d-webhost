@@ -1,0 +1,19 @@
+Start ->
+ [ T(0.0 0 0.0) Package((4.353*1.0) 1.816 1.46812 2.6289 1.56825 1.56799 0.13 0.34 0.235) ]
+ [ T(3.1 0 0.0) Package(4.40944 1.84912 1.4732 2.63906 1.5875 1.61798 0.105 0.342 0.245) ]
+ [ T(0.0 0 5.5) Package(4.353 1.816 1.4405 2.624 1.549 1.518 0.12 0.333 0.225) ]
+ [ T(3.1 0 5.5) Package(4.51866 1.86944 1.62052 2.75082 1.6 1.6 0.185 0.365 0.245) ]
+# Dimension study. Roof, body and wheel envelopes use authored overall bounds.
+Package(length width height wheelbase frontTrack rearTrack clearance radius tyreWidth) ->
+ [ T(0 clearance 0) S(width height*0.55-clearance*0.55 length) I(CubeY material(redmetallicpaint) 1 0.4) ]
+ [ T(0 clearance+height*0.55-clearance*0.55 0) S(width*0.82 height*0.45-clearance*0.45 length*0.55) I(CubeY material(bluewhiteglossysmoothglass) 0.72 0.4) ]
+ [ T(0 radius wheelbase/2) Axle(frontTrack radius tyreWidth) ]
+ [ T(0 radius 0-wheelbase/2) Axle(rearTrack radius tyreWidth) ]
+Axle(track radius width) ->
+ [ T(track/2 0 0) Wheel(radius width) ] [ T(0-track/2 0 0) Wheel(radius width) ]
+Wheel(radius width) -> A(90 2) S(2*radius width 2*radius) I(Cylinder(segments(32)) material(charcoalroughmetal) 1 0.5)
+
+
+# Studio design study: Start · Package length.
+# Nominal 4.353; comparison 4.897125. The Gallery edition selector opens either version.
+# Package study using the source dimensions, axle spacing and tyre envelopes. The body and cabin are schematic. Advanced body surfaces, suspension and constraints are available in the original.

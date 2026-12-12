@@ -1,0 +1,36 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_whiteboard
+
+FurnitureRule_whiteboard ->
+  [ T(0 0.86 0) A(0 1)
+    Object(id(whiteboard) class(Furniture) taxonomy(Furniture display information whiteboard) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 0.4875 -0.055) normal(0 0 -1) tangent(0 -1 0) region(Point))
+      [ Object(id(whiteboard__panel_1) class(FurniturePart) taxonomy(Furniture Part board) layer(Furniture))
+        [
+          [ T(0 0.4875 0) T(0 -0.4875 0) S((1.532*1.0) 0.975 0.02) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(whiteboard__panel_1_left) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(-0.756 0.4875 -0.012) T(0 -0.4875 0) S(0.02 0.975 0.022) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(whiteboard__panel_1_right) class(FurniturePart) taxonomy(Furniture Part stile) layer(Furniture))
+        [
+          [ T(0.756 0.4875 -0.012) T(0 -0.4875 0) S(0.02 0.975 0.022) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(whiteboard__tray) class(FurniturePart) taxonomy(Furniture Part accessory_tray) layer(Furniture))
+        [
+          [ T(0 0.13 0.036) T(0 -0.009 0) S(1.2628 0.018 0.05) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_whiteboard · local X scale.
+# Nominal 1.532; comparison 1.7235. The Gallery edition selector opens either version.
+# Explore FurnitureRule_whiteboard · local X scale using the tested comparison setting.

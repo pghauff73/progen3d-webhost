@@ -1,0 +1,13 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> XRotation YRotation ZRotation
+
+XRotation -> [ T(-3 1 0) A(25 0) S((2*1.0) 0.5 0.5) !I(Cube material(pastelbluemattepaint) 1 0.4) ]
+YRotation -> [ T(0 1 0) A(45 1) S(2 0.5 0.5) !I(Cube material(sagegreenmattepaint) 1 0.4) ]
+ZRotation -> [ T(3 1 0) A(65 2) S(2 0.5 0.5) !I(Cube material(softpinkmatteplaster) 1 0.4) ]
+
+
+# Studio design study: XRotation · local X scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore XRotation · local X scale using the tested comparison setting.

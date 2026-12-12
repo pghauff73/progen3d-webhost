@@ -1,0 +1,20 @@
+# A stepped annular flange and twelve studs. Y is the rotation axis.
+# Try 24 and 48 segments. Profile radii and stud positions stay fixed.
+Start -> Collar(24) Studs(12)
+
+Collar(n) ->
+  [ !I(Revolve(profile(Polygon 0.60 0  0.85 0  0.85 0.13
+                              0.71 0.13  0.71 0.29  0.60 0.29)
+               angle(0 360) segments(n) cap(all)) material(bluegreymattepaint) 1 1) ]
+
+Studs(n) n ->
+  [ A(360*Studs_count/n 1) T(0.78 0.13 0) Stud ]
+
+Stud ->
+  [ T(0 0.008 0) S((0.086*1.0) 0.016 0.086) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+  [ T(0 0.038 0) S(0.058 0.044 0.058) !I(Cylinder material(copperpolishedmetal) 1 1) ]
+
+
+# Studio design study: Stud · local X scale.
+# Nominal 0.086; comparison 0.09675. The Gallery edition selector opens either version.
+# Explore Stud · local X scale using the tested comparison setting.

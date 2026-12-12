@@ -1,0 +1,13 @@
+Start -> [ Slab ] [ Posts ] [ T(0 3.2 0) Roof ] [ T(-4 0.18 -1.9) Screens ] [ Bench ]
+Slab -> T(0 -0.15 0) S(11 0.3 6.4) I(CubeY slate)
+Posts -> [ T(-4 0 -2) Post ] [ T(4 0 -2) Post ] [ T(-4 0 2) Post ] [ T(4 0 2) Post ]
+Post -> S(0.24 3.2 0.24) I(CubeY steel)
+Roof -> [ S(10.4 0.28 5.7) I(CubeY copper) ] [ T(-4.8 -0.13 0) Rafters ]
+Rafters 17 -> [ S(0.17 0.13 5.45) I(CubeY timber) ] T(0.6 0 0)
+Screens 21 -> [ A(24 1) S(0.14 2.75 0.52) I(CubeY timber) ] T(0.4 0 0)
+Bench -> T(0 0.5 1) [ S(5.4 0.2 0.82) I(CubeY jade) ] [ T(-2 -0.5 0) Leg ] [ T(2 -0.5 0) Leg ]
+Leg -> S(0.22 0.5 0.65) I(CubeY steel)
+
+# Studio design study: Slab · local X scale.
+# Nominal 11; comparison 12.375. The Gallery edition selector opens either version.
+# Explore Slab · local X scale using the tested comparison setting.

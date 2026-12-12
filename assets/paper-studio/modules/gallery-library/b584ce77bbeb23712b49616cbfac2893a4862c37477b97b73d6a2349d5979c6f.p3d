@@ -1,0 +1,730 @@
+# Building Object Model | logistics_warehouse | millimetres lowered to metres
+# Classification paths contain seven segments. Object scopes define containment.
+Start -> Bom_Project
+
+Bom_Project ->
+  [ Object(id(Project) class(Project) taxonomy(Building SpatialOrganisation SpatialBreakdown ProjectContext Project CapitalProject SingleSiteProject) layer(Temporary))
+    [
+      Bom_Site
+      Connect(id(Ground_Wall_01_Seated) source(Ground_Wall_01_Unit Seat) target(Ground_Wall_01_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_02_Seated) source(Ground_Wall_02_Unit Seat) target(Ground_Wall_02_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_03_Seated) source(Ground_Wall_03_Unit Seat) target(Ground_Wall_03_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_04_Seated) source(Ground_Wall_04_Unit Seat) target(Ground_Wall_04_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_05_Seated) source(Ground_Wall_05_Unit Seat) target(Ground_Wall_05_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_06_Seated) source(Ground_Wall_06_Unit Seat) target(Ground_Wall_06_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_07_Seated) source(Ground_Wall_07_Unit Seat) target(Ground_Wall_07_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_09_Seated) source(Ground_Wall_09_Unit Seat) target(Ground_Wall_09_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(Ground_Wall_10_Seated) source(Ground_Wall_10_Unit Seat) target(Ground_Wall_10_Opening Reveal) type(SeatedIn) clearance(0) insertionDepth(0))
+      Connect(id(StockSupply_Source) source(StockSupplyFan Outlet) target(StockSupply Start) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupply_Target) source(StockSupply End) target(StockSupplySplit Inlet) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplySouth_Source) source(StockSupplySplit SouthOutlet) target(StockSupplySouth Start) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplySouth_Target) source(StockSupplySouth End) target(StockSouthDamper Inlet) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplySouthDownstream_Source) source(StockSouthDamper Outlet) target(StockSupplySouthDownstream Start) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplySouthDownstream_Target) source(StockSupplySouthDownstream End) target(StockSupplyRejoin SouthInlet) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplyNorth_Source) source(StockSupplySplit NorthOutlet) target(StockSupplyNorth Start) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplyNorth_Target) source(StockSupplyNorth End) target(StockSupplyRejoin NorthInlet) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplyDischarge_Source) source(StockSupplyRejoin Outlet) target(StockSupplyDischarge Start) type(ConnectedTo) clearance(0) insertionDepth(0))
+      Connect(id(StockSupplyDischarge_Target) source(StockSupplyDischarge End) target(StockSupplyTerminal Inlet) type(ConnectedTo) clearance(0) insertionDepth(0))
+    ]
+  ]
+
+Bom_Site ->
+  [ Object(id(Site) class(Site) taxonomy(Building SpatialOrganisation SpatialBreakdown SiteContext Site BuildingSite SingleParcelSite) layer(Temporary))
+    [
+      Bom_Building
+      Bom_SiteGround
+      Bom_EntryWalk
+      Bom_YardDrive
+    ]
+  ]
+
+Bom_Building ->
+  [ Object(id(Building) class(Building) taxonomy(Building SpatialOrganisation SpatialBreakdown BuildingContext Building EnclosedBuilding ProgrammedBuilding) layer(Temporary))
+    [
+      Bom_Foundation
+      Bom_AssetRegister
+      Bom_Ground
+      Bom_Roof
+      Bom_PrimaryFrame
+      Bom_ColumnWest
+      Bom_ColumnEast
+      Bom_StockSupplyFan
+      Bom_StockSupplySplit
+      Bom_StockSupplyRejoin
+      Bom_StockSupplyTerminal
+      Bom_StockSouthDamper
+      Bom_StockSupply
+      Bom_StockSupplySouth
+      Bom_StockSupplySouthDownstream
+      Bom_StockSupplyNorth
+      Bom_StockSupplyDischarge
+    ]
+  ]
+
+Bom_SiteGround ->
+  [ T(16.3 -0.91 10.85) Object(id(SiteGround) class(Terrain) taxonomy(Building SiteCivil Earthworks GroundFormation Terrain GroundSurface GradedGround) layer(Terrain))
+    [
+      [ S(36.9 0.16 26) !I(CubeY material(ground_green) 1 1) ]
+    ]
+  ]
+
+Bom_EntryWalk ->
+  [ T(15.648 -0.745 -0.87) Object(id(EntryWalk) class(Pavement) taxonomy(Building SiteCivil Traffic PedestrianAccess Pavement Walkway UnitPaverWalkway) layer(Terrain))
+    [
+      [ S(1.75 0.1 2.2) !I(CubeY material(stone_beige) 1 1) ]
+    ]
+  ]
+
+Bom_Foundation ->
+  [ T(16.3 -0.75 10.85) Object(id(Foundation) class(Slab) taxonomy(Building Structure Foundation RaftAssembly Slab RaftSlab ConcreteRaftSlab) layer(Structure))
+    [
+      [ S(33.26 0.52 22.36) !I(CubeY material(concrete_gray) 1 1) ]
+      Bom_Pad_WestSouth
+      Bom_Pad_EastSouth
+      Bom_Pad_WestNorth
+      Bom_Pad_EastNorth
+    ]
+  ]
+
+Bom_Pad_WestSouth ->
+  [ T(-15.6 -0.29 -10.15) Object(id(Pad_WestSouth) class(Footing) taxonomy(Building Structure Foundation FootingAssembly Footing PadFooting ConcretePadFooting) layer(Structure))
+    [
+      [ S(0.95 0.29 0.95) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_Pad_EastSouth ->
+  [ T(15.6 -0.29 -10.15) Object(id(Pad_EastSouth) class(Footing) taxonomy(Building Structure Foundation FootingAssembly Footing PadFooting ConcretePadFooting) layer(Structure))
+    [
+      [ S(0.95 0.29 0.95) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_Pad_WestNorth ->
+  [ T(-15.6 -0.29 10.15) Object(id(Pad_WestNorth) class(Footing) taxonomy(Building Structure Foundation FootingAssembly Footing PadFooting ConcretePadFooting) layer(Structure))
+    [
+      [ S(0.95 0.29 0.95) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_Pad_EastNorth ->
+  [ T(15.6 -0.29 10.15) Object(id(Pad_EastNorth) class(Footing) taxonomy(Building Structure Foundation FootingAssembly Footing PadFooting ConcretePadFooting) layer(Structure))
+    [
+      [ S(0.95 0.29 0.95) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_AssetRegister ->
+  [ Object(id(AssetRegister) class(Record) taxonomy(Building OperationsInformation AssetInformation RecordSet Record AssetRegister CommissionedAssetRegister) layer(Temporary))
+    [
+    ]
+  ]
+
+Bom_Ground ->
+  [ Object(id(Ground) class(Storey) taxonomy(Building SpatialOrganisation SpatialBreakdown LevelContext Storey OccupiedStorey AboveGradeStorey) layer(Temporary))
+    [
+      Bom_Ground_Slab
+      Bom_Ground_Stock
+      Bom_Ground_Load
+      Bom_Ground_Office
+      Bom_Ground_Wall_01
+      Bom_Ground_Wall_02
+      Bom_Ground_Wall_03
+      Bom_Ground_Wall_04
+      Bom_Ground_Wall_05
+      Bom_Ground_Wall_06
+      Bom_Ground_Wall_07
+      Bom_Ground_Wall_08
+      Bom_Ground_Wall_09
+      Bom_Ground_Wall_10
+    ]
+  ]
+
+Bom_Ground_Slab ->
+  [ T(0 -0.23 0) Object(id(Ground_Slab) class(Slab) taxonomy(Building Structure FloorStructure SuspendedFloor Slab SuspendedSlab ConcreteSuspendedSlab) layer(Structure))
+    [
+      [ T(16.3 0 10.85) S(32.75 0.23 21.85) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock ->
+  [ T(13.04 0 10.85) Object(id(Ground_Stock) class(Room) taxonomy(Building SpatialOrganisation OccupiedSpace SupportSpace Room StorageRoom MaterialStore) layer(Temporary))
+    [
+      Bom_Ground_Stock_rack
+      Bom_Ground_Stock_locker
+      Bom_Ground_Stock_light
+      Bom_Ground_Stock_diffuser
+      Bom_Ground_Stock_smoke_alarm
+      Bom_Ground_Stock_socket
+    ]
+  ]
+
+Bom_Ground_Stock_rack ->
+  [ T(-5.7376 0 -4.774) Object(id(Ground_Stock_rack) class(Rack) taxonomy(Building FurnitureEquipment UserEquipment StorageRackAssembly Rack StorageRack PalletStorageRack) layer(Furniture))
+    [
+      [ S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 0.435 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 0.87 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 1.305 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 1.6704 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(-0.598 0 -0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(-0.598 0 0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0.598 0 -0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0.598 0 0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock_locker ->
+  [ T(5.7376 0 4.123) Object(id(Ground_Stock_locker) class(Cabinet) taxonomy(Building FurnitureEquipment LooseFurniture StorageAssembly Cabinet Locker TenantLocker) layer(Furniture))
+    [
+      [ S(0.95 1.58 0.55) !I(CubeY material(blue_sign) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock_light ->
+  [ T(0 6.82 0) Object(id(Ground_Stock_light) class(Luminaire) taxonomy(Building ElectricalPowerLighting Lighting LuminaireAssembly Luminaire CeilingLuminaire RecessedLEDPanel) layer(Electrical))
+    [
+      [ S(0.44 0.06 0.34) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock_diffuser ->
+  [ T(5.9984 6.803 -3.906) Object(id(Ground_Stock_diffuser) class(AirTerminal) taxonomy(Building MechanicalHVAC AirDistribution TerminalAssembly AirTerminal SupplyDiffuser SquareCeilingDiffuser) layer(Hvac))
+    [
+      [ S(0.28 0.072 0.28) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock_smoke_alarm ->
+  [ T(-5.216 6.838 2.821) Object(id(Ground_Stock_smoke_alarm) class(Detector) taxonomy(Building FireLifeSafety Detection DetectionAssembly Detector SmokeDetector OpticalSmokeDetector) layer(Equipment))
+    [
+      [ S(0.112 0.048 0.112) !I(Cylinder material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Stock_socket ->
+  [ T(8.6064 0.26 10.763) Object(id(Ground_Stock_socket) class(Outlet) taxonomy(Building ElectricalPowerLighting FinalCircuit OutletAssembly Outlet SocketOutlet WallSocketOutlet) layer(Electrical))
+    [
+      [ S(0.11 0.086 0.046) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load ->
+  [ T(29.34 0 6.51) Object(id(Ground_Load) class(Room) taxonomy(Building SpatialOrganisation OccupiedSpace SupportSpace Room GoodsHandlingRoom ReceivingBay) layer(Temporary))
+    [
+      Bom_Ground_Load_loading_bay
+      Bom_Ground_Load_rack
+      Bom_Ground_Load_bollard
+      Bom_Ground_Load_light
+      Bom_Ground_Load_diffuser
+      Bom_Ground_Load_smoke_alarm
+      Bom_Ground_Load_socket
+    ]
+  ]
+
+Bom_Ground_Load_loading_bay ->
+  [ T(-1.912533333 0 -2.8644) Object(id(Ground_Load_loading_bay) class(Dock) taxonomy(Building SpecialistSystems Industrial LogisticsAssembly Dock LoadingDock DockLevellerAssembly) layer(Equipment))
+    [
+      [ S(1.5 0.2 0.97) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_rack ->
+  [ T(0 0 2.4738) Object(id(Ground_Load_rack) class(Rack) taxonomy(Building FurnitureEquipment UserEquipment StorageRackAssembly Rack StorageRack PalletStorageRack) layer(Furniture))
+    [
+      [ S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 0.435 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 0.87 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 1.305 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0 1.6704 0) S(1.3 0.045 0.6) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(-0.598 0 -0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(-0.598 0 0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0.598 0 -0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+      [ T(0.598 0 0.264) S(0.042 1.74 0.042) !I(CubeY material(dark_metal) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_bollard ->
+  [ T(1.912533333 0 -2.8644) Object(id(Ground_Load_bollard) class(Bollard) taxonomy(Building SiteCivil Traffic ProtectionAssembly Bollard FixedBollard SteelFixedBollard) layer(Terrain))
+    [
+      [ S(0.18 0.74 0.18) !I(Cylinder material(blue_sign) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_light ->
+  [ T(0 6.82 0) Object(id(Ground_Load_light) class(Luminaire) taxonomy(Building ElectricalPowerLighting Lighting LuminaireAssembly Luminaire CeilingLuminaire RecessedLEDPanel) layer(Electrical))
+    [
+      [ S(0.44 0.06 0.34) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_diffuser ->
+  [ T(1.4996 6.803 -2.3436) Object(id(Ground_Load_diffuser) class(AirTerminal) taxonomy(Building MechanicalHVAC AirDistribution TerminalAssembly AirTerminal SupplyDiffuser SquareCeilingDiffuser) layer(Hvac))
+    [
+      [ S(0.28 0.072 0.28) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_smoke_alarm ->
+  [ T(-1.304 6.838 1.6926) Object(id(Ground_Load_smoke_alarm) class(Detector) taxonomy(Building FireLifeSafety Detection DetectionAssembly Detector SmokeDetector OpticalSmokeDetector) layer(Equipment))
+    [
+      [ S(0.112 0.048 0.112) !I(Cylinder material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Load_socket ->
+  [ T(2.1516 0.26 6.423) Object(id(Ground_Load_socket) class(Outlet) taxonomy(Building ElectricalPowerLighting FinalCircuit OutletAssembly Outlet SocketOutlet WallSocketOutlet) layer(Electrical))
+    [
+      [ S(0.11 0.086 0.046) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office ->
+  [ T(29.34 0 17.36) Object(id(Ground_Office) class(Room) taxonomy(Building SpatialOrganisation OccupiedSpace CommercialSpace Room Office Workspace) layer(Temporary))
+    [
+      Bom_Ground_Office_desk
+      Bom_Ground_Office_chair
+      Bom_Ground_Office_data_outlet
+      Bom_Ground_Office_light
+      Bom_Ground_Office_diffuser
+      Bom_Ground_Office_smoke_alarm
+      Bom_Ground_Office_socket
+    ]
+  ]
+
+Bom_Ground_Office_desk ->
+  [ T(-1.912533333 0 -1.9096) Object(id(Ground_Office_desk) class(Desk) taxonomy(Building FurnitureEquipment LooseFurniture WorksurfaceAssembly Desk WorkDesk RectangularWorkDesk) layer(Furniture))
+    [
+      [ T(0 0.688 0) S(1.3 0.042 0.7) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(-0.52 0 -0.252) S(0.054 0.688 0.054) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(-0.52 0 0.252) S(0.054 0.688 0.054) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(0.52 0 -0.252) S(0.054 0.688 0.054) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(0.52 0 0.252) S(0.054 0.688 0.054) !I(CubeY material(wood_oak) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_chair ->
+  [ T(0 0 1.6492) Object(id(Ground_Office_chair) class(Seat) taxonomy(Building FurnitureEquipment LooseFurniture SeatingAssembly Seat Chair SideChair) layer(Furniture))
+    [
+      [ T(0 0.4233 0) S(0.47 0.0423 0.52) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(0 0.4565 -0.23885) S(0.47 0.3735 0.0423) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(-0.1786 0 -0.1976) S(0.0423 0.4233 0.0423) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(-0.1786 0 0.1976) S(0.0423 0.4233 0.0423) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(0.1786 0 -0.1976) S(0.0423 0.4233 0.0423) !I(CubeY material(wood_oak) 1 1) ]
+      [ T(0.1786 0 0.1976) S(0.0423 0.4233 0.0423) !I(CubeY material(wood_oak) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_data_outlet ->
+  [ T(1.912533333 4.071 2.604) Object(id(Ground_Office_data_outlet) class(Outlet) taxonomy(Building DigitalSecurityControls ICT StructuredCabling Outlet DataOutlet RJ45DataOutlet) layer(Equipment))
+    [
+      [ S(0.11 0.13 0.035) !I(CubeY material(blue_sign) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_light ->
+  [ T(0 6.82 0) Object(id(Ground_Office_light) class(Luminaire) taxonomy(Building ElectricalPowerLighting Lighting LuminaireAssembly Luminaire CeilingLuminaire RecessedLEDPanel) layer(Electrical))
+    [
+      [ S(0.44 0.06 0.34) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_diffuser ->
+  [ T(1.4996 6.803 -1.5624) Object(id(Ground_Office_diffuser) class(AirTerminal) taxonomy(Building MechanicalHVAC AirDistribution TerminalAssembly AirTerminal SupplyDiffuser SquareCeilingDiffuser) layer(Hvac))
+    [
+      [ S(0.28 0.072 0.28) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_smoke_alarm ->
+  [ T(-1.304 6.838 1.1284) Object(id(Ground_Office_smoke_alarm) class(Detector) taxonomy(Building FireLifeSafety Detection DetectionAssembly Detector SmokeDetector OpticalSmokeDetector) layer(Equipment))
+    [
+      [ S(0.112 0.048 0.112) !I(Cylinder material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Office_socket ->
+  [ T(2.1516 0.26 4.253) Object(id(Ground_Office_socket) class(Outlet) taxonomy(Building ElectricalPowerLighting FinalCircuit OutletAssembly Outlet SocketOutlet WallSocketOutlet) layer(Electrical))
+    [
+      [ S(0.11 0.086 0.046) !I(CubeY material(white_ceramic) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_01 ->
+  [ T(29.34 0 0) Object(id(Ground_Wall_01) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-2.08 0 0) S(2.36 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(2.08 0 0) S(2.36 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_01_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_01_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_01_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_01_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_01_Unit ->
+  [ Object(id(Ground_Wall_01_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_02 ->
+  [ T(13.04 0 0) Object(id(Ground_Wall_02) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-6.97 0 0) S(12.14 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(6.97 0 0) S(12.14 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_02_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_02_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_02_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_02_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_02_Unit ->
+  [ Object(id(Ground_Wall_02_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_03 ->
+  [ T(29.34 0 13.02) Object(id(Ground_Wall_03) class(Wall) taxonomy(Building Interiors InternalFabric DryPartition Wall InteriorPartition GypsumStudPartition) layer(Interior))
+    [
+      [ T(-1.855 0 0) S(2.81 6.9 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      [ T(1.855 0 0) S(2.81 6.9 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      [ T(0 2.1 0) S(0.9 4.8 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      Bom_Ground_Wall_03_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_03_Opening ->
+  [ Object(id(Ground_Wall_03_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_03_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_03_Unit ->
+  [ Object(id(Ground_Wall_03_Unit) class(Door) taxonomy(Building Interiors InternalFabric InteriorDoorAssembly Door InternalDoor SingleLeafInternalDoor) layer(Interior))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(0.888 2.092 0.046) !I(CubeY material(wood_oak) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_04 ->
+  [ T(29.34 0 21.7) Object(id(Ground_Wall_04) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-2.08 0 0) S(2.36 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(2.08 0 0) S(2.36 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_04_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_04_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_04_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_04_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_04_Unit ->
+  [ Object(id(Ground_Wall_04_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_05 ->
+  [ T(13.04 0 21.7) Object(id(Ground_Wall_05) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-6.97 0 0) S(12.14 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(6.97 0 0) S(12.14 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_05_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_05_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_05_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_05_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_05_Unit ->
+  [ Object(id(Ground_Wall_05_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_06 ->
+  [ T(0 0 10.85) A(90 1) Object(id(Ground_Wall_06) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-5.875 0 0) S(9.95 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(5.875 0 0) S(9.95 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_06_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_06_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_06_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_06_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_06_Unit ->
+  [ Object(id(Ground_Wall_06_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_07 ->
+  [ T(26.08 0 6.51) A(90 1) Object(id(Ground_Wall_07) class(Wall) taxonomy(Building Interiors InternalFabric DryPartition Wall InteriorPartition GypsumStudPartition) layer(Interior))
+    [
+      [ T(-3.48 0 0) S(6.06 6.9 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      [ T(3.48 0 0) S(6.06 6.9 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      [ T(0 2.1 0) S(0.9 4.8 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+      Bom_Ground_Wall_07_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_07_Opening ->
+  [ Object(id(Ground_Wall_07_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_07_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_07_Unit ->
+  [ Object(id(Ground_Wall_07_Unit) class(Door) taxonomy(Building Interiors InternalFabric InteriorDoorAssembly Door InternalDoor SingleLeafInternalDoor) layer(Interior))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(0.888 2.092 0.046) !I(CubeY material(wood_oak) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_08 ->
+  [ T(26.08 0 17.36) A(90 1) Object(id(Ground_Wall_08) class(Wall) taxonomy(Building Interiors InternalFabric DryPartition Wall InteriorPartition GypsumStudPartition) layer(Interior))
+    [
+      [ S(8.68 6.9 0.15) !I(CubeY material(warm_white_paint) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_09 ->
+  [ T(32.6 0 6.51) A(90 1) Object(id(Ground_Wall_09) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-3.48 0 0) S(6.06 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(3.48 0 0) S(6.06 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2.1 0) S(0.9 4.8 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_09_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_09_Opening ->
+  [ Object(id(Ground_Wall_09_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_09_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_09_Unit ->
+  [ Object(id(Ground_Wall_09_Unit) class(Door) taxonomy(Building Envelope Openings DoorAssembly Door ExternalDoor GlazedSwingDoor) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(0.888 2.092 0.046) !I(CubeY material(wood_oak) 1 1) ]
+    ]
+  ]
+
+Bom_Ground_Wall_10 ->
+  [ T(32.6 0 17.36) A(90 1) Object(id(Ground_Wall_10) class(Wall) taxonomy(Building Envelope Facade OpaqueFacade Wall ExternalWall FramedExternalWall) layer(Envelope))
+    [
+      [ T(-2.62 0 0) S(3.44 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(2.62 0 0) S(3.44 6.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ S(1.8 0.85 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      [ T(0 2 0) S(1.8 4.9 0.15) !I(CubeY material(slate_blue) 1 1) ]
+      Bom_Ground_Wall_10_Opening
+    ]
+  ]
+
+Bom_Ground_Wall_10_Opening ->
+  [ T(0 0.85 0) Object(id(Ground_Wall_10_Opening) class(Void) taxonomy(Building Envelope Openings OpeningVoid Void HostedOpening RectangularOpening) layer(Envelope))
+    [
+      Interface(id(Reveal) type(Mate) origin(0 0 0) normal(0 0 1) tangent(1 0 0) region(Point) tolerance(0.001))
+      Bom_Ground_Wall_10_Unit
+    ]
+  ]
+
+Bom_Ground_Wall_10_Unit ->
+  [ Object(id(Ground_Wall_10_Unit) class(Window) taxonomy(Building Envelope Openings WindowAssembly Window FixedWindow DoubleGlazedFixedWindow) layer(Envelope))
+    [
+      Interface(id(Seat) type(Mate) origin(0 0 0) normal(0 0 -1) tangent(1 0 0) region(Point) tolerance(0.001))
+      [ T(0 0.004 0) S(1.788 1.142 0.046) !I(CubeY material(glass_blue) 1 1) ]
+    ]
+  ]
+
+Bom_Roof ->
+  [ T(0 6.9 0) Object(id(Roof) class(Storey) taxonomy(Building SpatialOrganisation SpatialBreakdown LevelContext Storey RoofLevel RoofServiceLevel) layer(Temporary))
+    [
+      Bom_RoofCover
+    ]
+  ]
+
+Bom_RoofCover ->
+  [ T(16.3 0 10.85) Object(id(RoofCover) class(Roof) taxonomy(Building Envelope Roofing FlatRoofAssembly Roof FlatRoof LowSlopeMembraneRoof) layer(Envelope))
+    [
+      [ S(33.3 0.23 22.4) !I(CubeY material(steel_dark) 1 1) ]
+    ]
+  ]
+
+Bom_PrimaryFrame ->
+  [ T(16.3 5.93 10.6) Object(id(PrimaryFrame) class(Beam) taxonomy(Building Structure PrimaryFrame BeamColumnFrame Beam PrimaryBeam SteelPrimaryBeam) layer(Structure))
+    [
+      [ S(31.6 0.58 0.5) !I(CubeY material(dark_metal) 1 1) ]
+    ]
+  ]
+
+Bom_ColumnWest ->
+  [ T(0.28 0 10.6) Object(id(ColumnWest) class(Column) taxonomy(Building Structure PrimaryFrame BeamColumnFrame Column FrameColumn SteelFrameColumn) layer(Structure))
+    [
+      [ S(0.38 5.94 0.39) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_ColumnEast ->
+  [ T(32.32 0 10.6) Object(id(ColumnEast) class(Column) taxonomy(Building Structure PrimaryFrame BeamColumnFrame Column FrameColumn SteelFrameColumn) layer(Structure))
+    [
+      [ S(0.38 5.94 0.39) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_YardDrive ->
+  [ T(17.1 -0.56 -1.7) Object(id(YardDrive) class(Pavement) taxonomy(Building SiteCivil Traffic VehicleAccess Pavement Driveway ConcreteDriveway) layer(Terrain))
+    [
+      [ S(26 0.13 2.4) !I(CubeY material(concrete_gray) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplyFan ->
+  [ T(1.7 4.25 4.2) Object(id(StockSupplyFan) class(Fan) taxonomy(Building MechanicalHVAC AirsidePlant FanAssembly Fan SupplyFan InlineSupplyFan) layer(Hvac))
+    [
+      Interface(id(Outlet) type(DuctPort) origin(0.2 0.15 0) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ S(0.4 0.3 0.4) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplySplit ->
+  [ T(4.3 4.25 4.2) Object(id(StockSupplySplit) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Inlet) type(DuctPort) origin(-0.4 0.15 0) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(SouthOutlet) type(DuctPort) origin(0.4 0.15 -0.3) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(NorthOutlet) type(DuctPort) origin(0.4 0.15 0.3) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ S(0.8 0.3 1) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplyRejoin ->
+  [ T(12.8 4.25 4.2) Object(id(StockSupplyRejoin) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(SouthInlet) type(DuctPort) origin(-0.4 0.15 -0.3) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(NorthInlet) type(DuctPort) origin(-0.4 0.15 0.3) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(Outlet) type(DuctPort) origin(0.4 0.15 0) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ S(0.8 0.3 1) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplyTerminal ->
+  [ T(16.3 4.25 4.2) Object(id(StockSupplyTerminal) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Inlet) type(DuctPort) origin(-0.1 0.15 0) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ S(0.2 0.3 0.4) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSouthDamper ->
+  [ T(8.5 4.28 3.9) Object(id(StockSouthDamper) class(Damper) taxonomy(Building MechanicalHVAC AirDistribution DuctControl Damper VolumeDamper OpposedBladeDamper) layer(Hvac))
+    [
+      Interface(id(Inlet) type(DuctPort) origin(-0.2 0.12 0) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(Outlet) type(DuctPort) origin(0.2 0.12 0) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ S(0.4 0.24 0.32) !I(CubeY material(dark_metal) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupply ->
+  [ Object(id(StockSupply) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Start) type(DuctPort) origin(1.9 4.4 4.2) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(End) type(DuctPort) origin(3.9 4.4 4.2) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ T(2.9 4.31 4.2) S(2 0.18 0.25) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplySouth ->
+  [ Object(id(StockSupplySouth) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Start) type(DuctPort) origin(4.7 4.4 3.9) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(End) type(DuctPort) origin(8.3 4.4 3.9) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ T(6.5 4.31 3.9) S(3.6 0.18 0.25) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplySouthDownstream ->
+  [ Object(id(StockSupplySouthDownstream) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Start) type(DuctPort) origin(8.7 4.4 3.9) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(End) type(DuctPort) origin(12.4 4.4 3.9) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ T(10.55 4.31 3.9) S(3.7 0.18 0.25) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplyNorth ->
+  [ Object(id(StockSupplyNorth) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Start) type(DuctPort) origin(4.7 4.4 4.5) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(End) type(DuctPort) origin(12.4 4.4 4.5) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ T(8.55 4.31 4.5) S(7.7 0.18 0.25) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]
+
+Bom_StockSupplyDischarge ->
+  [ Object(id(StockSupplyDischarge) class(Duct) taxonomy(Building MechanicalHVAC AirDistribution DuctRun Duct RectangularDuct GalvanisedSupplyDuct) layer(Hvac))
+    [
+      Interface(id(Start) type(DuctPort) origin(13.2 4.4 4.2) normal(-1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      Interface(id(End) type(DuctPort) origin(16.2 4.4 4.2) normal(1 0 0) tangent(0 0 1) region(PlaneRectangle 0.25 0.18) tolerance(0.001))
+      [ T(14.7 4.31 4.2) S(3 0.18 0.25) !I(CubeY material(steel_satin) 1 1) ]
+    ]
+  ]

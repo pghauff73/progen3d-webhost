@@ -1,0 +1,21 @@
+# PROPOSED curved primitive syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        Cylinder(
+            azimuth(20 220)
+            topology(solid)
+            close(all)
+            segments(48 1)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.3
+    )
+]
+
+
+# Studio design study: Start · radial segments.
+# Nominal 48; comparison 46. The Gallery edition selector opens either version.
+# Explore Start · radial segments using the tested comparison setting.

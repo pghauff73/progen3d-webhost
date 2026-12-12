@@ -145,23 +145,6 @@
       radial-gradient(circle at 50% 45%, rgba(255,255,255,.05), rgba(255,255,255,0) 45%),
       linear-gradient(180deg,#091127,#070c18);
   }
-  canvas{
-    width:100%;
-    height:100%;
-    display:block;
-  }
-  .hud{
-    position:absolute;
-    right:12px;
-    top:12px;
-    width:280px;
-    padding:10px;
-    background:rgba(6,10,24,.78);
-    border:1px solid var(--line);
-    border-radius:12px;
-    backdrop-filter:blur(8px);
-    font-size:12px;
-  }
   .hud .title{font-weight:700;margin-bottom:6px}
   .hud .line{display:flex;justify-content:space-between;gap:8px;margin:3px 0}
   .badge{
@@ -220,6 +203,7 @@
     }
   }
 </style>
+  <link rel="stylesheet" href="../paper-studio/host.css">
 </head>
 <body>
 <div class="app">
@@ -432,31 +416,8 @@
       </div>
 
       <div class="group">
-        <div class="group-title">Viewer</div>
-        <div class="row3">
-          <div>
-            <label for="viewYaw">View Yaw</label>
-            <input id="viewYaw" type="number" step="0.01" value="0.65" />
-          </div>
-          <div>
-            <label for="viewPitch">View Pitch</label>
-            <input id="viewPitch" type="number" step="0.01" value="-0.45" />
-          </div>
-          <div>
-            <label for="viewZoom">Zoom</label>
-            <input id="viewZoom" type="number" step="0.1" value="6.2" />
-          </div>
-        </div>
-        <div class="small">Drag in the viewer to orbit. Mouse wheel zooms.</div>
-      </div>
-    </div>
-  </aside>
-
-  <section class="viewer">
-    <div class="viewer-header">3D Viewer</div>
-    <div class="viewer-body">
-      <canvas id="viewerCanvas"></canvas>
-      <div class="hud" id="hud">
+        <div class="group-title">Overlap results</div>
+        <div class="hud" id="hud">
         <div class="title">Result</div>
         <div class="line"><span>Status</span><span class="badge" id="hudStatus">Idle</span></div>
         <div class="line"><span>Metric</span><span id="hudMetric">-</span></div>
@@ -465,6 +426,14 @@
         <div class="line"><span>Surface Area</span><span id="hudSurface">-</span></div>
         <div class="line"><span>Distance</span><span id="hudDistance">-</span></div>
       </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="viewer">
+    <div class="viewer-header">3D Viewer</div>
+    <div class="viewer-body">
+      <iframe class="paper-studio-frame" src="../paper-studio/workshop.html?site=preview" title="Paper Studio 0.82" allowfullscreen></iframe>
     </div>
   </section>
 
@@ -476,6 +445,7 @@
   </section>
 </div>
 
-  <script src="cube.js?v=20260315-legacy-note"></script>
+  <script src="../paper-studio/host.js"></script>
+  <script src="cube.js?v=paper-082"></script>
 </body>
 </html>

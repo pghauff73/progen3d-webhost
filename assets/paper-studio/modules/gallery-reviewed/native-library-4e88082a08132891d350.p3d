@@ -1,0 +1,16 @@
+Start -> Table(1400)
+Table(w) ->
+  [ T(0 (720*1.0) 0) Slab(w 30 760) ]
+  [ T(-540 0 0) End ] [ T(540 0 0) End ]
+  [ T(0 180 0) Slab(1010 90 45) ]
+End ->
+  [ Slab(90 55 620) ]
+  [ T(0 55 0) Slab(70 610 70) ]
+  [ T(0 665 0) Slab(80 55 600) ]
+Slab(w h d) -> S(w h d)
+  I(CubeY material(amberwarmwood) 1 1)
+
+
+# Studio design study: Table · Y offset.
+# Nominal 720; comparison 810. The Gallery edition selector opens either version.
+# Explore Table · Y offset using the tested comparison setting.

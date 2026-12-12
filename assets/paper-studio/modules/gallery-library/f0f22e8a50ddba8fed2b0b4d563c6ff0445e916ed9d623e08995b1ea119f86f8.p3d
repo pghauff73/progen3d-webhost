@@ -1,0 +1,7 @@
+Start ->
+    R Height(2 5)
+    Tower(Height)
+
+Tower(h) ->
+    S(1 h 1)
+    I(Cube material(whitepaintmatte) 1 0.5)

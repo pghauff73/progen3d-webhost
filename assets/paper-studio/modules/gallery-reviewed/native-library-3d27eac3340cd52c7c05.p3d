@@ -1,0 +1,9 @@
+Start -> Row(4 (1.25*1.0))
+Row(n spacing) n ->
+  [ T(Row_count*spacing 0 0)
+    S(0.65 1.8 0.65)
+    I(CubeY material(plaster) 1 0.5) ]
+
+# Studio design study: Start · Row spacing.
+# Nominal 1.25; comparison 1.40625. The Gallery edition selector opens either version.
+# Explore Start · Row spacing using the tested comparison setting.

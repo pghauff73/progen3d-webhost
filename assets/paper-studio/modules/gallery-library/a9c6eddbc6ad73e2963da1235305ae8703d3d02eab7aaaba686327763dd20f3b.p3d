@@ -1,0 +1,13 @@
+Start -> Carcass Shelves(4)
+Carcass ->
+  [ T(-291 0 0) Board(18 900 300) ]
+  [ T(291 0 0) Board(18 900 300) ]
+  [ T(0 0 0) Board(564 18 300) ]
+  [ T(0 882 0) Board(564 18 300) ]
+  [ T(0 0 -153) Board(600 900 6) ]
+Shelves(n) -> Even(n n+1)
+Even(n slots) n ->
+  [ T(0 Even_count*882/slots+882/slots 0)
+    Board(562 18 286) ]
+Board(w h d) -> S(w h d)
+  I(CubeY material(amberwarmwood) 1 1)

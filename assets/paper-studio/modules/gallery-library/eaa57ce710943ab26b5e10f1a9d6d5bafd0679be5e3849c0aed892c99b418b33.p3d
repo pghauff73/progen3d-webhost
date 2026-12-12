@@ -1,0 +1,7 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Accelerating Decelerating
+
+Accelerating -> [ T(-4+accelerate(cycle(t,4))*3 0 0) S(0.5 1 0.5) !I(Cube material(pastelbluemattepaint) 1 0.3) ]
+Decelerating -> [ T(1+decelerate(cycle(t,4))*3 0 0) S(0.5 1 0.5) !I(Cube material(amberwarmwood) 1 0.3) ]

@@ -1,0 +1,10 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R* Mat(0 18) Sample(Mat)
+
+Sample(m) ->
+[
+    S(2 2 2)
+    !I(Cube index(m) 1 0.35)
+]

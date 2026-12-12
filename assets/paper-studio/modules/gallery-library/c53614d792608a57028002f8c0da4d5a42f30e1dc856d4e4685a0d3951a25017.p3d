@@ -1,0 +1,15 @@
+# PROPOSED curved primitive syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        Sphere(
+            clip(0 1 0 0.35 positive)
+            topology(solid)
+            close(all)
+        )
+        material(bluewhiteglossysmoothglass)
+        0.85
+        0.3
+    )
+]

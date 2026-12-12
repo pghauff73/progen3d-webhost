@@ -1,0 +1,20 @@
+# Eight bent tubes. All radii, pitch and lengths use the original model units.
+# Each wall is built from touching closed annular sectors. The open mouths accept the ferrules.
+Start -> TubeBank(8 0.42 0.29 0.12 0.025)
+TubeBank(channels pitch bend outer wall) channels ->
+ [ T((TubeBank_count-(channels-1)/2)*pitch 0 0) Bore(outer outer-wall bend) ]
+Bore(outer bore bend) ->
+ WallSegments(16 outer bore bend)
+ [ T(0 0 -2) Ferrule(bore outer) ] [ T(0 0 2) Ferrule(bore outer) ]
+WallSegments(count outer bore bend) count ->
+ Section(outer bore bend radians(360*WallSegments_count/count) radians(360*(WallSegments_count+1)/count))
+Section(outer bore bend a b) ->
+ !I(Loft(
+ section(-2 Polygon outer*cos(a) outer*sin(a) outer*cos(b) outer*sin(b) bore*cos(b) bore*sin(b) bore*cos(a) bore*sin(a))
+ section(-1 Polygon outer*cos(a) outer*sin(a) outer*cos(b) outer*sin(b) bore*cos(b) bore*sin(b) bore*cos(a) bore*sin(a))
+ section(0 Polygon bend+outer*cos(a) outer*sin(a) bend+outer*cos(b) outer*sin(b) bend+bore*cos(b) bore*sin(b) bend+bore*cos(a) bore*sin(a))
+ section(1 Polygon outer*cos(a) outer*sin(a) outer*cos(b) outer*sin(b) bore*cos(b) bore*sin(b) bore*cos(a) bore*sin(a))
+ section(2 Polygon outer*cos(a) outer*sin(a) outer*cos(b) outer*sin(b) bore*cos(b) bore*sin(b) bore*cos(a) bore*sin(a))
+ cap(all)) material(copperbrushedmetal) 1 0.35)
+Ferrule(bore outer) ->
+ A(90 0) !I(Revolve(profile(Polygon outer -0.05 outer*1.22 -0.05 outer*1.28 -0.035 outer*1.28 0.035 outer*1.22 0.05 outer 0.05) angle(0 360) segments(32) cap(all)) material(silverbrushedmetal) 1 0.35)

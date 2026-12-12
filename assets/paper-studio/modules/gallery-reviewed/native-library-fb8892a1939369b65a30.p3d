@@ -1,0 +1,26 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Tower(-6 -3 8 1.4) Tower(-3 2 12 1.1) Tower(0 -2 10 1.8) Tower(3 3 15 1.2) Tower(6 -1 7 2.0)
+
+Tower(x z h d) ->
+[
+    T(x 0 z)
+    S(d*1.7 (0.35*1.0) d*1.7)
+    !I(Cylinder material(darkslatesmoothstone) 1 0.45)
+]
+[
+    T(x 0.35 z)
+    S(d h d)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.25)
+]
+[
+    T(x h+0.35 z)
+    S(d*1.25 0.5 d*1.25)
+    !I(Sphere material(bluewhiteglossysmoothglass) 0.75 0.25)
+]
+
+
+# Studio design study: Tower · local Y scale.
+# Nominal 0.35; comparison 0.39375. The Gallery edition selector opens either version.
+# Explore Tower · local Y scale using the tested comparison setting.

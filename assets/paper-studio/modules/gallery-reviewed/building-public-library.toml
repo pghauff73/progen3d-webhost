@@ -1,0 +1,15 @@
+# Public library · fixed revision 7 building template.
+# Opening widths in millimetres. Select an opening to inspect its geometry.
+building_template = "public_library.r7"
+
+[opening_width_mm]
+EntryDoor = 1450
+DoorClerestory = 1450
+LobbyStreetGlazing = 2950
+ReadingWestLight = 3100
+ReadingWestView = 2900
+
+
+# Studio design study: EntryDoor · opening width (mm).
+# Nominal 1450; comparison 1305. The Gallery edition selector opens either version.
+# Explore EntryDoor · opening width (mm) using the tested comparison setting.

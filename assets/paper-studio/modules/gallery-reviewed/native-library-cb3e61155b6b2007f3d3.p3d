@@ -1,0 +1,56 @@
+# Interference table | period 8 s | 24 stations on three concentric tracks
+# Edit the third Start argument (relative phase in degrees) from 0 to 60.
+# Inner and middle tracks show counter-propagating waves. The outer track adds them.
+# The phase offset turns the nodal diameters by minus one quarter of the edit.
+Start -> Table(cycle(t,8)*360 0.69 0)
+
+Table(clock amplitude offset) ->
+    [ T(0 -0.35 0) S(11.20 0.35 11.20)
+      I(Cylinder(segments(96)) material(charcoalroughmetal) 1 0.5) ]
+    [ S(10.55 0.105 10.55)
+      I(Cylinder(topology(shell) radial(0.91 1) close(all) segments(96)) material(steelshinyroughmetal) 1 0.5) ]
+    [ S(7.02 0.105 7.02)
+      I(Cylinder(topology(shell) radial(0.90 1) close(all) segments(96)) material(cyanneonglowingactive) 1 0.5) ]
+    [ S(4.55 0.105 4.55)
+      I(Cylinder(topology(shell) radial(0.88 1) close(all) segments(96)) material(ambermetalpolished) 1 0.5) ]
+    [ S(1.55 0.17 1.55) I(Cylinder(segments(48)) material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.17 0) S(1.40 0.08 1.40) I(Cylinder(segments(48)) material(charcoalroughmetal) 1 0.5) ]
+    Stations(24 clock amplitude offset)
+
+Stations(n clock amplitude offset) n ->
+    [ A(Stations_count*15 1)
+      Station(amplitude*cos(radians(Stations_count*30-clock))
+              amplitude*cos(radians(Stations_count*30+clock+offset))
+              cos(radians(Stations_count*30+offset/2))) ]
+
+Station(waveA waveB spatialEnvelope) ->
+    R CapDiameter(0.33 0.44)
+    [ T(0 0.105 2.13) InnerPost(1.20+waveA CapDiameter) ]
+    [ T(0 0.105 3.34) MiddlePost(1.20+waveB CapDiameter) ]
+    [ T(0 0.105 5.02) OutputPost(1.64+waveA+waveB CapDiameter spatialEnvelope) ]
+
+InnerPost(height diameter) ->
+    Stem(height)
+    [ T(0 height 0) S(diameter 0.13 diameter)
+      I(Cylinder(segments(16)) material(ambermetalpolished) 1 0.5) ]
+
+MiddlePost(height diameter) ->
+    Stem(height)
+    [ T(0 height 0) S(diameter 0.13 diameter)
+      I(Cylinder(segments(16)) material(cyanneonglowingactive) 1 0.5) ]
+
+OutputPost(height diameter envelope) ->
+    Stem(height)
+    [ T(0 height 0) S(diameter*1.65 0.18 diameter*1.65) OutputCap(envelope) ]
+
+Stem(height) ->
+    [ S(0.19 height 0.19) I(Cylinder(segments(12)) material(steelshinyroughmetal) 1 0.5) ]
+
+OutputCap(envelope) -> ?(abs(envelope)<0.01) NodeCap : ActiveCap
+NodeCap -> I(Cylinder(segments(16)) material(purplemattepaint) 1 0.5)
+ActiveCap -> I(Cylinder(segments(16)) material(warmwhitematteplaster) 1 0.5)
+
+
+# Studio design study: Table · radial segments.
+# Nominal 96; comparison 94. The Gallery edition selector opens either version.
+# Explore Table · radial segments using the tested comparison setting.

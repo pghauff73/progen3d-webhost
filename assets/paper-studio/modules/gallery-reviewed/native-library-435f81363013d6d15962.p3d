@@ -1,0 +1,35 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# Mixes parameters, random values, iteration counters, alternate productions,
+# materials, time functions, and scoped transforms.
+Start -> R* Count(4 7) R Height(3 7) R Width(0.8 1.6) Plaza TowerRing(Count Height Width) Beacon
+
+Plaza -> [ T(0 -0.25 0) S((14*1.0) 0.25 14) !I(Cube material(lightgreyroughconcrete) 1 0.6) ]
+
+TowerRing(count h w) count ->
+[
+    A(TowerRing_count*(360/count) 1)
+    T(5 0 0)
+    S(w h w)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.25)
+]
+
+Beacon ; 0.75 ->
+[
+    T(0 1+oscillate(t,0,2,4) 0)
+    S(1.3 1.3 1.3)
+    !I(Sphere material(cyanglowingglass) 0.8 0.22)
+]
+->
+[
+    T(0 1 0)
+    A(spin(t,20) 1)
+    S(1 3 1)
+    !I(Cube material(amberwarmwood) 1 0.3)
+]
+
+
+# Studio design study: Plaza · local X scale.
+# Nominal 14; comparison 15.75. The Gallery edition selector opens either version.
+# Explore Plaza · local X scale using the tested comparison setting.

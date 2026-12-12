@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grammar Reader WebGLr2 - Modular Editor</title>
+  <title>ProGen3D Paper Studio · Modular Editor</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Montserrat:wght@700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/editor.css?v=20260315-galleryfix">
-  <link rel="stylesheet" href="css/editor-layout-target.css?v=20260315-galleryfix">
-  <link rel="stylesheet" href="css/editor-diagnostics.css?v=20260315-galleryfix">
+  <link rel="stylesheet" href="css/editor.css?v=paper-082">
+  <link rel="stylesheet" href="css/editor-layout-target.css?v=paper-082">
+  <link rel="stylesheet" href="css/editor-diagnostics.css?v=paper-082">
+  <link rel="stylesheet" href="../paper-studio/host.css">
 </head>
 <body>
   <main class="app-shell">
@@ -56,20 +57,7 @@ Tower( h ) -&gt; S ( 1 h 1 ) I ( CubeY grayStone 0.25 )</textarea>
       <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
       <section class="card viewer-card">
-        <header>
-          <div class="card-title-wrap">
-            <h2>Scene Viewer</h2>
-            <p class="card-subtitle">Angled-down home camera, enhanced key/fill/rim lighting, richer procedural materials, an XZ construction grid, an orientation axis widget, and XZ-plane auto orbit are built into the viewport.</p>
-          </div>
-          <div class="toolbar editor-viewer-toolbar">
-            <button id="editorOrbitToggleBtn" class="btn ghost" title="Play/Pause slow orbit">Auto Orbit</button>
-          </div>
-        </header>
-        <div class="body viewer-body">
-          <div class="editor-viewer-stage">
-            <canvas id="glcanvas" aria-label="WebGL scene canvas">Your browser does not support the canvas element.</canvas>
-          </div>
-        </div>
+        <iframe class="paper-studio-frame" src="../paper-studio/workshop.html?site=editor" title="Paper Studio 0.82" allowfullscreen></iframe>
       </section>
 
       <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>
@@ -88,22 +76,22 @@ Tower( h ) -&gt; S ( 1 h 1 ) I ( CubeY grayStone 0.25 )</textarea>
     </div>
   </main>
 
-  <script src="js/core/helpers.js?v=20260315-galleryfix"></script>
-  <script src="js/core/renderer.js?v=20260315-galleryfix"></script>
-  <script src="js/core/scene.js?v=20260315-galleryfix"></script>
-  <script src="js/core/scope-context.js?v=20260315-galleryfix"></script>
-  <script src="js/core/variables.js?v=20260315-galleryfix"></script>
-  <script src="js/core/substitution.js?v=20260315-galleryfix"></script>
-  <script src="js/core/math-eval.js?v=20260315-galleryfix"></script>
-  <script src="js/core/lexer-token.js?v=20260315-galleryfix"></script>
-  <script src="js/core/grammar.js?v=20260315-galleryfix"></script>
-  <script src="js/optional/smart-editor-v0.4.js?v=20260315-galleryfix"></script>
-  <script src="js/app/editor-app.js?v=20260315-galleryfix"></script>
-  <script src="js/app/storage.js?v=20260315-galleryfix"></script>
-  <script src="js/app/actions-extra.js?v=20260315-galleryfix"></script>
-  <script src="js/app/ui-redesign.js?v=20260315-galleryfix"></script>
-  <script src="js/app/ui-layout-target.js?v=20260315-galleryfix"></script>
-  <script src="js/app/ui-resizable-layout.js?v=20260315-galleryfix"></script>
-  <script src="js/app/editor-diagnostics.js?v=20260315-galleryfix"></script>
+  <script src="js/core/helpers.js?v=paper-082"></script>
+  <script src="../paper-studio/host.js?v=paper-082"></script>
+  <script src="js/core/scene.js?v=paper-082"></script>
+  <script src="js/core/scope-context.js?v=paper-082"></script>
+  <script src="js/core/variables.js?v=paper-082"></script>
+  <script src="js/core/substitution.js?v=paper-082"></script>
+  <script src="js/core/math-eval.js?v=paper-082"></script>
+  <script src="js/core/lexer-token.js?v=paper-082"></script>
+  <script src="js/core/grammar.js?v=paper-082"></script>
+  <script src="js/optional/smart-editor-v0.4.js?v=paper-082"></script>
+  <script src="js/app/editor-app.js?v=paper-082"></script>
+  <script src="js/app/storage.js?v=paper-082"></script>
+  <script src="js/app/actions-extra.js?v=paper-082"></script>
+  <script src="js/app/ui-redesign.js?v=paper-082"></script>
+  <script src="js/app/ui-layout-target.js?v=paper-082"></script>
+  <script src="js/app/ui-resizable-layout.js?v=paper-082"></script>
+  <script src="js/app/editor-diagnostics.js?v=paper-082"></script>
 </body>
 </html>

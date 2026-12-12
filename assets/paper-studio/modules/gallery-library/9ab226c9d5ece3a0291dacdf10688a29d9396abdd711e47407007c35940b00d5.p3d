@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> G(0 0 -1 0) Spinner
+
+Spinner ->
+[
+    T(0 2 0)
+    VR(0 120 0)
+    S(2 0.5 1)
+    I(Cube material(silverbluepolishedmetal) 1 0.3)
+]

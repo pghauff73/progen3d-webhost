@@ -1,0 +1,11 @@
+Start -> [ S(0.10 1.0 0.10)
+           I(Cylinder material(olivegreen) 1 1) ]
+         [ T(0 1 0) Flower(5) ]
+Flower(n) -> Ring(n) [ S(0.46 0.22 0.46)
+  I(Sphere material(pollengold) 1 0.2) ]
+Ring(n) n ->
+  [ A(Ring_count*360/n 1) A(70 0) Petal ]
+Petal -> I(PetalBlade(profile(Obovate)
+  length(0.92) width(0.46) curvature(0.13)
+  camber(0.09) twist(-6) thickness(0.012)
+  segments(22 6)) material(coralpetal) 1 0.2)

@@ -1,0 +1,16 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R Choice(0 1) Decide(Choice)
+
+Decide(value) ->
+?(value>=0.5)
+[
+    S(1.5 3 1.5)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.3)
+]
+:
+[
+    S(1.5 1.5 1.5)
+    !I(Sphere material(bluewhiteglossysmoothglass) 0.85 0.35)
+]

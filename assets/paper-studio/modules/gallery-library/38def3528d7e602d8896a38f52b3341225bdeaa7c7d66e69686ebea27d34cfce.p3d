@@ -1,0 +1,11 @@
+# ProGen3D gallery edition
+# Example: 060 named materials
+# Source and validation details are in the gallery.
+
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> PlasterBlock MetalBlock GlassBlock
+PlasterBlock -> [ T(-2 0 0) S(1 1 1) !I(Cube material(warmwhitematteplaster) 1 0.4) ]
+MetalBlock -> [ T(0 0 0) S(1 1 1) !I(Cube material(steelshinyroughmetal) 1 0.4) ]
+GlassBlock -> [ T(2 0 0) S(1 1 1) !I(Cube material(smokytransparentglass) 0.65 0.4) ]

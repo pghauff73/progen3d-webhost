@@ -1,0 +1,47 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_sofa
+
+FurnitureRule_sofa ->
+  [ T(0 0 0) A(0 1)
+    Object(id(sofa) class(Furniture) taxonomy(Furniture seating group sofa) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(sofa__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(seat_mount) type(Mate) origin(0 0.315 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.46 -0.3925) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.3875 0) T(0 0.0725 0) A(90 0) !I(Extrude(RoundedRect(2.14 0.9 0.037) 0.145 cap(all)) material(terracottafabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(seat_mount) type(Mate) origin(0 0.315 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.1575 0) T(0 -0.1575 0) S((2.085*1.0) 0.315 0.845) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.46 -0.3925) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.68 -0.3925) T(0 -0.22 0) S(2.126 0.44 0.115) !I(CubeY material(terracottafabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-1.025 0.57 0.01) T(0 -0.11 0) S(0.09 0.22 0.852) !I(CubeY material(terracottafabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(sofa__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(1.025 0.57 0.01) T(0 -0.11 0) S(0.09 0.22 0.852) !I(CubeY material(terracottafabric) 1 1) ]
+        ]
+      ]
+      Connect(id(sofa__seat_mount) source(sofa__seat seat_mount) target(sofa__plinth seat_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(sofa__backrest_seat) source(sofa__backrest backrest_seat) target(sofa__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_sofa · local X scale.
+# Nominal 2.085; comparison 2.345625. The Gallery edition selector opens either version.
+# Explore FurnitureRule_sofa · local X scale using the tested comparison setting.

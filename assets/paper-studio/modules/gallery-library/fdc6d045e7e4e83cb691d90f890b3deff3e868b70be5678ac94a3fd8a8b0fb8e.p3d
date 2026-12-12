@@ -1,0 +1,10 @@
+Start -> Rosette(17)
+Rosette(n) n ->
+  [ A(Rosette_count*137.5 1)
+    A(68-Rosette_count*2.5 0)
+    S(1 1-Rosette_count*0.027 1) Blade ]
+Blade -> I(LeafBlade(profile(Lanceolate)
+  length(2.2) width(0.48) curvature(0.20)
+  camber(0.09) twist(3) thickness(0.025)
+  widthPower(0.75) segments(24 6))
+  material(silverfoliage) 1 0.2)

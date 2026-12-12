@@ -1,0 +1,16 @@
+# Oblique impact in SI units. Play the physics timeline and select either sphere.
+# The hot sphere enters from the left. Both bodies are free to move and spin.
+Start ->
+    G(0 0 -1 0)
+    [ T(-0.55 0.14 0) S((1*1.0) 1 1) P(4) V(1.8 0.75 0)
+      Surface(330) I(Sphere material(copperpolishedmetal) 1 0.25) ]
+    [ T(0.55 0 0) S(1 1 1) P(4)
+      Surface(295) I(Sphere material(bluepaintmatte) 1 0.25) ]
+
+Surface(kelvin) ->   
+ T(0 0 0)
+
+
+# Studio design study: Start · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Uses the authored geometry. The original includes additional desktop declarations for ElasticModulus, ContactLayer, ContactThermal. This edition displays geometry and available authored motion.

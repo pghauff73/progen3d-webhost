@@ -1,0 +1,11 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R* Floors(3 8) FloorStack(Floors)
+
+FloorStack(count) count ->
+[
+    T(0 FloorStack_count*0.8 0)
+    S(3 0.72 3)
+    !I(Cube material(offwhiteceramic) 1 0.3)
+]

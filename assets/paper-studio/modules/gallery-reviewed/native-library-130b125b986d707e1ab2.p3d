@@ -1,0 +1,35 @@
+# ProGen3D gallery edition
+# Example: 207 asymmetric polygon
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(Shaft8 polygon(
+                -0.500  0.183
+                -0.236 -0.480
+                -0.196 -0.500
+                 0.453 -0.338
+                 0.500 -0.279
+                 0.325  0.453
+                 0.266  0.500
+                -0.480  0.223
+            ))
+            at(0 Shaft8 scale(2 2))
+            hold(12)
+            cap(all)
+        )
+        material(charcoalroughmetal)
+        1
+        0.25
+    )
+]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

@@ -36,9 +36,7 @@ render_header('Gallery', 'gallery');
         </div>
       </div>
       <div id="galleryViewerStage" class="gallery-live-frame-wrap gallery-viewer-stage">
-        <button id="galleryPrevBtnOverlay" class="gallery-side-arrow gallery-side-arrow--left" type="button" aria-label="Previous gallery item" title="Previous published grammar">&#10094;</button>
-        <iframe id="galleryViewerFrame" class="gallery-viewer-frame" src="assets/editor/editor-modular.html?v=20260315-galleryfix" title="Gallery scene viewer" loading="lazy"></iframe>
-        <button id="galleryNextBtnOverlay" class="gallery-side-arrow gallery-side-arrow--right" type="button" aria-label="Next gallery item" title="Next published grammar">&#10095;</button>
+        <iframe allowfullscreen id="galleryViewerFrame" class="gallery-viewer-frame" src="assets/paper-studio/workshop.html?site=preview" title="Gallery scene viewer" loading="lazy"></iframe>
       </div>
     </section>
   <?php endif; ?>
@@ -73,8 +71,10 @@ render_header('Gallery', 'gallery');
   </section>
 </main>
 <?php if ($items): ?>
+<link rel="stylesheet" href="assets/paper-studio/host.css">
+<script src="assets/paper-studio/host.js"></script>
 <script>
-window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 const galleryPublishedItems = <?= json_encode(array_map(function ($item) {
     return [
         'id' => (string) $item['id'],
@@ -84,7 +84,7 @@ const galleryPublishedItems = <?= json_encode(array_map(function ($item) {
         'published' => substr((string) ($item['published_at'] ?: $item['updated_at']), 0, 19) . ' UTC',
         'content' => (string) $item['content'],
     ];
-}, $items), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+}, $items), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 
 window.addEventListener('DOMContentLoaded', () => {
   const frame = document.getElementById('galleryViewerFrame');
@@ -93,48 +93,16 @@ window.addEventListener('DOMContentLoaded', () => {
   const metaEl = document.getElementById('galleryViewerMeta');
   const openLink = document.getElementById('galleryOpenViewerLink');
   const copyLink = document.getElementById('galleryCopyLink');
-  const prevButtons = Array.from(document.querySelectorAll('#galleryPrevBtn, #galleryPrevBtnOverlay'));
-  const nextButtons = Array.from(document.querySelectorAll('#galleryNextBtn, #galleryNextBtnOverlay'));
+  const prevButtons = Array.from(document.querySelectorAll('#galleryPrevBtn'));
+  const nextButtons = Array.from(document.querySelectorAll('#galleryNextBtn'));
   const cards = Array.from(document.querySelectorAll('[data-gallery-item]'));
-  let frameReady = false;
-  let pendingItem = galleryPublishedItems[0] || null;
   let currentIndex = 0;
   let autoAdvanceTimer = null;
   let isTransitioning = false;
   let autoAdvancePaused = false;
-  let viewerOrbitPausedForHover = false;
+  const studio = new PaperStudioHost(frame);
   const AUTO_ADVANCE_MS = 4000;
   const FADE_MS = 260;
-
-  function applyViewerChrome(doc) {
-    window.PG3DSiteEmbed?.applyEmbeddedViewerChrome?.(doc);
-  }
-
-
-  function getOrbitToggle() {
-    try {
-      return frame.contentWindow?.document?.getElementById('editorOrbitToggleBtn') || null;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function isViewerOrbitOn() {
-    const button = getOrbitToggle();
-    if (!button) return false;
-    const raw = String(button.textContent || '').toLowerCase();
-    if (raw.includes('pause') || raw.includes('auto orbit: on') || raw.includes(' on')) return true;
-    if (raw.includes('play') || raw.includes('▶') || raw.includes('auto orbit: off') || raw.includes(' off')) return false;
-    return !button.classList.contains('is-off');
-  }
-
-  function setViewerOrbit(enabled) {
-    const button = getOrbitToggle();
-    if (!button) return;
-    const on = isViewerOrbitOn();
-    if (enabled === on) return;
-    button.click();
-  }
 
   function setSelectedCard(id) {
     cards.forEach((card) => {
@@ -151,16 +119,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function writeItemIntoViewer(item) {
-    const doc = frame.contentWindow.document;
-    const textarea = doc.getElementById('editorSourceInput');
-    const goBtn = doc.getElementById('editorRunBtn');
-    if (!textarea) return;
-    const prepared = window.PG3DBuiltinRules?.augmentGrammar?.(item.content || '') || { effectiveText: item.content || '' };
-    textarea.value = prepared.effectiveText || item.content || '';
-    textarea.readOnly = true;
-    textarea.dispatchEvent(new Event('input', { bubbles: true }));
-    if (goBtn) goBtn.click();
-    window.setTimeout(() => setViewerOrbit(!viewerOrbitPausedForHover), 60);
+    studio.published(item);
     titleEl.textContent = item.title || 'Untitled grammar';
     metaEl.textContent = 'By ' + (item.username || 'unknown') + ' · Published ' + (item.published || '');
     openLink.href = 'view.php?id=' + encodeURIComponent(item.id);
@@ -170,7 +129,7 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
   function transitionToItem(item, options = {}) {
-    if (!item || !frameReady || isTransitioning) return;
+    if (!item || isTransitioning) return;
     const animate = options.animate !== false;
     isTransitioning = animate;
     updateButtonState();
@@ -192,15 +151,6 @@ window.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(finalize, FADE_MS);
   }
 
-  function loadItemIntoViewer(item, options = {}) {
-    if (!item) return;
-    if (!frameReady) {
-      pendingItem = item;
-      return;
-    }
-    transitionToItem(item, options);
-  }
-
   function getItemByIndex(index) {
     const total = galleryPublishedItems.length;
     if (!total) return null;
@@ -211,7 +161,7 @@ window.addEventListener('DOMContentLoaded', () => {
   function queueByOffset(offset, options = {}) {
     const targetItem = getItemByIndex(currentIndex + offset);
     if (!targetItem) return;
-    loadItemIntoViewer(targetItem, options);
+    transitionToItem(targetItem, options);
   }
 
   function resetAutoAdvance() {
@@ -226,47 +176,36 @@ window.addEventListener('DOMContentLoaded', () => {
   }
 
 
-  stage.addEventListener('mouseenter', () => {
+  function pauseAdvance() {
     autoAdvancePaused = true;
-    viewerOrbitPausedForHover = true;
     stage.classList.add('is-hovered');
     if (autoAdvanceTimer) {
       window.clearInterval(autoAdvanceTimer);
       autoAdvanceTimer = null;
     }
-    setViewerOrbit(false);
+  }
+  stage.addEventListener('mouseenter', pauseAdvance);
+  frame.addEventListener('load', () => {
+    frame.contentDocument.addEventListener('pointerdown', pauseAdvance);
+    frame.contentDocument.addEventListener('keydown', pauseAdvance);
   });
 
   stage.addEventListener('mouseleave', () => {
     autoAdvancePaused = false;
-    viewerOrbitPausedForHover = false;
     stage.classList.remove('is-hovered');
-    setViewerOrbit(true);
     resetAutoAdvance();
   });
 
-  frame.addEventListener('load', () => {
-    frameReady = true;
-    const doc = frame.contentWindow.document;
-    applyViewerChrome(doc);
-    stage.classList.add('is-visible');
-    if (pendingItem) {
-      loadItemIntoViewer(pendingItem, { animate: false });
-      pendingItem = null;
-    }
-    window.setTimeout(() => applyViewerChrome(doc), 80);
-    window.setTimeout(() => applyViewerChrome(doc), 240);
-    window.setTimeout(() => setViewerOrbit(!viewerOrbitPausedForHover), 120);
-    updateButtonState();
-    resetAutoAdvance();
-  }, { once: true });
+  stage.classList.add('is-visible');
+  transitionToItem(galleryPublishedItems[0], { animate: false });
+  resetAutoAdvance();
 
   cards.forEach((card) => {
     const item = galleryPublishedItems.find((entry) => String(entry.id || '') === String(card.dataset.fileId || ''));
     const previewBtn = card.querySelector('.gallery-preview-btn');
     const activate = () => {
       if (!item) return;
-      loadItemIntoViewer(item, { animate: true });
+      transitionToItem(item, { animate: true });
       frame.scrollIntoView({ behavior: 'smooth', block: 'start' });
       resetAutoAdvance();
     };
@@ -289,17 +228,6 @@ window.addEventListener('DOMContentLoaded', () => {
       queueByOffset(1, { animate: true });
       resetAutoAdvance();
     });
-  });
-
-  stage?.addEventListener('mouseenter', () => {
-    if (autoAdvanceTimer) {
-      window.clearInterval(autoAdvanceTimer);
-      autoAdvanceTimer = null;
-    }
-  });
-
-  stage?.addEventListener('mouseleave', () => {
-    resetAutoAdvance();
   });
 
   document.addEventListener('visibilitychange', () => {

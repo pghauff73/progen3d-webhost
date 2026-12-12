@@ -1,0 +1,22 @@
+# Branch relay | period 8 s | recursive sheltering waves and fixed stochastic traits
+# A new seed can vary timber widths. During one loop, only phase-driven geometry moves.
+Start ->
+    [ T(0 -0.35 0) S(4.3 0.35 4.3) I(Cylinder material(darkslatesmoothstone) 1 0.5) ]
+    Branch(3 2.35 0)
+
+Branch(depth length phase) ->
+    R Girth(0.08 0.13)
+    [ S(length*Girth length length*Girth) I(Cube material(amberwarmwood) 1 0.5) ]
+    [ T(0 length 0) Fork(depth length phase) ]
+
+Fork(depth length phase) ->
+    ?(depth>0)
+        [ A(30+oscillate(t,-13,13,8,phase) 2) A(20 1) Branch(depth-1 length*0.68 phase+0.11) ]
+        [ A(-35+oscillate(t,-13,13,8,phase+0.13) 2) A(-55 1) Branch(depth-1 length*0.65 phase+0.24) ]
+    : Crown(phase)
+
+Crown(phase) ->
+    [ A(oscillate(t,-22,22,8,phase) 0)
+      I(LeafBlade(profile(Ovate) length(1.02) width(0.46) curvature(0.15) camber(0.075) twist(11) thickness(0.018) widthPower(1.05) segments(14 5)) material(sagegreenmattepaint) 1 0.5) ]
+    [ A(70 1) A(oscillate(t,18,57,8,phase+0.2) 2)
+      I(PetalBlade(profile(Obovate) length(0.89) width(0.51) curvature(0.12) camber(0.060) twist(10) thickness(0.014) widthPower(1.06) segments(14 5)) material(amberwoodaged) 1 0.5) ]

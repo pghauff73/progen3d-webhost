@@ -447,6 +447,7 @@
       .research-row{grid-template-columns:1fr}
     }
   </style>
+  <link rel="stylesheet" href="../paper-studio/host.css">
 </head>
 <body>
   <main class="page">
@@ -698,20 +699,10 @@
         <section class="panel">
           <div class="panel-header">
             <div>
-              <h2>Viewer</h2>
-              <p class="panel-subtitle">Rendered with the same grammar runtime, SVEC orbit camera, fit/reset framing, and scene renderer used by the editor.</p>
-            </div>
-            <div class="viewer-actions" aria-label="Viewer controls">
-              <button id="designerFitViewBtn" class="btn secondary" type="button">Fit View</button>
-              <button id="designerResetViewBtn" class="btn secondary" type="button">Reset View</button>
-              <button id="designerOrbitToggleBtn" class="btn secondary" type="button">Auto Orbit: Off</button>
+              <h2>Paper Studio</h2>
             </div>
           </div>
-          <div class="viewer-wrap">
-            <div class="canvas-shell">
-              <canvas id="glcanvas" aria-label="Grammar scene viewer"></canvas>
-            </div>
-          </div>
+          <iframe class="paper-studio-frame" src="../paper-studio/workshop.html?site=preview" title="Paper Studio 0.82" allowfullscreen></iframe>
         </section>
 
         <section class="panel">
@@ -807,7 +798,7 @@
   </main>
 
   <script src="../editor/js/core/helpers.js?v=20260314-designer"></script>
-  <script src="../editor/js/core/renderer.js?v=20260314-designer"></script>
+  <script src="../paper-studio/host.js"></script>
   <script src="../editor/js/core/scene.js?v=20260314-designer"></script>
   <script src="../editor/js/core/scope-context.js?v=20260314-designer"></script>
   <script src="../editor/js/core/variables.js?v=20260314-designer"></script>
@@ -833,9 +824,6 @@
       const primaryOutput = document.getElementById("designerPrimary");
       const secondaryOutput = document.getElementById("designerSecondary");
       const cubesOutput = document.getElementById("designerCubes");
-      const fitViewButton = document.getElementById("designerFitViewBtn");
-      const resetViewButton = document.getElementById("designerResetViewBtn");
-      const orbitToggleButton = document.getElementById("designerOrbitToggleBtn");
       const seedInput = document.getElementById("writerSeed");
       const generateButton = document.getElementById("writerGenerateBtn");
       const randomSeedButton = document.getElementById("writerRandomSeedBtn");
@@ -887,12 +875,6 @@
       };
       let designerResult = null;
       let currentRenderSeed = Number(seedInput && seedInput.value ? seedInput.value : Date.now()) >>> 0;
-      let orbitOn = false;
-      let orbitHandle = null;
-      let orbitResumeTimer = null;
-      let orbitSuspendedForDrag = false;
-      const ORBIT_RESUME_DELAY_MS = 900;
-
       function updateLineNumbers() {
         const text = sourceInput.value || "";
         const lineCount = Math.max(1, text.split("\n").length);
@@ -949,130 +931,8 @@
         window.PG3DConsole.renderLine(kind, message);
       };
 
-      let scene;
-      let renderer;
-      try {
-        scene = new Scene();
-        renderer = new WebGLSceneRenderer("#glcanvas", { wireframe: false });
-        renderer.updateSVECOrbitFromDrag = function (dx, dy) {
-          const currentDir = this.normalizeSafe3(this.svec || this.viewDir || this.localToWorld(this.SVEC), [0, 0, 1]);
-          const currentTheta = Math.atan2(currentDir[2], currentDir[0]);
-          const currentPhi = Math.acos(this.clamp(currentDir[1], -1, 1));
-          const nextTheta = currentTheta - (dx * this.dragScale);
-          const nextPhi = this.clamp(currentPhi - (dy * this.dragScale), 0.12, Math.PI - 0.12);
-          const planar = Math.sin(nextPhi);
-          const dir = this.normalizeSafe3([
-            planar * Math.cos(nextTheta),
-            Math.cos(nextPhi),
-            planar * Math.sin(nextTheta)
-          ], [0, 0, 1]);
-          this.X = [1, 0, 0];
-          this.Y = [0, 1, 0];
-          this.Z = [0, 0, 1];
-          this.SVEC = dir;
-          this.hasUserView = true;
-          this.updateViewCamera();
-          this.invalidate();
-        };
-        renderer.setScene(scene);
-        logLine("info", "Viewer initialized.");
-        logLine("info", "Viewer drag set to yaw on mouse X and tilt on mouse Y.");
-        logLine("info", "SVEC viewer controls enabled: fit, reset, and auto orbit.");
-        logLine("info", "Grammar runtime " + (window.PG3D_GRAMMAR_VERSION || "unknown") + " loaded.");
-      } catch (error) {
-        logLine("error", "Viewer initialization failed: " + (error && error.message ? error.message : error));
-        throw error;
-      }
-
-      function setOrbitButtonLabel() {
-        if (!orbitToggleButton) return;
-        orbitToggleButton.textContent = "Auto Orbit: " + (orbitOn ? "On" : "Off");
-        orbitToggleButton.title = orbitOn ? "Pause slow auto orbit" : "Start slow auto orbit";
-        orbitToggleButton.setAttribute("aria-label", orbitToggleButton.title);
-      }
-
-      function stopOrbitLoop() {
-        if (orbitHandle) {
-          cancelAnimationFrame(orbitHandle);
-          orbitHandle = null;
-        }
-      }
-
-      function clearOrbitResumeTimer() {
-        if (orbitResumeTimer) {
-          clearTimeout(orbitResumeTimer);
-          orbitResumeTimer = null;
-        }
-      }
-
-      function orbitLoop() {
-        orbitHandle = null;
-        if (!orbitOn || !renderer || orbitSuspendedForDrag) return;
-        if (typeof renderer.stepAutoOrbitXZ === "function") renderer.stepAutoOrbitXZ(0.0022);
-        else if (typeof renderer.stepAutoOrbit === "function") renderer.stepAutoOrbit(0.0022);
-        renderer.invalidate();
-        orbitHandle = requestAnimationFrame(orbitLoop);
-      }
-
-      function startOrbitLoop() {
-        if (!orbitOn || !renderer || orbitSuspendedForDrag || orbitHandle) return;
-        orbitHandle = requestAnimationFrame(orbitLoop);
-      }
-
-      function scheduleOrbitResume(delay) {
-        clearOrbitResumeTimer();
-        if (!orbitOn) return;
-        orbitResumeTimer = setTimeout(function () {
-          orbitResumeTimer = null;
-          orbitSuspendedForDrag = false;
-          startOrbitLoop();
-        }, typeof delay === "number" ? delay : ORBIT_RESUME_DELAY_MS);
-      }
-
-      fitViewButton && fitViewButton.addEventListener("click", function () {
-        try {
-          renderer.fitScene && renderer.fitScene(true);
-          logLine("info", "Viewer fit to current scene bounds.");
-        } catch (error) {
-          logLine("error", "Fit view failed: " + (error && error.message ? error.message : error));
-        }
-      });
-
-      resetViewButton && resetViewButton.addEventListener("click", function () {
-        try {
-          renderer.resetView && renderer.resetView();
-          logLine("info", "Viewer reset to the home camera direction.");
-        } catch (error) {
-          logLine("error", "Reset view failed: " + (error && error.message ? error.message : error));
-        }
-      });
-
-      orbitToggleButton && orbitToggleButton.addEventListener("click", function () {
-        orbitOn = !orbitOn;
-        orbitSuspendedForDrag = false;
-        clearOrbitResumeTimer();
-        setOrbitButtonLabel();
-        if (orbitOn) {
-          startOrbitLoop();
-          logLine("info", "Auto orbit enabled.");
-        } else {
-          stopOrbitLoop();
-          logLine("info", "Auto orbit disabled.");
-        }
-      });
-
-      const orbitCanvas = renderer && renderer.canvas ? renderer.canvas : document.getElementById("glcanvas");
-      orbitCanvas && orbitCanvas.addEventListener("progen3d:viewdragstart", function () {
-        if (!orbitOn) return;
-        orbitSuspendedForDrag = true;
-        clearOrbitResumeTimer();
-        stopOrbitLoop();
-      });
-      orbitCanvas && orbitCanvas.addEventListener("progen3d:viewdragend", function () {
-        if (!orbitOn) return;
-        scheduleOrbitResume();
-      });
-      setOrbitButtonLabel();
+      const scene = new Scene();
+      const studio = new PaperStudioHost(document.querySelector('.paper-studio-frame'));
 
       function createEmptyDesignerResult() {
         return {
@@ -1603,8 +1463,7 @@
         result.source.rewritten = trimmed;
         if (!trimmed) {
           scene.clear();
-          renderer.setScene(scene);
-          renderer.invalidate();
+          studio.show('', '');
           metaOutput.textContent = "Editor is empty.";
           result.render.ok = false;
           result.grammar.ok = false;
@@ -1627,13 +1486,8 @@
           result.grammar.ruleCount = ruleNames.length;
           result.grammar.entryRule = grammar && grammar.entryRule ? grammar.entryRule : (ruleNames[0] || "-");
           prepare(tokens, scene);
-          renderer.setScene(scene);
-          renderer.invalidate();
-          renderer.fitScene && renderer.fitScene(true);
           const joinSummary = auditAndRepairJoins(scene) || { joinedCount: 0, looseCount: 0, connectorCount: 0 };
-          renderer.setScene(scene);
-          renderer.invalidate();
-          renderer.fitScene && renderer.fitScene(true);
+          studio.show(result.generation.title, trimmed, scene, renderSeed);
           const items = typeof scene.getAll === "function" ? scene.getAll() : [];
           const bounds = typeof scene.getBounds === "function" ? scene.getBounds() : null;
           result.scene.itemCount = Array.isArray(items) ? items.length : 0;
@@ -1950,7 +1804,7 @@
         secondary: "-",
         cubes: "-"
       });
-      metaOutput.textContent = "Waiting for the first generated grammar.";
+      renderGrammar(sourceInput.value, "Initial preview");
     })();
   </script>
 </body>

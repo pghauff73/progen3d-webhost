@@ -1,0 +1,13 @@
+# ProGen3D gallery edition
+# Early procedural fence study.
+Start ->
+    R* postCount(6 9) R postRatio(0.10 0.15) R fenceHeight(0.50 0.65)
+    Fence(postCount postRatio fenceHeight)
+
+Fence(n ratio h) ->
+    FenceParts(n h ratio/(ratio+n-1) 1/(ratio+n-1))
+
+FenceParts(n h thickness spacing) n ->
+    [ T(0 h 0) S(1 thickness thickness) I(CubeX 10) ]
+    |
+    [ T(FenceParts_count*spacing 0 0) S(thickness h thickness) I(CubeX 10) ]

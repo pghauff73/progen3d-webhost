@@ -1,0 +1,56 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_coat_rail
+
+FurnitureRule_coat_rail ->
+  [ T(0 1.41 0) A(0 1)
+    Object(id(coat_rail) class(Furniture) taxonomy(Furniture fittings mounted coat_rail) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 0.0725 -0.0775) normal(0 0 -1) tangent(0 -1 0) region(Point))
+      [ Object(id(coat_rail__backplate) class(FurniturePart) taxonomy(Furniture Part wall_plate) layer(Furniture))
+        [
+          Interface(id(hook_1_thread) type(Mate) origin(-0.36 0.0783 -0.0575) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          Interface(id(hook_2_thread) type(Mate) origin(-0.18 0.0783 -0.0575) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          Interface(id(hook_3_thread) type(Mate) origin(0 0.0783 -0.0575) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          Interface(id(hook_4_thread) type(Mate) origin(0.18 0.0783 -0.0575) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          Interface(id(hook_5_thread) type(Mate) origin(0.36 0.0783 -0.0575) normal(0 0 1) tangent(0 1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0725 -0.0655) T(0 -0.0725 0) S(0.9 0.145 0.024) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_rail__hook_1) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          Interface(id(hook_1_thread) type(Mate) origin(-0.36 0.0783 -0.0575) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(-0.36 0.08845 0.004) A(-90 1) A(-80.628347551 2) T(0 -0.062331954 0) S(0.019 0.124663908 0.019) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_rail__hook_2) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          Interface(id(hook_2_thread) type(Mate) origin(-0.18 0.0783 -0.0575) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(-0.18 0.08845 0.004) A(-90 1) A(-80.628347551 2) T(0 -0.062331954 0) S(0.019 0.124663908 0.019) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_rail__hook_3) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          Interface(id(hook_3_thread) type(Mate) origin(0 0.0783 -0.0575) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.08845 0.004) A(-90 1) A(-80.628347551 2) T(0 -0.062331954 0) S(0.019 0.124663908 0.019) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_rail__hook_4) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          Interface(id(hook_4_thread) type(Mate) origin(0.18 0.0783 -0.0575) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0.18 0.08845 0.004) A(-90 1) A(-80.628347551 2) T(0 -0.062331954 0) S(0.019 0.124663908 0.019) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(coat_rail__hook_5) class(FurniturePart) taxonomy(Furniture Part hook) layer(Furniture))
+        [
+          Interface(id(hook_5_thread) type(Mate) origin(0.36 0.0783 -0.0575) normal(0 0 -1) tangent(0 -1 0) region(Point) clearance(0 0 0.0003))
+          [ T(0.36 0.08845 0.004) A(-90 1) A(-80.628347551 2) T(0 -0.062331954 0) S(0.019 0.124663908 0.019) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(coat_rail__hook_1_thread) source(coat_rail__backplate hook_1_thread) target(coat_rail__hook_1 hook_1_thread) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(coat_rail__hook_2_thread) source(coat_rail__backplate hook_2_thread) target(coat_rail__hook_2 hook_2_thread) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(coat_rail__hook_3_thread) source(coat_rail__backplate hook_3_thread) target(coat_rail__hook_3 hook_3_thread) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(coat_rail__hook_4_thread) source(coat_rail__backplate hook_4_thread) target(coat_rail__hook_4 hook_4_thread) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(coat_rail__hook_5_thread) source(coat_rail__backplate hook_5_thread) target(coat_rail__hook_5 hook_5_thread) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

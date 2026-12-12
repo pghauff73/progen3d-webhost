@@ -1,0 +1,18 @@
+# PROPOSED AxialProfilev1 syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(Base polygon(-1 -1  1 -1  1 1  -1 1))
+            profile(Top polygon(-0.4 -0.4  0.4 -0.4  0.4 0.4  -0.4 0.4))
+            at(0 Base)
+            linear(8 Top)
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.3
+    )
+]

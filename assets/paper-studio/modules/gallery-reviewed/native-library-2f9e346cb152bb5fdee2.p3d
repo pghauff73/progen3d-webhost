@@ -1,0 +1,14 @@
+// Place a slab and repeat six portal frames along Z.
+Start ->
+  [ T ( 0 -0.14 2.5 ) S ( 4.6 0.28 6.3 ) I(Cube material(paleStone) 1 0.25) ]
+  Frames
+Frames 6 ->  Frame( (3.6*1.0) 2.4 ) T ( 0 0 1 ) 
+Frame( width height ) ->
+  [ T ( -width/2 0 0 ) S ( 0.18 height 0.18 ) I(CubeY material(steel) 1 0.25) ]
+  [ T ( width/2 0 0 ) S ( 0.18 height 0.18 ) I(CubeY material(steel) 1 0.25) ]
+  [ T ( 0 height+0.1 0 ) S ( width+0.18 0.2 0.24 ) I(Cube material(grayStone) 1 0.25) ]
+
+
+# Studio design study: Frames · Frame width.
+# Nominal 3.6; comparison 4.05. The Gallery edition selector opens either version.
+# Use the native repeat or conditional production and explicit material fields.

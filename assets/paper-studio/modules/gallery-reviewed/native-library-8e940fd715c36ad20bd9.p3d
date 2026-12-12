@@ -1,0 +1,78 @@
+# Dynamic vibration absorber | 8 s | undamped harmonic steady state.
+# Edit the coupling stiffness (last argument) from 0.14 to 0.25.
+# Model time is the drive phase in radians. M=1, m=0.25, K=2, F=0.52.
+# Avoid the undamped resonance at k=1/3. The display is sized for these two settings.
+Start -> Drive(cos(radians(360*cycle(t,8))) 0.14)
+
+Drive(c k) -> Solve(0.52*c k 0.75*k-0.25)
+Solve(f k det) -> Rig(f*(k-0.25)/det f*k/det f)
+
+Rig(x1 x2 f) ->
+    [ T(0 -0.38 0) S(11.5 0.34 4.1)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 -0.041 0) S(11.12 0.04 3.80)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 -0.001 0.57) S(9.55 0.211 0.09) Steel ]
+    [ T(0 -0.001 -0.57) S(9.55 0.211 0.09) Steel ]
+    [ T(-5.15 0 0.54) S(0.32 0.65 0.47) Steel ]
+    [ T(-5.06 0.55 0.54) S(0.24 0.18 0.24)
+      I(Cylinder(segments(24)) material(steelshinyroughmetal) 1 0.5) ]
+    Ticks(9)
+    Spring(12 -5.06 x1-3.80 0.63 0.54 0)
+    [ T(x1 0 0) Platform(x2-x1) ]
+    Readout(x1 x2 f)
+    [ T(x1 0 0) Shoes ]
+
+Shoes ->
+    [ T(-3.12 0.21 0.57) S(0.39 0.18 0.22) Steel ]
+    [ T(3.12 0.21 0.57) S(0.39 0.18 0.22) Steel ]
+    [ T(-3.12 0.21 -0.57) S(0.39 0.18 0.22) Steel ]
+    [ T(3.12 0.21 -0.57) S(0.39 0.18 0.22) Steel ]
+
+Ticks(n) n ->
+    [ T(Ticks_count-4 0.008 1.47) S(0.025 0.021 0.57) Steel ]
+
+Platform(relative) ->
+    [ T(0 0.39 0) S(7.60 0.33 1.46) Amber ]
+    [ T(0 0.72 0.39) S(7.20 0.13 0.063) Steel ]
+    [ T(0 0.72 -0.39) S(7.20 0.13 0.063) Steel ]
+    [ T(-3.51 0.72 0.26) S(0.29 0.58 0.45) Amber ]
+    Spring(14 -3.51 relative-0.51 1.13 0.26 1)
+    [ T(relative 0 0) Counterweight ]
+
+Counterweight ->
+    [ T(0 0.85 0) S(1.02 0.49 1.01)
+      I(Cube material(cyanneonglowingactive) 1 0.5) ]
+    [ T(0 1.34 0) S(0.62 0.105 0.62) Steel ]
+    [ T(0 1.45 0) S(0.24 0.085 0.24)
+      I(Cylinder(segments(24)) material(cyanneonglowingactive) 1 0.5) ]
+
+# Taper both spring ends back to the axis and keep the number of turns fixed.
+Spring(n lo hi y z ink) n ->
+    Coil(lo+(hi-lo)*Spring_count/n lo+(hi-lo)*(Spring_count+1)/n y
+         z+0.18*sin(radians(180*Spring_count/n))*cos(radians(180*Spring_count))
+         z+0.18*sin(radians(180*(Spring_count+1)/n))*cos(radians(180*(Spring_count+1))) ink)
+Coil(a b y za zb ink) -> ?(ink==0) GroundCoil(a b y za zb) : LinkCoil(a b y za zb)
+GroundCoil(a b y za zb) ->
+    I(SweepDisk(path(a y za b y zb) radius(0.043) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+LinkCoil(a b y za zb) ->
+    I(SweepDisk(path(a y za b y zb) radius(0.051) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+
+# Three traces on the board read the primary position, absorber position and drive.
+Readout(x1 x2 f) ->
+    [ T(x1 0.04 1.28) S(0.18 0.085 0.18)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+    [ T(x2 0.04 1.49) S(0.18 0.085 0.18)
+      I(Cylinder(segments(24)) material(cyanneonglowingactive) 1 0.5) ]
+    [ T(4*f 0.04 1.70) S(0.18 0.085 0.18)
+      I(Cylinder(segments(24)) material(purplemattepaint) 1 0.5) ]
+
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)
+Amber -> I(Cube material(ambermetalpolished) 1 0.5)
+
+
+# Studio design study: Rig · radial segments.
+# Nominal 24; comparison 22. The Gallery edition selector opens either version.
+# Explore Rig · radial segments using the tested comparison setting.

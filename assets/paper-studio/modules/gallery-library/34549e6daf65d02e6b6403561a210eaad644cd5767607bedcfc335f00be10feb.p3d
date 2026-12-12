@@ -1,0 +1,78 @@
+# Oblique collision | 12-second reversible display of one elastic event.
+# Start arguments: forward time (0 to 6 and back), target mass, normal angle.
+# Change the target mass from 1 to 3. The striker mass is 1 and both radii are 0.36.
+# Above the balls, arrows show velocities for the forward experiment.
+Start -> Bench(6-abs(6-12*cycle(t,12)) 1 26)
+
+Bench(clock target angle) ->
+    [ T(0 -0.25 0) S(9.52 0.31 6.34)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    Setup(clock target angle cos(radians(angle)) sin(radians(angle)))
+
+Setup(clock target angle nx nz) ->
+    Impulse(clock target angle nx nz 2.2*nx/(1+target))
+
+Impulse(clock target angle nx nz transfer) ->
+    Exhibit(clock target angle nx nz 1.1-target*transfer*nx -target*transfer*nz
+            transfer*nx transfer*nz)
+
+Exhibit(clock target angle nx nz vx vz ux uz) ->
+    InTrack(-3.6 -0.20 -0.30 -0.20)
+    OutTrack(-0.30 -0.20 -0.30+3*vx -0.20+3*vz 0)
+    OutTrack(-0.30+0.72*nx -0.20+0.72*nz -0.30+0.72*nx+3*ux -0.20+0.72*nz+3*uz 1)
+    [ T(-0.30+0.36*nx 0.060 -0.20+0.36*nz) S(0.28 0.02 0.28)
+      I(Cylinder(segments(32) radial(0.84 1) topology(shell) close(all))
+        material(warmwhitematteplaster) 1 0.5) ]
+    Positions(clock target angle nx nz vx vz ux uz)
+
+Positions(clock target angle nx nz vx vz ux uz) ->
+    ?(clock<3) Incoming(clock-3 target angle nx nz) :
+    Outgoing(clock-3 target angle nx nz vx vz ux uz)
+
+Incoming(dt target angle nx nz) ->
+    Ball(-0.30+1.1*dt -0.20 1 angle 0)
+    Ball(-0.30+0.72*nx -0.20+0.72*nz target angle 1)
+    Arrow(-0.30+1.1*dt -0.20 1.1 0 0)
+
+Outgoing(dt target angle nx nz vx vz ux uz) ->
+    Ball(-0.30+dt*vx -0.20+dt*vz 1 angle 0)
+    Ball(-0.30+0.72*nx+dt*ux -0.20+0.72*nz+dt*uz target angle 1)
+    Arrow(-0.30+dt*vx -0.20+dt*vz vx vz 0)
+    Arrow(-0.30+0.72*nx+dt*ux -0.20+0.72*nz+dt*uz ux uz 1)
+
+Ball(x z mass angle ink) ->
+    [ T(x 0.42 z) A(-angle 1) S(0.72 0.72 0.72) BallInk(ink) ]
+    [ T(x 0.761 z) S(0.19*sqrt(mass) 0.070 0.19*sqrt(mass))
+      I(Cylinder(segments(32)) material(darkslatesmoothstone) 1 0.5) ]
+
+BallInk(ink) -> ?(ink==0) AmberBall : TealBall
+AmberBall -> I(Sphere(segments(24 16)) material(ambermetalpolished) 1 0.5)
+TealBall -> I(Sphere(segments(24 16)) material(cyanneonglowingactive) 1 0.5)
+
+InTrack(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.078 z0 x1 0.078 z1) radius(0.021) segments(8) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+
+OutTrack(x0 z0 x1 z1 ink) ->
+    ?(ink==0) AmberTrace(x0 z0 x1 z1) : TealTrace(x0 z0 x1 z1)
+
+AmberTrace(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.078 z0 x1 0.078 z1) radius(0.024) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+
+TealTrace(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.078 z0 x1 0.078 z1) radius(0.024) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+
+Arrow(x z vx vz ink) ->
+    ?(ink==0) AmberArrow(x z x+0.90*vx z+0.90*vz) : TealArrow(x z x+0.90*vx z+0.90*vz)
+
+AmberArrow(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.93 z0 x1 0.93 z1) radius(0.045) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+    [ T(x1 0.93 z1) S(0.14 0.14 0.14) AmberBall ]
+
+TealArrow(x0 z0 x1 z1) ->
+    I(SweepDisk(path(x0 0.93 z0 x1 0.93 z1) radius(0.045) segments(8) cap(all))
+      material(cyanneonglowingactive) 1 0.5)
+    [ T(x1 0.93 z1) S(0.14 0.14 0.14) TealBall ]

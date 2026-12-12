@@ -1,0 +1,12 @@
+Start ->
+    R Height(2 5)
+    Tower(Height)
+
+Tower(h) ->
+    S((1*1.0) h 1)
+    I(Cube material(whitepaintmatte) 1 0.5)
+
+
+# Studio design study: Tower · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Tower · local X scale using the tested comparison setting.

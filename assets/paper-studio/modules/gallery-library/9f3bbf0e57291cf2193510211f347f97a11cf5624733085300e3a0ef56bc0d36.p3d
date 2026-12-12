@@ -1,0 +1,23 @@
+Start -> G5ee2dc90b658a1d79d27
+
+Red94287071758b5446f3_Body -> [ T ( 0 0 0 ) S ( 0.065 0.065 0.003 ) I ( Cube material(steel) 1 1 ) ]
+
+Rd820ed039574c36dabba_Body -> [ T ( 0 0 0 ) S ( 0.048 0.07 0.004 ) I ( Cube material(steel) 1 1 ) ]
+
+Rf6614c94d67ab2bd4015_Body -> [ T ( 0 0 0 ) S ( 0.05 0.055 0.005 ) I ( Cube material(steel) 1 1 ) ]
+
+Rba5497987c0fb00c09b8_Body -> [ T ( 0 0 0 ) S ( 0.013 0.013 0.016 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R8c5d05fe854a969a37e9_Body -> [ T ( 0 0 0 ) S ( 0.016 0.016 0.007 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R9af523a82bae4efd00d3_Body -> [ T ( 0 0 0 ) S ( 0.34 0.006 0.002 ) I ( Cube material(slate) 1 1 ) ]
+
+R03a039510deebc57f37d_Body -> [ T ( 0 0 0 ) S ( 0.0239 0.0239 0.01 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0 0 ) S ( 0.01 0.01 0.011 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0 0 ) S ( 0.005 0.005 0.012 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R52121bb2b1c06d95343f_Body -> [ T ( 0 0 0 ) S ( 0.016 0.016 0.005 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R3fe194b1370addfe5166_Body -> [ T ( 0 0.0125 0 ) S ( 0.005 0.005 0.025 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.026 0 ) S ( 0.0085 0.0085 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R52169ac4b9646d79b5d1_Body -> [ T ( 0 0 0 ) S ( 0.019 0.005 0.008 ) I ( Cube material(slate) 1 1 ) ]
+
+G5ee2dc90b658a1d79d27 -> [ Red94287071758b5446f3_Body ] [ T ( -0.175 0.003 -0.005 ) Rd820ed039574c36dabba_Body ] [ T ( 0.175 0.003 -0.005 ) Rf6614c94d67ab2bd4015_Body ] [ T ( -0.17 -0.002 0.017 ) Rba5497987c0fb00c09b8_Body ] [ T ( 0.175 -0.002 0.018 ) R8c5d05fe854a969a37e9_Body ] [ T ( 0 -0.002 0.008 ) R9af523a82bae4efd00d3_Body ] [ T ( 0 -0.002 0.018 ) R9af523a82bae4efd00d3_Body ] [ T ( -0.025 0.013 0 ) R03a039510deebc57f37d_Body ] [ T ( 0.025 0.013 0 ) R03a039510deebc57f37d_Body ] [ T ( 0 -0.02 0 ) R03a039510deebc57f37d_Body ] [ T ( -0.025 0.013 0 ) R52121bb2b1c06d95343f_Body ] [ T ( -0.025 0.013 0 ) R3fe194b1370addfe5166_Body ] [ T ( 0.025 0.013 0 ) R52121bb2b1c06d95343f_Body ] [ T ( 0.025 0.013 0 ) R3fe194b1370addfe5166_Body ] [ T ( 0 -0.02 0 ) R52121bb2b1c06d95343f_Body ] [ T ( 0 -0.02 0 ) R3fe194b1370addfe5166_Body ] [ T ( -0.013 -0.022 0.02 ) R52169ac4b9646d79b5d1_Body ] [ T ( 0.013 -0.022 0.02 ) R52169ac4b9646d79b5d1_Body ]

@@ -1,0 +1,58 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_console_table
+
+FurnitureRule_console_table ->
+  [ T(0 0 0) A(0 1)
+    Object(id(console_table) class(Furniture) taxonomy(Furniture surfaces occasional console_table) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(console_table__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.626 0.77 -0.131) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.626 0.77 0.131) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.626 0.77 -0.131) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.626 0.77 0.131) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.785 0) T(0 -0.015 0) S((1.35*1.0) 0.03 0.36) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(console_table__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.626 0.77 -0.131) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.626 0.385 -0.131) T(0 -0.385 0) S(0.048 0.77 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(console_table__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.626 0.77 0.131) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.626 0.385 0.131) T(0 -0.385 0) S(0.048 0.77 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(console_table__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.626 0.77 -0.131) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.626 0.385 -0.131) T(0 -0.385 0) S(0.048 0.77 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(console_table__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.626 0.77 0.131) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.626 0.385 0.131) T(0 -0.385 0) S(0.048 0.77 0.048) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(console_table__rear_apron) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 0.728 -0.125) T(0 -0.042 0) S(1.255 0.084 0.028) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      Connect(id(console_table__left_rear_leg_joint) source(console_table__left_rear_leg left_rear_leg_joint) target(console_table__top left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(console_table__left_front_leg_joint) source(console_table__left_front_leg left_front_leg_joint) target(console_table__top left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(console_table__right_rear_leg_joint) source(console_table__right_rear_leg right_rear_leg_joint) target(console_table__top right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(console_table__right_front_leg_joint) source(console_table__right_front_leg right_front_leg_joint) target(console_table__top right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_console_table · local X scale.
+# Nominal 1.35; comparison 1.51875. The Gallery edition selector opens either version.
+# Explore FurnitureRule_console_table · local X scale using the tested comparison setting.

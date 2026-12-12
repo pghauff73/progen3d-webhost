@@ -1,0 +1,13 @@
+# A fourth spatial coordinate, animated by the separate time variable t.
+# Angles here are in radians. The eye sits on positive W.
+Start -> !I(Project4(
+    hypercube(1)
+    rotate(xw 0.32+0.65*t)
+    rotate(yz 0.23-0.31*t)
+    eye(4.2) near(0.1) radius((0.026*1.0)) segments(10)
+) material(galvanizedsteel) 1 1)
+
+
+# Studio design study: Start · radius.
+# Nominal 0.026; comparison 0.02925. The Gallery edition selector opens either version.
+# Explore Start · radius using the tested comparison setting.

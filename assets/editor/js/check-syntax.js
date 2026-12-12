@@ -6,6 +6,11 @@ const path = require('path');
 
 const rootDir = path.resolve(__dirname, '..', '..', '..');
 const files = [
+  'assets/site.js',
+  'assets/designer/cube.js',
+  'assets/paper-studio/host.js',
+  'assets/paper-studio/embed.js',
+  'assets/paper-studio/site-grammar-worker.js',
   'assets/editor/js/app/editor-app.js',
   'assets/editor/js/app/storage.js',
   'assets/editor/js/app/actions-extra.js',

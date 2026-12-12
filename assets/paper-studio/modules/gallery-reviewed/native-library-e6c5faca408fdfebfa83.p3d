@@ -1,0 +1,50 @@
+# Wavefront overtaking | 12 s | a continuous source on an ellipse.
+# Change propagation speed from 1.85 to 1.15 scene units per second.
+# Six circles show ages 0.36 through 2.16 s. An amber circle is behind
+# the source in the sense that the source lies outside it.
+Start -> Exhibit(radians(360*cycle(t,12)) 1.85)
+
+Exhibit(theta waveSpeed) ->
+    [ T(0 -0.27 0) S(15.54 0.27 11.24)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.015 0) S(6.50 0.026 2.70)
+      I(Cylinder(segments(128) radial(0.988 1) topology(shell) close(all))
+        material(steelshinyroughmetal) 1 0.5) ]
+    Scene(theta waveSpeed 3.25*cos(theta) 1.35*sin(theta)
+          -3.25*radians(30)*sin(theta) 1.35*radians(30)*cos(theta))
+
+Scene(theta waveSpeed x z vx vz) ->
+    History(6 theta waveSpeed x z)
+    [ T(x 0.191 z) S(0.29 0.29 0.29) Indicator(vx*vx+vz*vz-waveSpeed*waveSpeed) ]
+    I(SweepDisk(path(x 0.191 z x+0.72*vx 0.191 z+0.72*vz)
+                radius(0.037) segments(10) cap(all)) material(warmwhitematteplaster) 1 0.5)
+    [ T(x+0.72*vx 0.191 z+0.72*vz) S(0.13 0.13 0.13)
+      I(Sphere(segments(20 12)) material(warmwhitematteplaster) 1 0.5) ]
+
+History(n theta waveSpeed x z) n ->
+    FromTime(theta-radians(30)*0.36*(History_count+1)
+             waveSpeed*0.36*(History_count+1) x z History_count)
+
+FromTime(past radius x z index) ->
+    Ring(3.25*cos(past) 1.35*sin(past) radius x z index)
+
+Ring(cx cz radius x z index) ->
+    [ T(cx 0.050+0.008*index cz) S(2*radius 0.012 2*radius)
+      RingInk(1*((x-cx)*(x-cx)+(z-cz)*(z-cz)-radius*radius)) ]
+
+RingInk(gap) -> ?(gap>0) Outside : Inside
+Outside ->
+    I(Cylinder(segments(96) radial(0.982 1) topology(shell) close(all))
+      material(ambermetalpolished) 1 0.5)
+Inside ->
+    I(Cylinder(segments(96) radial(0.982 1) topology(shell) close(all))
+      material(cyanneonglowingactive) 1 0.5)
+
+Indicator(gap) -> ?(gap>0) Fast : Slow
+Fast -> I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5)
+Slow -> I(Sphere(segments(20 12)) material(cyanneonglowingactive) 1 0.5)
+
+
+# Studio design study: Exhibit · radial segments.
+# Nominal 128; comparison 126. The Gallery edition selector opens either version.
+# Explore Exhibit · radial segments using the tested comparison setting.

@@ -1,0 +1,10 @@
+// Add thickness to a doubly curved saddle panel.
+Start -> Saddle
+Saddle ->
+  I(CurvedPanel(width(2.4) height(1.6) curvature(0.33 -0.18)
+    thickness(0) segments(12 8)) material(copperpolishedmetal) 1 0.5)
+
+
+# Studio design study: Saddle · radial segments.
+# Nominal 12; comparison 13. The Gallery edition selector opens either version.
+# Explore Saddle · radial segments using the tested comparison setting.

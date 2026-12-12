@@ -1,0 +1,17 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# !I creates immovable geometry; pending velocity is not applied to it.
+Start ->
+[
+    T(0 1 0)
+    V(5 0 0)
+    VR(0 90 0)
+    S((3*1.0) 0.5 3)
+    !I(Cube material(lightgreyroughconcrete) 1 0.4)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 3; comparison 3.375. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

@@ -1,0 +1,13 @@
+# Adjust the right-hand side of x+y+z+w=offset.
+# 0 gives an octahedron, 1 an intermediate polyhedron, 2 a tetrahedron.
+# 4 touches one vertex, so it produces no 3D solid.
+Start -> Section((2*1.0))
+Section(offset) -> !I(Slice4(
+    hypercube(1)
+    plane(1 1 1 1 offset)
+) material(galvanizedsteel) 1 1)
+
+
+# Studio design study: Start · Section offset.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore Start · Section offset using the tested comparison setting.

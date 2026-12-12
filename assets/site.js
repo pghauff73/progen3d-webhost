@@ -137,62 +137,6 @@
     });
   }
 
-  function applyEmbeddedViewerChrome(doc) {
-    if (!doc || !doc.head) return;
-    if (!doc.getElementById('pg3d-embed-viewer-style')) {
-      const style = doc.createElement('style');
-      style.id = 'pg3d-embed-viewer-style';
-      style.textContent = [
-        'html, body { height: 100% !important; overflow: hidden !important; }',
-        '#pg3d-hero, .app-footer, .status-strip, .editor-live-status, .match-topbar, #editorLocalSaveBtn, #editorOpenJsonBtn, #editorExportJsonBtn, #editorFileNameInput, #editorFileSelect, #debugToggleWrap { display: none !important; }',
-        'body { background: #0b1120 !important; }',
-        '.app-shell { padding-top: 0 !important; min-height: 100vh !important; }',
-        '.wrap, .editor-workspace { padding-top: 0 !important; display: block !important; min-height: 100vh !important; height: 100vh !important; grid-template: none !important; }',
-        '.input-card, .output-card, .layout-splitter { display: none !important; }',
-        '.viewer-card { margin: 0 !important; min-height: 100vh !important; border-radius: 0 !important; border: 0 !important; padding-top: 0 !important; }',
-        '.viewer-card > header { display: none !important; }',
-        '.viewer-card .body, .viewer-body, .viewer-stage, .editor-viewer-stage { min-height: 100vh !important; height: 100vh !important; padding: 0 !important; margin: 0 !important; }',
-        '#glcanvas { width: 100% !important; height: 100% !important; }'
-      ].join('\n');
-      doc.head.appendChild(style);
-    }
-
-    if (doc.body) {
-      doc.body.classList.remove('layout-match-active', 'layout-resizing');
-    }
-
-    doc.querySelectorAll('.match-topbar').forEach(function (node) {
-      node.remove();
-    });
-
-    const viewerCard = doc.querySelector('.viewer-card');
-    const viewerBody = doc.querySelector('.viewer-card .body, .viewer-body');
-    const viewerStage = doc.querySelector('.viewer-stage, .editor-viewer-stage');
-    if (viewerCard) {
-      viewerCard.style.margin = '0';
-      viewerCard.style.border = '0';
-      viewerCard.style.borderRadius = '0';
-      viewerCard.style.padding = '0';
-      viewerCard.style.minHeight = '100vh';
-    }
-    if (viewerBody) {
-      viewerBody.style.padding = '0';
-      viewerBody.style.margin = '0';
-      viewerBody.style.height = '100vh';
-      viewerBody.style.minHeight = '100vh';
-    }
-    if (viewerStage) {
-      viewerStage.style.padding = '0';
-      viewerStage.style.margin = '0';
-      viewerStage.style.height = '100vh';
-      viewerStage.style.minHeight = '100vh';
-    }
-  }
-
-  window.PG3DSiteEmbed = Object.assign({}, window.PG3DSiteEmbed, {
-    applyEmbeddedViewerChrome: applyEmbeddedViewerChrome
-  });
-
   function normalizeGrammarText(text) {
     return String(text || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
   }

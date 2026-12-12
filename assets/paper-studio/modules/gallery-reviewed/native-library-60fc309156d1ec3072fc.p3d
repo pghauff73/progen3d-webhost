@@ -1,0 +1,14 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(swing(t,-3,3,4) 0 0)
+    S((0.8*1.0) 1.8 0.8)
+    !I(Cylinder material(bluewhiteshinysmoothmetal) 1 0.28)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 0.8; comparison 0.9. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

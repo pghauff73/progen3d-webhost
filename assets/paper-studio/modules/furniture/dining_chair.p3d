@@ -1,0 +1,56 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_dining_chair
+
+FurnitureRule_dining_chair ->
+  [ T(0 0 0) A(0 1)
+    Object(id(dining_chair) class(Furniture) taxonomy(Furniture seating upright dining_chair) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(dining_chair__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.195 0.428 -0.21) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.195 0.428 0.21) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.195 0.428 -0.21) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.195 0.428 0.21) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Mate) origin(0 0.46 -0.2325) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.444 0) T(0 -0.016 0) S(0.48 0.032 0.51) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dining_chair__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.195 0.428 -0.21) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.195 0.214 -0.21) T(0 -0.214 0) S(0.046 0.428 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dining_chair__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.195 0.428 0.21) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.195 0.214 0.21) T(0 -0.214 0) S(0.046 0.428 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dining_chair__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.195 0.428 -0.21) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.195 0.214 -0.21) T(0 -0.214 0) S(0.046 0.428 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dining_chair__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.195 0.428 0.21) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.195 0.214 0.21) T(0 -0.214 0) S(0.046 0.428 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(dining_chair__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Mate) origin(0 0.46 -0.2325) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.665 -0.2325) T(0 -0.205 0) S(0.466 0.41 0.045) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(dining_chair__left_rear_leg_joint) source(dining_chair__left_rear_leg left_rear_leg_joint) target(dining_chair__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dining_chair__left_front_leg_joint) source(dining_chair__left_front_leg left_front_leg_joint) target(dining_chair__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dining_chair__right_rear_leg_joint) source(dining_chair__right_rear_leg right_rear_leg_joint) target(dining_chair__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dining_chair__right_front_leg_joint) source(dining_chair__right_front_leg right_front_leg_joint) target(dining_chair__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(dining_chair__backrest_seat) source(dining_chair__backrest backrest_seat) target(dining_chair__seat backrest_seat) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

@@ -1,0 +1,8 @@
+# Time is an input in seconds. The seed fixes the sampled width.
+Start -> R width(0.5 1) [ S(width 1 1) I(Cube material(plaster) 1 0.5) ]
+         [ T(t 1.5 0) S(width 1 1) I(Sphere material(steel) 1 0.5) ]
+
+
+# Studio design study: Start · local Y scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale using the tested comparison setting.

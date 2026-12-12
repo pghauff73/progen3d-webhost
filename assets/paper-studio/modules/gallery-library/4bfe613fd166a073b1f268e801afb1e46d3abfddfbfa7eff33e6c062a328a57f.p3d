@@ -1,0 +1,17 @@
+# PROPOSED curved primitive syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        Cylinder(
+            radial(0.72 1)
+            azimuth(15 240)
+            topology(shell)
+            close(all)
+            segments(64 1)
+        )
+        material(steelshinyroughmetal)
+        1
+        0.3
+    )
+]

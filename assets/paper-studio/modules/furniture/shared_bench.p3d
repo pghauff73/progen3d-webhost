@@ -1,0 +1,48 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_shared_bench
+
+FurnitureRule_shared_bench ->
+  [ T(0 0 0) A(0 1)
+    Object(id(shared_bench) class(Furniture) taxonomy(Furniture seating group shared_bench) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(shared_bench__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.755 0.407 -0.1875) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.755 0.407 0.1875) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.755 0.407 -0.1875) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.755 0.407 0.1875) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.436 0) T(0 -0.029 0) S(1.6 0.058 0.465) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(shared_bench__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.755 0.407 -0.1875) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.755 0.2035 -0.1875) T(0 -0.2035 0) S(0.046 0.407 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(shared_bench__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.755 0.407 0.1875) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.755 0.2035 0.1875) T(0 -0.2035 0) S(0.046 0.407 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(shared_bench__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.755 0.407 -0.1875) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.755 0.2035 -0.1875) T(0 -0.2035 0) S(0.046 0.407 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(shared_bench__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.755 0.407 0.1875) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.755 0.2035 0.1875) T(0 -0.2035 0) S(0.046 0.407 0.046) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(shared_bench__left_rear_leg_joint) source(shared_bench__left_rear_leg left_rear_leg_joint) target(shared_bench__seat left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(shared_bench__left_front_leg_joint) source(shared_bench__left_front_leg left_front_leg_joint) target(shared_bench__seat left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(shared_bench__right_rear_leg_joint) source(shared_bench__right_rear_leg right_rear_leg_joint) target(shared_bench__seat right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(shared_bench__right_front_leg_joint) source(shared_bench__right_front_leg right_front_leg_joint) target(shared_bench__seat right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

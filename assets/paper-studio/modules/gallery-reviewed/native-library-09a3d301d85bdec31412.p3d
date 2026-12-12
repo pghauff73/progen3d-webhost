@@ -1,0 +1,23 @@
+# PROPOSED AxialProfilev1 syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-0.5 -0.5  0.5 -0.5  0.5 0.5  -0.5 0.5))
+            at(0 P center(0 0))
+            linear(5 P center(0.5 0.2))
+            linear(10 P center(1.1 0.5))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.3
+    )
+]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

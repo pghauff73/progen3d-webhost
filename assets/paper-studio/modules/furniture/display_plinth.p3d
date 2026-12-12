@@ -1,0 +1,32 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_display_plinth
+
+FurnitureRule_display_plinth ->
+  [ T(0 0 0) A(0 1)
+    Object(id(display_plinth) class(Furniture) taxonomy(Furniture display display display_plinth) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(display_plinth__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S(0.3864 0.056 0.3696) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_plinth__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(top_mount) type(Mate) origin(0 0.976 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.524 0) T(0 -0.469 0) S(0.0546 0.938 0.055) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(display_plinth__top) class(FurniturePart) taxonomy(Furniture Part workface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 0.976 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.992 0) T(0 -0.016 0) S(0.3822 0.032 0.294) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(display_plinth__post_base) source(display_plinth__post post_base) target(display_plinth__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(display_plinth__top_mount) source(display_plinth__post top_mount) target(display_plinth__top top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

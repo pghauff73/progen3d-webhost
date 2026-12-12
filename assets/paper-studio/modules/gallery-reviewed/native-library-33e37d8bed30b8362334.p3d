@@ -1,0 +1,93 @@
+# Tower of Hanoi | 16 s | solve left to right, then reverse all moves.
+# Edit the first Hanoi argument from 4 to 3 for seven moves.
+# The station hardware and four inks accommodate one to four disks.
+Start -> Hanoi(4 pingpong(t,16))
+
+Hanoi(n fraction) ->
+    Deck
+    Timeline(fraction)
+    Clock(n 1*(2^n-1)*fraction 2^n-1)
+
+Deck ->
+    [ T(0 -0.32 0) S(10.2 0.32 3.56)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0 0) S(9.98 0.038 3.35)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    Pedestals(3)
+
+Pedestals(n) n ->
+    [ T(3.10*(Pedestals_count-1) 0.038 0) S(2.68 0.142 2.68)
+      I(Cylinder(segments(64)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(3.10*(Pedestals_count-1) 0.143 0) S(2.62 0.036 2.62)
+      I(Cylinder(segments(64) radial(0.955 1) topology(shell) close(all))
+        material(ambermetalpolished) 1 0.5) ]
+    [ T(3.10*(Pedestals_count-1) 0.18 0) S(0.20 1.66 0.20)
+      I(Cylinder(segments(24)) material(steelshinyroughmetal) 1 0.5) ]
+    [ T(3.10*(Pedestals_count-1) 1.792 0) S(0.20 0.14 0.20)
+      I(Sphere(segments(20 12)) material(steelshinyroughmetal) 1 0.5) ]
+
+Timeline(fraction) ->
+    [ T(0 0.042 1.46) S(6.20 0.038 0.046)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+    [ T(6.20*fraction-3.10 0.079 1.46) S(0.19 0.068 0.19)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+
+Clock(n value last) -> Decode(n min(floor(value),last-1) value-min(floor(value),last-1))
+
+Decode(n k u) ->
+    Disks(n k smoother(clamp(4*u,0,1)) smoother(clamp(2*u-0.5,0,1))
+              smoother(clamp(4*u-3,0,1)))
+
+Disks(n k lift slide land) n ->
+    Disk(n Disks_count k 2^Disks_count cos(radians(180*(n-Disks_count))) lift slide land)
+
+Disk(n id k power direction lift slide land) ->
+    Count(n id k lift slide land
+          wrap(direction*floor((k+power)/(2*power)),0,3)
+          wrap(direction*floor((k+1+power)/(2*power)),0,3))
+
+Count(n id k lift slide land oldPeg newPeg) ->
+    Supports(n id+1 id k lift slide land oldPeg newPeg 0 0)
+
+# Count larger disks before and after the move to locate the two landings.
+Supports(n j id k lift slide land oldPeg newPeg belowOld belowNew) ->
+    ?(j>=n) Pose(id lift slide land oldPeg newPeg belowOld belowNew) :
+        SupportDisk(n j id k lift slide land oldPeg newPeg belowOld belowNew
+                    2^j cos(radians(180*(n-j))))
+
+SupportDisk(n j id k lift slide land oldPeg newPeg belowOld belowNew power direction) ->
+    Supports(n j+1 id k lift slide land oldPeg newPeg
+        belowOld+1-clamp(abs(oldPeg-wrap(direction*floor((k+power)/(2*power)),0,3)),0,1)
+        belowNew+1-clamp(abs(newPeg-wrap(direction*floor((k+1+power)/(2*power)),0,3)),0,1))
+
+Pose(id lift slide land oldPeg newPeg belowOld belowNew) ->
+    ?(oldPeg==newPeg) At(id oldPeg 0.18+0.31*belowOld) :
+      At(id lerp(oldPeg,newPeg,slide)
+            0.18+0.31*belowOld+(2.18-0.18-0.31*belowOld)*lift-(2.18-0.18-0.31*belowNew)*land)
+
+At(id peg y) -> Ring(id peg y 1.02+0.44*id)
+
+Ring(id peg y diameter) ->
+    [ T(3.10*(peg-1) y 0) S(diameter 0.31 diameter)
+      Paint(id 0.36/diameter) ]
+
+Paint(id hole) -> ?(id==0) Amber(hole) : OtherPaint(id hole)
+OtherPaint(id hole) -> ?(id==1) Teal(hole) : CoolPaint(id hole)
+CoolPaint(id hole) -> ?(id==2) Violet(hole) : Blue(hole)
+Amber(hole) ->
+    I(Cylinder(segments(48) radial(hole 1) topology(shell) close(all))
+      material(ambermetalpolished) 1 0.5)
+Teal(hole) ->
+    I(Cylinder(segments(48) radial(hole 1) topology(shell) close(all))
+      material(cyanneonglowingactive) 1 0.5)
+Violet(hole) ->
+    I(Cylinder(segments(48) radial(hole 1) topology(shell) close(all))
+      material(purplemattepaint) 1 0.5)
+Blue(hole) ->
+    I(Cylinder(segments(48) radial(hole 1) topology(shell) close(all))
+      material(pastelbluemattepaint) 1 0.5)
+
+
+# Studio design study: Pedestals · radial segments.
+# Nominal 64; comparison 62. The Gallery edition selector opens either version.
+# Explore Pedestals · radial segments using the tested comparison setting.

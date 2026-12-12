@@ -1,0 +1,53 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_writing_desk
+
+FurnitureRule_writing_desk ->
+  [ T(0 0 0) A(0 1)
+    Object(id(writing_desk) class(Furniture) taxonomy(Furniture surfaces work writing_desk) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(writing_desk__top) class(FurniturePart) taxonomy(Furniture Part worksurface) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.591 0.71 -0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.591 0.71 0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.591 0.71 -0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.591 0.71 0.271) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.725 0) T(0 -0.015 0) S(1.28 0.03 0.64) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(writing_desk__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_joint) type(Mate) origin(-0.591 0.71 -0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.591 0.355 -0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(writing_desk__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_joint) type(Mate) origin(-0.591 0.71 0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.591 0.355 0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(writing_desk__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_joint) type(Mate) origin(0.591 0.71 -0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.591 0.355 -0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(writing_desk__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_joint) type(Mate) origin(0.591 0.71 0.271) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.591 0.355 0.271) T(0 -0.355 0) S(0.048 0.71 0.048) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(writing_desk__rear_apron) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          [ T(0 0.668 -0.265) T(0 -0.042 0) S(1.185 0.084 0.028) !I(CubeY material(lightashwood) 1 1) ]
+        ]
+      ]
+      Connect(id(writing_desk__left_rear_leg_joint) source(writing_desk__left_rear_leg left_rear_leg_joint) target(writing_desk__top left_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(writing_desk__left_front_leg_joint) source(writing_desk__left_front_leg left_front_leg_joint) target(writing_desk__top left_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(writing_desk__right_rear_leg_joint) source(writing_desk__right_rear_leg right_rear_leg_joint) target(writing_desk__top right_rear_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(writing_desk__right_front_leg_joint) source(writing_desk__right_front_leg right_front_leg_joint) target(writing_desk__top right_front_leg_joint) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

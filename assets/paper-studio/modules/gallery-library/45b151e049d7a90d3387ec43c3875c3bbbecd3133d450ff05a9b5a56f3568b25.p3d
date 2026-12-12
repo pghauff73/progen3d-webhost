@@ -1,0 +1,29 @@
+# Progen3D example grammar
+# Current-parser example.
+
+# Executable structural proxy for the researched Coruscant Component_24 tower.
+Start -> CoruscantTower24(0 0)
+
+CoruscantTower24(px pz) -> Tower24Base(px pz) Tower24Lower(px pz) Tower24Shaft(px pz) Tower24Crown(px pz) Tower24Spire(px pz) Tower24Ribs(px pz)
+
+Tower24Base(px pz) -> [ T(px 0 pz) S(1.883 1.424 1.883) !I(Cube material(darkslateroughmetal) 1 0.42) ]
+Tower24Lower(px pz) -> [ T(px+0.006 1.424 pz+0.006) S(1.672 1.533 1.672) !I(Cube material(charcoalsmoothmetal) 1 0.38) ]
+Tower24Shaft(px pz) -> [ T(px+0.037 2.957 pz+0.037) S(1.485 19.515 1.485) !I(Cube material(darkslatesmoothmetal) 1 0.30) ]
+
+Tower24Crown(px pz) ->
+[ T(px+0.037 22.472 pz+0.045) S(1.485 0.394 1.382) !I(Cube material(silverbluesmoothmetal) 1 0.28) ]
+[ T(px+0.037 22.866 pz+0.037) S(1.485 1.437 1.232) !I(Cube material(silverbluesmoothmetal) 1 0.28) ]
+[ T(px+0.037 24.303 pz+0.068) S(1.485 0.709 1.083) !I(Cube material(bluewhiteshinysmoothmetal) 1 0.24) ]
+[ T(px+0.045 25.012 pz-0.028) S(1.382 0.642 0.854) !I(Cube material(silverbluepolishedmetal) 1 0.23) ]
+
+Tower24Spire(px pz) ->
+[ T(px-0.176 25.654 pz+0.070) S(0.806 0.346 0.626) !I(Cube material(silverbluepolishedmetal) 1 0.22) ]
+[ T(px-0.097 26.000 pz+0.038) S(0.648 0.600 0.562) !I(Cube material(silverbluepolishedmetal) 1 0.21) ]
+[ T(px+0.038 26.600 pz+0.038) S(0.433 0.400 0.433) !I(Cube material(bluewhiteshinysmoothmetal) 1 0.20) ]
+[ T(px+0.038 27.000 pz+0.038) S(0.261 0.239 0.261) !I(Sphere material(bluewhiteglossysmoothglass) 0.86 0.18) ]
+
+Tower24Ribs(px pz) ->
+[ T(px-0.344 1.424 pz-0.808) S(0.149 19.986 0.194) !I(Cube material(charcoalroughmetal) 1 0.18) ]
+[ T(px+0.520 1.424 pz+0.823) S(0.131 19.986 0.180) !I(Cube material(charcoalroughmetal) 1 0.18) ]
+[ T(px-0.808 1.424 pz+0.400) S(0.194 23.439 0.149) !I(Cube material(charcoalroughmetal) 1 0.18) ]
+[ T(px+0.822 1.424 pz-0.468) S(0.180 23.439 0.139) !I(Cube material(charcoalroughmetal) 1 0.18) ]

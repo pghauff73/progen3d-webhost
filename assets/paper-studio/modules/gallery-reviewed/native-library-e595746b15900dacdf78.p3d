@@ -1,0 +1,86 @@
+# Caliper depth bridge with matched feet. Millimetres, Y up. Z is the slot direction.
+# Arguments: foot centre spacing, installed foot height, sample step depth.
+Start ->
+    DepthFixture((92*1.0) 20 18)
+
+DepthFixture(span footHeight measuredDepth) ->
+    [
+        Object(id(DepthFixture) class(DepthMeasurementFixture) taxonomy(WorkshopTools CaliperBridge) layer(Equipment))
+        [
+            Bridge(span footHeight)
+            [ T(-span/2 0 0) Object(id(LeftFoot) class(ExchangeableReferenceFoot) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+              [ FootShape(footHeight) ] ]
+            [ T(span/2 0 0) Object(id(RightFoot) class(ExchangeableReferenceFoot) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+              [ FootShape(footHeight) ] ]
+            [ T(0 footHeight+10 0) Caliper(footHeight+10 measuredDepth) ]
+            StepCoupon(span measuredDepth)
+            Connect(id(CaliperMount) source(CaliperBody Mount) target(BridgeBody CaliperSeat)
+                type(SeatedIn) clearance(0) insertionDepth(0))
+        ]
+    ]
+
+Bridge(span footHeight) ->
+    [
+        Object(id(BridgeBody) class(SlottedDepthBase) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            Interface(id(CaliperSeat) type(Mate) origin(0 footHeight+10 0)
+                normal(0 1 0) tangent(1 0 0) region(Point) tolerance(0.1))
+            [ T(0 footHeight -9) S(span+30 10 13) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(0 footHeight 9) S(span+30 10 13) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(-span/2 footHeight 0) S(20 10 6) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(span/2 footHeight 0) S(20 10 6) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(0 footHeight+10 -6) S(32 13 5) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(0 footHeight+10 6) S(32 13 5) !I(CubeY material(sagegreenmattepaint)) ]
+        ]
+    ]
+
+FootShape(footHeight) ->
+    [ S(20 3 29) !I(CubeY material(steelshinyroughmetal)) ]
+    [ T(0 3 0) S(12 footHeight-3 16) !I(CubeY material(silverbluepolishedmetal)) ]
+    [ T(0 footHeight+10 0) S(17 4 17) !I(Cylinder material(charcoalroughmetal)) ]
+
+Caliper(baseHeight measuredDepth) ->
+    [
+        Object(id(CaliperBody) class(GenericDigitalCaliper) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            Interface(id(Mount) type(Mate) origin(0 0 0) normal(0 -1 0)
+                tangent(1 0 0) region(Point) tolerance(0.1))
+            [ S(21 109 3.8) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(4 60 6.5) S(46 34 16) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(4 74 15) S(33 14 1.5) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(-12 65 15.6) S(6 4 1) !I(CubeY material(terracottaroughceramic)) ]
+            [ T(3 65 15.6) S(6 4 1) !I(CubeY material(warmwhitematteplaster)) ]
+            [ T(16 65 15.6) S(6 4 1) !I(CubeY material(warmwhitematteplaster)) ]
+            [ T(-10 106 0) S(43 7 5) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(-27 90 0) S(9 23 5) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(-13 78 0) S(32 5 5) !I(CubeY material(silverbluepolishedmetal)) ]
+            ScaleMarks(12)
+            [ T(0 -baseHeight-measuredDepth 0) DepthRod(baseHeight+measuredDepth) ]
+        ]
+    ]
+
+ScaleMarks(markCount) markCount ->
+    [ T(6 14+ScaleMarks_count*3.3 2.15) S(6 0.48 0.44)
+      !I(CubeY material(charcoalroughmetal)) ]
+
+DepthRod(length) ->
+    [
+        Object(id(ProbeRod) class(DepthRod) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [ S(2.4 length 2.4) !I(CubeY material(steelshinyroughmetal)) ]
+    ]
+
+StepCoupon(span depth) ->
+    [
+        Object(id(ReferenceCoupon) class(KnownDepthStep) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            # All three solids meet edge-to-edge. The probe terminates at the middle floor.
+            [ T(-span/2 -depth-8 0) S(span*0.52 depth+8 72) !I(CubeY material(lightoakwood)) ]
+            [ T(span/2 -depth-8 0) S(span*0.52 depth+8 72) !I(CubeY material(lightoakwood)) ]
+            [ T(0 -depth-8 0) S(span*0.48 8 72) !I(CubeY material(amberwarmwood)) ]
+        ]
+    ]
+
+
+# Studio design study: Start · DepthFixture span.
+# Nominal 92; comparison 103.5. The Gallery edition selector opens either version.
+# Explore Start · DepthFixture span using the tested comparison setting.

@@ -1,0 +1,15 @@
+# ProGen3D gallery edition
+# Example: 073 mass
+# Source and validation details are in the gallery.
+
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> G(0 0 -1 0) Heavy LightBlock
+Heavy -> [ T(-2 2 0) M(10) S((1*1.0) 1 1) I(Cube material(charcoalroughmetal) 1 0.3) ]
+LightBlock -> [ T(2 2 0) M(0.5) S(1 1 1) I(Cube material(offwhiteceramic) 1 0.3) ]
+
+
+# Studio design study: Heavy · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Heavy · local X scale using the tested comparison setting.

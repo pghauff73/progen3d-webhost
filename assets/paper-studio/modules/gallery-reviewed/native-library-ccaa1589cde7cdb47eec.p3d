@@ -1,0 +1,8 @@
+# EXPECTED INVALID: parser/semantic diagnostic fixture. Do not use as a valid scene.
+Start -> Offset(1)
+Offset(x) -> [ T(x 0 0) S((1*1.0) 1 1) I(Cube material(warmwhitematteplaster) 1 0.4) ]
+
+
+# Studio design study: Offset · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Entry rule 'Start' expects 1 argument(s), but entry rules receive no arguments.

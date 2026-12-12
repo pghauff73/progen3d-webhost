@@ -1,0 +1,16 @@
+Start -> [ Stem ] [ T(0 1 0) Junction ]
+         [ T(0 1 0) Arms ]
+Stem -> I(TaperedSweep(samples(0 0 0 0.18
+  0 1 0 0.14) up(0 0 1) segments(16) cap(all))
+  material(amberwarmwood) 1 0.2)
+Junction -> I(BranchJunction(core(0.15 1.05)
+  parent(0 -1 0 0.14 0.18)
+  child(-0.7 0.7 0 0.09 0.26)
+  child(0.7 0.7 0 0.09 0.26) segments(16))
+  material(amberwarmwood) 1 0.2)
+Arms -> [ Shoot(-1) ] [ Shoot(1) ]
+Shoot(side) -> I(TaperedSweep(samples(
+  0.15*side 0.15 0 0.09  0.64*side 0.64 0 0.065
+  0.78*side 1.22 0.04 0.022)
+  up(0 0 1) segments(16) cap(all))
+  material(amberwarmwood) 1 0.2)

@@ -1,0 +1,11 @@
+Start -> Seat Back Pair(-0.65) Pair(0.65)
+Seat -> [ T(0 1.1 0) S((2*1.0) 0.2 1.6) Wood ]
+Back -> [ T(0 1.9 -0.7) S(2 1.4 0.2) Wood ]
+Pair(z) -> [ T(-0.8 0.5 z) Leg ] [ T(0.8 0.5 z) Leg ]
+Leg -> S(0.2 1 0.2) I(Cube material(charcoalroughmetal) 1 1)
+Wood -> I(Cube material(amberwarmwood) 1 1)
+
+
+# Studio design study: Seat · local X scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore Seat · local X scale using the tested comparison setting.

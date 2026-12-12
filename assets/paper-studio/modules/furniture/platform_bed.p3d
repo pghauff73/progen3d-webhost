@@ -1,0 +1,123 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_platform_bed
+
+FurnitureRule_platform_bed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(platform_bed) class(Furniture) taxonomy(Furniture sleeping bedstead platform_bed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(platform_bed__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.7925 0.262 -1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.7805 0.15 -1.0405) T(0 -0.15 0) S(0.065 0.3 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_left_front) type(Mate) origin(-0.7925 0.262 1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.7805 0.15 1.0405) T(0 -0.15 0) S(0.065 0.3 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.7925 0.262 -1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.7805 0.15 -1.0405) T(0 -0.15 0) S(0.065 0.3 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(deck_right_front) type(Mate) origin(0.7925 0.262 1.0525) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.7805 0.15 1.0405) T(0 -0.15 0) S(0.065 0.3 0.065) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_left_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_left_rear) type(Mate) origin(-0.7925 0.262 -1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_left_front) type(Mate) origin(-0.7925 0.262 1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.7925 0.262 0) T(0 -0.038 0) S(0.065 0.076 2.105) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_right_rail) class(FurniturePart) taxonomy(Furniture Part side_rail) layer(Furniture))
+        [
+          Interface(id(deck_right_rear) type(Mate) origin(0.7925 0.262 -1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(deck_right_front) type(Mate) origin(0.7925 0.262 1.0525) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.7925 0.262 0) T(0 -0.038 0) S(0.065 0.076 2.105) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_1) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.967083333) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_2) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.79125) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_3) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.615416667) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_4) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.439583333) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_5) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.26375) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_6) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 -0.087916667) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_7) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.087916667) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_8) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.26375) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_9) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.439583333) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_10) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.615416667) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_11) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.79125) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_slat_12) class(FurniturePart) taxonomy(Furniture Part slat) layer(Furniture))
+        [
+          [ T(0 0.29 0.967083333) T(0 -0.01 0) S(1.528 0.02 0.11344086) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__deck_mattress) class(FurniturePart) taxonomy(Furniture Part sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.3775 0) T(0 -0.0775 0) S(1.534 0.155 2.08) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(platform_bed__headboard) class(FurniturePart) taxonomy(Furniture Part headboard) layer(Furniture))
+        [
+          [ T(0 0.655 -1.068) T(0 -0.355 0) S(1.64 0.71 0.034) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      Connect(id(platform_bed__deck_left_rear) source(platform_bed__left_rear_leg deck_left_rear) target(platform_bed__deck_left_rail deck_left_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(platform_bed__deck_left_front) source(platform_bed__left_front_leg deck_left_front) target(platform_bed__deck_left_rail deck_left_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(platform_bed__deck_right_rear) source(platform_bed__right_rear_leg deck_right_rear) target(platform_bed__deck_right_rail deck_right_rear) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(platform_bed__deck_right_front) source(platform_bed__right_front_leg deck_right_front) target(platform_bed__deck_right_rail deck_right_front) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

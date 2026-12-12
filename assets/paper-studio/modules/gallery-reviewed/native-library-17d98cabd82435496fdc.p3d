@@ -1,0 +1,13 @@
+Start ->
+    R Width(0.6 1.4)
+    Panel
+    Panel
+
+Panel 1 Width ->
+    S(Width 1 0.2)
+    I(Cube material(whitepaintmatte) 1 0.5)
+
+
+# Studio design study: Panel · local Y scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore Panel · local Y scale using the tested comparison setting.

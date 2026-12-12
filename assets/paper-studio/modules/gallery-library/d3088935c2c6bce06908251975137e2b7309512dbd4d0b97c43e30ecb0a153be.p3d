@@ -1,0 +1,59 @@
+# Compass field table | 8 s | rotating uniform field with a static quadrupole and bias.
+# Edit bias from 0.10 to 1.12. A compass makes a full turn when its static field is below 1.
+# The tested settings keep the field nonzero at all 15 stations.
+Start -> Table(radians(360*cycle(t,8)) 0.10)
+
+Table(phase bias) ->
+    [ T(0 -0.35 0) S(8.92 0.31 5.75)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 -0.042 0) S(8.74 0.048 5.56)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.012 0) S(8.40 0.019 0.014) Line ]
+    [ T(0 0.012 0) S(0.014 0.019 5.16) Line ]
+    Rows(3 cos(phase) sin(phase) bias)
+
+Rows(n cx cz bias) n ->
+    Stations(5 1.75*(Rows_count-1) cx cz bias)
+
+Stations(n z cx cz bias) n ->
+    Site(1.70*(Stations_count-2) z cx cz bias)
+
+Site(x z cx cz bias) ->
+    StaticField(x z cx cz bias+0.21*x -0.21*z)
+
+StaticField(x z cx cz bx bz) ->
+    [ T(x 0 z) Local(cx+bx cz+bz bx*bx+bz*bz) ]
+
+Local(x z staticSquared) ->
+    [ T(0 0.012 0) S(1.36 0.125 1.36)
+      I(Cylinder(segments(48)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.125 0) S(1.30 0.042 1.30)
+      ?(staticSquared<1) FullTurn : Rocks ]
+    [ T(0 0.136 0) S(1.21 0.045 1.21)
+      I(Cylinder(segments(48)) material(darkslatesmoothstone) 1 0.5) ]
+    Marks(4)
+    [ T(0 0.188 0) S(0.13 0.13 0.13)
+      I(Sphere(segments(16 8)) material(steelshinyroughmetal) 1 0.5) ]
+    Normalize(x z max(0.000001,sqrt(x*x+z*z)))
+
+Marks(n) n ->
+    [ A(360*Marks_count/n 1) T(0.52 0.179 0)
+      S(0.10 0.015 0.027) Line ]
+
+Normalize(x z magnitude) -> Needle(x/magnitude z/magnitude)
+
+Needle(nx nz) ->
+    I(SweepDisk(path(0 0.225 0 0.46*nx 0.225 0.46*nz) radius(0.035) segments(8) cap(all))
+      material(ambermetalpolished) 1 0.5)
+    I(SweepDisk(path(0 0.225 0 -0.36*nx 0.225 -0.36*nz) radius(0.030) segments(8) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+    [ T(0.46*nx 0.225 0.46*nz) S(0.116 0.116 0.116)
+      I(Sphere(segments(16 8)) material(ambermetalpolished) 1 0.5) ]
+
+Line -> I(Cube material(steelshinyroughmetal) 1 0.5)
+FullTurn ->
+    I(Cylinder(segments(48) radial(0.920 1) topology(shell) close(all))
+      material(cyanneonglowingactive) 1 0.5)
+Rocks ->
+    I(Cylinder(segments(48) radial(0.920 1) topology(shell) close(all))
+      material(purplemattepaint) 1 0.5)

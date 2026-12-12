@@ -1,0 +1,34 @@
+# Dwell indexer | period 12 s | continuous driver and six-step follower
+# Idealised angular timing. It models a commanded indexing motion.
+Start -> Phase(cycle(t,12)*6)
+
+Phase(step) -> Mechanism(60*(floor(step)+smoother(clamp((step-floor(step)-0.35)/0.50,0,1))) step-floor(step))
+
+Mechanism(angle phase) ->
+    [ T(0 -0.20 0) S((10*1.0) 0.20 5) I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(-1.6 0.10 0) A(angle 1) Rotor ]
+    [ T(2.55 0.10 0) A(phase*360 1) Driver ]
+    [ T(1.2 0.03 -1.85) Status(phase) ]
+
+Rotor ->
+    [ S(4.6 0.22 4.6) I(Cylinder material(steelshinyroughmetal) 1 0.5) ]
+    [ T(0 0.21 0) S(0.52 0.30 0.52) I(Cylinder material(amberwarmwood) 1 0.5) ]
+    Sectors(6)
+    [ T(0 0.21 1.90) S(0.28 0.25 0.28) I(Cylinder material(cyanneonglowingactive) 1 0.5) ]
+
+Sectors(n) n -> [ A(Sectors_count*60 1) T(0 0.22 1.32) S(0.38 0.085 1.30) I(Cube material(pastelbluemattepaint) 1 0.5) ]
+
+Driver ->
+    [ S(2.7 0.21 2.7) I(Cylinder material(amberwarmwood) 1 0.5) ]
+    [ T(0 0.20 1.0) S(0.29 0.30 0.29) I(Cylinder material(silverbluepolishedmetal) 1 0.5) ]
+    [ T(0 0.21 0) S(0.23 0.21 1.90) I(Cube material(ambermetalpolished) 1 0.5) ]
+
+Status(phase) -> ?(phase<0.35) Dwell : PossiblyDwell(phase)
+PossiblyDwell(phase) -> ?(phase>0.85) Dwell : Indexing
+Dwell -> [ S(0.31 0.19 0.31) I(Sphere material(warmwhitematteplaster) 1 0.5) ]
+Indexing -> [ S(0.31 0.19 0.31) I(Sphere material(cyanneonglowingactive) 1 0.5) ]
+
+
+# Studio design study: Mechanism · local X scale.
+# Nominal 10; comparison 11.25. The Gallery edition selector opens either version.
+# Explore Mechanism · local X scale using the tested comparison setting.

@@ -1,0 +1,8 @@
+Start -> R width(0.3 0.8) Panel(1)
+Panel(k) -> ?(k>0) S(width 2 1) Board : Board
+Board -> I(Cube material(amberwarmwood) 1 0.5)
+
+
+# Studio design study: Panel · local Y scale.
+# Nominal 2; comparison 2.25. The Gallery edition selector opens either version.
+# Explore Panel · local Y scale using the tested comparison setting.

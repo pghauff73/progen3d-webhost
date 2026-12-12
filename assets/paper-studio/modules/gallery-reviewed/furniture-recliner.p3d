@@ -1,0 +1,47 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_recliner
+
+FurnitureRule_recliner ->
+  [ T(0 0 0) A(0 1)
+    Object(id(recliner) class(Furniture) taxonomy(Furniture seating lounge recliner) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(recliner__seat) class(FurniturePart) taxonomy(Furniture Part seat) layer(Furniture))
+        [
+          Interface(id(seat_mount) type(Mate) origin(0 0.335 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(backrest_seat) type(Hinge) origin(0 0.47 -0.4075) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.4025 0) T(0 0.0675 0) A(90 0) !I(Extrude(RoundedRect(0.85 0.93 0.037) 0.135 cap(all)) material(darkbluesatinvinyl) 1 1) ]
+        ]
+      ]
+      [ Object(id(recliner__plinth) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(seat_mount) type(Mate) origin(0 0.335 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.1675 0) T(0 -0.1675 0) S((0.795*1.0) 0.335 0.875) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(recliner__backrest) class(FurniturePart) taxonomy(Furniture Part backrest) layer(Furniture))
+        [
+          Interface(id(backrest_seat) type(Hinge) origin(0 0.47 -0.4075) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.76 -0.4075) T(0 -0.29 0) S(0.836 0.58 0.115) !I(CubeY material(darkbluesatinvinyl) 1 1) ]
+        ]
+      ]
+      [ Object(id(recliner__left_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(-0.38 0.58 0.01) T(0 -0.11 0) S(0.09 0.22 0.882) !I(CubeY material(darkbluesatinvinyl) 1 1) ]
+        ]
+      ]
+      [ Object(id(recliner__right_arm) class(FurniturePart) taxonomy(Furniture Part armrest) layer(Furniture))
+        [
+          [ T(0.38 0.58 0.01) T(0 -0.11 0) S(0.09 0.22 0.882) !I(CubeY material(darkbluesatinvinyl) 1 1) ]
+        ]
+      ]
+      Connect(id(recliner__seat_mount) source(recliner__seat seat_mount) target(recliner__plinth seat_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(recliner__backrest_seat) source(recliner__backrest backrest_seat) target(recliner__seat backrest_seat) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_recliner · local X scale.
+# Nominal 0.795; comparison 0.894375. The Gallery edition selector opens either version.
+# Explore FurnitureRule_recliner · local X scale using the tested comparison setting.

@@ -1,0 +1,66 @@
+# Loaded two-stage RC ladder | 8 s | steady sinusoidal response.
+# Edit C2 from 0.45 to 1.40. Both resistances are 1; normalized C1 is 0.70.
+# Gauges read node voltage about a zero mark. The circuit is drawn on the board.
+Start -> Drive(radians(360*cycle(t,8)) 0.45)
+
+Drive(phase c2) -> Solve(sin(phase) cos(phase) c2 1-0.70*c2 0.70+2*c2)
+Solve(s c c2 a b) ->
+    Board(s
+          1*((a+c2*b)*s+(c2*a-b)*c)/(a*a+b*b)
+          1*(a*s-b*c)/(a*a+b*b)
+          c2)
+
+Board(source first output c2) ->
+    [ T(0 -0.24 0) S(8.91 0.24 4.28)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.005 0) S(8.67 0.042 4.11)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    Layout(c2)
+    [ T(-3.0 0 -0.97) Gauge(source 0) ]
+    [ T(0.0 0 -0.97) Gauge(first 1) ]
+    [ T(3.0 0 -0.97) Gauge(output 2) ]
+
+Layout(c2) ->
+    Wire(-3 0.16 -1.96 0.16) Wire(-1.04 0.16 -0.0 0.16)
+    Wire(0 0.16 1.04 0.16) Wire(1.96 0.16 3 0.16)
+    Wire(-3 1.62 3 1.62)
+    Wire(-3 0.16 -3 0.66) Wire(-3 1.15 -3 1.62)
+    [ T(-3 0.072 0.90) S(0.53 0.107 0.53)
+      I(Cylinder(segments(32)) material(ambermetalpolished) 1 0.5) ]
+    [ T(-1.50 0.072 0.16) Resistor ]
+    [ T(1.50 0.072 0.16) Resistor ]
+    [ T(0 0 0) Capacitor(0.70) ]
+    [ T(3 0 0) Capacitor(c2) ]
+    Wire(-3 0.16 -3 -0.97)
+    Wire(0 0.16 0 -0.97)
+    Wire(3 0.16 3 -0.97)
+
+Wire(x z u v) ->
+    I(SweepDisk(path(x 0.091 z u 0.091 v) radius(0.022) segments(8) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+Resistor ->
+    [ S(0.92 0.15 0.22) Brass ]
+    [ T(-0.22 0.007 0) S(0.049 0.148 0.23) Steel ]
+    [ T(0.22 0.007 0) S(0.049 0.148 0.23) Steel ]
+Capacitor(c) ->
+    Wire(0 0.16 0 0.71)
+    Wire(0 1.02 0 1.62)
+    [ T(0 0.07 0.71) S(0.69+0.30*c 0.14 0.089) Steel ]
+    [ T(0 0.07 1.02) S(0.69+0.30*c 0.14 0.089) Steel ]
+
+Gauge(value ink) ->
+    [ T(0 0.041 0) S(0.68 0.164 0.51)
+      I(Cylinder(segments(32)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.15 0) S(0.087 2.23 0.087) Steel ]
+    [ T(0 1.30 0) S(0.53 0.032 0.028) Steel ]
+    [ T(0 0.52 0) S(0.34 0.022 0.025) Steel ]
+    [ T(0 2.08 0) S(0.34 0.022 0.025) Steel ]
+    [ T(0 1.30+0.78*value 0) S(0.32 0.16 0.32) Lamp(ink) ]
+
+Lamp(ink) -> ?(ink==0) Amber : LaterLamp(ink)
+LaterLamp(ink) -> ?(ink==1) Teal : Violet
+Amber -> I(Sphere(segments(24 12)) material(ambermetalpolished) 1 0.5)
+Teal -> I(Sphere(segments(24 12)) material(cyanneonglowingactive) 1 0.5)
+Violet -> I(Sphere(segments(24 12)) material(purplemattepaint) 1 0.5)
+Brass -> I(Cube material(ambermetalpolished) 1 0.5)
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)

@@ -1,0 +1,5 @@
+Start ->
+    ?(pulse(t,2,0.25) == 1) Visible : Hidden
+
+Visible -> I(Cube material(plaster))
+Hidden -> S(0.001 0.001 0.001) I(Cube material(plaster))

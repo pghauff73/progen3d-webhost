@@ -1,0 +1,57 @@
+# Planetary pitch train | 12 seconds | four planets and a fixed annulus.
+# Start arguments: carrier angle, fixed ring count, sun count, pitch radius per tooth.
+# Try 24 instead of 16 for the sun. Both settings assemble and loop with marked disks.
+# The engravings mark tooth phase on ideal pitch disks.
+Start -> Train(360*cycle(t,12) 48 24 0.078125)
+
+Train(carrier ring sun unit) ->
+    [ T(0 -0.42 0) S(9.25 0.33 9.25)
+      I(Cylinder(segments(128)) material(charcoalroughmetal) 1 0.5) ]
+    # The 128-sided inner wall is tangent to the nominal ring pitch circle.
+    [ T(0 -0.09 0) S(2.4*ring*unit 0.46 2.4*ring*unit)
+      I(Cylinder(segments(128) radial(0.833584393368 1) topology(shell) close(all))
+        material(darkslatesmoothstone) 1 0.5) ]
+    Ticks(ring ring*unit+0.21 (0.37*1.0) 0.14)
+    [ A(carrier 1) Carrier(4 0.5*(ring+sun)*unit) ]
+    [ A(carrier*(1+ring/sun) 1) Sun(sun unit) ]
+    Orbiters(4 carrier ring 0.5*(ring-sun) unit 0.5*(ring+sun)*unit)
+
+Carrier(n orbitRadius) n ->
+    [ A(Carrier_count*360/n 1) T(0 0.01 orbitRadius/2) S(0.43 0.15 orbitRadius+0.22)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+Sun(teeth unit) ->
+    [ T(0 0.17 0) S(2*teeth*unit 0.30 2*teeth*unit)
+      I(Cylinder(segments(128)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.47 0) S(0.48 0.11 0.48)
+      I(Cylinder(segments(32)) material(steelshinyroughmetal) 1 0.5) ]
+    Ticks(teeth teeth*unit-0.19 0.47 0.21)
+
+Orbiters(n carrier ring teeth unit orbitRadius) n ->
+    [ A(carrier+Orbiters_count*360/n 1) T(0 0 orbitRadius)
+      A((180-ring*carrier)/teeth 1) Planet(teeth unit Orbiters_count) ]
+
+Planet(teeth unit station) ->
+    [ T(0 0.17 0) S(2*teeth*unit 0.30 2*teeth*unit)
+      ?(station==0) TrackedDisk : OtherDisk ]
+    [ T(0 0.47 0) S(0.40 0.11 0.40)
+      I(Cylinder(segments(32)) material(steelshinyroughmetal) 1 0.5) ]
+    Ticks(teeth teeth*unit-0.17 0.47 0.19)
+
+TrackedDisk -> I(Cylinder(segments(128)) material(cyanneonglowingactive) 1 0.5)
+OtherDisk -> I(Cylinder(segments(128)) material(pastelbluemattepaint) 1 0.5)
+
+Ticks(n radius height length) n ->
+    [ A(Ticks_count*360/n 1) T(0 height radius)
+      ?(Ticks_count==0) Index(length) : Engraving(length) ]
+
+Engraving(length) ->
+    [ S(0.045 0.018 length) I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+Index(length) ->
+    [ S(0.11 0.034 1.52*length) I(Cube material(purplemattepaint) 1 0.5) ]
+
+
+# Studio design study: Train · Ticks height.
+# Nominal 0.37; comparison 0.41625. The Gallery edition selector opens either version.
+# Explore Train · Ticks height using the tested comparison setting.

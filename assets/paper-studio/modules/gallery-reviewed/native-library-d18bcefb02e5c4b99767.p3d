@@ -1,0 +1,12 @@
+# A moving green cube underneath a dimmable pendant.
+Start ->
+  G(0 0 -1 0)
+  LightFixture(BenchLamp type(Pendant) emitter(BenchEmitter) position(0 3 0) direction(0 -1 0) temperature(3200) lumens(550) range(8) cone(30 60))
+  LightSwitch(BenchDimmer type(Dimmer) mount(Bench) height(1.1) position(1 0 0) state(on) dimmer(1))
+  LightingCircuit(BenchCircuit controls(BenchDimmer) fixtures(BenchLamp) alwaysOn(off))
+  M(2) V(1 0 0) I(Cube material(greenmattemetal) 1 1)
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

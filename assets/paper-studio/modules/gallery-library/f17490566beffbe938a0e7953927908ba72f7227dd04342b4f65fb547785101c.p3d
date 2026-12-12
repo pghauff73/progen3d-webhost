@@ -1,0 +1,8 @@
+# Two rooms on one floor. A dividing wall leaves a doorway off the direct line of travel.
+Start -> [ Object(id(Studio) class(Building) taxonomy(Studio Building) layer(Temporary)) [ Base Partition Bench Desk ] ]
+Base -> [ T(0 -.16 0) Object(id(StudioBase) class(Floor) taxonomy(Studio Ground Floor)) [ S(10 .16 6) !I(CubeY material(concrete) 1 1) ] ]
+Partition -> [ Object(id(RoomDivider) class(Wall) taxonomy(Studio Ground Wall)) [
+  [ T(0 0 -1.9) S(.18 2.7 2.2) !I(CubeY material(plaster) 1 1) ]
+  [ T(0 0 1.65) S(.18 2.7 2.7) !I(CubeY material(plaster) 1 1) ] ] ]
+Bench -> [ T(-3 0 1.4) Object(id(LinenBench) class(Furniture) taxonomy(Studio Lounge Furniture)) [ S(1.6 .82 .78) !I(CubeY material(linen) 1 1) ] ]
+Desk -> [ T(3 0 1.4) Object(id(TimberDesk) class(Furniture) taxonomy(Studio Study Furniture)) [ S(1.4 .76 .7) !I(CubeY material(walnut) 1 1) ] ]

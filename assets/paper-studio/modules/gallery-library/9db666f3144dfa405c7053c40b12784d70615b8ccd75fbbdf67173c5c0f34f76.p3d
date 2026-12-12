@@ -1,0 +1,16 @@
+// Design proposal. This file requires the proposed engineering-study parser.
+// The substrate binding must resolve against the associated scene revision.
+study CouponCooling version 1 {
+  geometry_length = 1 [mm]
+  bind substrate = object("coupon")
+  parameter C : HeatCapacity = 200 [J/K]
+  parameter H : ThermalConductance = 4 [W/K]
+  parameter ambient : ThermodynamicTemperature = 20 [degC]
+  state T : ThermodynamicTemperature at substrate = 60 [degC]
+  derived Qout : HeatFlowRate = H * (T - ambient)
+  equation energy_balance : C * der(T) = -Qout
+  observe T every 0.5 [s] display [degC]
+  event cool_enough when falling(T - 40 [degC]) { emit("threshold") }
+  integrate from 0 [s] to 100 [s] method BDF
+    rtol 1e-6 atol(T) 1e-4 [K]
+}

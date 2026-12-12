@@ -1,0 +1,57 @@
+# String pulse junction | period 16 s | reflection and transmission at constant tension.
+# Change impedance ratio from 1 to 2. The reflected pulse inverts.
+# Left wave speed is one scene unit per second. Right wave speed is 1/ratio.
+# The observation window is open at its ends so pulses can leave before the loop wraps.
+Start -> Bench(1*(16*cycle(t,16)-5.5) 1)
+
+Bench(clock ratio) ->
+    [ T(0 -0.30 0) S(8.74 0.30 3.01)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.002 0) S(8.55 0.041 2.86)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.045 0) S(8.20 0.019 0.027) Hardware ]
+    Rulers(17)
+    Dial(-2)
+    Dial(2)
+    [ T(0 0.043 -0.90) S(0.16 1.96 0.19) Hardware ]
+    [ T(0 1.988 -0.90) S(0.34 0.08 0.32) Hardware ]
+    [ T(0 0.045 1.06) S(0.15 0.015 0.29) Hardware ]
+    Track(clock ratio 1*(1-ratio)/(1+ratio) 2/(1+ratio))
+
+Rulers(n) n ->
+    [ T(0.5*(Rulers_count-8) 0.045 0.28) S(0.024 0.017 0.22) Hardware ]
+
+Dial(x) ->
+    [ T(x 0.044 -0.94) S(0.23 1.61 0.23) Hardware ]
+    [ T(x 1.66 -0.94) S(0.18 0.085 0.18)
+      I(Cylinder(segments(24)) material(purplemattepaint) 1 0.5) ]
+
+Track(clock k reflection transmission) ->
+    IncidentSide(32 clock reflection)
+    TransmittedSide(32 clock k transmission)
+    [ T(0 1.05+1.02*transmission*max(0,1-(clock/0.78)^2)^3 0)
+      S(0.14 0.14 0.14) I(Sphere(segments(20 12)) material(purplemattepaint) 1 0.5) ]
+
+IncidentSide(n clock reflection) n ->
+    LeftChord(-4+4*IncidentSide_count/n -4+4*(IncidentSide_count+1)/n clock reflection)
+LeftChord(a b tnow reflection) ->
+    LeftShape(a b 1*(max(0,1-((a-tnow)/0.78)^2)^3) 1*(max(0,1-((b-tnow)/0.78)^2)^3)
+        1*(max(0,1-((a+tnow)/0.78)^2)^3) 1*(max(0,1-((b+tnow)/0.78)^2)^3) reflection)
+LeftShape(a b fa fb ra rb reflection) ->
+    I(SweepDisk(path(a 1.05+1.02*(fa+reflection*ra) 0 b 1.05+1.02*(fb+reflection*rb) 0)
+                radius(0.032) segments(8) cap(all)) material(ambermetalpolished) 1 0.5)
+
+TransmittedSide(n clock k gain) n ->
+    RightChord(4*TransmittedSide_count/n 4*(TransmittedSide_count+1)/n clock k gain)
+RightChord(a b tnow k gain) ->
+    RightShape(a b 1*(max(0,1-((k*a-tnow)/0.78)^2)^3) 1*(max(0,1-((k*b-tnow)/0.78)^2)^3) gain)
+RightShape(a b fa fb gain) ->
+    I(SweepDisk(path(a 1.05+1.02*gain*fa 0 b 1.05+1.02*gain*fb 0)
+                radius(0.032) segments(8) cap(all)) material(cyanneonglowingactive) 1 0.5)
+
+Hardware -> I(Cube material(steelshinyroughmetal) 1 0.5)
+
+
+# Studio design study: Dial · radial segments.
+# Nominal 24; comparison 22. The Gallery edition selector opens either version.
+# Explore Dial · radial segments using the tested comparison setting.

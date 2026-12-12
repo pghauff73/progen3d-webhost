@@ -1,0 +1,17 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> G(0 0 -1 0) MovingCube
+
+MovingCube ->
+[
+    T(-4 1 0)
+    V(3 0 0)
+    S((1*1.0) 1 1)
+    I(Cube material(pastelbluemattepaint) 1 0.3)
+]
+
+
+# Studio design study: MovingCube · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Explore MovingCube · local X scale using the tested comparison setting.

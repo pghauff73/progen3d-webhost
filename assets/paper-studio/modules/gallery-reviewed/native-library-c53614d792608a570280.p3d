@@ -1,0 +1,20 @@
+# PROPOSED curved primitive syntax. NOT executable by the current parser snapshot.
+
+Start ->
+[
+    !I(
+        Sphere(
+            clip(0 1 0 0.35 positive)
+            topology(solid)
+            close(all)
+        )
+        material(bluewhiteglossysmoothglass)
+        0.85
+        0.3
+    )
+]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

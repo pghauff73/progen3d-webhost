@@ -1,0 +1,23 @@
+# ProGen3D gallery edition
+# Example: 206 rotating profile
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-1 -0.45  1 -0.45  1 0.45  -1 0.45))
+            at(0 P rotate(0))
+            linear(4 P rotate(20))
+            linear(8 P rotate(40))
+            linear(12 P rotate(60))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.25
+    )
+]

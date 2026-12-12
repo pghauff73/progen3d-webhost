@@ -1,0 +1,55 @@
+# Folding cube net | period 8 s | five hinges and one nested lid.
+# Set peak fold from 90 to 72 to stop short of closure.
+# Inset face plates expose the ideal panel edges and corner markers.
+Start -> Exhibit(90*smoother(pingpong(t,8)))
+
+Exhibit(fold) ->
+    [ T(0 -0.25 1) S(7.05 0.25 9.08)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.002 1) S(6.89 0.036 8.91)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.038 0) S(2.12 0.228 2.12)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.29 0) Net(fold) ]
+
+Net(fold) ->
+    Face(0)
+    [ T(1 0 0) A(fold 2) T(1 0 0) Face(1) ]
+    [ T(-1 0 0) A(-fold 2) T(-1 0 0) Face(1) ]
+    [ T(0 0 -1) A(fold 0) T(0 0 -1) Face(1) ]
+    [ T(0 0 1) A(-fold 0) RearAndLid(fold) ]
+
+RearAndLid(fold) ->
+    [ T(0 0 1) Face(2) ]
+    [ T(0 0 2) A(-fold 0) T(0 0 1) Face(3) ]
+
+Face(ink) ->
+    [ T(0 -0.022 0) S(1.92 0.044 1.92) Paint(ink) ]
+    [ T(-1 0 -1) Corner ]
+    [ T(1 0 -1) Corner ]
+    [ T(1 0 1) Corner ]
+    [ T(-1 0 1) Corner ]
+    Border(-1 -1 1 -1)
+    Border(1 -1 1 1)
+    Border(1 1 -1 1)
+    Border(-1 1 -1 -1)
+
+Corner ->
+    [ S(0.060 0.060 0.060)
+      I(Sphere(segments(16 8)) material(steelshinyroughmetal) 1 0.5) ]
+Border(x z u v) ->
+    I(SweepDisk(path(x 0 z u 0 v) radius(0.012) segments(8) cap(all))
+      material(steelshinyroughmetal) 1 0.5)
+
+Paint(ink) -> ?(ink==0) Base : OtherPaint(ink)
+OtherPaint(ink) -> ?(ink==1) Side : BackOrLid(ink)
+BackOrLid(ink) -> ?(ink==2) Back : Lid
+Base -> I(Cube material(steelshinyroughmetal) 1 0.5)
+Side -> I(Cube material(ambermetalpolished) 1 0.5)
+Back -> I(Cube material(cyanneonglowingactive) 1 0.5)
+Lid -> I(Cube material(purplemattepaint) 1 0.5)
+
+
+# Studio design study: Corner · radial segments.
+# Nominal 16; comparison 14. The Gallery edition selector opens either version.
+# Explore Corner · radial segments using the tested comparison setting.

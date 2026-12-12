@@ -1,0 +1,9 @@
+Start -> Body((0.2*1.0) 0.75)
+Body( half_spacing post_height ) ->
+  [ T ( 0-half_spacing 0 0 ) S ( 0.045 post_height 0.045 ) I ( CubeY darkWood 0.25 ) ]
+  [ T ( half_spacing 0 0 ) S ( 0.045 post_height 0.045 ) I ( CubeY darkWood 0.25 ) ]
+
+
+# Studio design study: Start · Body half_spacing.
+# Nominal 0.2; comparison 0.225. The Gallery edition selector opens either version.
+# Added a callable entry point with explicit demonstration dimensions.

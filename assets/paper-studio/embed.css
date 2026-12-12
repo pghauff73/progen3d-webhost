@@ -1,0 +1,14 @@
+.site-message:not([hidden]) {
+  position: fixed; inset: 0; z-index: 99999; display: grid;
+  place-items: center; padding: 2rem; text-align: center;
+  background: #faf8f2; color: #41394c; overflow-wrap: anywhere;
+}
+.site-studio #studioSaved, .site-preview :is(#galleryButton, #studioSettingsButton,
+.studio-undo, #studioTool_material, #studioInspectMaterial, #studioTool_apply,
+#studioTool_edit, #studioTool_insert) { display: none !important; }
+.site-source { width: min(90vw, 52rem); max-height: 80vh; padding: 1rem; border: none;
+  border-radius: 1rem; background: #faf8f2; color: #302b38; }
+.site-source::backdrop { background: #201b3270; }
+.site-source pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
+.site-source button { position: sticky; top: 0; background: #e6dbff; color: #43257b; }
+.site-preview .studio-stage-header::before { content: ""; width: 3rem; }

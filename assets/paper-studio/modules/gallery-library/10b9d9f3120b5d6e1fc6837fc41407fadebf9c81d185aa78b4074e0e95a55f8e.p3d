@@ -1,0 +1,11 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> R X(-4 4) Shape(X)
+
+Shape(x) ->
+[
+    T(x 0 0)
+    S(max(0.5,abs(x)/2) sqrt(abs(x)+1) min(2,abs(x)+0.5))
+    !I(Cube material(softbeigemattesandstone) 1 0.45)
+]

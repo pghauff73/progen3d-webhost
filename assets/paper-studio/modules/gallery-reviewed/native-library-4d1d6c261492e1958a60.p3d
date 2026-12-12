@@ -1,0 +1,12 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Metallic Glass Stone
+Metallic -> [ T(-3 0 0) S((1.5*1.0) 2 1.5) !I(Cylinder material(silverblueshinymetal) 1 0.3) ]
+Glass -> [ T(0 1 0) S(2 2 2) !I(Sphere material(cyantransparentglass) 0.55 0.35) ]
+Stone -> [ T(3 0 0) S(2 1.5 2) !I(Cube material(beigeroughstone) 1 0.45) ]
+
+
+# Studio design study: Metallic · local X scale.
+# Nominal 1.5; comparison 1.6875. The Gallery edition selector opens either version.
+# Explore Metallic · local X scale using the tested comparison setting.

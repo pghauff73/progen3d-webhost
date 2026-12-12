@@ -1,0 +1,20 @@
+# ProGen3D gallery edition
+# Example: 300 partial cylinder sector
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Cylinder(
+            azimuth(20 220)
+            topology(solid)
+            close(all)
+            segments(48 1)
+        )
+        material(silverbluepolishedmetal)
+        alpha(1)
+        texscale(0.3)
+    )
+]

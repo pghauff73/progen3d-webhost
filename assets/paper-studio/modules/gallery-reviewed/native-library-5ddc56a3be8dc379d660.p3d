@@ -1,0 +1,8 @@
+# EXPECTED INVALID: parser/semantic diagnostic fixture. Do not use as a valid scene.
+Start -> MissingRule
+MissingRule -> I(Cube material(warmwhitematteplaster) 1 0.4)
+
+
+# Studio design study: MissingRule · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Undefined rule reference 'MissingRule'.

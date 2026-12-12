@@ -1,0 +1,8 @@
+# EXPECTED INVALID: parser/semantic diagnostic fixture. Do not use as a valid scene.
+Start -> Block(1 1)
+Block(x y) -> [ T(x 0 y) S((1*1.0) 1 1) I(Cube material(warmwhitematteplaster) 1 0.4) ]
+
+
+# Studio design study: Block · local X scale.
+# Nominal 1; comparison 1.125. The Gallery edition selector opens either version.
+# Compare the original rejection with this corrected production. Rule 'Block' expects 2 argument(s), but received 1.

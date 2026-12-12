@@ -1,0 +1,28 @@
+Start -> G2ffb1a7918b3fa564475
+
+R3612e4c58eb8f1834193_Body -> [ T ( 0 0 0 ) S ( (0.235*1.0) 0.003 0.235 ) I ( Cube material(steel) 1 1 ) ]
+
+R5970a3eb9ea6d22f9ec7_Body -> [ T ( 0 0 0 ) S ( 0.235 0.002 0.235 ) I ( Cube material(slate) 1 1 ) ]
+
+Rc2e8ffef9d281d4fb41c_Body -> [ T ( 0 0 0 ) S ( 0.22 0.002 0.22 ) I ( Cube material(slate) 1 1 ) ]
+
+Rfefcbc4cfb0e460cc90f_Body -> [ T ( 0 0 0 ) S ( 0.009 0.009 0.022 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R3200a38bd28af3f4dd38_Body -> [ T ( 0 0 0 ) S ( 0.032 0.032 0.008 ) I ( Cylinder material(slate) 1 1 ) ]
+
+R1dc2fc31c9c24eed9af7_Body -> [ T ( 0 0.02 0 ) S ( 0.004 0.004 0.04 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.041 0 ) S ( 0.0068 0.0068 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+Ra46fc2cb17dbd18cd3ab_Body -> [ T ( 0 0 0 ) S ( 0.011 0.005 0.009 ) I ( Cube material(steel) 1 1 ) ]
+
+R06c65feb1664bae08baa_Body -> [ T ( 0 0 0 ) S ( 0.004 0.004 0.002 ) I ( Cylinder material(slate) 1 1 ) ]
+
+R1d303e403d76cca775cb_Body -> [ T ( 0 0 0 ) S ( 0.038 0.015 0.025 ) I ( Cube material(slate) 1 1 ) ]
+
+R9bc90f9e92e29295ec6d_Body -> [ T ( 0 0 0 ) S ( 0.006 0.006 0.15 ) I ( Cube material(amber) 1 1 ) ]
+
+G2ffb1a7918b3fa564475 -> [ R3612e4c58eb8f1834193_Body ] [ T ( 0 0.005 0 ) R5970a3eb9ea6d22f9ec7_Body ] [ T ( 0 -0.005 0 ) Rc2e8ffef9d281d4fb41c_Body ] [ T ( -0.102 -0.01 -0.102 ) Rfefcbc4cfb0e460cc90f_Body ] [ T ( -0.102 -0.027 -0.102 ) R3200a38bd28af3f4dd38_Body ] [ T ( -0.102 -0.021 -0.102 ) R1dc2fc31c9c24eed9af7_Body ] [ T ( 0.102 -0.01 -0.102 ) Rfefcbc4cfb0e460cc90f_Body ] [ T ( 0.102 -0.027 -0.102 ) R3200a38bd28af3f4dd38_Body ] [ T ( 0.102 -0.021 -0.102 ) R1dc2fc31c9c24eed9af7_Body ] [ T ( -0.102 -0.01 0.102 ) Rfefcbc4cfb0e460cc90f_Body ] [ T ( -0.102 -0.027 0.102 ) R3200a38bd28af3f4dd38_Body ] [ T ( -0.102 -0.021 0.102 ) R1dc2fc31c9c24eed9af7_Body ] [ T ( 0.102 -0.01 0.102 ) Rfefcbc4cfb0e460cc90f_Body ] [ T ( 0.102 -0.027 0.102 ) R3200a38bd28af3f4dd38_Body ] [ T ( 0.102 -0.021 0.102 ) R1dc2fc31c9c24eed9af7_Body ] [ T ( -0.114 0.007 -0.114 ) Ra46fc2cb17dbd18cd3ab_Body ] [ T ( 0.114 0.007 -0.114 ) Ra46fc2cb17dbd18cd3ab_Body ] [ T ( -0.114 0.007 0.114 ) Ra46fc2cb17dbd18cd3ab_Body ] [ T ( 0.114 0.007 0.114 ) Ra46fc2cb17dbd18cd3ab_Body ] [ T ( 0 -0.005 0 ) R06c65feb1664bae08baa_Body ] [ T ( 0.115 -0.013 0.11 ) R1d303e403d76cca775cb_Body ] [ T ( 0.146 -0.039 0.12 ) R9bc90f9e92e29295ec6d_Body ]
+
+
+# Studio design study: R3612e4c58eb8f1834193_Body · local X scale.
+# Nominal 0.235; comparison 0.264375. The Gallery edition selector opens either version.
+# Explore R3612e4c58eb8f1834193_Body · local X scale using the tested comparison setting.

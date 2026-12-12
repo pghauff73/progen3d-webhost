@@ -1,0 +1,9 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(swing(t,-3,3,4) 0 0)
+    S(0.8 1.8 0.8)
+    !I(Cylinder material(bluewhiteshinysmoothmetal) 1 0.28)
+]

@@ -1,0 +1,107 @@
+# Open three-plane reference frame for manual photogrammetry measurements.
+# Millimetres. Marker stations are centred at (0,0,0), (SpanX,0,0),
+# (0,SpanY,0), and (0,0,SpanZ). Opposed tiles add independent diagonal checks.
+# Arguments: X, Y and Z marker spans, crosshair tile width.
+Start ->
+    ReferenceFrame((160*1.0) 110 140 24)
+
+ReferenceFrame(spanX spanY spanZ markerWidth) ->
+    [
+        Object(id(ReferenceFrame) class(PhotogrammetryFrame) taxonomy(WorkshopTools ScanReferenceFrame)
+               layer(Equipment))
+        [
+            BaseRails(spanX spanZ)
+            Uprights(spanX spanY spanZ)
+            FloorTargets(spanX spanZ markerWidth)
+            RearTargets(spanX spanY markerWidth)
+            SideTargets(spanY spanZ markerWidth)
+        ]
+    ]
+
+BaseRails(spanX spanZ) ->
+    [
+        Object(id(BaseRails) class(OpenBaseFrame) taxonomy(WorkshopTools ScanReferenceFrame Chassis) layer(Equipment))
+        [
+            [ T(spanX/2 -16 0) S(spanX+24 13 12) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(spanX/2 -16 spanZ) S(spanX+24 13 12) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 -16 spanZ/2) S(12 13 spanZ) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(spanX -16 spanZ/2) S(12 13 spanZ) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 -21 0) FrameFoot ]
+            [ T(spanX -21 0) FrameFoot ]
+            [ T(0 -21 spanZ) FrameFoot ]
+            [ T(spanX -21 spanZ) FrameFoot ]
+        ]
+    ]
+
+FrameFoot ->
+    [ S(24 5 24) !I(CubeY material(sagegreenmattepaint)) ]
+    [ T(0 5 0) S(16 4 16) !I(Cylinder material(silverbluepolishedmetal)) ]
+
+Uprights(spanX spanY spanZ) ->
+    [
+        Object(id(Uprights) class(PerpendicularFrameMembers)
+               taxonomy(WorkshopTools ScanReferenceFrame Chassis) layer(Equipment))
+        [
+            # The supporting rails sit behind the target faces at X=0 and Z=0.
+            [ T(-13 -16 -13) S(18 spanY+33 18) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(spanX -16 -13) S(14 spanY+33 16) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(-13 -16 spanZ) S(16 spanY+33 14) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(spanX/2 spanY+1 -13) S(spanX+12 12 14) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(-13 spanY+1 spanZ/2) S(14 12 spanZ+12) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(1 -3 -9) A(45 2) S(8 26 7) !I(CubeY material(steelshinyroughmetal)) ]
+            [ T(-9 -3 1) A(-45 0) S(7 26 8) !I(CubeY material(steelshinyroughmetal)) ]
+        ]
+    ]
+
+FloorTargets(spanX spanZ markerWidth) ->
+    [
+        Object(id(FloorTargets) class(HorizontalTargetSet)
+               taxonomy(WorkshopTools ScanReferenceFrame TargetPlane) layer(Equipment))
+        [
+            # The visible crosshair faces sit on the nominal y=0 datum.
+            [ T(0 0 0) Target(markerWidth 1) ]
+            [ T(spanX 0 0) Target(markerWidth 2) ]
+            [ T(0 0 spanZ) Target(markerWidth 3) ]
+            [ T(spanX 0 spanZ) Target(markerWidth 4) ]
+        ]
+    ]
+
+RearTargets(spanX spanY markerWidth) ->
+    [
+        Object(id(RearTargets) class(VerticalTargetSet)
+               taxonomy(WorkshopTools ScanReferenceFrame TargetPlane) layer(Equipment))
+        [
+            [ T(0 spanY 0) A(90 0) Target(markerWidth 5) ]
+            [ T(spanX spanY 0) A(90 0) Target(markerWidth 6) ]
+        ]
+    ]
+
+SideTargets(spanY spanZ markerWidth) ->
+    [
+        Object(id(SideTargets) class(VerticalTargetSet)
+               taxonomy(WorkshopTools ScanReferenceFrame TargetPlane) layer(Equipment))
+        [
+            [ T(0 spanY spanZ) A(-90 2) Target(markerWidth 7) ]
+        ]
+    ]
+
+Target(markerWidth notchCount) ->
+    [ T(0 -4.98 0) S(markerWidth+4 2 markerWidth+4) !I(CubeY material(silverbluepolishedmetal)) ]
+    [ T(0 -2.98 0) S(markerWidth 2.8 markerWidth) !I(CubeY material(warmwhitematteplaster)) ]
+    [ T(0 -0.18 0) S(markerWidth*0.76 0.18 0.88) !I(CubeY material(charcoalroughmetal)) ]
+    [ T(0 -0.18 (markerWidth*0.38+0.44)/2) S(0.88 0.18 markerWidth*0.38-0.44)
+      !I(CubeY material(charcoalroughmetal)) ]
+    [ T(0 -0.18 -1*(markerWidth*0.38+0.44)/2) S(0.88 0.18 markerWidth*0.38-0.44)
+      !I(CubeY material(charcoalroughmetal)) ]
+    [ T(-markerWidth/2+1 -0.18 markerWidth/2-1) S(1.4 0.18 1.4)
+      !I(CubeY material(terracottaroughceramic)) ]
+    TargetIndex(notchCount markerWidth)
+
+TargetIndex(notchCount markerWidth) notchCount ->
+    [ T(markerWidth*0.47-TargetIndex_count*markerWidth/8 -0.18 -markerWidth*0.42)
+      S(markerWidth/20 0.18 1.55) !I(CubeY material(charcoalroughmetal)) ]
+
+
+# Studio design study: Start · ReferenceFrame spanX.
+# Nominal 160; comparison 180. The Gallery edition selector opens either version.
+# Explore Start · ReferenceFrame spanX using the tested comparison setting.

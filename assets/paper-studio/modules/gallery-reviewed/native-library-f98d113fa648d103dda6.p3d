@@ -1,0 +1,60 @@
+# Phyllotaxis garden | 12 s | sequential growth with seed-stable traits.
+# Edit the angular step from the golden angle to 144 degrees for five spokes.
+Start -> Garden(6*sin(radians(180*cycle(t,12)))^2 137.50776405003785)
+
+Garden(wave angle) ->
+    [ T(0 -0.27 0) S(10.42 0.27 10.42)
+      I(Cylinder(segments(128)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.003 0) S(9.92 0.051 9.92)
+      I(Cylinder(segments(128)) material(darkslatesmoothstone) 1 0.5) ]
+    Guide(4)
+    RimTick(36)
+    Bed(34 wave angle)
+
+Guide(n) n ->
+    [ T(0 0.054 0) S(2.08*(Guide_count+1) 0.012 2.08*(Guide_count+1))
+      I(Cylinder(segments(96) radial(0.996 1) topology(shell) close(all))
+        material(steelshinyroughmetal) 1 0.5) ]
+RimTick(n) n ->
+    [ A(RimTick_count*360/n 1) T(4.99 0.032 0)
+      S(0.16 0.020 0.023) I(Cube material(ambermetalpolished) 1 0.5) ]
+
+Bed(n wave angle) n ->
+    Site(0.78*sqrt(Bed_count+0.5) angle*Bed_count smoother(clamp((wave-0.135*Bed_count)/0.92,0,1)))
+
+Site(radius azimuth growth) ->
+    R StemWidth(0.053 0.082)
+    R Stature(0.52 0.84)
+    R Turn(0 72)
+    [ T(radius*cos(radians(azimuth)) 0 radius*sin(radians(azimuth)))
+      Plant(growth StemWidth Stature Turn) ]
+
+Plant(g w h rotation) ->
+    [ T(0 0.053 0) S(2.25*w 0.12 2.25*w)
+      I(Cylinder(segments(20)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.13 0) S(w 0.07+h*g w)
+      I(Cylinder(segments(16)) material(sagegreenmattepaint) 1 0.5) ]
+    [ T(0 0.20+0.40*h*g 0) A(rotation+38 1) A(62-30*g 2)
+      S(0.18+0.53*g 0.18+0.53*g 0.18+0.53*g)
+      I(LeafBlade(profile(Ovate) length(0.23) width(0.089) curvature(0.024)
+                  camber(0.018) twist(8) thickness(0.012) widthPower(1.10) segments(10 4))
+        material(sagegreenmattepaint) 1 0.5) ]
+    [ T(0 0.20+h*g 0) A(rotation 1)
+      Crown(g) ]
+
+Crown(g) ->
+    [ S(0.067+0.045*g 0.026 0.067+0.045*g)
+      I(Cylinder(segments(16)) material(ambermetalpolished) 1 0.5) ]
+    Corollas(5 g)
+
+Corollas(n g) n ->
+    [ A(Corollas_count*360/n 1) T(0.027+0.018*g 0.015 0)
+      A(-77*g-9 2) S(0.22+0.78*g 0.22+0.78*g 0.22+0.78*g)
+      I(PetalBlade(profile(Obovate) length(0.124) width(0.072) curvature(0.017)
+                   camber(0.014) twist(9) thickness(0.010) widthPower(1.08) segments(10 4))
+        material(purplemattepaint) 1 0.5) ]
+
+
+# Studio design study: Garden · radial segments.
+# Nominal 128; comparison 126. The Gallery edition selector opens either version.
+# Explore Garden · radial segments using the tested comparison setting.

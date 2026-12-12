@@ -1,0 +1,45 @@
+# ProGen3D gallery edition
+# Example: 209 coruscant component24
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example with short linear transitions at crossing steps.
+
+# AxialProfilev1 interpretation of the researched Component_24 / ID3050 core.
+# Source-derived event heights are retained from the COLLADA analysis.
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(Shaft8 polygon(
+                -0.500  0.183
+                -0.236 -0.480
+                -0.196 -0.500
+                 0.453 -0.338
+                 0.500 -0.279
+                 0.325  0.453
+                 0.266  0.500
+                -0.480  0.223
+            ))
+
+            at(0.0000 Shaft8 scale(1.883 1.883) center(0 0))
+            hold(1.4242)
+            step(Shaft8 scale(1.672 1.672) center(0.006 0.006))
+            hold(2.9569)
+            linear(3.3163 Shaft8 scale(1.485 1.485) center(0.037 0.037))
+            hold(21.2136)
+            linear(22.4723 Shaft8 scale(1.485 1.382) center(0.037 0.045))
+            linear(22.8662 Shaft8 scale(1.485 1.232) center(0.037 0.037))
+            linear(22.8762 Shaft8 scale(1.485 1.083) center(0.037 0.068))
+            linear(25.0124 Shaft8 scale(1.382 0.854) center(0.045 -0.028))
+            linear(25.0224 Shaft8 scale(0.806 0.626) center(-0.176 0.070))
+            linear(26.2821 Shaft8 scale(0.648 0.562) center(-0.097 0.038))
+            linear(26.7959 Shaft8 scale(0.433 0.433) center(0.038 0.038))
+            linear(27.1183 Shaft8 scale(0.261 0.261) center(0.038 0.038))
+            cap(all)
+        )
+        material(silverbluepolishedmetal)
+        1
+        0.24
+    )
+]

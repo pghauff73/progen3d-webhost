@@ -1,0 +1,1169 @@
+# ================================================================
+# SMB-OMv1 INSTANCE: SMB_001
+# Small Modern Building — current Progen3D syntax
+#
+# Object-model interpretation:
+#   SMB_001
+#   ├── Site
+#   ├── Building
+#   │   ├── GroundFloor
+#   │   ├── UpperFloor
+#   │   └── RoofZone
+#   ├── Structure
+#   ├── Envelope
+#   ├── Interior
+#   ├── Plumbing
+#   ├── Electrical
+#   ├── HVAC
+#   ├── FireSafety
+#   └── ExternalWorks
+#
+# Approximate building dimensions:
+#   width  = 16
+#   depth  = 10
+#   storey = 3.2
+#   roof   = 6.4
+#
+# Identity convention:
+#   Each SMB object instance has a unique rule name.
+#   Example:
+#       SMB_001_Ground_LivingRoom_01()
+#
+# The present Progen3D grammar has no native object-property record,
+# so taxonomy/relationships are encoded in rule hierarchy + comments.
+# ================================================================
+
+
+Start ->
+    SMB_001()
+
+
+SMB_001() ->
+    SMB_001_Site()
+    SMB_001_Structure()
+    SMB_001_GroundFloor()
+    SMB_001_UpperFloor()
+    SMB_001_Envelope()
+    SMB_001_RoofZone()
+    SMB_001_Services()
+    SMB_001_ExternalWorks()
+    SMB_001_Relationships()
+
+
+# ================================================================
+# SEMANTIC NO-OP
+# Allows non-geometric SMB-OM objects to exist in the rule graph.
+# ================================================================
+
+SMB_SemanticLeaf() ->
+    T(0 0 0)
+
+
+# ================================================================
+# SITE
+# ================================================================
+
+SMB_001_Site() ->
+    SMB_001_Site_PropertyBoundary()
+    SMB_001_Site_GroundSurface()
+    SMB_001_Site_EntryPath()
+    SMB_001_Site_Driveway()
+    SMB_001_Site_Landscape()
+
+
+SMB_001_Site_PropertyBoundary() ->
+    SMB_SemanticLeaf()
+
+
+SMB_001_Site_GroundSurface() ->
+[
+    T(0 -0.28 0)
+    S((30*1.0) 0.28 24)
+    !I(Cube material(lightgreyroughconcrete) 1 0.45)
+]
+
+
+SMB_001_Site_EntryPath() ->
+[
+    T(0 0 -8.0)
+    S(4.0 0.10 6.0)
+    !I(Cube material(softbeigemattesandstone) 1 0.50)
+]
+
+
+SMB_001_Site_Driveway() ->
+[
+    T(9.5 0 -4.0)
+    S(7.0 0.10 12.0)
+    !I(Cube material(darkslatesmoothstone) 1 0.55)
+]
+
+
+SMB_001_Site_Landscape() ->
+    SMB_001_Site_Planter_Left()
+    SMB_001_Site_Planter_Right()
+    SMB_001_Site_Tree_Left()
+    SMB_001_Site_Tree_Right()
+
+
+SMB_001_Site_Planter_Left() ->
+[
+    T(-9.5 0 -6.5)
+    S(3.2 0.55 3.2)
+    !I(Cube material(terracottaroughceramic) 1 0.42)
+]
+[
+    T(-9.5 0.55 -6.5)
+    S(2.8 0.35 2.8)
+    !I(Cube material(sagegreenmattepaint) 1 0.35)
+]
+
+
+SMB_001_Site_Planter_Right() ->
+[
+    T(6.0 0 -8.0)
+    S(3.2 0.55 3.2)
+    !I(Cube material(terracottaroughceramic) 1 0.42)
+]
+[
+    T(6.0 0.55 -8.0)
+    S(2.8 0.35 2.8)
+    !I(Cube material(sagegreenmattepaint) 1 0.35)
+]
+
+
+SMB_001_Site_Tree_Left() ->
+[
+    T(-11.0 0 5.8)
+    S(0.55 3.5 0.55)
+    !I(Cylinder material(amberwarmwood) 1 0.28)
+]
+[
+    T(-11.0 3.4 5.8)
+    S(3.2 3.2 3.2)
+    !I(Sphere material(sagegreenmattepaint) 1 0.35)
+]
+
+
+SMB_001_Site_Tree_Right() ->
+[
+    T(11.0 0 5.0)
+    S(0.55 3.2 0.55)
+    !I(Cylinder material(amberwarmwood) 1 0.28)
+]
+[
+    T(11.0 3.1 5.0)
+    S(3.0 3.0 3.0)
+    !I(Sphere material(sagegreenmattepaint) 1 0.35)
+]
+
+
+# ================================================================
+# STRUCTURE
+# ================================================================
+
+SMB_001_Structure() ->
+    SMB_001_Structure_Foundation()
+    SMB_001_Structure_GroundSlab()
+    SMB_001_Structure_UpperSlab()
+    SMB_001_Structure_RoofSlab()
+    SMB_001_Structure_Columns()
+    SMB_001_Structure_Core()
+
+
+SMB_001_Structure_Foundation() ->
+[
+    T(0 -0.40 0)
+    S(16.8 0.40 10.8)
+    !I(Cube material(lightgreyroughconcrete) 1 0.42)
+]
+
+
+SMB_001_Structure_GroundSlab() ->
+[
+    T(0 0 0)
+    S(16.0 0.22 10.0)
+    !I(Cube material(lightgreyroughconcrete) 1 0.38)
+]
+
+
+SMB_001_Structure_UpperSlab() ->
+[
+    T(0 3.20 0)
+    S(16.0 0.22 10.0)
+    !I(Cube material(lightgreyroughconcrete) 1 0.38)
+]
+
+
+SMB_001_Structure_RoofSlab() ->
+[
+    T(0 6.40 0)
+    S(16.0 0.22 10.0)
+    !I(Cube material(lightgreyroughconcrete) 1 0.38)
+]
+
+
+SMB_001_Structure_Columns() ->
+    SMB_001_Structure_Column_FL()
+    SMB_001_Structure_Column_FR()
+    SMB_001_Structure_Column_RL()
+    SMB_001_Structure_Column_RR()
+
+
+SMB_001_Structure_Column_FL() ->
+[
+    T(-7.55 0 -4.55)
+    S(0.45 6.40 0.45)
+    !I(Cube material(silverbluepolishedmetal) 1 0.22)
+]
+
+
+SMB_001_Structure_Column_FR() ->
+[
+    T(7.55 0 -4.55)
+    S(0.45 6.40 0.45)
+    !I(Cube material(silverbluepolishedmetal) 1 0.22)
+]
+
+
+SMB_001_Structure_Column_RL() ->
+[
+    T(-7.55 0 4.55)
+    S(0.45 6.40 0.45)
+    !I(Cube material(silverbluepolishedmetal) 1 0.22)
+]
+
+
+SMB_001_Structure_Column_RR() ->
+[
+    T(7.55 0 4.55)
+    S(0.45 6.40 0.45)
+    !I(Cube material(silverbluepolishedmetal) 1 0.22)
+]
+
+
+SMB_001_Structure_Core() ->
+[
+    T(5.6 0 1.5)
+    S(3.2 6.40 4.0)
+    !I(Cube material(charcoalroughmetal) 1 0.34)
+]
+
+
+# ================================================================
+# GROUND FLOOR — SPATIAL OBJECTS
+# ================================================================
+
+SMB_001_GroundFloor() ->
+    SMB_001_Ground_Entry_01()
+    SMB_001_Ground_LivingRoom_01()
+    SMB_001_Ground_Kitchen_01()
+    SMB_001_Ground_DiningRoom_01()
+    SMB_001_Ground_Bathroom_01()
+    SMB_001_Ground_UtilityRoom_01()
+    SMB_001_Ground_Stair_01()
+
+
+SMB_001_Ground_Entry_01() ->
+    SMB_001_Ground_Entry_Door_01()
+    SMB_001_Ground_Entry_Canopy_01()
+
+
+SMB_001_Ground_Entry_Door_01() ->
+[
+    T(0 0.15 -5.13)
+    S(2.2 2.65 0.10)
+    !I(Cube material(smokytransparentglass) 0.58 0.24)
+]
+[
+    T(-1.18 0.15 -5.18)
+    S(0.10 2.65 0.12)
+    !I(Cube material(silverbluepolishedmetal) 1 0.18)
+]
+[
+    T(1.18 0.15 -5.18)
+    S(0.10 2.65 0.12)
+    !I(Cube material(silverbluepolishedmetal) 1 0.18)
+]
+
+
+SMB_001_Ground_Entry_Canopy_01() ->
+[
+    T(0 2.85 -6.25)
+    S(4.6 0.18 2.3)
+    !I(Cube material(bluewhiteshinysmoothmetal) 1 0.22)
+]
+
+
+SMB_001_Ground_LivingRoom_01() ->
+    SMB_001_Ground_Living_FloorFinish()
+    SMB_001_Ground_Living_Glazing()
+    SMB_001_Ground_Living_Sofa()
+    SMB_001_Ground_Living_MediaUnit()
+    SMB_001_Ground_Living_Light()
+
+
+SMB_001_Ground_Living_FloorFinish() ->
+[
+    T(-3.8 0.23 -1.6)
+    S(7.2 0.05 6.2)
+    !I(Cube material(lightoakwood) 1 0.30)
+]
+
+
+SMB_001_Ground_Living_Glazing() ->
+[
+    T(-4.2 0.35 -5.12)
+    S(5.4 2.45 0.10)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.28)
+]
+
+
+SMB_001_Ground_Living_Sofa() ->
+[
+    T(-4.6 0.28 -0.6)
+    S(3.4 0.65 1.3)
+    !I(Cube material(softbeigematteplaster) 1 0.34)
+]
+[
+    T(-4.6 0.92 -0.05)
+    S(3.4 0.70 0.35)
+    !I(Cube material(softbeigematteplaster) 1 0.34)
+]
+
+
+SMB_001_Ground_Living_MediaUnit() ->
+[
+    T(-7.55 0.30 1.2)
+    S(0.35 0.65 2.8)
+    !I(Cube material(darkslatesmoothstone) 1 0.28)
+]
+
+
+SMB_001_Ground_Living_Light() ->
+[
+    T(-3.6 2.75 -1.4)
+    S(0.55 0.55 0.55)
+    !I(Sphere material(whiteglossyceramic) 0.92 0.20)
+]
+
+
+SMB_001_Ground_Kitchen_01() ->
+    SMB_001_Ground_Kitchen_CabinetRun()
+    SMB_001_Ground_Kitchen_Benchtop()
+    SMB_001_Ground_Kitchen_Island()
+    SMB_001_Ground_Kitchen_Sink()
+    SMB_001_Ground_Kitchen_Oven()
+    SMB_001_Ground_Kitchen_Light()
+
+
+SMB_001_Ground_Kitchen_CabinetRun() ->
+[
+    T(2.7 0.23 4.45)
+    S(5.0 0.90 0.75)
+    !I(Cube material(offwhiteceramic) 1 0.27)
+]
+
+
+SMB_001_Ground_Kitchen_Benchtop() ->
+[
+    T(2.7 1.13 4.45)
+    S(5.1 0.12 0.82)
+    !I(Cube material(darkslatesmoothstone) 1 0.22)
+]
+
+
+SMB_001_Ground_Kitchen_Island() ->
+[
+    T(1.6 0.23 1.8)
+    S(3.2 0.92 1.35)
+    !I(Cube material(offwhiteceramic) 1 0.26)
+]
+[
+    T(1.6 1.15 1.8)
+    S(3.45 0.12 1.55)
+    !I(Cube material(darkslatesmoothstone) 1 0.22)
+]
+
+
+SMB_001_Ground_Kitchen_Sink() ->
+[
+    T(2.4 1.26 4.3)
+    S(1.15 0.10 0.55)
+    !I(Cube material(silverbluepolishedmetal) 1 0.16)
+]
+
+
+SMB_001_Ground_Kitchen_Oven() ->
+[
+    T(4.25 0.28 4.03)
+    S(0.85 0.85 0.22)
+    !I(Cube material(charcoalsmoothmetal) 1 0.18)
+]
+
+
+SMB_001_Ground_Kitchen_Light() ->
+[
+    T(1.6 2.75 1.8)
+    S(0.45 0.45 0.45)
+    !I(Sphere material(whiteglossyceramic) 0.92 0.18)
+]
+
+
+SMB_001_Ground_DiningRoom_01() ->
+    SMB_001_Ground_Dining_Table()
+    SMB_001_Ground_Dining_Chairs()
+    SMB_001_Ground_Dining_Light()
+
+
+SMB_001_Ground_Dining_Table() ->
+[
+    T(-0.8 0.28 2.9)
+    S(3.0 0.12 1.5)
+    !I(Cube material(amberwarmwood) 1 0.24)
+]
+[
+    T(-1.9 0.0 2.4)
+    S(0.18 0.75 0.18)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+[
+    T(0.3 0.0 2.4)
+    S(0.18 0.75 0.18)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+[
+    T(-1.9 0.0 3.4)
+    S(0.18 0.75 0.18)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+[
+    T(0.3 0.0 3.4)
+    S(0.18 0.75 0.18)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+
+
+SMB_001_Ground_Dining_Chairs() ->
+[
+    T(-2.4 0.28 2.9)
+    S(0.55 0.55 0.55)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(0.8 0.28 2.9)
+    S(0.55 0.55 0.55)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(-0.8 0.28 1.9)
+    S(0.55 0.55 0.55)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(-0.8 0.28 3.9)
+    S(0.55 0.55 0.55)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+
+
+SMB_001_Ground_Dining_Light() ->
+[
+    T(-0.8 2.55 2.9)
+    S(0.75 0.75 0.75)
+    !I(Sphere material(whiteglossyceramic) 0.94 0.18)
+]
+
+
+SMB_001_Ground_Bathroom_01() ->
+    SMB_001_Ground_Bathroom_Partitions()
+    SMB_001_Ground_Bathroom_Vanity()
+    SMB_001_Ground_Bathroom_Toilet()
+    SMB_001_Ground_Bathroom_Shower()
+
+
+SMB_001_Ground_Bathroom_Partitions() ->
+[
+    T(4.0 0 -1.0)
+    S(0.16 3.0 3.0)
+    !I(Cube material(warmwhitematteplaster) 1 0.32)
+]
+[
+    T(5.8 0 -2.4)
+    S(3.6 3.0 0.16)
+    !I(Cube material(warmwhitematteplaster) 1 0.32)
+]
+
+
+SMB_001_Ground_Bathroom_Vanity() ->
+[
+    T(4.6 0.3 -2.1)
+    S(1.4 0.75 0.55)
+    !I(Cube material(offwhiteceramic) 1 0.22)
+]
+
+
+SMB_001_Ground_Bathroom_Toilet() ->
+[
+    T(6.4 0.25 -1.8)
+    S(0.65 0.65 0.85)
+    !I(Cube material(whiteglossyceramic) 1 0.18)
+]
+
+
+SMB_001_Ground_Bathroom_Shower() ->
+[
+    T(6.3 0.15 -3.6)
+    S(1.5 0.08 1.5)
+    !I(Cube material(creamtiledceramic) 1 0.22)
+]
+[
+    T(6.95 0.15 -3.6)
+    S(0.08 2.2 1.5)
+    !I(Cube material(smokytransparentglass) 0.48 0.20)
+]
+
+
+SMB_001_Ground_UtilityRoom_01() ->
+    SMB_001_Ground_Utility_Partition()
+    SMB_001_Ground_Utility_Washer()
+    SMB_001_Ground_Utility_WaterHeater()
+
+
+SMB_001_Ground_Utility_Partition() ->
+[
+    T(4.4 0 3.1)
+    S(0.16 3.0 2.8)
+    !I(Cube material(warmwhitematteplaster) 1 0.32)
+]
+
+
+SMB_001_Ground_Utility_Washer() ->
+[
+    T(5.6 0.25 3.7)
+    S(0.9 0.95 0.9)
+    !I(Cube material(offwhiteceramic) 1 0.22)
+]
+
+
+SMB_001_Ground_Utility_WaterHeater() ->
+[
+    T(6.9 0.2 3.7)
+    S(0.75 1.8 0.75)
+    !I(Cylinder material(offwhiteceramic) 1 0.20)
+]
+
+
+# ================================================================
+# STAIR
+# ================================================================
+
+SMB_001_Ground_Stair_01() ->
+    SMB_StairStep(-0.8 0.22 -0.2 0)
+    SMB_StairStep(-0.8 0.42 0.1 0)
+    SMB_StairStep(-0.8 0.62 0.4 0)
+    SMB_StairStep(-0.8 0.82 0.7 0)
+    SMB_StairStep(-0.8 1.02 1.0 0)
+    SMB_StairStep(-0.8 1.22 1.3 0)
+    SMB_StairStep(-0.8 1.42 1.6 0)
+    SMB_StairStep(-0.8 1.62 1.9 0)
+    SMB_StairStep(-0.8 1.82 2.2 0)
+    SMB_StairStep(-0.8 2.02 2.5 0)
+    SMB_StairStep(-0.8 2.22 2.8 0)
+    SMB_StairStep(-0.8 2.42 3.1 0)
+    SMB_StairStep(-0.8 2.62 3.4 0)
+    SMB_StairStep(-0.8 2.82 3.7 0)
+    SMB_StairStep(-0.8 3.02 4.0 0)
+
+
+SMB_StairStep(x y z n) ->
+[
+    T(x y z)
+    S(2.0 0.18 0.60)
+    !I(Cube material(lightoakwood) 1 0.24)
+]
+
+
+# ================================================================
+# UPPER FLOOR
+# ================================================================
+
+SMB_001_UpperFloor() ->
+    SMB_001_Upper_Hall_01()
+    SMB_001_Upper_Bedroom_01()
+    SMB_001_Upper_Bedroom_02()
+    SMB_001_Upper_Bathroom_01()
+    SMB_001_Upper_Study_01()
+
+
+SMB_001_Upper_Hall_01() ->
+[
+    T(0 3.43 1.0)
+    S(3.0 0.05 6.0)
+    !I(Cube material(lightoakwood) 1 0.30)
+]
+
+
+SMB_001_Upper_Bedroom_01() ->
+    SMB_001_Upper_Bedroom_01_Floor()
+    SMB_001_Upper_Bedroom_01_Bed()
+    SMB_001_Upper_Bedroom_01_Wardrobe()
+    SMB_001_Upper_Bedroom_01_Window()
+
+
+SMB_001_Upper_Bedroom_01_Floor() ->
+[
+    T(-4.8 3.43 -1.8)
+    S(5.2 0.05 5.8)
+    !I(Cube material(lightoakwood) 1 0.30)
+]
+
+
+SMB_001_Upper_Bedroom_01_Bed() ->
+[
+    T(-4.8 3.48 -1.6)
+    S(2.2 0.55 3.2)
+    !I(Cube material(softbeigematteplaster) 1 0.32)
+]
+
+
+SMB_001_Upper_Bedroom_01_Wardrobe() ->
+[
+    T(-7.35 3.45 1.2)
+    S(0.55 2.2 2.7)
+    !I(Cube material(lightoakwood) 1 0.26)
+]
+
+
+SMB_001_Upper_Bedroom_01_Window() ->
+[
+    T(-4.8 4.15 -5.13)
+    S(3.6 1.55 0.10)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.24)
+]
+
+
+SMB_001_Upper_Bedroom_02() ->
+    SMB_001_Upper_Bedroom_02_Floor()
+    SMB_001_Upper_Bedroom_02_Bed()
+    SMB_001_Upper_Bedroom_02_Wardrobe()
+    SMB_001_Upper_Bedroom_02_Window()
+
+
+SMB_001_Upper_Bedroom_02_Floor() ->
+[
+    T(-4.8 3.43 2.6)
+    S(5.2 0.05 4.0)
+    !I(Cube material(lightoakwood) 1 0.30)
+]
+
+
+SMB_001_Upper_Bedroom_02_Bed() ->
+[
+    T(-4.8 3.48 2.8)
+    S(2.0 0.50 3.0)
+    !I(Cube material(softpinkmatteplaster) 1 0.32)
+]
+
+
+SMB_001_Upper_Bedroom_02_Wardrobe() ->
+[
+    T(-7.35 3.45 3.1)
+    S(0.55 2.2 2.5)
+    !I(Cube material(lightoakwood) 1 0.26)
+]
+
+
+SMB_001_Upper_Bedroom_02_Window() ->
+[
+    T(-4.8 4.15 5.13)
+    S(3.6 1.55 0.10)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.24)
+]
+
+
+SMB_001_Upper_Bathroom_01() ->
+    SMB_001_Upper_Bathroom_Partition()
+    SMB_001_Upper_Bathroom_Vanity()
+    SMB_001_Upper_Bathroom_Toilet()
+    SMB_001_Upper_Bathroom_Shower()
+
+
+SMB_001_Upper_Bathroom_Partition() ->
+[
+    T(3.2 3.25 -2.0)
+    S(0.16 3.0 4.2)
+    !I(Cube material(warmwhitematteplaster) 1 0.30)
+]
+
+
+SMB_001_Upper_Bathroom_Vanity() ->
+[
+    T(4.1 3.55 -3.7)
+    S(1.4 0.75 0.55)
+    !I(Cube material(offwhiteceramic) 1 0.22)
+]
+
+
+SMB_001_Upper_Bathroom_Toilet() ->
+[
+    T(5.9 3.48 -3.4)
+    S(0.65 0.65 0.85)
+    !I(Cube material(whiteglossyceramic) 1 0.18)
+]
+
+
+SMB_001_Upper_Bathroom_Shower() ->
+[
+    T(6.3 3.42 -1.8)
+    S(1.5 0.08 1.5)
+    !I(Cube material(creamtiledceramic) 1 0.22)
+]
+[
+    T(6.95 3.42 -1.8)
+    S(0.08 2.2 1.5)
+    !I(Cube material(smokytransparentglass) 0.48 0.20)
+]
+
+
+SMB_001_Upper_Study_01() ->
+    SMB_001_Upper_Study_Desk()
+    SMB_001_Upper_Study_Chair()
+    SMB_001_Upper_Study_Window()
+
+
+SMB_001_Upper_Study_Desk() ->
+[
+    T(4.9 3.70 2.6)
+    S(2.5 0.12 1.0)
+    !I(Cube material(amberwarmwood) 1 0.24)
+]
+
+
+SMB_001_Upper_Study_Chair() ->
+[
+    T(4.9 3.50 1.6)
+    S(0.65 0.65 0.65)
+    !I(Cube material(charcoalsmoothmetal) 1 0.20)
+]
+
+
+SMB_001_Upper_Study_Window() ->
+[
+    T(7.92 4.10 2.7)
+    S(0.10 1.5 2.6)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.24)
+]
+
+
+# ================================================================
+# ENVELOPE
+# ================================================================
+
+SMB_001_Envelope() ->
+    SMB_001_Envelope_Front()
+    SMB_001_Envelope_Rear()
+    SMB_001_Envelope_Left()
+    SMB_001_Envelope_Right()
+    SMB_001_Envelope_ExternalFins()
+    SMB_001_Envelope_Downpipes()
+
+
+SMB_001_Envelope_Front() ->
+[
+    T(-6.9 0.20 -5.0)
+    S(2.1 6.0 0.22)
+    !I(Cube material(warmwhitematteplaster) 1 0.34)
+]
+[
+    T(6.9 0.20 -5.0)
+    S(2.1 6.0 0.22)
+    !I(Cube material(warmwhitematteplaster) 1 0.34)
+]
+[
+    T(0 2.95 -5.0)
+    S(11.7 0.35 0.22)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(0 6.0 -5.0)
+    S(16.0 0.40 0.22)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+
+
+SMB_001_Envelope_Rear() ->
+[
+    T(0 0.20 5.0)
+    S(16.0 6.0 0.22)
+    !I(Cube material(warmwhitematteplaster) 1 0.34)
+]
+[
+    T(0 4.15 5.12)
+    S(7.8 1.55 0.10)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.24)
+]
+
+
+SMB_001_Envelope_Left() ->
+[
+    T(-8.0 0.20 0)
+    S(0.22 6.0 10.0)
+    !I(Cube material(warmwhitematteplaster) 1 0.34)
+]
+
+
+SMB_001_Envelope_Right() ->
+[
+    T(8.0 0.20 0)
+    S(0.22 6.0 10.0)
+    !I(Cube material(warmwhitematteplaster) 1 0.34)
+]
+[
+    T(8.12 4.10 2.7)
+    S(0.10 1.5 2.6)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.68 0.24)
+]
+
+
+SMB_001_Envelope_ExternalFins() ->
+[
+    T(-6.8 0.2 -5.35)
+    S(0.20 6.0 0.80)
+    !I(Cube material(bluewhiteshinysmoothmetal) 1 0.18)
+]
+[
+    T(6.8 0.2 -5.35)
+    S(0.20 6.0 0.80)
+    !I(Cube material(bluewhiteshinysmoothmetal) 1 0.18)
+]
+
+
+SMB_001_Envelope_Downpipes() ->
+[
+    T(-7.55 0 4.85)
+    S(0.20 6.4 0.20)
+    !I(Cylinder material(charcoalroughmetal) 1 0.16)
+]
+[
+    T(7.55 0 4.85)
+    S(0.20 6.4 0.20)
+    !I(Cylinder material(charcoalroughmetal) 1 0.16)
+]
+
+
+# ================================================================
+# ROOF
+# ================================================================
+
+SMB_001_RoofZone() ->
+    SMB_001_Roof_Parapet()
+    SMB_001_Roof_SolarArray()
+    SMB_001_Roof_HVACOutdoorUnit()
+
+
+SMB_001_Roof_Parapet() ->
+[
+    T(0 6.62 -4.85)
+    S(16.0 0.75 0.20)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(0 6.62 4.85)
+    S(16.0 0.75 0.20)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(-7.85 6.62 0)
+    S(0.20 0.75 9.7)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+[
+    T(7.85 6.62 0)
+    S(0.20 0.75 9.7)
+    !I(Cube material(charcoalsmoothmetal) 1 0.24)
+]
+
+
+SMB_001_Roof_SolarArray() ->
+    SMB_SolarPanel(-4.5 6.85 -1.5)
+    SMB_SolarPanel(-1.5 6.85 -1.5)
+    SMB_SolarPanel(1.5 6.85 -1.5)
+    SMB_SolarPanel(4.5 6.85 -1.5)
+    SMB_SolarPanel(-4.5 6.85 1.5)
+    SMB_SolarPanel(-1.5 6.85 1.5)
+    SMB_SolarPanel(1.5 6.85 1.5)
+    SMB_SolarPanel(4.5 6.85 1.5)
+
+
+SMB_SolarPanel(x y z) ->
+[
+    T(x y z)
+    A(-12 0)
+    S(2.6 0.10 1.4)
+    !I(Cube material(bluewhiteshinysmoothmetal) 1 0.18)
+]
+
+
+SMB_001_Roof_HVACOutdoorUnit() ->
+[
+    T(6.0 6.78 2.8)
+    S(1.5 1.2 1.0)
+    !I(Cube material(lightgreyroughmetal) 1 0.24)
+]
+
+
+# ================================================================
+# SERVICES
+# ================================================================
+
+SMB_001_Services() ->
+    SMB_001_Plumbing()
+    SMB_001_Electrical()
+    SMB_001_HVAC()
+    SMB_001_FireSafety()
+
+
+# ---------------- PLUMBING ----------------
+
+SMB_001_Plumbing() ->
+    SMB_001_Plumbing_ColdWaterRiser()
+    SMB_001_Plumbing_HotWaterRiser()
+    SMB_001_Plumbing_SanitaryStack()
+
+
+SMB_001_Plumbing_ColdWaterRiser() ->
+[
+    T(5.0 0 3.8)
+    S(0.10 6.0 0.10)
+    !I(Cylinder material(bluewhiteshinysmoothmetal) 1 0.12)
+]
+
+
+SMB_001_Plumbing_HotWaterRiser() ->
+[
+    T(5.3 0 3.8)
+    S(0.10 6.0 0.10)
+    !I(Cylinder material(copperroughmetal) 1 0.12)
+]
+
+
+SMB_001_Plumbing_SanitaryStack() ->
+[
+    T(6.8 0 -3.9)
+    S(0.18 6.0 0.18)
+    !I(Cylinder material(charcoalroughmetal) 1 0.14)
+]
+
+
+# ---------------- ELECTRICAL ----------------
+
+SMB_001_Electrical() ->
+    SMB_001_Electrical_MainPanel()
+    SMB_001_Electrical_GroundLights()
+    SMB_001_Electrical_UpperLights()
+
+
+SMB_001_Electrical_MainPanel() ->
+[
+    T(7.55 1.0 2.0)
+    S(0.18 1.2 0.9)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+
+
+SMB_001_Electrical_GroundLights() ->
+    SMB_CeilingLight(-5.0 2.95 -3.0)
+    SMB_CeilingLight(-2.0 2.95 -3.0)
+    SMB_CeilingLight(1.0 2.95 -3.0)
+    SMB_CeilingLight(4.0 2.95 -3.0)
+    SMB_CeilingLight(-5.0 2.95 2.8)
+    SMB_CeilingLight(-2.0 2.95 2.8)
+    SMB_CeilingLight(1.0 2.95 2.8)
+    SMB_CeilingLight(4.0 2.95 2.8)
+
+
+SMB_001_Electrical_UpperLights() ->
+    SMB_CeilingLight(-5.0 6.15 -3.0)
+    SMB_CeilingLight(-2.0 6.15 -3.0)
+    SMB_CeilingLight(1.0 6.15 -3.0)
+    SMB_CeilingLight(4.0 6.15 -3.0)
+    SMB_CeilingLight(-5.0 6.15 2.8)
+    SMB_CeilingLight(-2.0 6.15 2.8)
+    SMB_CeilingLight(1.0 6.15 2.8)
+    SMB_CeilingLight(4.0 6.15 2.8)
+
+
+SMB_CeilingLight(x y z) ->
+[
+    T(x y z)
+    S(0.34 0.12 0.34)
+    !I(Cylinder material(whiteglossyceramic) 0.94 0.15)
+]
+
+
+# ---------------- HVAC ----------------
+
+SMB_001_HVAC() ->
+    SMB_001_HVAC_LivingIndoorUnit()
+    SMB_001_HVAC_BedroomIndoorUnit()
+    SMB_001_HVAC_BathroomExhaust()
+
+
+SMB_001_HVAC_LivingIndoorUnit() ->
+[
+    T(-6.9 2.35 3.9)
+    S(1.8 0.45 0.35)
+    !I(Cube material(offwhiteceramic) 1 0.20)
+]
+
+
+SMB_001_HVAC_BedroomIndoorUnit() ->
+[
+    T(-6.9 5.55 3.9)
+    S(1.8 0.45 0.35)
+    !I(Cube material(offwhiteceramic) 1 0.20)
+]
+
+
+SMB_001_HVAC_BathroomExhaust() ->
+[
+    T(6.3 2.85 -3.2)
+    S(0.35 0.12 0.35)
+    !I(Cylinder material(offwhiteceramic) 1 0.16)
+]
+[
+    T(6.3 6.05 -3.2)
+    S(0.35 0.12 0.35)
+    !I(Cylinder material(offwhiteceramic) 1 0.16)
+]
+
+
+# ---------------- FIRE SAFETY ----------------
+
+SMB_001_FireSafety() ->
+    SMB_001_FireSafety_SmokeAlarm_Ground()
+    SMB_001_FireSafety_SmokeAlarm_Upper()
+    SMB_001_FireSafety_Extinguisher()
+
+
+SMB_001_FireSafety_SmokeAlarm_Ground() ->
+[
+    T(0 3.05 0)
+    S(0.28 0.10 0.28)
+    !I(Cylinder material(whiteglossyceramic) 1 0.14)
+]
+
+
+SMB_001_FireSafety_SmokeAlarm_Upper() ->
+[
+    T(0 6.25 0)
+    S(0.28 0.10 0.28)
+    !I(Cylinder material(whiteglossyceramic) 1 0.14)
+]
+
+
+SMB_001_FireSafety_Extinguisher() ->
+[
+    T(5.0 0.20 -4.4)
+    S(0.22 0.85 0.22)
+    !I(Cylinder material(redglossymetal) 1 0.14)
+]
+
+
+# ================================================================
+# EXTERNAL WORKS
+# ================================================================
+
+SMB_001_ExternalWorks() ->
+    SMB_001_External_Patio()
+    SMB_001_External_PerimeterFence()
+    SMB_001_External_Lights()
+
+
+SMB_001_External_Patio() ->
+[
+    T(-3.5 0 6.8)
+    S(8.0 0.10 3.2)
+    !I(Cube material(softbeigemattesandstone) 1 0.44)
+]
+
+
+SMB_001_External_PerimeterFence() ->
+[
+    T(0 0 11.6)
+    S(28 1.2 0.12)
+    !I(Cube material(charcoalroughmetal) 1 0.20)
+]
+[
+    T(-14.0 0 0)
+    S(0.12 1.2 23.2)
+    !I(Cube material(charcoalroughmetal) 1 0.20)
+]
+[
+    T(14.0 0 0)
+    S(0.12 1.2 23.2)
+    !I(Cube material(charcoalroughmetal) 1 0.20)
+]
+
+
+SMB_001_External_Lights() ->
+    SMB_ExternalLight(-6.0 -8.5)
+    SMB_ExternalLight(6.0 -8.5)
+    SMB_ExternalLight(-9.5 6.5)
+    SMB_ExternalLight(9.5 6.5)
+
+
+SMB_ExternalLight(x z) ->
+[
+    T(x 0 z)
+    S(0.16 1.1 0.16)
+    !I(Cylinder material(charcoalroughmetal) 1 0.14)
+]
+[
+    T(x 1.10 z)
+    S(0.42 0.42 0.42)
+    !I(Sphere material(whiteglossyceramic) 0.90 0.16)
+]
+
+
+# ================================================================
+# SMB-OM RELATIONSHIP GRAPH
+#
+# Current grammar has no native typed relationship statement.
+# These semantic rules preserve the object-model relationships
+# in the executable rule graph without adding visible geometry.
+# ================================================================
+
+SMB_001_Relationships() ->
+    SMB_REL_GroundFloor_CONTAINS_LivingRoom()
+    SMB_REL_GroundFloor_CONTAINS_Kitchen()
+    SMB_REL_GroundFloor_CONTAINS_DiningRoom()
+    SMB_REL_UpperFloor_CONTAINS_Bedroom01()
+    SMB_REL_UpperFloor_CONTAINS_Bedroom02()
+    SMB_REL_KitchenSink_CONNECTED_TO_ColdWater()
+    SMB_REL_WaterHeater_CONNECTED_TO_HotWater()
+    SMB_REL_LivingIndoorUnit_SERVED_BY_HVACOutdoor()
+    SMB_REL_BedroomIndoorUnit_SERVED_BY_HVACOutdoor()
+    SMB_REL_SolarArray_POWERS_ElectricalSystem()
+    SMB_REL_SmokeAlarmGround_MONITORS_GroundFloor()
+    SMB_REL_SmokeAlarmUpper_MONITORS_UpperFloor()
+
+
+SMB_REL_GroundFloor_CONTAINS_LivingRoom() -> SMB_SemanticLeaf()
+SMB_REL_GroundFloor_CONTAINS_Kitchen() -> SMB_SemanticLeaf()
+SMB_REL_GroundFloor_CONTAINS_DiningRoom() -> SMB_SemanticLeaf()
+SMB_REL_UpperFloor_CONTAINS_Bedroom01() -> SMB_SemanticLeaf()
+SMB_REL_UpperFloor_CONTAINS_Bedroom02() -> SMB_SemanticLeaf()
+SMB_REL_KitchenSink_CONNECTED_TO_ColdWater() -> SMB_SemanticLeaf()
+SMB_REL_WaterHeater_CONNECTED_TO_HotWater() -> SMB_SemanticLeaf()
+SMB_REL_LivingIndoorUnit_SERVED_BY_HVACOutdoor() -> SMB_SemanticLeaf()
+SMB_REL_BedroomIndoorUnit_SERVED_BY_HVACOutdoor() -> SMB_SemanticLeaf()
+SMB_REL_SolarArray_POWERS_ElectricalSystem() -> SMB_SemanticLeaf()
+SMB_REL_SmokeAlarmGround_MONITORS_GroundFloor() -> SMB_SemanticLeaf()
+SMB_REL_SmokeAlarmUpper_MONITORS_UpperFloor() -> SMB_SemanticLeaf()
+
+
+# Studio design study: SMB_001_Site_GroundSurface · local X scale.
+# Nominal 30; comparison 33.75. The Gallery edition selector opens either version.
+# Explore SMB_001_Site_GroundSurface · local X scale using the tested comparison setting.

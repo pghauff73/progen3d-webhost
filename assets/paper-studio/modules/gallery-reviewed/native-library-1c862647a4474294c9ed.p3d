@@ -1,0 +1,22 @@
+Start -> RockerLEnvelope FrontCrossmemberEnvelope CentreCrossmemberEnvelope RearCrossmemberEnvelope APillarLEnvelope BPillarLEnvelope CPillarLEnvelope RoofRailLEnvelope
+RockerLEnvelope -> # RockerL
+[ T(0.34 0.07 0) S((0.18*1.0) 0.14 2.65) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+FrontCrossmemberEnvelope -> # FrontCrossmember
+[ T(0.62 0.12 0) S(0.12 0.24 1.565) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+CentreCrossmemberEnvelope -> # CentreCrossmember
+[ T(0.9 0.11 0) S(0.12 0.22 1.06) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+RearCrossmemberEnvelope -> # RearCrossmember
+[ T(1.18 0.12 0) S(0.12 0.24 1.555) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+APillarLEnvelope -> # APillarL
+[ T(1.495 0.5475 0) S(0.155 1.095 0.095) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+BPillarLEnvelope -> # BPillarL
+[ T(1.855 0.66 0) S(0.2 1.32 0.11) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+CPillarLEnvelope -> # CPillarL
+[ T(2.185 0.445 0) S(0.17 0.89 0.095) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+RoofRailLEnvelope -> # RoofRailL
+[ T(2.405 0.04 0) S(0.06 0.08 1.55) !I(Cube material(steelshinyroughmetal) 1 0.45) ]
+
+
+# Studio design study: RockerLEnvelope · local X scale.
+# Nominal 0.18; comparison 0.2025. The Gallery edition selector opens either version.
+# Dimension study of 8 named chassis members with all three published dimensions in C02/C03. Members are laid out side by side for inspection.

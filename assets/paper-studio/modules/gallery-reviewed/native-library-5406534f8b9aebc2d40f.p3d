@@ -1,0 +1,25 @@
+# PROPOSED AxialProfilev1 syntax. NOT executable by the current parser snapshot.
+
+Start -> R H(12 24) R W(2 5) Tower(H W)
+
+Tower(h w) ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(P polygon(-0.5 -0.5  0.5 -0.5  0.5 0.5  -0.5 0.5))
+            at(0 P scale(w w))
+            hold(h*0.7)
+            linear(h P scale(w*0.25 w*0.25))
+            cap(all)
+        )
+        material(bluewhiteshinysmoothmetal)
+        1
+        0.25
+    )
+]
+
+
+# Studio design study: Tower · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Tower · local Y scale at emission using the tested comparison setting.

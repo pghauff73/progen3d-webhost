@@ -1,0 +1,13 @@
+Start ->
+    Ground
+    Tower
+    Beacon
+
+Ground -> [ S((5*1.0) 0.15 5) I(Cube material(warmwhitematteplaster) 1 0.4) ]
+Tower -> [ T(0 1 0) S(0.7 2 0.7) I(Cube material(warmwhitematteplaster) 1 0.4) ]
+Beacon -> [ T(0 2.18 0) S(0.3 0.3 0.3) I(Sphere material(copperbrushedmetal) 1 0.5) ]
+
+
+# Studio design study: Beacon · local X scale.
+# Nominal 5; comparison 5.625. The Gallery edition selector opens either version.
+# Completed the named calls in the documentation fragment with explicit demonstration geometry.

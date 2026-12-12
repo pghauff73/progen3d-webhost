@@ -1,0 +1,1101 @@
+# ============================================================================
+# MVPv1 RED SPORTY HATCHBACK — CURRENT EXECUTABLE PROGEN3D FALLBACK
+#
+# CURRENT-SYNTAX ONLY
+# -------------------
+# This version removes the proposed MVGv1 operators used by the advanced
+# reference grammar. It uses only:
+#
+#   named grammar rules
+#   [ ] scopes
+#   T(x y z)
+#   S(x y z)
+#   A(x y z)
+#   I(...) / !I(...)
+#   current primitives:
+#       Cube CubeX CubeY CubeZ Cylinder Sphere
+#
+# No Object(), SurfaceLoft(), ShellLoft(), PanelCut(), WheelArch(),
+# CurvedPanel(), RadialArray(), VehiclePackage(), Joint(), etc.
+#
+# Object identity is encoded in RULE NAMES.
+#
+# Coordinate convention used by this fallback:
+#   +X = vehicle right
+#   +Y = up
+#   +Z = front
+#
+# Approximate package:
+#   length      4.30
+#   width       1.82
+#   height      1.43
+#   wheelbase   2.62
+#
+# The visual target is the supplied red sporty hatchback image.
+# Hidden mechanical and rear details are conservative approximations.
+# ============================================================================
+
+
+Start ->
+    MVPv1()
+
+
+MVPv1() ->
+    MVPv1_Underbody()
+    MVPv1_Body()
+    MVPv1_PanelDetails()
+    MVPv1_Glazing()
+    MVPv1_FrontLighting()
+    MVPv1_RearLighting()
+    MVPv1_ExteriorTrim()
+    MVPv1_Wheels()
+    MVPv1_Mirrors()
+    MVPv1_Interior()
+    MVPv1_MechanicalPlaceholders()
+
+
+# ============================================================================
+# REUSABLE CURRENT-SYNTAX GEOMETRY HELPERS
+# ============================================================================
+
+RedBox(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+
+
+BlackBox(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+
+
+SilverBox(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cube material(silverbluepolishedmetal) 1 0.16)
+]
+
+
+GlassBox(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.64 0.16)
+]
+
+
+DarkGlassBox(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cube material(charcoalroughmetal) 0.76 0.14)
+]
+
+
+RedSphere(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Sphere material(redmattepaint) 1 0.18)
+]
+
+
+BlackSphere(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Sphere material(charcoalroughmetal) 1 0.16)
+]
+
+
+SilverSphere(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Sphere material(silverbluepolishedmetal) 1 0.14)
+]
+
+
+BlackCylinderX(x y z sx sy sz) ->
+[
+    T(x y z)
+    A(0 0 90)
+    S(sx sy sz)
+    !I(Cylinder material(charcoalroughmetal) 1 0.14)
+]
+
+
+SilverCylinderX(x y z sx sy sz) ->
+[
+    T(x y z)
+    A(0 0 90)
+    S(sx sy sz)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.12)
+]
+
+
+RedCylinderX(x y z sx sy sz) ->
+[
+    T(x y z)
+    A(0 0 90)
+    S(sx sy sz)
+    !I(Cylinder material(redmattepaint) 1 0.12)
+]
+
+
+BlackCylinderY(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cylinder material(charcoalroughmetal) 1 0.12)
+]
+
+
+SilverCylinderY(x y z sx sy sz) ->
+[
+    T(x y z)
+    S(sx sy sz)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.12)
+]
+
+
+# ============================================================================
+# UNDERBODY / CHASSIS FALLBACK
+# ============================================================================
+
+MVPv1_Underbody() ->
+    MVPv1_FloorPan()
+    MVPv1_FrontSubframe()
+    MVPv1_RearSubframe()
+    MVPv1_CentreTunnel()
+    MVPv1_LowerAeroPanel()
+
+
+MVPv1_FloorPan() ->
+    BlackBox(0 0.24 -0.34 1.50 0.14 3.18)
+
+
+MVPv1_FrontSubframe() ->
+    BlackBox(0 0.30 1.06 1.45 0.12 0.58)
+    BlackBox(-0.62 0.31 0.95 0.16 0.16 0.78)
+    BlackBox(0.62 0.31 0.95 0.16 0.16 0.78)
+
+
+MVPv1_RearSubframe() ->
+    BlackBox(0 0.30 -1.55 1.43 0.12 0.54)
+    BlackBox(-0.61 0.31 -1.66 0.16 0.16 0.72)
+    BlackBox(0.61 0.31 -1.66 0.16 0.16 0.72)
+
+
+MVPv1_CentreTunnel() ->
+    BlackBox(0 0.34 -0.32 0.30 0.18 2.25)
+
+
+MVPv1_LowerAeroPanel() ->
+    BlackBox(0 0.14 -0.38 1.56 0.05 2.70)
+
+
+# ============================================================================
+# BODY MASSING
+# ============================================================================
+
+MVPv1_Body() ->
+    MVPv1_LowerBody()
+    MVPv1_Nose()
+    MVPv1_Hood()
+    MVPv1_FrontFenders()
+    MVPv1_DoorBodyMass()
+    MVPv1_RearQuarterBody()
+    MVPv1_HatchBody()
+    MVPv1_RoofFrame()
+    MVPv1_Bumpers()
+
+
+MVPv1_LowerBody() ->
+    RedBox(0 0.48 -0.28 1.72 0.58 3.40)
+    RedBox(0 0.70 0.00 1.68 0.32 3.25)
+    RedBox(0 0.35 -0.38 1.74 0.22 3.36)
+
+
+MVPv1_Nose() ->
+[
+    T(0 0.50 1.83)
+    A(-7 0 0)
+    S(1.68 0.44 0.66)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+[
+    T(0 0.72 1.66)
+    A(-11 0 0)
+    S(1.58 0.20 0.60)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+
+
+MVPv1_Hood() ->
+[
+    T(0 0.83 1.18)
+    A(-7 0 0)
+    S(1.55 0.12 1.02)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+    MVPv1_HoodCentreBulge()
+    MVPv1_HoodEdgeCreases()
+
+
+MVPv1_HoodCentreBulge() ->
+[
+    T(0 0.90 1.25)
+    A(-7 0 0)
+    S(0.42 0.055 0.96)
+    !I(Cube material(redmattepaint) 1 0.18)
+]
+
+
+MVPv1_HoodEdgeCreases() ->
+[
+    T(-0.50 0.90 1.24)
+    A(-7 0 4)
+    S(0.035 0.035 0.92)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(0.50 0.90 1.24)
+    A(-7 0 -4)
+    S(0.035 0.035 0.92)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+
+
+MVPv1_FrontFenders() ->
+    MVPv1_FrontFenderLeft()
+    MVPv1_FrontFenderRight()
+
+
+MVPv1_FrontFenderLeft() ->
+    RedSphere(-0.76 0.67 0.92 0.38 0.40 0.82)
+    RedBox(-0.75 0.78 0.85 0.36 0.20 0.90)
+    MVPv1_WheelArchTrim_FL()
+
+
+MVPv1_FrontFenderRight() ->
+    RedSphere(0.76 0.67 0.92 0.38 0.40 0.82)
+    RedBox(0.75 0.78 0.85 0.36 0.20 0.90)
+    MVPv1_WheelArchTrim_FR()
+
+
+MVPv1_DoorBodyMass() ->
+    RedBox(-0.72 0.64 -0.25 0.32 0.58 1.62)
+    RedBox(0.72 0.64 -0.25 0.32 0.58 1.62)
+    RedBox(-0.72 0.63 -1.15 0.32 0.58 1.05)
+    RedBox(0.72 0.63 -1.15 0.32 0.58 1.05)
+    RedBox(0 0.71 -0.62 1.38 0.22 1.90)
+
+
+MVPv1_RearQuarterBody() ->
+    RedSphere(-0.76 0.67 -1.70 0.37 0.39 0.80)
+    RedSphere(0.76 0.67 -1.70 0.37 0.39 0.80)
+    RedBox(-0.75 0.77 -1.62 0.34 0.21 0.86)
+    RedBox(0.75 0.77 -1.62 0.34 0.21 0.86)
+    MVPv1_WheelArchTrim_RL()
+    MVPv1_WheelArchTrim_RR()
+
+
+MVPv1_HatchBody() ->
+[
+    T(0 0.77 -1.88)
+    A(8 0 0)
+    S(1.58 0.42 0.58)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+[
+    T(0 1.03 -1.55)
+    A(12 0 0)
+    S(1.44 0.28 0.68)
+    !I(Cube material(redmattepaint) 1 0.20)
+]
+
+
+MVPv1_RoofFrame() ->
+[
+    T(0 1.36 -0.58)
+    A(2 0 0)
+    S(1.38 0.10 1.72)
+    !I(Cube material(charcoalroughmetal) 1 0.18)
+]
+    RedBox(-0.66 1.15 0.18 0.12 0.62 0.52)
+    RedBox(0.66 1.15 0.18 0.12 0.62 0.52)
+    RedBox(-0.66 1.15 -0.65 0.11 0.64 0.45)
+    RedBox(0.66 1.15 -0.65 0.11 0.64 0.45)
+    RedBox(-0.61 1.10 -1.34 0.15 0.50 0.48)
+    RedBox(0.61 1.10 -1.34 0.15 0.50 0.48)
+
+
+MVPv1_Bumpers() ->
+    MVPv1_FrontBumper()
+    MVPv1_RearBumper()
+
+
+MVPv1_FrontBumper() ->
+    RedBox(0 0.43 2.03 1.72 0.43 0.28)
+    RedBox(0 0.24 2.12 1.54 0.18 0.18)
+
+
+MVPv1_RearBumper() ->
+    RedBox(0 0.42 -2.08 1.68 0.40 0.26)
+    BlackBox(0 0.22 -2.16 1.44 0.16 0.16)
+
+
+# ============================================================================
+# WHEEL ARCH TRIM — CURRENT-PRIMITIVE APPROXIMATION
+# ============================================================================
+
+MVPv1_WheelArchTrim_FL() ->
+    MVPv1_ArchTrimLeft(0.92)
+
+
+MVPv1_WheelArchTrim_RL() ->
+    MVPv1_ArchTrimLeft(-1.70)
+
+
+MVPv1_WheelArchTrim_FR() ->
+    MVPv1_ArchTrimRight(0.92)
+
+
+MVPv1_WheelArchTrim_RR() ->
+    MVPv1_ArchTrimRight(-1.70)
+
+
+MVPv1_ArchTrimLeft(zc) ->
+[
+    T(-0.925 0.70 zc)
+    S(0.045 0.055 0.50)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+[
+    T(-0.925 0.54 zc+0.34)
+    A(28 0 0)
+    S(0.045 0.055 0.35)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+[
+    T(-0.925 0.54 zc-0.34)
+    A(-28 0 0)
+    S(0.045 0.055 0.35)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+
+
+MVPv1_ArchTrimRight(zc) ->
+[
+    T(0.925 0.70 zc)
+    S(0.045 0.055 0.50)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+[
+    T(0.925 0.54 zc+0.34)
+    A(28 0 0)
+    S(0.045 0.055 0.35)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+[
+    T(0.925 0.54 zc-0.34)
+    A(-28 0 0)
+    S(0.045 0.055 0.35)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+
+
+# ============================================================================
+# PANEL DETAILS / SEAMS
+# ============================================================================
+
+MVPv1_PanelDetails() ->
+    MVPv1_HoodSeams()
+    MVPv1_DoorSeams()
+    MVPv1_HatchSeams()
+    MVPv1_ShoulderLines()
+    MVPv1_RockerCharacterLines()
+    MVPv1_DoorHandles()
+
+
+MVPv1_HoodSeams() ->
+[
+    T(-0.72 0.82 1.30)
+    A(-7 0 0)
+    S(0.025 0.025 0.94)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(0.72 0.82 1.30)
+    A(-7 0 0)
+    S(0.025 0.025 0.94)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+    BlackBox(0 0.80 0.34 1.42 0.022 0.025)
+
+
+MVPv1_DoorSeams() ->
+    MVPv1_DoorSeamsLeft()
+    MVPv1_DoorSeamsRight()
+
+
+MVPv1_DoorSeamsLeft() ->
+    BlackBox(-0.918 0.67 0.35 0.020 0.84 0.025)
+    BlackBox(-0.918 0.67 -0.55 0.020 0.84 0.025)
+    BlackBox(-0.918 0.67 -1.38 0.020 0.78 0.025)
+    BlackBox(-0.918 0.31 -0.52 0.020 0.025 1.62)
+
+
+MVPv1_DoorSeamsRight() ->
+    BlackBox(0.918 0.67 0.35 0.020 0.84 0.025)
+    BlackBox(0.918 0.67 -0.55 0.020 0.84 0.025)
+    BlackBox(0.918 0.67 -1.38 0.020 0.78 0.025)
+    BlackBox(0.918 0.31 -0.52 0.020 0.025 1.62)
+
+
+MVPv1_HatchSeams() ->
+    BlackBox(-0.69 0.87 -1.86 0.020 0.78 0.025)
+    BlackBox(0.69 0.87 -1.86 0.020 0.78 0.025)
+[
+    T(0 1.15 -1.78)
+    A(10 0 0)
+    S(1.34 0.022 0.025)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+
+
+MVPv1_ShoulderLines() ->
+[
+    T(-0.93 0.88 -0.40)
+    A(0 0 -1)
+    S(0.022 0.035 2.42)
+    !I(Cube material(redmattepaint) 1 0.10)
+]
+[
+    T(0.93 0.88 -0.40)
+    A(0 0 1)
+    S(0.022 0.035 2.42)
+    !I(Cube material(redmattepaint) 1 0.10)
+]
+
+
+MVPv1_RockerCharacterLines() ->
+[
+    T(-0.91 0.42 -0.55)
+    A(-2 0 0)
+    S(0.028 0.035 2.28)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(0.91 0.42 -0.55)
+    A(-2 0 0)
+    S(0.028 0.035 2.28)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+
+
+MVPv1_DoorHandles() ->
+    MVPv1_DoorHandleLeft(0.02)
+    MVPv1_DoorHandleLeft(-0.92)
+    MVPv1_DoorHandleRight(0.02)
+    MVPv1_DoorHandleRight(-0.92)
+
+
+MVPv1_DoorHandleLeft(z) ->
+    RedBox(-0.955 0.90 z 0.045 0.065 0.24)
+    BlackBox(-0.982 0.90 z 0.018 0.035 0.13)
+
+
+MVPv1_DoorHandleRight(z) ->
+    RedBox(0.955 0.90 z 0.045 0.065 0.24)
+    BlackBox(0.982 0.90 z 0.018 0.035 0.13)
+
+
+# ============================================================================
+# GLAZING — FLAT-PANEL APPROXIMATION
+# ============================================================================
+
+MVPv1_Glazing() ->
+    MVPv1_Windshield()
+    MVPv1_FrontDoorGlass()
+    MVPv1_RearDoorGlass()
+    MVPv1_QuarterGlass()
+    MVPv1_RearGlass()
+    MVPv1_BlackRoof()
+
+
+MVPv1_Windshield() ->
+[
+    T(0 1.10 0.35)
+    A(-24 0 0)
+    S(1.28 0.48 0.055)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.58 0.14)
+]
+
+
+MVPv1_FrontDoorGlass() ->
+    MVPv1_SideGlassLeft(0.02 0.68)
+    MVPv1_SideGlassRight(0.02 0.68)
+
+
+MVPv1_RearDoorGlass() ->
+    MVPv1_SideGlassLeft(-0.82 0.66)
+    MVPv1_SideGlassRight(-0.82 0.66)
+
+
+MVPv1_SideGlassLeft(z y) ->
+[
+    T(-0.795 y z)
+    A(0 0 -5)
+    S(0.055 0.49 0.72)
+    !I(Cube material(charcoalroughmetal) 0.70 0.13)
+]
+
+
+MVPv1_SideGlassRight(z y) ->
+[
+    T(0.795 y z)
+    A(0 0 5)
+    S(0.055 0.49 0.72)
+    !I(Cube material(charcoalroughmetal) 0.70 0.13)
+]
+
+
+MVPv1_QuarterGlass() ->
+[
+    T(-0.73 1.03 -1.45)
+    A(12 0 -4)
+    S(0.050 0.42 0.46)
+    !I(Cube material(charcoalroughmetal) 0.72 0.13)
+]
+[
+    T(0.73 1.03 -1.45)
+    A(12 0 4)
+    S(0.050 0.42 0.46)
+    !I(Cube material(charcoalroughmetal) 0.72 0.13)
+]
+
+
+MVPv1_RearGlass() ->
+[
+    T(0 1.08 -1.62)
+    A(24 0 0)
+    S(1.25 0.44 0.055)
+    !I(Cube material(charcoalroughmetal) 0.72 0.13)
+]
+
+
+MVPv1_BlackRoof() ->
+[
+    T(0 1.395 -0.64)
+    A(2 0 0)
+    S(1.28 0.045 1.52)
+    !I(Cube material(charcoalroughmetal) 1 0.14)
+]
+
+
+# ============================================================================
+# FRONT LIGHTING + GRILLE
+# ============================================================================
+
+MVPv1_FrontLighting() ->
+    MVPv1_HeadlampLeft()
+    MVPv1_HeadlampRight()
+    MVPv1_MainGrille()
+    MVPv1_LowerIntakes()
+    MVPv1_FrontSplitter()
+
+
+MVPv1_HeadlampLeft() ->
+[
+    T(-0.54 0.76 1.985)
+    A(-8 10 -12)
+    S(0.52 0.13 0.075)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.82 0.12)
+]
+[
+    T(-0.57 0.77 2.025)
+    A(-8 10 -12)
+    S(0.40 0.035 0.035)
+    !I(Cube material(warmwhitematteplaster) 1 0.08)
+]
+    SilverSphere(-0.47 0.76 2.04 0.10 0.10 0.10)
+
+
+MVPv1_HeadlampRight() ->
+[
+    T(0.54 0.76 1.985)
+    A(-8 -10 12)
+    S(0.52 0.13 0.075)
+    !I(Cube material(bluewhiteglossysmoothglass) 0.82 0.12)
+]
+[
+    T(0.57 0.77 2.025)
+    A(-8 -10 12)
+    S(0.40 0.035 0.035)
+    !I(Cube material(warmwhitematteplaster) 1 0.08)
+]
+    SilverSphere(0.47 0.76 2.04 0.10 0.10 0.10)
+
+
+MVPv1_MainGrille() ->
+    BlackBox(0 0.52 2.175 0.96 0.33 0.095)
+    MVPv1_GrilleBars()
+    MVPv1_GrilleBadge()
+
+
+MVPv1_GrilleBars() ->
+    BlackBox(-0.36 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(-0.24 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(-0.12 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(0.00 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(0.12 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(0.24 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(0.36 0.52 2.23 0.045 0.27 0.035)
+    BlackBox(0 0.44 2.235 0.88 0.035 0.030)
+    BlackBox(0 0.58 2.235 0.88 0.035 0.030)
+
+
+MVPv1_GrilleBadge() ->
+[
+    T(0 0.54 2.285)
+    A(0 0 45)
+    S(0.12 0.12 0.035)
+    !I(Cube material(silverbluepolishedmetal) 1 0.10)
+]
+
+
+MVPv1_LowerIntakes() ->
+    MVPv1_LowerIntakeLeft()
+    MVPv1_LowerIntakeRight()
+
+
+MVPv1_LowerIntakeLeft() ->
+[
+    T(-0.61 0.35 2.155)
+    A(0 0 -12)
+    S(0.42 0.22 0.085)
+    !I(Cube material(charcoalroughmetal) 1 0.14)
+]
+    BlackBox(-0.62 0.35 2.215 0.28 0.035 0.025)
+    BlackBox(-0.62 0.43 2.215 0.28 0.035 0.025)
+    BlackBox(-0.62 0.27 2.215 0.28 0.035 0.025)
+
+
+MVPv1_LowerIntakeRight() ->
+[
+    T(0.61 0.35 2.155)
+    A(0 0 12)
+    S(0.42 0.22 0.085)
+    !I(Cube material(charcoalroughmetal) 1 0.14)
+]
+    BlackBox(0.62 0.35 2.215 0.28 0.035 0.025)
+    BlackBox(0.62 0.43 2.215 0.28 0.035 0.025)
+    BlackBox(0.62 0.27 2.215 0.28 0.035 0.025)
+
+
+MVPv1_FrontSplitter() ->
+[
+    T(0 0.17 2.18)
+    A(2 0 0)
+    S(1.56 0.055 0.30)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+    BlackBox(-0.72 0.18 2.20 0.22 0.045 0.46)
+    BlackBox(0.72 0.18 2.20 0.22 0.045 0.46)
+
+
+# ============================================================================
+# REAR LIGHTING — INFERRED FALLBACK
+# ============================================================================
+
+MVPv1_RearLighting() ->
+    MVPv1_TailLampLeft()
+    MVPv1_TailLampRight()
+    MVPv1_RearReflectors()
+
+
+MVPv1_TailLampLeft() ->
+[
+    T(-0.60 0.88 -2.035)
+    A(7 7 8)
+    S(0.48 0.16 0.060)
+    !I(Cube material(redmattepaint) 0.88 0.10)
+]
+    SilverBox(-0.58 0.90 -2.075 0.30 0.032 0.022)
+
+
+MVPv1_TailLampRight() ->
+[
+    T(0.60 0.88 -2.035)
+    A(7 -7 -8)
+    S(0.48 0.16 0.060)
+    !I(Cube material(redmattepaint) 0.88 0.10)
+]
+    SilverBox(0.58 0.90 -2.075 0.30 0.032 0.022)
+
+
+MVPv1_RearReflectors() ->
+    RedBox(-0.67 0.35 -2.195 0.20 0.055 0.035)
+    RedBox(0.67 0.35 -2.195 0.20 0.055 0.035)
+
+
+# ============================================================================
+# EXTERIOR AERO / TRIM
+# ============================================================================
+
+MVPv1_ExteriorTrim() ->
+    MVPv1_SideSkirts()
+    MVPv1_RearSpoiler()
+    MVPv1_WindowSurrounds()
+    MVPv1_RearDiffuser()
+    MVPv1_LicensePlate()
+
+
+MVPv1_SideSkirts() ->
+    BlackBox(-0.91 0.27 -0.47 0.09 0.11 2.55)
+    BlackBox(0.91 0.27 -0.47 0.09 0.11 2.55)
+[
+    T(-0.91 0.25 -0.45)
+    A(-2 0 0)
+    S(0.10 0.035 2.65)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(0.91 0.25 -0.45)
+    A(-2 0 0)
+    S(0.10 0.035 2.65)
+    !I(Cube material(charcoalroughmetal) 1 0.10)
+]
+
+
+MVPv1_RearSpoiler() ->
+[
+    T(0 1.43 -1.88)
+    A(6 0 0)
+    S(1.24 0.075 0.38)
+    !I(Cube material(charcoalroughmetal) 1 0.14)
+]
+    BlackBox(-0.57 1.33 -1.72 0.11 0.20 0.28)
+    BlackBox(0.57 1.33 -1.72 0.11 0.20 0.28)
+
+
+MVPv1_WindowSurrounds() ->
+    BlackBox(-0.82 1.03 -0.55 0.035 0.72 1.80)
+    BlackBox(0.82 1.03 -0.55 0.035 0.72 1.80)
+    BlackBox(0 1.40 -0.56 1.34 0.035 1.72)
+
+
+MVPv1_RearDiffuser() ->
+    BlackBox(0 0.18 -2.18 1.38 0.10 0.30)
+    MVPv1_DiffuserFins()
+
+
+MVPv1_DiffuserFins() ->
+    BlackBox(-0.48 0.22 -2.22 0.045 0.18 0.34)
+    BlackBox(-0.24 0.22 -2.22 0.045 0.18 0.34)
+    BlackBox(0 0.22 -2.22 0.045 0.18 0.34)
+    BlackBox(0.24 0.22 -2.22 0.045 0.18 0.34)
+    BlackBox(0.48 0.22 -2.22 0.045 0.18 0.34)
+
+
+MVPv1_LicensePlate() ->
+    BlackBox(0 0.45 -2.205 0.54 0.18 0.030)
+
+
+# ============================================================================
+# WHEELS / BRAKES
+# ============================================================================
+
+MVPv1_Wheels() ->
+    MVPv1_Wheel_FL()
+    MVPv1_Wheel_FR()
+    MVPv1_Wheel_RL()
+    MVPv1_Wheel_RR()
+
+
+MVPv1_Wheel_FL() ->
+[
+    T(-0.82 0.36 0.92)
+    MVPv1_WheelCommon()
+]
+
+
+MVPv1_Wheel_FR() ->
+[
+    T(0.82 0.36 0.92)
+    MVPv1_WheelCommon()
+]
+
+
+MVPv1_Wheel_RL() ->
+[
+    T(-0.82 0.36 -1.70)
+    MVPv1_WheelCommon()
+]
+
+
+MVPv1_Wheel_RR() ->
+[
+    T(0.82 0.36 -1.70)
+    MVPv1_WheelCommon()
+]
+
+
+MVPv1_WheelCommon() ->
+    MVPv1_Tire()
+    MVPv1_RimOuter()
+    MVPv1_BrakeDisc()
+    MVPv1_RimSpokes()
+    MVPv1_Hub()
+    MVPv1_WheelBolts()
+    MVPv1_BrakeCaliper()
+
+
+MVPv1_Tire() ->
+[
+    A(0 0 90)
+    S(0.68 0.23 0.68)
+    !I(Cylinder material(charcoalroughmetal) 1 0.12)
+]
+
+
+MVPv1_RimOuter() ->
+[
+    A(0 0 90)
+    S(0.52 0.245 0.52)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.10)
+]
+[
+    A(0 0 90)
+    S(0.42 0.255 0.42)
+    !I(Cylinder material(charcoalroughmetal) 1 0.10)
+]
+
+
+MVPv1_BrakeDisc() ->
+[
+    A(0 0 90)
+    S(0.34 0.265 0.34)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.08)
+]
+
+
+MVPv1_RimSpokes() ->
+    MVPv1_Spoke(0)
+    MVPv1_Spoke(18)
+    MVPv1_Spoke(36)
+    MVPv1_Spoke(54)
+    MVPv1_Spoke(72)
+    MVPv1_Spoke(90)
+    MVPv1_Spoke(108)
+    MVPv1_Spoke(126)
+    MVPv1_Spoke(144)
+    MVPv1_Spoke(162)
+
+
+MVPv1_Spoke(angle) ->
+[
+    A(angle 0 0)
+    S(0.050 0.060 0.46)
+    !I(Cube material(charcoalroughmetal) 1 0.08)
+]
+
+
+MVPv1_Hub() ->
+[
+    A(0 0 90)
+    S(0.17 0.275 0.17)
+    !I(Cylinder material(charcoalroughmetal) 1 0.08)
+]
+
+
+MVPv1_WheelBolts() ->
+    MVPv1_WheelBolt(0)
+    MVPv1_WheelBolt(72)
+    MVPv1_WheelBolt(144)
+    MVPv1_WheelBolt(216)
+    MVPv1_WheelBolt(288)
+
+
+MVPv1_WheelBolt(angle) ->
+[
+    A(angle 0 0)
+    T(0 0 0.085)
+    A(0 0 90)
+    S(0.026 0.29 0.026)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.06)
+]
+
+
+MVPv1_BrakeCaliper() ->
+[
+    T(-0.15 0 0.13)
+    S(0.09 0.27 0.18)
+    !I(Cube material(redmattepaint) 1 0.08)
+]
+
+
+# ============================================================================
+# MIRRORS
+# ============================================================================
+
+MVPv1_Mirrors() ->
+    MVPv1_MirrorLeft()
+    MVPv1_MirrorRight()
+
+
+MVPv1_MirrorLeft() ->
+[
+    T(-0.97 1.06 0.28)
+    A(0 0 -7)
+    S(0.23 0.11 0.26)
+    !I(Sphere material(charcoalroughmetal) 1 0.12)
+]
+    BlackBox(-0.84 1.00 0.26 0.22 0.055 0.09)
+    GlassBox(-1.03 1.08 0.28 0.055 0.08 0.17)
+
+
+MVPv1_MirrorRight() ->
+[
+    T(0.97 1.06 0.28)
+    A(0 0 7)
+    S(0.23 0.11 0.26)
+    !I(Sphere material(charcoalroughmetal) 1 0.12)
+]
+    BlackBox(0.84 1.00 0.26 0.22 0.055 0.09)
+    GlassBox(1.03 1.08 0.28 0.055 0.08 0.17)
+
+
+# ============================================================================
+# MINIMAL INTERIOR
+# ============================================================================
+
+MVPv1_Interior() ->
+    MVPv1_FrontSeats()
+    MVPv1_RearBench()
+    MVPv1_Dashboard()
+    MVPv1_SteeringWheel()
+    MVPv1_CentreConsole()
+
+
+MVPv1_FrontSeats() ->
+    MVPv1_Seat(-0.34 0.31 -0.02)
+    MVPv1_Seat(0.34 0.31 -0.02)
+
+
+MVPv1_Seat(x y z) ->
+    BlackBox(x y z 0.48 0.18 0.50)
+[
+    T(x y+0.36 z-0.18)
+    A(-12 0 0)
+    S(0.47 0.64 0.16)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+    BlackBox(x y+0.82 z-0.25 0.25 0.22 0.14)
+    SilverBox(x-0.19 y-0.10 z 0.035 0.18 0.46)
+    SilverBox(x+0.19 y-0.10 z 0.035 0.18 0.46)
+
+
+MVPv1_RearBench() ->
+    BlackBox(0 0.33 -1.02 1.24 0.20 0.52)
+[
+    T(0 0.70 -1.22)
+    A(-8 0 0)
+    S(1.25 0.62 0.18)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+
+
+MVPv1_Dashboard() ->
+[
+    T(0 0.91 0.53)
+    A(-5 0 0)
+    S(1.38 0.26 0.42)
+    !I(Cube material(charcoalroughmetal) 1 0.14)
+]
+    BlackBox(0 1.04 0.39 0.34 0.20 0.06)
+    DarkGlassBox(0 1.05 0.35 0.30 0.16 0.035)
+
+
+MVPv1_SteeringWheel() ->
+[
+    T(-0.35 0.88 0.38)
+    A(90 0 0)
+    S(0.34 0.07 0.34)
+    !I(Cylinder material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(-0.35 0.88 0.38)
+    A(90 0 0)
+    S(0.22 0.08 0.22)
+    !I(Cylinder material(charcoalroughmetal) 1 0.10)
+]
+    BlackBox(-0.35 0.88 0.38 0.06 0.06 0.30)
+    BlackBox(-0.35 0.88 0.38 0.30 0.06 0.06)
+
+
+MVPv1_CentreConsole() ->
+[
+    T(0 0.47 -0.25)
+    A(4 0 0)
+    S(0.28 0.34 0.86)
+    !I(Cube material(charcoalroughmetal) 1 0.12)
+]
+    SilverBox(0 0.72 -0.10 0.12 0.05 0.20)
+
+
+# ============================================================================
+# MECHANICAL PLACEHOLDERS
+# ============================================================================
+
+MVPv1_MechanicalPlaceholders() ->
+    MVPv1_FrontSuspensionPlaceholders()
+    MVPv1_RearSuspensionPlaceholders()
+    MVPv1_PowertrainEnvelope()
+    MVPv1_ExhaustPlaceholder()
+
+
+MVPv1_FrontSuspensionPlaceholders() ->
+    MVPv1_SuspensionCorner(-0.72 0.43 0.92)
+    MVPv1_SuspensionCorner(0.72 0.43 0.92)
+
+
+MVPv1_RearSuspensionPlaceholders() ->
+    MVPv1_SuspensionCorner(-0.72 0.43 -1.70)
+    MVPv1_SuspensionCorner(0.72 0.43 -1.70)
+
+
+MVPv1_SuspensionCorner(x y z) ->
+    BlackBox(x y z 0.12 0.12 0.46)
+[
+    T(x y+0.14 z)
+    S(0.12 0.58 0.12)
+    !I(Cylinder material(charcoalroughmetal) 1 0.10)
+]
+[
+    T(x y+0.18 z)
+    S(0.20 0.36 0.20)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.08)
+]
+
+
+MVPv1_PowertrainEnvelope() ->
+    BlackBox(0 0.46 1.24 1.14 0.46 0.80)
+
+
+MVPv1_ExhaustPlaceholder() ->
+[
+    T(0 0.22 -0.55)
+    A(90 0 0)
+    S(0.08 2.30 0.08)
+    !I(Cylinder material(silverbluepolishedmetal) 1 0.08)
+]
+    SilverBox(0 0.23 -1.64 0.50 0.22 0.44)

@@ -1,0 +1,19 @@
+// Modular web study of a wall, rough opening and window frame.
+// Dimensions are nominal modelling metres. The opening is centred.
+Start -> Elevation( 1.65 )
+
+Elevation( opening ) ->
+    [ T ( 0 -0.08 0 ) S ( 4.4 0.16 0.52 ) I ( Cube paleStone 0.25 ) ]
+    [ T ( 0 0.42 0 ) S ( 4.2 0.84 0.18 ) I ( Cube sage 0.25 ) ]
+    [ T ( 0 2.345 0 ) S ( 4.2 0.51 0.18 ) I ( Cube sage 0.25 ) ]
+    [ T ( (4.2+opening)/4 1.465 0 ) S ( (4.2-opening)/2 1.25 0.18 ) I ( Cube sage 0.25 ) ]
+    [ T ( -(4.2+opening)/4 1.465 0 ) S ( (4.2-opening)/2 1.25 0.18 ) I ( Cube sage 0.25 ) ]
+    Frame( opening )
+
+Frame( opening ) ->
+    [ T ( 0 0.863 0 ) S ( opening 0.046 0.24 ) I ( Cube paleStone 0.25 ) ]
+    [ T ( 0 2.067 0 ) S ( opening 0.046 0.17 ) I ( Cube paleStone 0.25 ) ]
+    [ T ( (opening/2-0.023) 1.465 0 ) S ( 0.046 1.158 0.17 ) I ( Cube paleStone 0.25 ) ]
+    [ T ( (-opening/2+0.023) 1.465 0 ) S ( 0.046 1.158 0.17 ) I ( Cube paleStone 0.25 ) ]
+    [ T ( 0 1.465 -0.038 ) S ( opening-0.092 1.158 0.025 ) I ( Cube mistBlue 0.25 ) ]
+    [ T ( 0 1.465 0.014 ) S ( 0.026 1.158 0.065 ) I ( Cube paleStone 0.25 ) ]

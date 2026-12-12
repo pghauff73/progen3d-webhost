@@ -1,0 +1,39 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_wall_bed
+
+FurnitureRule_wall_bed ->
+  [ T(0 0 0) A(0 1)
+    Object(id(wall_bed) class(Furniture) taxonomy(Furniture sleeping convertible wall_bed) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 1.185 -1.06) normal(0 0 -1) tangent(0 -1 0) region(Point))
+      [ Object(id(wall_bed__host) class(FurniturePart) taxonomy(Furniture Part cabinet) layer(Furniture))
+        [
+          Interface(id(deck_hinge) type(Hinge) origin(0 0.325 -0.995) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.185 -1.025) T(0 -1.185 0) S(1.55 2.37 0.07) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_bed__deck) class(FurniturePart) taxonomy(Furniture Part sleep_deck) layer(Furniture))
+        [
+          Interface(id(deck_hinge) type(Hinge) origin(0 0.325 -0.995) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.325 0.0225) T(0 -0.018 0) S(1.515 0.036 2.035) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_bed__mattress) class(FurniturePart) taxonomy(Furniture Part sleep_surface) layer(Furniture))
+        [
+          [ T(0 0.4205 0.0225) T(0 -0.0775 0) S(1.49 0.155 2.017) !I(CubeY material(naturalbeigecottonfabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_bed__left_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(-0.69 0.1535 0.983) T(0 -0.1535 0) S(0.045 0.307 0.045) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_bed__right_foot) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          [ T(0.69 0.1535 0.983) T(0 -0.1535 0) S(0.045 0.307 0.045) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(wall_bed__deck_hinge) source(wall_bed__host deck_hinge) target(wall_bed__deck deck_hinge) type(ConnectedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

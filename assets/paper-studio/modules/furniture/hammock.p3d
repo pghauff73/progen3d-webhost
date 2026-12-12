@@ -1,0 +1,76 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_hammock
+
+FurnitureRule_hammock ->
+  [ T(0 0 0) A(0 1)
+    Object(id(hammock) class(Furniture) taxonomy(Furniture sleeping portable hammock) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 1.45 0) normal(0 1 0) tangent(0 0 -1) region(Point))
+      [ Object(id(hammock__head_spreader) class(FurniturePart) taxonomy(Furniture Part spreader) layer(Furniture))
+        [
+          [ T(0 1.438 -1.415) T(0 -0.012 0) S(0.97 0.024 0.028) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__foot_spreader) class(FurniturePart) taxonomy(Furniture Part spreader) layer(Furniture))
+        [
+          [ T(0 1.438 1.415) T(0 -0.012 0) S(0.97 0.024 0.028) !I(CubeY material(warmteakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_1) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 1.33014876 -1.286363636) A(39.977125643 0) T(0 -0.004 0) S(0.96 0.008 0.336733251) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_2) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 1.136016529 -1.029090909) A(33.851165113 0) T(0 -0.004 0) S(0.96 0.008 0.310785239) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_3) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.985024793 -0.771818182) A(26.704760835 0) T(0 -0.004 0) S(0.96 0.008 0.288991628) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_4) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.877173554 -0.514545455) A(18.539795071 0) T(0 -0.004 0) S(0.96 0.008 0.272355239) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_5) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.81246281 -0.257272727) A(9.519021138 0) T(0 -0.004 0) S(0.96 0.008 0.261864637) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_6) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.790892562 0) A(0 0) T(0 -0.004 0) S(0.96 0.008 0.258272727) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_7) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.81246281 0.257272727) A(-9.519021138 0) T(0 -0.004 0) S(0.96 0.008 0.261864637) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_8) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.877173554 0.514545455) A(-18.539795071 0) T(0 -0.004 0) S(0.96 0.008 0.272355239) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_9) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 0.985024793 0.771818182) A(-26.704760835 0) T(0 -0.004 0) S(0.96 0.008 0.288991628) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_10) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 1.136016529 1.029090909) A(-33.851165113 0) T(0 -0.004 0) S(0.96 0.008 0.310785239) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(hammock__sling_11) class(FurniturePart) taxonomy(Furniture Part textile_sling) layer(Furniture))
+        [
+          [ T(0 1.33014876 1.286363636) A(-39.977125643 0) T(0 -0.004 0) S(0.96 0.008 0.336733251) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+    ]
+  ]

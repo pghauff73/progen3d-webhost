@@ -81,7 +81,7 @@ function site_reference_sections(): array
                 ['syntax' => 'Run Grammar', 'meaning' => 'Executes the current grammar and refreshes the scene.'],
                 ['syntax' => 'Save', 'meaning' => 'Stores the current grammar in JSON-backed project storage under your account.'],
                 ['syntax' => 'Publish to gallery', 'meaning' => 'Marks a file public so it appears in the gallery live viewer.'],
-                ['syntax' => 'Fit View / Reset View', 'meaning' => 'Viewer controls adjust the camera around current scene bounds.'],
+                ['syntax' => 'Frame whole model', 'meaning' => 'Select the axis button in Paper Studio to fit the model in the viewport.'],
                 ['syntax' => 'STL export', 'meaning' => 'The embedded editor still exposes STL export from the underlying WebGL toolchain.'],
             ],
         ],
@@ -95,7 +95,7 @@ function site_docs_sections(): array
             'title' => 'Quick start workflow',
             'body' => [
                 'Create an account with your email address, verify it with the emailed 6-digit code, then open the editor and write a grammar into the input panel. Save drafts privately while you iterate. When a piece is ready, publish it to the gallery so it becomes browsable in the live viewer.',
-                'The PHP shell does not replace the original grammar runtime. It wraps the working modular editor so the same scene engine, SmartEditor, syntax highlighting, STL export, grid, axis widget, and orbit navigation remain available inside a proper site workflow.',
+                'The site editor keeps SmartEditor, grammar diagnostics, private saves and publishing. Paper Studio displays the scene and provides Model, Grammar and Simulate tabs.',
             ],
             'bullets' => [
                 'Email-verified accounts with code-based confirmation',
@@ -150,7 +150,7 @@ function site_docs_sections(): array
         [
             'title' => 'Scene viewer controls',
             'body' => [
-                'The integrated viewer uses the custom SVEC orbit style that was patched into the project. Drag to orbit, use the wheel to zoom, and use the fit/reset controls to reframe the current grammar output. The XZ grid and orientation axis widget are always visible inside the active scene viewer.',
+                'Paper Studio 0.82 opens on Model. Drag to orbit, pinch or scroll to zoom, and select the axis button to frame the whole model. Open Tools for inspection, camera and layer controls.',
                 'Published gallery pieces use the same viewer engine in read-only mode. That gives the live site a consistent visual language between authoring, browsing, and public presentation.',
             ],
             'bullets' => [

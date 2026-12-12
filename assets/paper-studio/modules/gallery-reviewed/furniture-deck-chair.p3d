@@ -1,0 +1,105 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_deck_chair
+
+FurnitureRule_deck_chair ->
+  [ T(0 0 0) A(0 1)
+    Object(id(deck_chair) class(Furniture) taxonomy(Furniture seating lounge deck_chair) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(deck_chair__left_sling_rail) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_frame) type(Mate) origin(-0.28 0.804415584 -0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_frame) type(Mate) origin(-0.28 0.355584416 0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3 0.58 0) A(90 1) A(-58.061551083 2) T(0 -0.453679402 0) S((0.032*1.0) 0.907358804 0.032) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_sling_rail) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_frame) type(Mate) origin(0.28 0.804415584 -0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_frame) type(Mate) origin(0.28 0.355584416 0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3 0.58 0) A(90 1) A(-58.061551083 2) T(0 -0.453679402 0) S(0.032 0.907358804 0.032) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__seat) class(FurniturePart) taxonomy(Furniture Part sling) layer(Furniture))
+        [
+          [ T(0 0.58 0) A(31.938448917 0) T(0 -0.006 0) S(0.602 0.012 0.907358804) !I(CubeY material(olivefabric) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_runner) type(Mate) origin(-0.28 0.036 -0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.192 -0.36) T(0 -0.156 0) S(0.046 0.312 0.046) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_runner) type(Mate) origin(-0.28 0.036 0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.192 0.36) T(0 -0.156 0) S(0.046 0.312 0.046) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_runner) type(Mate) origin(0.28 0.036 -0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.192 -0.36) T(0 -0.156 0) S(0.046 0.312 0.046) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_runner) type(Mate) origin(0.28 0.036 0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.192 0.36) T(0 -0.156 0) S(0.046 0.312 0.046) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__left_runner) class(FurniturePart) taxonomy(Furniture Part runner) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_runner) type(Mate) origin(-0.28 0.036 -0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_front_leg_runner) type(Mate) origin(-0.28 0.036 0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.018 0) T(0 -0.018 0) S(0.048 0.036 0.81) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_runner) class(FurniturePart) taxonomy(Furniture Part runner) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_runner) type(Mate) origin(0.28 0.036 -0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_front_leg_runner) type(Mate) origin(0.28 0.036 0.36) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.018 0) T(0 -0.018 0) S(0.048 0.036 0.81) !I(CubeY material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__left_rear_leg_riser) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_frame) type(Mate) origin(-0.28 0.804415584 -0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.576207792 -0.36) T(0 -0.228207792 0) S(0.027 0.456415584 0.027) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__left_front_leg_riser) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(left_front_leg_frame) type(Mate) origin(-0.28 0.355584416 0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.28 0.351792208 0.36) T(0 -0.003792208 0) S(0.027 0.007584416 0.027) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_rear_leg_riser) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_frame) type(Mate) origin(0.28 0.804415584 -0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.576207792 -0.36) T(0 -0.228207792 0) S(0.027 0.456415584 0.027) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(deck_chair__right_front_leg_riser) class(FurniturePart) taxonomy(Furniture Part rail) layer(Furniture))
+        [
+          Interface(id(right_front_leg_frame) type(Mate) origin(0.28 0.355584416 0.36) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.28 0.351792208 0.36) T(0 -0.003792208 0) S(0.027 0.007584416 0.027) !I(Cylinder material(silverbrushedmetal) 1 1) ]
+        ]
+      ]
+      Connect(id(deck_chair__left_rear_leg_runner) source(deck_chair__left_rear_leg left_rear_leg_runner) target(deck_chair__left_runner left_rear_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__left_front_leg_runner) source(deck_chair__left_front_leg left_front_leg_runner) target(deck_chair__left_runner left_front_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__right_rear_leg_runner) source(deck_chair__right_rear_leg right_rear_leg_runner) target(deck_chair__right_runner right_rear_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__right_front_leg_runner) source(deck_chair__right_front_leg right_front_leg_runner) target(deck_chair__right_runner right_front_leg_runner) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__left_rear_leg_frame) source(deck_chair__left_rear_leg_riser left_rear_leg_frame) target(deck_chair__left_sling_rail left_rear_leg_frame) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__left_front_leg_frame) source(deck_chair__left_front_leg_riser left_front_leg_frame) target(deck_chair__left_sling_rail left_front_leg_frame) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__right_rear_leg_frame) source(deck_chair__right_rear_leg_riser right_rear_leg_frame) target(deck_chair__right_sling_rail right_rear_leg_frame) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(deck_chair__right_front_leg_frame) source(deck_chair__right_front_leg_riser right_front_leg_frame) target(deck_chair__right_sling_rail right_front_leg_frame) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]
+
+
+# Studio design study: FurnitureRule_deck_chair · local X scale.
+# Nominal 0.032; comparison 0.036. The Gallery edition selector opens either version.
+# Explore FurnitureRule_deck_chair · local X scale using the tested comparison setting.

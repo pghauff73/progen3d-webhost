@@ -1,0 +1,84 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_wall_cabinet
+
+FurnitureRule_wall_cabinet ->
+  [ T(0 1.385 0) A(0 1)
+    Object(id(wall_cabinet) class(Furniture) taxonomy(Furniture fittings mounted wall_cabinet) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Anchor) origin(0 0.365 -0.17) normal(0 0 -1) tangent(0 -1 0) region(Point))
+      [ Object(id(wall_cabinet__left_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.436 0.7205 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(left_bottom) type(Mate) origin(-0.436 0.0095 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.451 0.365 0.1795) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.4455 0.365 0) T(0 -0.365 0) S(0.019 0.73 0.34) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__right_side) class(FurniturePart) taxonomy(Furniture Part side) layer(Furniture))
+        [
+          Interface(id(right_top) type(Mate) origin(0.436 0.7205 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.436 0.0095 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(door_2_hinges) type(Hinge) origin(0.451 0.365 0.1795) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.4455 0.365 0) T(0 -0.365 0) S(0.019 0.73 0.34) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__bottom) class(FurniturePart) taxonomy(Furniture Part deck) layer(Furniture))
+        [
+          Interface(id(left_bottom) type(Mate) origin(-0.436 0.0095 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_bottom) type(Mate) origin(0.436 0.0095 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.0095 0) T(0 -0.0095 0) S(0.872 0.019 0.34) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__top) class(FurniturePart) taxonomy(Furniture Part cap) layer(Furniture))
+        [
+          Interface(id(left_top) type(Mate) origin(-0.436 0.7205 0) normal(1 0 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          Interface(id(right_top) type(Mate) origin(0.436 0.7205 0) normal(-1 0 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.7205 0) T(0 -0.0095 0) S(0.872 0.019 0.34) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__back) class(FurniturePart) taxonomy(Furniture Part back_panel) layer(Furniture))
+        [
+          [ T(0 0.365 -0.1605) T(0 -0.346 0) S(0.872 0.692 0.019) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__shelf_1) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.249666667 0) T(0 -0.0095 0) S(0.872 0.019 0.302) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(wall_cabinet__shelf_2) class(FurniturePart) taxonomy(Furniture Part shelf) layer(Furniture))
+        [
+          [ T(0 0.480333333 0) T(0 -0.0095 0) S(0.872 0.019 0.302) !I(CubeY material(lightbirchwood) 1 1) ]
+        ]
+      ]
+      [ T(-0.451 0.365 0.1795) A(-95 1) T(0.451 -0.365 -0.1795) Object(id(wall_cabinet__door_1) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_1_hinges) type(Hinge) origin(-0.451 0.365 0.1795) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(-0.2265 0.365 0.1795) T(0 -0.361 0) S(0.449 0.722 0.019) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(-0.451 0.365 0.1795) A(-95 1) T(0.451 -0.365 -0.1795) Object(id(wall_cabinet__door_1_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(-0.038 0.365 0.197) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      [ T(0.451 0.365 0.1795) A(95 1) T(-0.451 -0.365 -0.1795) Object(id(wall_cabinet__door_2) class(FurniturePart) taxonomy(Furniture Part door) layer(Furniture))
+        [
+          Interface(id(door_2_hinges) type(Hinge) origin(0.451 0.365 0.1795) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0.002 0.001 0.003))
+          [ T(0.2265 0.365 0.1795) T(0 -0.361 0) S(0.449 0.722 0.019) !I(CubeY material(slatebluesatinpaint) 1 1) ]
+        ]
+      ]
+      [ T(0.451 0.365 0.1795) A(95 1) T(-0.451 -0.365 -0.1795) Object(id(wall_cabinet__door_2_pull) class(FurniturePart) taxonomy(Furniture Part pull) layer(Furniture))
+        [
+          [ T(0.038 0.365 0.197) T(0 -0.053 0) S(0.016 0.106 0.017) !I(CubeY material(warmwhitepaintmatte) 1 1) ]
+        ]
+      ]
+      Connect(id(wall_cabinet__left_top) source(wall_cabinet__left_side left_top) target(wall_cabinet__top left_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wall_cabinet__left_bottom) source(wall_cabinet__left_side left_bottom) target(wall_cabinet__bottom left_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wall_cabinet__right_top) source(wall_cabinet__right_side right_top) target(wall_cabinet__top right_top) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wall_cabinet__right_bottom) source(wall_cabinet__right_side right_bottom) target(wall_cabinet__bottom right_bottom) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(wall_cabinet__door_1_hinges) source(wall_cabinet__left_side door_1_hinges) target(wall_cabinet__door_1 door_1_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+      Connect(id(wall_cabinet__door_2_hinges) source(wall_cabinet__right_side door_2_hinges) target(wall_cabinet__door_2 door_2_hinges) type(ConnectedTo) clearance(0.002 0.001 0.003) insertionDepth(0))
+    ]
+  ]

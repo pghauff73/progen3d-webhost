@@ -1,0 +1,7 @@
+# Repeat a curved tube across the core
+model cooling {
+  channels = 8
+  spacing = 0.42
+  bend = 0.29
+  tube_radius = 0.12
+}

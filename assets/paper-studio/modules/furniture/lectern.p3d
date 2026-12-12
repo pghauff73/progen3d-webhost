@@ -1,0 +1,37 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_lectern
+
+FurnitureRule_lectern ->
+  [ T(0 0 0) A(0 1)
+    Object(id(lectern) class(Furniture) taxonomy(Furniture display information lectern) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(lectern__base) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.028 0) T(0 -0.028 0) S(0.6118 0.056 0.4752) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(lectern__post) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(post_base) type(Mate) origin(0 0.056 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          Interface(id(top_mount) type(Mate) origin(0 1.0115 0) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0 0.589 0) T(0 -0.534 0) S(0.08645 1.068 0.0594) !I(CubeY material(goldenoakwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(lectern__top) class(FurniturePart) taxonomy(Furniture Part workface) layer(Furniture))
+        [
+          Interface(id(top_mount) type(Mate) origin(0 1.0115 0) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0 1.0275 0) A(30 0) T(0 -0.016 0) S(0.60515 0.032 0.378) !I(CubeY material(darkwalnutwood) 1 1) ]
+        ]
+      ]
+      [ Object(id(lectern__retaining_lip) class(FurniturePart) taxonomy(Furniture Part support_ledge) layer(Furniture))
+        [
+          [ T(0 0.942 0.1512) T(0 -0.011 0) S(0.56525 0.022 0.028) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(lectern__post_base) source(lectern__post post_base) target(lectern__base post_base) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(lectern__top_mount) source(lectern__post top_mount) target(lectern__top top_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

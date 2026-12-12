@@ -1,0 +1,14 @@
+# Two rows of material coupons. The grammar compiler supplies the palette.
+# Back row: wood, brushed metal, marble. Front row: fabric, granite, concrete.
+Start ->
+  [ T(-2 0 -1) S((1.65*1.0) .35 1.65) I(Cube material(beigebrownpinewood) 1 1) ]
+  [ T(0 0 -1) S(1.65 .35 1.65) I(Cube material(silverbrushedmetal) 1 1) ]
+  [ T(2 0 -1) S(1.65 .35 1.65) I(Cube material(whitemarble) 1 1) ]
+  [ T(-2 0 1) S(1.65 .35 1.65) I(Cube material(bluepolyester) 1 1) ]
+  [ T(0 0 1) S(1.65 .35 1.65) I(Cube material(greygranite) 1 1) ]
+  [ T(2 0 1) S(1.65 .35 1.65) I(Cube material(greyconcrete) 1 1) ]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 1.65; comparison 1.85625. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

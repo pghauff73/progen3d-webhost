@@ -1,0 +1,78 @@
+# ProGen3D Furniture authoring grammar 1, generated native scene.
+# Native distances are metres. Y is up and local +Z is front.
+Start -> FurnitureRule_service_trolley
+
+FurnitureRule_service_trolley ->
+  [ T(0 0 0) A(0 1)
+    Object(id(service_trolley) class(Furniture) taxonomy(Furniture transport trolley service_trolley) layer(Furniture))
+    [
+      Interface(id(mount_reference) type(Support) origin(0 0 0) normal(0 -1 0) tangent(0 0 1) region(Point))
+      [ Object(id(service_trolley__left_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 -0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.4765 -0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__left_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.4765 0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__right_rear_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3295 0.07 -0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.4765 -0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__right_front_leg) class(FurniturePart) taxonomy(Furniture Part support) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3295 0.07 0.2045) normal(0 1 0) tangent(0 0 -1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.4765 0.2045) T(0 -0.4065 0) S(0.04 0.813 0.04) !I(CubeY material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__left_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_rear_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 -0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.035 -0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__left_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(left_front_leg_wheel_mount) type(Mate) origin(-0.3295 0.07 0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(-0.3295 0.035 0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__right_rear_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_rear_leg_wheel_mount) type(Mate) origin(0.3295 0.07 -0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.035 -0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__right_front_leg_wheel) class(FurniturePart) taxonomy(Furniture Part castor) layer(Furniture))
+        [
+          Interface(id(right_front_leg_wheel_mount) type(Mate) origin(0.3295 0.07 0.2045) normal(0 -1 0) tangent(0 0 1) region(Point) clearance(0 0 0.0003))
+          [ T(0.3295 0.035 0.2045) A(90 2) T(0 -0.0145 0) S(0.07 0.029 0.07) !I(Cylinder material(blackmatterubber) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__tray_1) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.2 0) T(0 -0.017 0) S(0.735 0.034 0.485) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__tray_2) class(FurniturePart) taxonomy(Furniture Part tray) layer(Furniture))
+        [
+          [ T(0 0.882 0) T(0 -0.017 0) S(0.735 0.034 0.485) !I(CubeY material(ivorymattepaint) 1 1) ]
+        ]
+      ]
+      [ Object(id(service_trolley__handle) class(FurniturePart) taxonomy(Furniture Part handle) layer(Furniture))
+        [
+          [ T(0 0.885 -0.2705) A(-90 2) T(0 -0.3375 0) S(0.033 0.675 0.033) !I(Cylinder material(charcoalmattemetal) 1 1) ]
+        ]
+      ]
+      Connect(id(service_trolley__left_rear_leg_wheel_mount) source(service_trolley__left_rear_leg left_rear_leg_wheel_mount) target(service_trolley__left_rear_leg_wheel left_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(service_trolley__left_front_leg_wheel_mount) source(service_trolley__left_front_leg left_front_leg_wheel_mount) target(service_trolley__left_front_leg_wheel left_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(service_trolley__right_rear_leg_wheel_mount) source(service_trolley__right_rear_leg right_rear_leg_wheel_mount) target(service_trolley__right_rear_leg_wheel right_rear_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+      Connect(id(service_trolley__right_front_leg_wheel_mount) source(service_trolley__right_front_leg right_front_leg_wheel_mount) target(service_trolley__right_front_leg_wheel right_front_leg_wheel_mount) type(FixedTo) clearance(0 0 0.0003) insertionDepth(0))
+    ]
+  ]

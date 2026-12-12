@@ -1,0 +1,24 @@
+# ProGen3D gallery edition
+# Example: 202 inward step
+# Source and validation details are in the gallery.
+
+# AxialProfile v1 example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        AxialProfile(
+            axis(y)
+            profile(Wide polygon(-1 -1  1 -1  1 1  -1 1))
+            profile(Narrow polygon(-0.65 -0.65  0.65 -0.65  0.65 0.65  -0.65 0.65))
+            at(0 Wide)
+            hold(3)
+            step(Narrow)
+            hold(7)
+            cap(all)
+        )
+        material(darkslatesmoothstone)
+        1
+        0.35
+    )
+]

@@ -1,0 +1,6 @@
+X -> T ( 0 0 2 ) Main
+Main 40 -> A ( 360/20.0 1 ) T ( 1 0.2 0 ) [ DSY( 2 0.45 1 ) [ A ( (180*1.0) 1 ) A ( 270 2 ) I ( Cube 4 0 1.25 ) ] ]
+
+# Studio design study: Main · turn in degrees.
+# Nominal 180; comparison 202.5. The Gallery edition selector opens either version.
+# Made the legacy face-deformation axis explicit (minimum Y face). Compare the original for the unqualified DS/DT syntax. Scoped each deformation to its wedge so repeated transforms retain the helix without exponentially stretching successive faces.

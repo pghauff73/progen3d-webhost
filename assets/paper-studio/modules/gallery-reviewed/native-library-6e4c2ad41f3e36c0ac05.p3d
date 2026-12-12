@@ -1,0 +1,10 @@
+Start ->
+    [ T(-1 0 0) Block ]
+    [ T( 1 0 0) Block ]
+
+Block -> S((0.8*1.0) 1 0.8) I(Cube material(warmwhitematteplaster) 1 0.4)
+
+
+# Studio design study: Block · local X scale.
+# Nominal 0.8; comparison 0.9. The Gallery edition selector opens either version.
+# Completed the named calls in the documentation fragment with explicit demonstration geometry.

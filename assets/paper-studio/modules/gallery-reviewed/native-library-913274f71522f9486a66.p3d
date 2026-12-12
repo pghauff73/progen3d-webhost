@@ -1,0 +1,15 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start ->
+[
+    T(0 1 0)
+    A(spin(t,30) 1)
+    S((4*1.0) 0.35 0.7)
+    !I(Cube material(silverbluepolishedmetal) 1 0.28)
+]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 4; comparison 4.5. The Gallery edition selector opens either version.
+# Explore Start · local X scale using the tested comparison setting.

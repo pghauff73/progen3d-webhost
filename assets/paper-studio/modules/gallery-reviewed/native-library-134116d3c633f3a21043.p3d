@@ -1,0 +1,95 @@
+# Two-edge drill guide. Millimetres, Y up, drill enters along -Y.
+# Arguments: bit diameter, diametral play, guide length, X bit datum, Z end datum.
+Start ->
+    DrillGuide((6*1.0) 0.1 18 30 38)
+
+DrillGuide(bitDiameter diametralPlay guideLength edgeOffset endOffset) ->
+    [
+        Object(id(DrillGuide) class(DrillingFixture) taxonomy(WorkshopTools DrillGuide) layer(Equipment))
+        [
+            GuideBody(edgeOffset endOffset)
+            [ T(edgeOffset 0 endOffset) Cartridge(bitDiameter diametralPlay guideLength) ]
+            [ T(4 0 46) EdgeFence ]
+            [ T(48 0 4) EndStop ]
+            DemonstrationBoard
+            Connect(id(CartridgeSeat) source(BushingCartridge Foot) target(GuideBody Seat)
+                type(SeatedIn) clearance(0.1) insertionDepth(6))
+            Connect(id(FenceAdjustment) source(EdgeFence Guide) target(GuideBody FenceTrack)
+                type(AlignedWith) clearance(0) insertionDepth(0))
+        ]
+    ]
+
+GuideBody(boreX boreZ) ->
+    [
+        Object(id(GuideBody) class(GuideBody) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            Interface(id(Seat) type(Mate) origin(boreX 9 boreZ)
+                normal(0 1 0) tangent(1 0 0) region(Point) tolerance(0.1))
+            Interface(id(FenceTrack) type(Slide) origin(4 8 46)
+                normal(0 1 0) tangent(0 0 1) region(Point) tolerance(0.5))
+            [ T(4 0 46) S(8 8 86) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(69 0 46) S(10 8 86) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(36 0 12) S(61 8 10) !I(CubeY material(pastelbluemattepaint)) ]
+            [ T(36 0 76) S(61 8 10) !I(CubeY material(pastelbluemattepaint)) ]
+            # Open under the collar to let chips escape and preserve the bit path.
+            [ T((boreX-2)/2 6 boreZ) S(boreX-18 9 16)
+              !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T((boreX+74)/2 6 boreZ) S(54-boreX 9 16)
+              !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(boreX 8 boreZ) S(26 7 26)
+              !I(Cylinder(radial(16.2/26 1) topology(shell) close(all) segments(64 1))
+                   material(pastelbluemattepaint)) ]
+        ]
+    ]
+
+Cartridge(bitDiameter diametralPlay guideLength) ->
+    [
+        Object(id(BushingCartridge) class(RenewableBushing) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            Interface(id(Foot) type(Mate) origin(0 9 0)
+                normal(0 -1 0) tangent(1 0 0) region(Point) tolerance(0.1))
+            [ T(0 9 0) S(16 guideLength 16)
+              !I(Cylinder(radial((bitDiameter+diametralPlay)/16 1)
+                  topology(shell) close(all) segments(64 1)) material(silverbluepolishedmetal)) ]
+            [ T(0 9+guideLength 0) S(21 3 21)
+              !I(Cylinder(radial((bitDiameter+diametralPlay)/21 1)
+                  topology(shell) close(all) segments(64 1)) material(steelshinyroughmetal)) ]
+        ]
+    ]
+
+EdgeFence ->
+    [
+        Object(id(EdgeFence) class(EdgeDatumFence) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            Interface(id(Guide) type(Slide) origin(0 8 0)
+                normal(0 -1 0) tangent(0 0 1) region(Point) tolerance(0.5))
+            [ T(-7 -15 0) S(6 23 77) !I(CubeY material(terracottaroughceramic)) ]
+            [ T(-4 8 -22) FenceKnob ]
+            [ T(-4 8 22) FenceKnob ]
+        ]
+    ]
+
+EndStop ->
+    [
+        Object(id(EndStop) class(EndDatumStop) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [
+            [ T(0 -13 -7) S(27 21 6) !I(CubeY material(terracottaroughceramic)) ]
+            [ T(0 8 -4) FenceKnob ]
+        ]
+    ]
+
+FenceKnob ->
+    [ S(8 3 8) !I(Cylinder material(steelshinyroughmetal)) ]
+    [ T(0 3 0) S(14 6 14)
+      !I(Cylinder(topology(solid) close(all) segments(20 1)) material(charcoalroughmetal)) ]
+
+DemonstrationBoard ->
+    [
+        Object(id(Workpiece) class(TimberCoupon) taxonomy(WorkshopTools FixtureParts) layer(Equipment))
+        [ T(59 -20 68) S(118 20 136) !I(CubeY material(lightoakwood)) ]
+    ]
+
+
+# Studio design study: Start · DrillGuide bitDiameter.
+# Nominal 6; comparison 6.75. The Gallery edition selector opens either version.
+# Explore Start · DrillGuide bitDiameter using the tested comparison setting.

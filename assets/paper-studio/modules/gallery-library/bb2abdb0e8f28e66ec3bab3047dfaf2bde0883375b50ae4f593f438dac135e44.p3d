@@ -1,0 +1,8 @@
+Start -> Row(7)
+
+Row(n) n ->
+    T(-3 0 0)
+    |
+    [ T(Row_count 0 0)
+      S(0.8 1 0.8)
+      I(Cube material(warmwhitematteplaster) 1 0.5) ]

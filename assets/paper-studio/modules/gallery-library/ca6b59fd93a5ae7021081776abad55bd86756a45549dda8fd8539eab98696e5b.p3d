@@ -1,0 +1,95 @@
+# Independent lift and yaw stages for a generic line laser. Millimetres and degrees.
+# Arguments: lift travel, fine yaw offset. Start with 0..0.030 m and -12..12 degrees.
+Start ->
+    LaserMount(16 7)
+
+LaserMount(lift yawDegrees) ->
+    [
+        Object(id(LaserMount) class(FineAdjustmentMount) taxonomy(WorkshopTools LaserLevelMount) layer(Equipment))
+        [
+            MountBase
+            [ T(0 25+lift 0) LiftCarriage(yawDegrees) ]
+            Connect(id(HeightRail) source(LiftCarriage HeightGuide) target(MountBase HeightRail)
+                type(AlignedWith) clearance(0) insertionDepth(0))
+            Connect(id(RotationSeat) source(RotatingPlate Pivot) target(LiftCarriage TurntableSeat)
+                type(SeatedIn) clearance(0) insertionDepth(0))
+        ]
+    ]
+
+MountBase ->
+    [
+        Object(id(MountBase) class(TripodBase) taxonomy(WorkshopTools LaserLevelMount Base) layer(Equipment))
+        [
+            Interface(id(HeightRail) type(Slide) origin(0 13 0)
+                normal(0 0 1) tangent(0 1 0) region(Point) tolerance(0.2))
+            [ S(122 13 91) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 13 -30) S(98 78 10) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(-38 14 -17) S(7 65 7) !I(Cylinder material(silverbluepolishedmetal)) ]
+            [ T(38 14 -17) S(7 65 7) !I(Cylinder material(silverbluepolishedmetal)) ]
+            [ T(0 15 -18) S(5 71 5) !I(Cylinder material(steelshinyroughmetal)) ]
+            [ T(0 86 -18) AdjustKnob ]
+            HeightTicks(8)
+            [ T(0 -5 0) S(30 5 30)
+              !I(Cylinder(radial(0.25 1) topology(shell) close(all) segments(48 1))
+                   material(silverbluepolishedmetal)) ]
+        ]
+    ]
+
+HeightTicks(markCount) markCount ->
+    [ T(-42 18+HeightTicks_count*8 -24) S(5 0.8 2)
+      !I(CubeY material(warmwhitematteplaster)) ]
+
+LiftCarriage(yawDegrees) ->
+    [
+        Object(id(LiftCarriage) class(HeightStage) taxonomy(WorkshopTools LaserLevelMount HeightStage) layer(Equipment))
+        [
+            Interface(id(HeightGuide) type(Slide) origin(0 0 0)
+                normal(0 0 1) tangent(0 1 0) region(Point) tolerance(0.2))
+            Interface(id(TurntableSeat) type(Mate) origin(0 11 0)
+                normal(0 1 0) tangent(1 0 0) region(Point) tolerance(0.2))
+            [ T(0 0 14) S(108 10 50) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(-13.45 0 -17) S(20.5 10 14) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(13.45 0 -17) S(20.5 10 14) !I(CubeY material(silverbluepolishedmetal)) ]
+            [ T(-38 0 -17) GuideSleeve ]
+            [ T(38 0 -17) GuideSleeve ]
+            [ T(0 10 0) S(75 3 75) !I(Cylinder material(steelshinyroughmetal)) ]
+            [ T(-52 5 5) A(90 2) AdjustKnob ]
+            [ T(51 13 12) A(-90 2) AdjustKnob ]
+            [ T(0 11 0) A(yawDegrees 1) RotatingPlate ]
+        ]
+    ]
+
+GuideSleeve ->
+    [ S(17 21 17)
+      !I(Cylinder(radial(7.2/17 1) topology(shell) close(all) segments(40 1))
+          material(charcoalroughmetal)) ]
+
+AdjustKnob ->
+    [ S(7 5 7) !I(Cylinder material(silverbluepolishedmetal)) ]
+    [ T(0 5 0) S(19 11 19)
+      !I(Cylinder(topology(solid) close(all) segments(16 1)) material(terracottaroughceramic)) ]
+
+RotatingPlate ->
+    [
+        Object(id(RotatingPlate) class(YawStage) taxonomy(WorkshopTools LaserLevelMount YawStage) layer(Equipment))
+        [
+            Interface(id(Pivot) type(Mate) origin(0 0 0)
+                normal(0 -1 0) tangent(1 0 0) region(Point) tolerance(0.2))
+            [ S(69 10 69) !I(Cylinder material(charcoalroughmetal)) ]
+            [ T(0 8 31) S(4 3 7) !I(CubeY material(terracottaroughceramic)) ]
+            [ T(0 10 0) LaserHead ]
+        ]
+    ]
+
+LaserHead ->
+    [
+        Object(id(LaserHead) class(GenericLineLaser) taxonomy(WorkshopTools LaserLevelMount Tool) layer(Equipment))
+        [
+            [ T(0 2 0) S(61 60 50) !I(CubeY material(sagegreenmattepaint)) ]
+            [ T(0 1 0) S(64 8 53) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 49 4) S(64 14 47) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 27 24) S(35 22 4) !I(CubeY material(charcoalroughmetal)) ]
+            [ T(0 33 27) S(24 12 3) !I(CubeY material(mintglossysmoothtile)) ]
+            [ T(0 53 27) S(5 18 3) !I(CubeY material(mintglossysmoothtile)) ]
+        ]
+    ]

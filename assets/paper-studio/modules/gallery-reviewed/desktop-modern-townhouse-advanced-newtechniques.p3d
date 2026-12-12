@@ -1,0 +1,96 @@
+Start ->
+# Garage
+[ T(-2.475 0 -3.925) S((3.45*1.0) 0.08 6.35) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Garage north wall
+[ T(-2.475 0.13 -7.1) S(3.45 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Garage west wall
+[ T(-4.2 0.13 -3.925) S(0.06 0.24 6.35) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Entry
+[ T(0.45 0 -5.45) S(1.8 0.08 3.3) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Entry north wall
+[ T(0.45 0.13 -7.1) S(1.8 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Entry west wall
+[ T(-0.45 0.13 -5.45) S(0.06 0.24 3.3) !I(Cube material(amberwarmwood) 1 0.45) ]
+# PowderRoom
+[ T(0.45 0 -2.825) S(1.8 0.08 1.65) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# PowderRoom north wall
+[ T(0.45 0.13 -3.65) S(1.8 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# PowderRoom west wall
+[ T(-0.45 0.13 -2.825) S(0.06 0.24 1.65) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Laundry
+[ T(-3.2 0 0.55) S(2 0.08 2.2) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Laundry north wall
+[ T(-3.2 0.13 -0.55) S(2 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Laundry west wall
+[ T(-4.2 0.13 0.55) S(0.06 0.24 2.2) !I(Cube material(amberwarmwood) 1 0.45) ]
+# StairHall
+[ T(-0.9 0 -0.875) S(2.3 0.08 5.45) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# StairHall north wall
+[ T(-0.9 0.13 -3.6) S(2.3 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# StairHall west wall
+[ T(-2.05 0.13 -0.875) S(0.06 0.24 5.45) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Kitchen
+[ T(-1.925 0 4.275) S(4.55 0.08 4.75) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Kitchen north wall
+[ T(-1.925 0.13 1.9) S(4.55 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Kitchen west wall
+[ T(-4.2 0.13 4.275) S(0.06 0.24 4.75) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Dining
+[ T(2.425 0 3.4) S(3.75 0.08 3) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Dining north wall
+[ T(2.425 0.13 1.9) S(3.75 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Dining west wall
+[ T(0.55 0.13 3.4) S(0.06 0.24 3) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Living
+[ T(2.425 0 6.15) S(3.75 0.08 2.1) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Living north wall
+[ T(2.425 0.13 5.1) S(3.75 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Living west wall
+[ T(0.55 0.13 6.15) S(0.06 0.24 2.1) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MasterBedroom
+[ T(2.2 0 -4.5) S(4.2 0.08 5.2) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# MasterBedroom north wall
+[ T(2.2 0.13 -7.1) S(4.2 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MasterBedroom west wall
+[ T(0.1 0.13 -4.5) S(0.06 0.24 5.2) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MasterWIR
+[ T(-1.025 0 -5.925) S(1.85 0.08 2.35) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# MasterWIR north wall
+[ T(-1.025 0.13 -7.1) S(1.85 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MasterWIR west wall
+[ T(-1.95 0.13 -5.925) S(0.06 0.24 2.35) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Ensuite
+[ T(-1.025 0 -3.225) S(1.85 0.08 2.65) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Ensuite north wall
+[ T(-1.025 0.13 -4.55) S(1.85 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Ensuite west wall
+[ T(-1.95 0.13 -3.225) S(0.06 0.24 2.65) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Bedroom2
+[ T(-2.175 0 2.925) S(4.05 0.08 3.55) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Bedroom2 north wall
+[ T(-2.175 0.13 1.15) S(4.05 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Bedroom2 west wall
+[ T(-4.2 0.13 2.925) S(0.06 0.24 3.55) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Bedroom3
+[ T(2.2 0 2.925) S(4.2 0.08 3.55) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# Bedroom3 north wall
+[ T(2.2 0.13 1.15) S(4.2 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# Bedroom3 west wall
+[ T(0.1 0.13 2.925) S(0.06 0.24 3.55) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MainBathroom
+[ T(-2.95 0 -0.45) S(2.5 0.08 2.8) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# MainBathroom north wall
+[ T(-2.95 0.13 -1.85) S(2.5 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# MainBathroom west wall
+[ T(-4.2 0.13 -0.45) S(0.06 0.24 2.8) !I(Cube material(amberwarmwood) 1 0.45) ]
+# UpperHall
+[ T(1.425 0 -0.45) S(5.75 0.08 2.8) !I(Cube material(warmwhitematteplaster) 1 0.45) ]
+# UpperHall north wall
+[ T(1.425 0.13 -1.85) S(5.75 0.24 0.06) !I(Cube material(amberwarmwood) 1 0.45) ]
+# UpperHall west wall
+[ T(-1.45 0.13 -0.45) S(0.06 0.24 2.8) !I(Cube material(amberwarmwood) 1 0.45) ]
+
+
+# Studio design study: Start · local X scale.
+# Nominal 3.45; comparison 3.88125. The Gallery edition selector opens either version.
+# Plan study of 15 named room rectangles from the architectural proposal. Wall strips mark the plan; higher-order walls, furnishings and roof operators remain in the original.

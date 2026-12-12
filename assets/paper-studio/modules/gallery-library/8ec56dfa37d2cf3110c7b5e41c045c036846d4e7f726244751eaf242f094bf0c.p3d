@@ -1,0 +1,18 @@
+Start ->
+[
+    Object(
+        name(MCSMv2Reference)
+        class(ModernCarSemanticVariant)
+        frame(MCSMv2VehicleFrame)
+        position(0 0 0)
+        forward(0 0 1)
+        up(0 1 0)
+        grounded(true))
+
+    !I(GeneratedMeshReference(
+          meshKey(MCSMv2ReferenceBodyMesh)
+          detail(LOD2))
+       material(redmetallicpaint)
+       alpha(1)
+       texscale(0.16))
+]

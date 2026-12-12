@@ -1,0 +1,8 @@
+# Adjust the right-hand side of x+y+z+w=offset.
+# 0 gives an octahedron, 1 an intermediate polyhedron, 2 a tetrahedron.
+# 4 touches one vertex, so it produces no 3D solid.
+Start -> Section(2)
+Section(offset) -> !I(Slice4(
+    hypercube(1)
+    plane(1 1 1 1 offset)
+) material(galvanizedsteel) 1 1)

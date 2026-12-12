@@ -1,0 +1,11 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Slab Columns
+Slab -> [ S((12*1.0) 0.4 3) !I(Cube material(softbeigemattesandstone) 1 0.5) ]
+Columns 9 -> [ T(-5.2+Columns_count*1.3 0.4 0) S(0.45 3 0.45) !I(Cylinder material(offwhiteceramic) 1 0.28) ]
+
+
+# Studio design study: Slab · local X scale.
+# Nominal 12; comparison 13.5. The Gallery edition selector opens either version.
+# Explore Slab · local X scale using the tested comparison setting.

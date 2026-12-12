@@ -1,0 +1,19 @@
+# ProGen3D gallery edition
+# Example: 303 hemisphere
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Sphere(
+            clip(0 1 0 0 positive)
+            topology(solid)
+            close(all)
+        )
+        material(bluewhiteglossysmoothglass)
+        alpha(0.8)
+        texscale(0.3)
+    )
+]

@@ -1,0 +1,3 @@
+# EXPECTED INVALID: parser/semantic diagnostic fixture. Do not use as a valid scene.
+Start -> Block(1)
+Block(x y) -> [ T(x 0 y) S(1 1 1) I(Cube material(warmwhitematteplaster) 1 0.4) ]

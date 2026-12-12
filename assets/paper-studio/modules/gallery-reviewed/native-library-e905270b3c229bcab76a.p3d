@@ -1,0 +1,34 @@
+Start -> G7e25751ca51405a1f393
+
+R7cc50ccbe6bff7f54ac9_Body -> [ T ( 0 0 0 ) S ( (0.02*1.0) 0.012 0.02 ) I ( Cube material(steel) 1 1 ) ]
+
+Raac252cc337b1932e136_Body -> [ T ( 0 0 0 ) S ( 0.006 0.006 0.028 ) I ( Cylinder material(steel) 1 1 ) ]
+
+Rd80be742b7ad84da8c42_Body -> [ T ( 0 0 0 ) S ( 0.022 0.022 0.035 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 -0.014 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 -0.01 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 -0.006 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 -0.002 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.002 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.006 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.01 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.014 0 ) S ( 0.028 0.028 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R457d50dc46e551f9f7d7_Body -> [ T ( 0 0 0 ) S ( 0.007 0.007 0.008 ) I ( Cylinder material(amber) 1 1 ) ] [ T ( 0 -0.006 0 ) S ( 0.002 0.002 0.006 ) I ( Cylinder material(amber) 1 1 ) ]
+
+R9b4d19681643e64994b0_Body -> [ T ( 0 0 0 ) S ( 0.006 0.006 0.02 ) I ( Cylinder material(steel) 1 1 ) ]
+
+Ra42be1799cc7a5c58ce2_Body -> [ T ( 0 0 0 ) S ( 0.003 0.003 0.005 ) I ( Cylinder material(slate) 1 1 ) ]
+
+R0f905757b20918d9c2cd_Body -> [ T ( 0 0.002 0 ) S ( 0.003 0.003 0.004 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.005 0 ) S ( 0.0051 0.0051 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+R4228a0c5a4f584c1b480_Body -> [ T ( 0 0.002 0 ) S ( 0.003 0.003 0.004 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.005 0 ) S ( 0.0051 0.0051 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+Rc6400400d35be08ff7ac_Body -> [ T ( 0 0 0 ) S ( 0.05 0.045 0.002 ) I ( Cube material(steel) 1 1 ) ]
+
+R1317601ea484566d8998_Body -> [ T ( 0 0 0 ) S ( 0.04 0.04 0.01 ) I ( Cube material(amber) 1 1 ) ]
+
+R38d3f0154d547a82b8d9_Body -> [ T ( 0 0 0 ) S ( 0.04 0.04 0.01 ) I ( Cube material(amber) 1 1 ) ]
+
+R7a20efa22638cf20f67e_Body -> [ T ( 0 0 0 ) S ( 0.027 0.033 0.018 ) I ( Cube material(slate) 1 1 ) ]
+
+Recba81838145d3e74c97_Body -> [ T ( 0 0.006 0 ) S ( 0.003 0.003 0.012 ) I ( Cylinder material(steel) 1 1 ) ] [ T ( 0 0.013 0 ) S ( 0.0051 0.0051 0.002 ) I ( Cylinder material(steel) 1 1 ) ]
+
+G7e25751ca51405a1f393 -> [ R7cc50ccbe6bff7f54ac9_Body ] [ T ( 0 0.015 0 ) Raac252cc337b1932e136_Body ] [ T ( 0 0.045 0 ) Rd80be742b7ad84da8c42_Body ] [ T ( 0 -0.013 0 ) R457d50dc46e551f9f7d7_Body ] [ T ( 0.01 0 0 ) R9b4d19681643e64994b0_Body ] [ T ( -0.01 0 0 ) Ra42be1799cc7a5c58ce2_Body ] [ T ( -0.011 0.007 -0.001 ) R0f905757b20918d9c2cd_Body ] [ T ( 0.01 0.007 -0.001 ) R4228a0c5a4f584c1b480_Body ] [ T ( 0 0.05 0.019 ) Rc6400400d35be08ff7ac_Body ] [ T ( -0.02 0.05 0.025 ) R1317601ea484566d8998_Body ] [ T ( 0.025 0.038 0.021 ) R38d3f0154d547a82b8d9_Body ] [ T ( 0.016 0.008 0.017 ) R7a20efa22638cf20f67e_Body ] [ T ( -0.014 0.04 -0.011 ) Recba81838145d3e74c97_Body ] [ T ( 0.014 0.04 -0.011 ) Recba81838145d3e74c97_Body ] [ T ( -0.014 0.04 0.009 ) Recba81838145d3e74c97_Body ] [ T ( 0.014 0.04 0.009 ) Recba81838145d3e74c97_Body ]
+
+
+# Studio design study: R7cc50ccbe6bff7f54ac9_Body · local X scale.
+# Nominal 0.02; comparison 0.0225. The Gallery edition selector opens either version.
+# Explore R7cc50ccbe6bff7f54ac9_Body · local X scale using the tested comparison setting.

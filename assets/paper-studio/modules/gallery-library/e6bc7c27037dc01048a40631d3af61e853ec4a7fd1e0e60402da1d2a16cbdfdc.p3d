@@ -1,0 +1,4 @@
+// DTX shifts the positive-X vertex partition on the centred box.
+Start ->
+  [ T ( 0 0.08 0 ) S ( 2.2 0.16 1.5 ) I ( Cube paleStone 0.25 ) ]
+  [ T ( 0 0.4 0 ) DTX ( 0 0.55 0 ) S ( 2.2 0.42 1.5 ) I ( Cube blueGlass 0.25 ) ]

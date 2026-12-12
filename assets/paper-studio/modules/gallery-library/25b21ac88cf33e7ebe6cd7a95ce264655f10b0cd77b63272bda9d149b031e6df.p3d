@@ -1,0 +1,10 @@
+Start -> G1523128c6967841f74fe
+
+R1a72dcdfc6f0f357e8b6_Body ->
+  [ T ( 0 0 0.255 ) S ( 0.09 0.87 0.09 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 0 (-0.255) ) S ( 0.09 0.87 0.09 ) I ( CubeY material(steel) 1 1 ) ]
+  [ T ( 0 0.185 0 ) S ( 0.09 0.065 0.6 ) I ( Cube material(steel) 1 1 ) ]
+
+R4a6102f5bf69e58aa862_Body( width thick depth ) -> [ S ( width thick depth ) I ( Cube material(warmWood) 1 1 ) ]
+
+G1523128c6967841f74fe -> [ T ( -0.94 0 0 ) R1a72dcdfc6f0f357e8b6_Body ] [ T ( 0.94 0 0 ) R1a72dcdfc6f0f357e8b6_Body ] [ R1a72dcdfc6f0f357e8b6_Body ] [ T ( 0 0.91 0 ) R4a6102f5bf69e58aa862_Body ( 2.1 0.08 0.72 ) ] [ T ( 0 0.24 0 ) R4a6102f5bf69e58aa862_Body ( 1.97 0.045 0.55 ) ] [ T ( 0 0.81 0.255 ) R4a6102f5bf69e58aa862_Body ( 1.88 0.12 0.07 ) ] [ T ( 0 0.81 -0.255 ) R4a6102f5bf69e58aa862_Body ( 1.88 0.12 0.07 ) ]

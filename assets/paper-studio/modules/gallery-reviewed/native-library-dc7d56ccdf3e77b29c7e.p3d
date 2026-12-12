@@ -1,0 +1,27 @@
+# Low oak bookcase in metres. Change the bay count or the elevation of the adjustable shelf.
+Start -> Cabinet(3 0.36 0.33 0.022)
+Cabinet(bays pitch shelfY board) ->
+ [ T(0 0 0) Side(board) ] Bays(bays pitch shelfY board)
+Bays(count pitch shelfY board) count ->
+ [ T(Bays_count*pitch 0 0) Bay(pitch shelfY board) ]
+Side(thick) -> S(thick 0.658 0.31) I(CubeY material(goldenoakwood) 1 0.3)
+Bay(pitch shelfY board) ->
+ [ T(pitch/2 0.032 0) S(pitch 0.026 0.31) I(Cube material(goldenoakwood) 1 0.3) ]
+ [ T(pitch/2 0.648 0) S(pitch 0.03 0.33) I(Cube material(goldenoakwood) 1 0.3) ]
+ [ T(pitch/2 0.335 -0.146) S(pitch 0.62 0.018) I(Cube material(darkwalnutwood) 1 0.3) ]
+ [ T(pitch 0 0) Side(board) ]
+ [ T(pitch/2 shelfY 0) Shelf(pitch board) ]
+ [ T(0 shelfY-0.015 0) Supports(pitch board) ]
+ [ T(pitch/2 0.13 0.025) S(pitch*0.775 0.16 0.22) I(Cube material(naturalbeigecottonfabric) 1 0.3) ]
+ [ T(pitch/2 0.158 0.139) S(0.075 0.024 0.006) I(Cube material(darkwalnutwood) 1 0.3) ]
+ Books(shelfY)
+Shelf(pitch board) -> S(pitch-board 0.025 0.285) I(Cube material(goldenoakwood) 1 0.3)
+Supports(pitch board) ->
+ [ T(board/2-0.006 0 -0.105) A(-90 2) Pin ] [ T(board/2-0.006 0 0.105) A(-90 2) Pin ]
+ [ T(pitch-board/2+0.006 0 -0.105) A(90 2) Pin ] [ T(pitch-board/2+0.006 0 0.105) A(90 2) Pin ]
+Pin -> S(0.005 0.019 0.005) I(Cylinder(segments(16)) material(silverbrushedmetal) 1 0.25)
+Books(shelfY) ->
+    [ T ( 0.055 shelfY+0.0125 0.01 ) S ( 0.042 0.21 0.17 ) I(CubeY material(slatebluesatinpaint) 1 0.3) ]
+    [ T ( 0.10 shelfY+0.0125 0.01 ) S ( 0.043 0.245 0.18 ) I(CubeY material(terracottafabric) 1 0.3) ]
+    [ T ( 0.147 shelfY+0.0125 0.01 ) S ( 0.043 0.18 0.16 ) I(CubeY material(sagegreenfabric) 1 0.3) ]
+    [ T ( 0.202 shelfY+0.116 0.019 ) A ( 13 2 ) S ( 0.037 0.208 0.168 ) I(Cube material(amber) 1 0.3) ]

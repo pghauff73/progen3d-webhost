@@ -1,0 +1,9 @@
+Start -> Tussock(19 0)
+Tussock(n lean) n ->
+  [ A(lean 2) A(Tussock_count*137.5 1)
+    A(12+Tussock_count*2 0)
+    S(1 0.7+Tussock_count*0.024 1) Ribbon ]
+Ribbon -> I(LeafBlade(profile(Linear)
+  length(1.48) width(0.07) curvature(0.23)
+  camber(0.012) twist(22) thickness(0.007)
+  segments(16 3)) material(reedgreen) 1 0.2)

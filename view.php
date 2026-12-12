@@ -27,6 +27,9 @@ render_header($item['title'], 'gallery');
     </div>
   </section>
 
+  <section class="viewer-frame-wrap viewer-stage-card">
+    <iframe allowfullscreen id="publicViewerFrame" class="editor-frame" src="assets/paper-studio/workshop.html?site=preview" title="Published grammar viewer"></iframe>
+  </section>
   <section class="site-shell viewer-copy-panel">
     <article class="panel">
       <h2>Published grammar</h2>
@@ -42,44 +45,25 @@ render_header($item['title'], 'gallery');
     <article class="panel">
       <h2>Viewer notes</h2>
       <div class="data-points">
-        <div class="data-point">Scene viewer is loaded from the embedded modular editor in read-only mode.</div>
-        <div class="data-point">Orbit, zoom, grid, and axis widget remain available.</div>
+        <div class="data-point">Paper Studio 0.82 · Read-only preview</div>
+        <div class="data-point">Drag to orbit, zoom to inspect details, or open Tools for camera controls.</div>
         <div class="data-point">Use the gallery to jump between published grammars without leaving the live viewer workflow.</div>
       </div>
     </article>
   </section>
 
-  <section class="viewer-frame-wrap viewer-stage-card">
-    <iframe id="publicViewerFrame" class="editor-frame" src="assets/editor/editor-modular.html?v=20260315-galleryfix" title="Published grammar viewer"></iframe>
-  </section>
+
 </main>
+<link rel="stylesheet" href="assets/paper-studio/host.css">
+<script src="assets/paper-studio/host.js"></script>
 <script>
-window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
-const publishedGrammarContent = <?= json_encode($item['content'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>;
+window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
+const publishedGrammarContent = <?= json_encode($item['content'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 window.addEventListener('DOMContentLoaded', () => {
   const frame = document.getElementById('publicViewerFrame');
-  frame.addEventListener('load', () => {
-    const doc = frame.contentWindow.document;
-    const textarea = doc.getElementById('editorSourceInput');
-    const goBtn = doc.getElementById('editorRunBtn');
-    if (!textarea) return;
-    const applyViewerChrome = () => {
-      window.PG3DSiteEmbed?.applyEmbeddedViewerChrome?.(doc);
-      const sourceInput = doc.getElementById('editorSourceInput');
-      if (sourceInput) {
-        sourceInput.style.pointerEvents = 'none';
-        sourceInput.style.userSelect = 'text';
-      }
-    };
-    applyViewerChrome();
-    const prepared = window.PG3DBuiltinRules?.augmentGrammar?.(publishedGrammarContent) || { effectiveText: publishedGrammarContent };
-    textarea.value = prepared.effectiveText || publishedGrammarContent;
-    textarea.readOnly = true;
-    textarea.dispatchEvent(new Event('input', { bubbles: true }));
-    if (goBtn) goBtn.click();
-    window.setTimeout(applyViewerChrome, 80);
-    window.setTimeout(applyViewerChrome, 240);
-  }, { once: true });
+  new PaperStudioHost(frame).published({
+    title: <?= json_encode($item['title'], JSON_HEX_TAG) ?>, content: publishedGrammarContent
+  });
 });
 </script>
 <?php render_footer(); ?>

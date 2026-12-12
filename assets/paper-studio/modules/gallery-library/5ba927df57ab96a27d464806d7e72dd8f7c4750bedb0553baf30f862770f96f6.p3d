@@ -1,0 +1,14 @@
+Start ->
+  [ Object(id(Bench) class(BenchAssembly)
+      taxonomy(Workshop Furniture Bench) layer(Furniture))
+    [ Top [ T(-1 0 0) Leg ] [ T(1 0 0) Leg ] ] ]
+Top ->
+  [ Object(id(Seat) class(SeatPanel) container(Bench)
+      taxonomy(Workshop Furniture Bench Seat) layer(Furniture))
+    [ Interface(id(underside) type(Support) origin(0 1.5 0)
+        normal(0 -1 0) tangent(1 0 0) region(Point)
+        tolerance(0.001))
+      T(0 1.6 0) S(3 0.2 1.2) Wood ] ]
+Leg -> T(0 0.75 0) S(0.25 1.5 0.9) Metal
+Wood -> I(Cube material(amberwarmwood) 1 0.5)
+Metal -> I(Cube material(charcoalroughmetal) 1 0.5)

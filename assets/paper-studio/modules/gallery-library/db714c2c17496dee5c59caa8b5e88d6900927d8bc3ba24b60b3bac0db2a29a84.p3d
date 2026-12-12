@@ -1,0 +1,26 @@
+Start ->
+    MCPOMv1Ground
+    MCPOMv1Reference
+    MCPOMv1Track
+    MCPOMv1Aero
+    MCPOMv1Crossover
+
+MCPOMv1Reference ->
+[
+    T(-2.4 0 3.4)
+    Object(
+        id(MCPOMV1_REFERENCE)
+        name(ResearchMedianAwdHotHatch)
+        class(ModernCarParametricVariant)
+        taxonomy(Vehicle ParametricCandidate Hatchback Reference)
+        layer(Equipment)
+        mask(Equipment Terrain Temporary)
+    )
+    [
+        Interface(id(packageCentre) type(InspectionInterface)
+                  origin(0 0 0) normal(0 1 0) tangent(0 0 1)
+                  region(Point) tolerance(0.001))
+        MCPOMv1VehicleCandidate(4.353 1.816 1.46812 2.6289
+                               1.56825 1.56799 0.13 0.34 0.235)
+    ]
+]

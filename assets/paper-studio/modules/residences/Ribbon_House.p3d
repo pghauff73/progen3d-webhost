@@ -1,0 +1,2740 @@
+# RIBBON HOUSE | A furnished two-storey residence after image 789.
+# The white ribbon, dark screens, glass lantern and scalloped fence follow the photograph.
+# Floor dimensions, rear facade, landscape, rooms, furnishings and services are proposed.
+# Metres. +X points right across the facade, +Y up, +Z towards the street.
+# Ground finished floor Y=0. Upper finished floor Y=3.48. The stair/entry void stays open.
+# For a storey study replace CompleteResidence below with GroundStorey or UpperStorey.
+# For one room use a zone directly, for example Start -> Zone_G_Kitchen.
+# Editing: Zone_ rules list placed objects. Part_ rules set their translations, rotations and materials.
+# Editing: modify CloudSofa, KingBed, BentwoodChair or KitchenIsland to update every use of that family.
+# Street details: WestRibbonHead, WestSculptedBalconyLip, WestWraparoundFins, LanternCrown, EastSlattedScreen.
+# ScreenFins(count pitch height) varies blade count, spacing and height in metres.
+# Glass doors are drawn shut. Interior pocket doors are drawn retracted into their wall openings.
+# Proposed building footprint is approximately 19.2 x 12.8 m. Finished roof slab top is 7.00 m.
+# Interior: entry and open stair, lounge, dining, kitchen, study, guest bedroom, shower room and laundry.
+# Upper: primary bedroom, dressing room, ensuite, retreat, three garden bedrooms, family bath and gallery.
+# Site: gated front path, sculpted metal-and-stucco fence, side parking, terrace, pergola and garden.
+# Free-standing furniture, joinery, sanitaryware, lights and roof plant are visible assemblies.
+# This is an architectural concept model. Hidden pipework, wiring and structural engineering are outside its scope.
+Start -> CompleteResidence
+
+CompleteResidence ->
+  [ Object(id(Residence) class(Building) taxonomy(Residence Building) layer(Temporary)) [
+    Zone_GroundDeck
+    Zone_UpperDeck
+    Zone_Roof
+    Zone_UpperShell
+    Zone_GroundShell
+    Zone_AtriumSkin
+    Zone_UpperFacade
+    Zone_GroundWalls
+    Zone_UpperWalls
+    Zone_Stair
+    Zone_UpperRail
+    Zone_G_Living
+    Zone_G_Dining
+    Zone_G_Kitchen
+    Zone_G_Fittings
+    Zone_G_Study
+    Zone_G_Guest
+    Zone_G_Shower
+    Zone_G_Laundry
+    Zone_G_Entry
+    Zone_U_Primary
+    Zone_U_Dressing
+    Zone_U_Ensuite
+    Zone_U_Retreat
+    Zone_U_WestBedroom
+    Zone_U_MiddleBedroom
+    Zone_U_EastBedroom
+    Zone_U_Bath
+    Zone_U_Balconies
+    Zone_U_Art
+    Zone_U_Fittings
+    Zone_SiteServices
+    Zone_Site
+    Zone_Terrace
+    Zone_TerraceCanopy
+    Zone_Fence
+    Zone_Planting
+  ] ]
+
+GroundStorey ->
+  [ Object(id(Residence) class(Building) taxonomy(Residence Building) layer(Temporary)) [
+    Zone_GroundDeck
+    Zone_GroundWalls
+    Zone_GroundShell
+    Zone_Stair
+    Zone_G_Living
+    Zone_G_Dining
+    Zone_G_Kitchen
+    Zone_G_Study
+    Zone_G_Guest
+    Zone_G_Shower
+    Zone_G_Laundry
+    Zone_G_Entry
+  ] ]
+
+UpperStorey ->
+  [ Object(id(Residence) class(Building) taxonomy(Residence Building) layer(Temporary)) [
+    Zone_UpperDeck
+    Zone_UpperWalls
+    Zone_UpperShell
+    Zone_UpperRail
+    Zone_U_Primary
+    Zone_U_Dressing
+    Zone_U_Ensuite
+    Zone_U_Retreat
+    Zone_U_WestBedroom
+    Zone_U_MiddleBedroom
+    Zone_U_EastBedroom
+    Zone_U_Bath
+    Zone_U_Balconies
+    Zone_U_Art
+  ] ]
+
+Zone_GroundDeck ->
+  [ Object(id(GroundDeck) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GroundRaft
+    Part_EntryRaft
+  ] ]
+
+Zone_UpperDeck ->
+  [ Object(id(UpperDeck) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_WestUpperDeck
+    Part_EastUpperDeck
+    Part_GalleryBridgeDeck
+    Part_EastBalconyDeck
+    Part_RadiusBalconyDeck
+  ] ]
+
+Zone_Roof ->
+  [ Object(id(Roof) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_RoofMain
+    Part_RoofEastBrow
+    Part_RoofLantern
+    Part_CurvedRoofBrow
+    Part_RoofRearUpstand
+    Part_RoofWestUpstand
+    Part_RoofEastUpstand
+    Part_RoofPlant
+    Part_LanternRoofClosure
+  ] ]
+
+Zone_UpperShell ->
+  [ Object(id(UpperShell) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_WestFrontSide
+    Part_EnsuiteFront
+    Part_RetreatFront
+    Part_WestUpperShell
+    Part_EastUpperShell
+    Part_GardenUpperShell
+  ] ]
+
+Zone_GroundShell ->
+  [ Object(id(GroundShell) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_WestGroundShell
+    Part_EastGroundShell
+    Part_GardenGroundShell
+    Part_LivingFrontGlassWall
+    Part_StudioFrontGlassWall
+    Part_VerandahColumns
+  ] ]
+
+Zone_AtriumSkin ->
+  [ Object(id(AtriumSkin) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_LanternReturnLeft
+    Part_LanternReturnRight
+    Part_LanternFixedWest
+    Part_LanternFixedEast
+    Part_LanternOverlight
+    Part_PivotEntry
+    Part_WestSheer
+    Part_EastSheer
+  ] ]
+
+Zone_UpperFacade ->
+  [ Object(id(UpperFacade) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_LanternCrown
+    Part_LanternArchedReveal
+    Part_WestRibbonHead
+    Part_RoundedWestReturn
+    Part_WestSculptedBalconyLip
+    Part_ClearBalconyGuard
+    Part_WestWraparoundFins
+    Part_EastWhiteFrame
+    Part_EastSlattedScreen
+    Part_EastBalconyGlass
+    Part_WestBalconyReturnGuard
+    Part_EastBalconyReturnGuard
+  ] ]
+
+Zone_GroundWalls ->
+  [ Object(id(GroundWalls) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_StudyWest
+    Part_StudyRear
+    Part_GuestHallWall
+    Part_GuestWest
+    Part_GuestEast
+    Part_ServicePassage
+    Part_LaundryFront
+  ] ]
+
+Zone_UpperWalls ->
+  [ Object(id(UpperWalls) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_PrimaryGallery
+    Part_RetreatGallery
+    Part_BathWardrobeDivider
+    Part_SuiteServiceWall
+    Part_SuiteAtrium
+    Part_RetreatAtrium
+    Part_RearGallery
+    Part_WestBedroomParty
+    Part_BathWest
+    Part_BathEast
+  ] ]
+
+Zone_Stair ->
+  [ Object(id(Stair) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GalleryFlight
+  ] ]
+
+Zone_UpperRail ->
+  [ Object(id(UpperRail) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GalleryVoidGuard
+    Part_LandingEndGuard
+  ] ]
+
+Zone_G_Living ->
+  [ Object(id(G_Living) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_LivingRug
+    Part_LivingSofa
+    Part_LivingChaise
+    Part_LivingAccentChair
+    Part_LivingCoffee
+    Part_LivingEnd
+    Part_LivingLamp
+    Part_LivingPlant
+  ] ]
+
+Zone_G_Dining ->
+  [ Object(id(G_Dining) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_DiningOakTable
+    Part_DiningSideboard
+    Part_DiningFern
+    Part_DiningChairA1
+    Part_DiningChairB1
+    Part_DiningChairA2
+    Part_DiningChairB2
+    Part_DiningChairA3
+    Part_DiningChairB3
+    Part_DiningEndW
+    Part_DiningEndE
+  ] ]
+
+Zone_G_Kitchen ->
+  [ Object(id(G_Kitchen) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_FlutedIsland
+    Part_HobAndOven
+    Part_IntegratedFridge
+    Part_OakPantry
+    Part_IslandSeat1
+    Part_IslandSeat2
+    Part_IslandSeat3
+  ] ]
+
+Zone_G_Fittings ->
+  [ Object(id(G_Fittings) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_IslandPendant1
+    Part_IslandPendant2
+    Part_IslandPendant3
+    Part_GuestPrint
+    Part_StudioPrint
+    Part_GRecessedLamps
+    Part_SmokeSensor65
+    Part_SmokeSensor156
+    Part_SmokeSensor44
+    Light(LivingWarmth type(RectangularArea) position(3.2 3.09 -3.2) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(1140) range(7) shadow(off))
+    Light(EntryWarmth type(RectangularArea) position(9.7 6.74 -2.3) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(1520) range(7) shadow(off))
+    Light(StudyWarmth type(RectangularArea) position(15.6 3.09 -3.2) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(850) range(7) shadow(off))
+    Light(DiningWarmth type(RectangularArea) position(3.2 3.08 -9.75) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(1100) range(7) shadow(off))
+    Light(KitchenWarmth type(RectangularArea) position(9.1 3.08 -9.6) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(1300) range(7) shadow(off))
+  ] ]
+
+Zone_G_Study ->
+  [ Object(id(G_Study) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_StudioDesk
+    Part_StudioChair
+    Part_StudioShelves
+    Part_StudioLoveseat
+    Part_StudioSide
+    Part_StudioPot
+  ] ]
+
+Zone_G_Guest ->
+  [ Object(id(G_Guest) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_VisitorBed
+    Part_VisitorNightstand
+    Part_VisitorCloset
+  ] ]
+
+Zone_G_Shower ->
+  [ Object(id(G_Shower) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GuestWC
+    Part_GuestShower
+    Part_GuestVanity
+    Part_GuestShowerTile
+  ] ]
+
+Zone_G_Laundry ->
+  [ Object(id(G_Laundry) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_Washer
+    Part_UtilitySink
+    Part_LaundryTall
+    Part_UtilityTile
+  ] ]
+
+Zone_G_Entry ->
+  [ Object(id(G_Entry) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_FoyerPlant
+    Part_FoyerBench
+  ] ]
+
+Zone_U_Primary ->
+  [ Object(id(U_Primary) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_SuiteBed
+    Part_SuiteBedsideLeft
+    Part_SuiteBedsideRight
+    Part_SuiteArmchair
+    Part_SuiteSide
+  ] ]
+
+Zone_U_Dressing ->
+  [ Object(id(U_Dressing) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_RobeEast
+    Part_RobeDrawer
+  ] ]
+
+Zone_U_Ensuite ->
+  [ Object(id(U_Ensuite) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_SuiteShower
+    Part_SuiteWC
+    Part_SuiteVanity
+    Part_EnsuiteTile
+  ] ]
+
+Zone_U_Retreat ->
+  [ Object(id(U_Retreat) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_RetreatRug
+    Part_RetreatSofa
+    Part_RetreatArmchair
+    Part_RetreatMedia
+    Part_RetreatTable
+    Part_RetreatShelf
+  ] ]
+
+Zone_U_WestBedroom ->
+  [ Object(id(U_WestBedroom) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_WestBed
+    Part_WestLampTable
+    Part_WestWardrobe
+    Part_WestDesk
+    Part_WestChair
+  ] ]
+
+Zone_U_MiddleBedroom ->
+  [ Object(id(U_MiddleBedroom) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_MiddleBed
+    Part_MiddleLampTable
+    Part_MiddleWardrobe
+    Part_MiddleDesk
+    Part_MiddleChair
+  ] ]
+
+Zone_U_EastBedroom ->
+  [ Object(id(U_EastBedroom) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_EastBed
+    Part_EastLampTable
+    Part_EastWardrobe
+    Part_EastDesk
+    Part_EastChair
+  ] ]
+
+Zone_U_Bath ->
+  [ Object(id(U_Bath) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_FamilyTub
+    Part_FamilyWC
+    Part_FamilyVanity
+    Part_FamilyShower
+    Part_FamilyBathTile
+  ] ]
+
+Zone_U_Balconies ->
+  [ Object(id(U_Balconies) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_BalconyCafeChair
+    Part_BalconyCafeChairTwo
+    Part_BalconyCafeTable
+    Part_RetreatBalconyPlant
+  ] ]
+
+Zone_U_Art ->
+  [ Object(id(U_Art) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GalleryCanvas
+    Part_PrimaryPrint
+  ] ]
+
+Zone_U_Fittings ->
+  [ Object(id(U_Fittings) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_URecessedLamps
+    Light(SuiteWarmth type(RectangularArea) position(2.6 6.58 -3.7) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(850) range(7) shadow(off))
+    Light(RetreatWarmth type(RectangularArea) position(15.86 6.59 -3.5) direction(0 -1 0.15) area(1.0 0.7) temperature(3000) lumens(850) range(7) shadow(off))
+  ] ]
+
+Zone_SiteServices ->
+  [ Object(id(SiteServices) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_RainwaterWest
+    Part_RainwaterEast
+  ] ]
+
+Zone_Site ->
+  [ Object(id(Site) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GardenGround
+    Part_WestVerandah
+    Part_EastVerandah
+    Part_EntryPromenade
+    Part_SideDrive
+    Part_ServicePath
+    Part_StreetEdge
+  ] ]
+
+Zone_Terrace ->
+  [ Object(id(Terrace) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_GardenTerrace
+    Part_GardenChaise1
+    Part_GardenChaise2
+    Part_PatioSofa
+    Part_PatioChair
+    Part_PatioTable
+    Part_PatioEndTable
+    Part_PatioPot
+    Part_GardenGrill
+  ] ]
+
+Zone_TerraceCanopy ->
+  [ Object(id(TerraceCanopy) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_Pergola
+  ] ]
+
+Zone_Fence ->
+  [ Object(id(Fence) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_WestScallopedFence
+    Part_EastScallopedFence
+    Part_EntryGate
+    Part_WestGardenWall
+    Part_EastGardenWall
+    Part_RearGardenWall
+  ] ]
+
+Zone_Planting ->
+  [ Object(id(Planting) class(Zone) taxonomy(Residence Zone) layer(Temporary)) [
+    Part_FrontWestPalm
+    Part_EntrySpecimenPalm
+    Part_GardenPalmWest
+    Part_GardenPalmEast
+    Part_StreetBed1
+    Part_StreetGrasses1
+    Part_StreetBed2
+    Part_StreetGrasses2
+    Part_PathLight1
+    Part_PathLight2
+    Part_PathLight3
+    Part_PathLight4
+    Part_PathLight5
+  ] ]
+
+# Chevron cross-section swept vertically; local frame tipped by the calling rule.
+Pleats(n pitch height) n ->
+  [ T(Pleats_count*pitch 0 0) !I(Extrude(Polygon(0 0 pitch*0.5 0.06 pitch 0 pitch -0.012 pitch*0.5 0.045 0 -0.012) height cap(all)) material(creamlinenfabric) 0.72 1) ]
+
+# Set the pitch and count together to retain an even screen.
+ScreenFins(n pitch height) n ->
+  [ T(ScreenFins_count*pitch 0 0) S(0.058 height 0.185) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+# Each tread top is a multiple of rise. The gallery slab provides the last landing.
+OpenTreads(n going rise) n ->
+  [ T(0 (OpenTreads_count+1)*rise-0.078 -OpenTreads_count*going) S(1.18 0.078 going+0.025) !I(CubeY material(goldenoakwood) 1 1) ]
+
+CloudSofa ->
+  [ T(0 0.255 0) A(90 0) !I(Extrude(RoundedRect(2.62 0.78 0.075) 0.17 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.41 0) A(90 0) !I(Extrude(RoundedRect(2.82 0.94 0.11) 0.19 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(-1.33 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(1.33 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(-0.82667 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.80167 0.69 0.065) 0.145 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(-0.82667 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.80867 0.19 0.077) 0.38 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.80167 0.69 0.065) 0.145 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.80867 0.19 0.077) 0.38 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0.82667 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.80167 0.69 0.065) 0.145 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0.82667 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.80867 0.19 0.077) 0.38 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(-1.13 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+  [ T(1.13 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+
+MossLoveseat ->
+  [ T(0 0.255 0) A(90 0) !I(Extrude(RoundedRect(1.74 0.78 0.075) 0.17 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.41 0) A(90 0) !I(Extrude(RoundedRect(1.94 0.94 0.11) 0.19 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(-0.89 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(0.89 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(-0.4 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.775 0.69 0.065) 0.145 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(-0.4 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.782 0.19 0.077) 0.38 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(0.4 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.775 0.69 0.065) 0.145 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(0.4 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.782 0.19 0.077) 0.38 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(-0.69 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+  [ T(0.69 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+
+BoucleChair ->
+  [ T(0 0.255 0) A(90 0) !I(Extrude(RoundedRect(0.73 0.78 0.075) 0.17 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.41 0) A(90 0) !I(Extrude(RoundedRect(0.93 0.94 0.11) 0.19 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(-0.385 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0.385 0.62 0.025) A(90 0) !I(Extrude(RoundedRect(0.16 0.88 0.075) 0.27 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.515 0.07) A(90 0) !I(Extrude(RoundedRect(0.565 0.69 0.065) 0.145 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.83 -0.35) A(90 0) !I(Extrude(RoundedRect(0.572 0.19 0.077) 0.38 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(-0.185 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+  [ T(0.185 0.58 -0.14) S(0.33 0.29 0.16) !I(Sphere(segments(12 6)) material(terracottafabric) 1 1) ]
+
+BentwoodChair ->
+  [ T(0 0.506 0) A(90 0) !I(Extrude(RoundedRect(0.49 0.51 0.085) 0.061 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 0.46 0) A(90 0) !I(Extrude(RoundedRect(0.45 0.45 0.06) 0.07 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.82 -0.23) A(90 0) !I(Extrude(RoundedRect(0.49 0.09 0.044) 0.2 cap(all)) material(goldenoakwood) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.20826 0.012 0.20708 0.021 -0.178 0.43 0.167 0.021) up(1 0 0) segments(8) cap(all)) material(goldenoakwood) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.20826 0.012 -0.21452 0.021 -0.178 0.73 -0.173 0.021) up(1 0 0) segments(8) cap(all)) material(goldenoakwood) 1 1) ]
+  [ !I(TaperedSweep(samples(0.20826 0.012 0.20708 0.021 0.178 0.43 0.167 0.021) up(1 0 0) segments(8) cap(all)) material(goldenoakwood) 1 1) ]
+  [ !I(TaperedSweep(samples(0.20826 0.012 -0.21452 0.021 0.178 0.73 -0.173 0.021) up(1 0 0) segments(8) cap(all)) material(goldenoakwood) 1 1) ]
+
+CounterStool ->
+  [ T(0 0.68 0) S(0.43 0.075 0.43) !I(Cylinder(segments(20 1)) material(walnutwood) 1 1) ]
+  [ T(0 0.09 0) S(0.052 0.6 0.052) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.015 0) S(0.38 0.045 0.38) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.27 0) S(0.29 0.025 0.29) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+
+DiningTable ->
+  [ T(0 0.785 0) A(90 0) !I(Extrude(RoundedRect(2.74 1.21 0.28) 0.075 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(-0.79 0.02 0) S(0.49 0.69 0.67) !I(Cylinder(segments(28 1)) material(walnutwood) 1 1) ]
+  [ T(0.79 0.02 0) S(0.49 0.69 0.67) !I(Cylinder(segments(28 1)) material(walnutwood) 1 1) ]
+
+TravertineTable ->
+  [ T(0 0.075 0) S(0.51 0.24 0.45) !I(Cylinder(segments(20 1)) material(stonebeigeplaster) 1 1) ]
+  [ T(0 0.315 0) S(1.12 0.073 0.91) !I(Cylinder(segments(40 1)) material(stonebeigeplaster) 1 1) ]
+  [ T(-0.16 0.388 0) S(0.19 0.038 0.19) !I(Cylinder(segments(20 1)) material(walnutwood) 1 1) ]
+  [ T(0.19 0.451 -0.03) S(0.15 0.14 0.15) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+
+TerrazzoSideTable ->
+  [ T(0 0.012 0) S(0.31 0.41 0.31) !I(Cylinder(segments(20 1)) material(stonebeigeplaster) 1 1) ]
+  [ T(0 0.416 0) S(0.47 0.048 0.47) !I(Cylinder(segments(28 1)) material(stonebeigeplaster) 1 1) ]
+
+ReadingLamp ->
+  [ T(0 0 0) S(0.31 0.035 0.31) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.035 0) S(0.027 1.41 0.027) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ T(0 1.49 0) S(0.33 0.31 0.33) !I(Sphere(segments(20 10)) material(opalwhiteglass) 1 1) ]
+
+BedsideLamp ->
+  [ T(0 0 0) S(0.125 0.19 0.125) !I(Cylinder(segments(20 1)) material(walnutwood) 1 1) ]
+  [ T(0 0.185 0) S(0.26 0.2 0.26) !I(Cylinder(segments(20 1)) material(creamlinenfabric) 1 1) ]
+
+Nightstand ->
+  [ T(0 0.44 0) A(90 0) !I(Extrude(RoundedRect(0.56 0.48 0.06) 0.36 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.12 0.246) S(0.49 0.003 0.012) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.3 0.248) S(0.18 0.018 0.025) !I(CubeY material(brushedmetal) 1 1) ]
+  [ T(0 0.44 0) BedsideLamp ]
+
+KingBed ->
+  [ T(0 0.25 0) A(90 0) !I(Extrude(RoundedRect(1.72 1.99 0.09) 0.19 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.375 0) A(90 0) !I(Extrude(RoundedRect(2.04 2.16 0.09) 0.14 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.596 0) A(90 0) !I(Extrude(RoundedRect(1.9 2.04 0.1) 0.23 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.66 0.26) A(90 0) !I(Extrude(RoundedRect(1.925 1.48 0.055) 0.082 cap(all)) material(sagegreenfabric) 1 1) ]
+  [ T(0 0.669 0.68) A(90 0) !I(Extrude(RoundedRect(1.93 0.31 0.012) 0.029 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 1.15 -1.057) A(90 0) !I(Extrude(RoundedRect(2.12 0.12 0.045) 0.89 cap(all)) material(walnutwood) 1 1) ]
+  [ T(-0.456 0.634 -0.64) S(0.836 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(0.456 0.634 -0.64) S(0.836 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(-0.874 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.73954 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.60508 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.47062 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.33615 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.20169 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.06723 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.06723 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.20169 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.33615 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.47062 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.60508 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.73954 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.874 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+
+QueenBed ->
+  [ T(0 0.25 0) A(90 0) !I(Extrude(RoundedRect(1.4 1.99 0.09) 0.19 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.375 0) A(90 0) !I(Extrude(RoundedRect(1.72 2.16 0.09) 0.14 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.596 0) A(90 0) !I(Extrude(RoundedRect(1.58 2.04 0.1) 0.23 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.66 0.26) A(90 0) !I(Extrude(RoundedRect(1.605 1.48 0.055) 0.082 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.669 0.68) A(90 0) !I(Extrude(RoundedRect(1.61 0.31 0.012) 0.029 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 1.15 -1.057) A(90 0) !I(Extrude(RoundedRect(1.8 0.12 0.045) 0.89 cap(all)) material(walnutwood) 1 1) ]
+  [ T(-0.3792 0.634 -0.64) S(0.6952 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(0.3792 0.634 -0.64) S(0.6952 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(-0.7268 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.61498 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.50317 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.39135 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.27954 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.16772 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.05591 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.05591 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.16772 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.27954 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.39135 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.50317 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.61498 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.7268 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+
+DoubleBed ->
+  [ T(0 0.25 0) A(90 0) !I(Extrude(RoundedRect(1.18 1.99 0.09) 0.19 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.375 0) A(90 0) !I(Extrude(RoundedRect(1.5 2.16 0.09) 0.14 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.596 0) A(90 0) !I(Extrude(RoundedRect(1.36 2.04 0.1) 0.23 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.66 0.26) A(90 0) !I(Extrude(RoundedRect(1.385 1.48 0.055) 0.082 cap(all)) material(terracottafabric) 1 1) ]
+  [ T(0 0.669 0.68) A(90 0) !I(Extrude(RoundedRect(1.39 0.31 0.012) 0.029 cap(all)) material(oatmealfabric) 1 1) ]
+  [ T(0 1.15 -1.057) A(90 0) !I(Extrude(RoundedRect(1.58 0.12 0.045) 0.89 cap(all)) material(walnutwood) 1 1) ]
+  [ T(-0.3264 0.634 -0.64) S(0.5984 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(0.3264 0.634 -0.64) S(0.5984 0.15 0.43) !I(Sphere(segments(16 8)) material(creamlinenfabric) 1 1) ]
+  [ T(-0.6256 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.52935 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.43311 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.33686 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.24062 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.14437 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.04812 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.04812 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.14437 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.24062 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.33686 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.43311 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.52935 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.6256 0.44 -1) S(0.018 0.64 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+
+WardrobePair ->
+  [ T(0 0.07 0) S(1.42 2.25 0.61) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.35 0.1 0.317) S(0.679 2.19 0.024) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.35 0.1 0.317) S(0.679 2.19 0.024) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.055 1 0.34) S(0.02 0.29 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0.055 1 0.34) S(0.02 0.29 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+Desk ->
+  [ T(0 0.795 0) A(90 0) !I(Extrude(RoundedRect(1.62 0.73 0.045) 0.055 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(-0.62 0.02 0) S(0.19 0.72 0.59) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.65 0.02 0) S(0.052 0.72 0.59) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.88 -0.22) S(0.61 0.36 0.042) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.8 -0.22) S(0.035 0.14 0.035) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ T(0.02 0.799 0.09) S(0.47 0.018 0.15) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0.53 0.8 -0.18) S(0.1 0.12 0.1) !I(Cylinder(segments(20 1)) material(whiteceramic) 1 1) ]
+
+WorkChair ->
+  [ T(0 0 0) BentwoodChair ]
+
+BookWall ->
+  [ T(0 0.025 -0.17) S(1.95 1.81 0.044) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.975 0.02 0) S(0.045 1.86 0.36) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.02 0) S(0.045 1.86 0.36) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.975 0.02 0) S(0.045 1.86 0.36) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.09 0) S(1.98 0.042 0.38) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.5 0) S(1.98 0.042 0.38) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.92 0) S(1.98 0.042 0.38) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 1.34 0) S(1.98 0.042 0.38) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 1.82 0) S(1.98 0.042 0.38) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.84 0.133 -0.02) S(0.042 0.19 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(-0.755 0.133 -0.02) S(0.063 0.225 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.66 0.133 -0.02) S(0.084 0.26 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(-0.57 0.133 -0.02) S(0.042 0.295 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(-0.45 0.133 -0.02) S(0.063 0.19 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0.12 0.133 -0.02) S(0.084 0.225 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(0.22 0.133 -0.02) S(0.042 0.26 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.31 0.133 -0.02) S(0.063 0.295 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(0.4 0.133 -0.02) S(0.084 0.19 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(0.51 0.133 -0.02) S(0.042 0.225 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(-0.84 0.543 -0.02) S(0.042 0.19 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(-0.755 0.543 -0.02) S(0.063 0.225 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.66 0.543 -0.02) S(0.084 0.26 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(-0.57 0.543 -0.02) S(0.042 0.295 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(-0.45 0.543 -0.02) S(0.063 0.19 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0.12 0.543 -0.02) S(0.084 0.225 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(0.22 0.543 -0.02) S(0.042 0.26 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.31 0.543 -0.02) S(0.063 0.295 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(0.4 0.543 -0.02) S(0.084 0.19 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(0.51 0.543 -0.02) S(0.042 0.225 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(-0.84 0.963 -0.02) S(0.042 0.19 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(-0.755 0.963 -0.02) S(0.063 0.225 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.66 0.963 -0.02) S(0.084 0.26 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(-0.57 0.963 -0.02) S(0.042 0.295 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(-0.45 0.963 -0.02) S(0.063 0.19 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0.12 0.963 -0.02) S(0.084 0.225 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(0.22 0.963 -0.02) S(0.042 0.26 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.31 0.963 -0.02) S(0.063 0.295 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(0.4 0.963 -0.02) S(0.084 0.19 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(0.51 0.963 -0.02) S(0.042 0.225 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(-0.84 1.383 -0.02) S(0.042 0.19 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(-0.755 1.383 -0.02) S(0.063 0.225 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.66 1.383 -0.02) S(0.084 0.26 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(-0.57 1.383 -0.02) S(0.042 0.295 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(-0.45 1.383 -0.02) S(0.063 0.19 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0.12 1.383 -0.02) S(0.084 0.225 0.22) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(0.22 1.383 -0.02) S(0.042 0.26 0.22) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.31 1.383 -0.02) S(0.063 0.295 0.22) !I(CubeY material(navyfabric) 1 1) ]
+  [ T(0.4 1.383 -0.02) S(0.084 0.19 0.22) !I(CubeY material(olivegreenfabric) 1 1) ]
+  [ T(0.51 1.383 -0.02) S(0.042 0.225 0.22) !I(CubeY material(creamlinenfabric) 1 1) ]
+
+CrockerySideboard ->
+  [ T(0 0.74 0) A(90 0) !I(Extrude(RoundedRect(2.2 0.46 0.06) 0.62 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.79 0) A(90 0) !I(Extrude(RoundedRect(2.25 0.48 0.03) 0.05 cap(all)) material(stonebeigeplaster) 1 1) ]
+  [ T(-0.61 0.795 0) S(0.21 0.27 0.21) !I(Cylinder(segments(20 1)) material(whiteceramic) 1 1) ]
+  [ T(-0.61 1.055 0) S(0.14 0.096 0.14) !I(Cylinder(segments(20 1)) material(whiteceramic) 1 1) ]
+  [ T(0.36 0.793 0) S(0.3 0.06 0.3) !I(Cylinder(segments(20 1)) material(stonebeigeplaster) 1 1) ]
+  [ T(-1.02 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.92286 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.82571 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.72857 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.63143 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.53429 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.43714 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.34 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.24286 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.14571 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.04857 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.04857 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.14571 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.24286 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.34 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.43714 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.53429 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.63143 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.72857 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.82571 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.92286 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(1.02 0.16 0.235) S(0.017 0.53 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+
+MediaConsole ->
+  [ T(0 0.47 0) A(90 0) !I(Extrude(RoundedRect(2.43 0.47 0.05) 0.37 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.76 -0.13) S(1.82 1.03 0.055) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.784 -0.094) S(1.76 0.97 0.016) !I(CubeY material(navyblackglass) 1 1) ]
+  [ T(0 0.47 0) S(0.72 0.08 0.105) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(-1.12 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-1.03704 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.95407 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.87111 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.78815 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.70519 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.62222 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.53926 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.4563 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.37333 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.29037 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.20741 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.12444 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(-0.04148 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.04148 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.12444 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.20741 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.29037 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.37333 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.4563 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.53926 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.62222 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.70519 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.78815 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.87111 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.95407 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(1.03704 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(1.12 0.13 0.242) S(0.017 0.29 0.018) !I(CubeY material(goldenoakwood) 1 1) ]
+
+Canvas ->
+  [ T(0 0 0) S(1.2 0.89 0.043) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0 0.037 0.026) S(1.12 0.81 0.018) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(-0.22 0.17 0.041) S(0.36 0.52 0.012) !I(CubeY material(terracottafabric) 1 1) ]
+  [ T(0.19 0.13 0.042) S(0.38 0.32 0.012) !I(CubeY material(sagegreenfabric) 1 1) ]
+
+Rug ->
+  [ T(0 0.021 0) A(90 0) !I(Extrude(RoundedRect(3.55 2.48 0.13) 0.017 cap(all)) material(sandweavefabric) 1 1) ]
+  [ T(0 0.022 1.11) S(3.39 0.002 0.018) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0 0.022 1.05) S(3.39 0.002 0.018) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0 0.022 -1.05) S(3.39 0.002 0.018) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0 0.022 -1.11) S(3.39 0.002 0.018) !I(CubeY material(creamlinenfabric) 1 1) ]
+
+Pendant ->
+  [ T(0 0 0) S(0.32 0.061 0.32) !I(Cylinder(segments(20 1)) material(warmamberplaster) 1 1) ]
+  [ T(0 0.058 0) S(0.24 0.045 0.24) !I(Cylinder(segments(20 1)) material(walnutwood) 1 1) ]
+  [ T(0 0.099 0) S(0.013 0.65 0.013) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+
+Basin ->
+  [ T(0 0.12 0) A(90 0) !I(Extrude(RoundedRect(0.6 0.39 0.11) 0.12 cap(all)) material(whiteceramic) 1 1) ]
+  [ T(0 0.128 0) A(90 0) !I(Extrude(RoundedRect(0.46 0.27 0.085) 0.01 cap(all)) material(palegreyplaster) 1 1) ]
+  [ T(0 0.129 0) S(0.035 0.006 0.035) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ T(0 0 -0.215) S(0.033 0.26 0.033) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.255 -0.215 0.0125 0 0.255 -0.095 0.0125) up(1 0 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+
+Vanity ->
+  [ T(0 0.74 0) A(90 0) !I(Extrude(RoundedRect(1.16 0.49 0.025) 0.52 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.744 0) S(1.21 0.045 0.53) !I(CubeY material(stonebeigeplaster) 1 1) ]
+  [ T(0 0.79 0) Basin ]
+  [ T(0 1.14 -0.249) S(1.04 0.78 0.024) !I(CubeY material(silverblueglass) 1 1) ]
+
+WC ->
+  [ T(0 0.295 0) A(90 0) !I(Extrude(RoundedRect(0.32 0.48 0.12) 0.28 cap(all)) material(whiteceramic) 1 1) ]
+  [ T(0 0.31 0.02) S(0.39 0.29 0.6) !I(Sphere(segments(20 10)) material(whiteceramic) 1 1) ]
+  [ T(0 0.455 0.045) A(90 0) !I(Extrude(RoundedRect(0.372 0.53 0.138) 0.053 cap(all)) material(whiteceramic) 1 1) ]
+  [ T(0 0.8 -0.248) A(90 0) !I(Extrude(RoundedRect(0.37 0.15 0.05) 0.44 cap(all)) material(whiteceramic) 1 1) ]
+  [ T(0.075 0.803 -0.25) S(0.052 0.009 0.052) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+
+Shower ->
+  [ T(0 0.034 0) A(90 0) !I(Extrude(RoundedRect(0.89 1.04 0.02) 0.026 cap(all)) material(pearlgreyplaster) 1 1) ]
+  [ T(-0.44 0.035 0) S(0.019 1.94 0.99) !I(CubeY material(silverblueglass) 0.22 1) ]
+  [ !I(TaperedSweep(samples(0.31 0.88 -0.46 0.0125 0.31 2.1 -0.46 0.0125) up(1 0 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+  [ !I(TaperedSweep(samples(0.31 2.1 -0.46 0.012 0.31 2.1 -0.17 0.012) up(1 0 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+  [ T(0.31 2.062 -0.17) S(0.2 0.029 0.2) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ T(0 0.035 0) S(0.09 0.005 0.09) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+
+StoneBath ->
+  [ T(0 0.5 0) A(90 0) !I(Extrude(RoundedRect(0.84 1.71 0.37) 0.49 cap(all)) material(whiteceramic) 1 1) ]
+  [ T(0 0.516 0) A(90 0) !I(Extrude(RoundedRect(0.68 1.51 0.3) 0.018 cap(all)) material(palegreyplaster) 1 1) ]
+  [ T(-0.48 0 -0.46) S(0.042 0.68 0.042) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.48 0.67 -0.46 0.0165 -0.28 0.67 -0.46 0.0165) up(0 1 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+
+Washer ->
+  [ T(0 0.875 0) A(90 0) !I(Extrude(RoundedRect(0.65 0.63 0.033) 0.86 cap(all)) material(ivorysatinvinyl) 1 1) ]
+  [ T(0 0.44 0.312) A(90 0) S(0.42 0.033 0.42) !I(Cylinder(segments(28 1)) material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.44 0.348) A(90 0) S(0.32 0.018 0.32) !I(Cylinder(segments(28 1)) material(navyblackglass) 1 1) ]
+  [ T(0.12 0.75 0.323) S(0.24 0.06 0.024) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+SinkBench ->
+  [ T(0 0.08 0) S(1.03 0.79 0.65) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.87 0) S(1.07 0.05 0.67) !I(CubeY material(stonebeigeplaster) 1 1) ]
+  [ T(0 0.934 0) A(90 0) !I(Extrude(RoundedRect(0.52 0.34 0.075) 0.012 cap(all)) material(brushedmetal) 1 1) ]
+  [ T(0.21 0.923 -0.22) S(0.025 0.27 0.025) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ !I(TaperedSweep(samples(0.21 1.18 -0.22 0.0115 0.11 1.18 -0.11 0.0115) up(1 0 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+
+Linen ->
+  [ T(0 0.06 0) S(0.81 2.1 0.52) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.09 0.267) S(0.735 2.03 0.027) !I(CubeY material(creamlinenfabric) 1 1) ]
+  [ T(0.28 1.04 0.295) S(0.022 0.24 0.024) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+KitchenIsland ->
+  [ T(0 0.875 0) A(90 0) !I(Extrude(RoundedRect(3.2 1.05 0.1) 0.81 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.95 0) A(90 0) !I(Extrude(RoundedRect(3.46 1.21 0.13) 0.075 cap(all)) material(stonebeigeplaster) 1 1) ]
+  [ T(-0.69 0.964 -0.09) A(90 0) !I(Extrude(RoundedRect(0.66 0.36 0.07) 0.013 cap(all)) material(brushedmetal) 1 1) ]
+  [ T(-0.47 0.963 -0.31) S(0.027 0.29 0.027) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.47 1.24 -0.31 0.0125 -0.56 1.24 -0.16 0.0125) up(1 0 0) segments(8) cap(all)) material(brushedmetal) 1 1) ]
+  [ T(0.77 0.951 0.02) S(0.31 0.052 0.31) !I(Cylinder(segments(20 1)) material(walnutwood) 1 1) ]
+  [ T(0.74 1.045 0) S(0.13 0.12 0.13) !I(Sphere(segments(12 6)) material(orangeplaster) 1 1) ]
+  [ T(0.86 1.035 0.05) S(0.12 0.12 0.12) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+  [ T(-1.48 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-1.3875 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-1.295 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-1.2025 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-1.11 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-1.0175 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.925 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.8325 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.74 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.6475 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.555 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.4625 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.37 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.2775 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.185 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.0925 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.0925 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.185 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.2775 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.37 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.4625 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.555 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.6475 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.74 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.8325 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.925 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.0175 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.11 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.2025 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.295 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.3875 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.48 0.11 0.53) S(0.025 0.72 0.025) !I(CubeY material(walnutwood) 1 1) ]
+
+CookRun ->
+  [ T(0 0.055 0) S(3.56 0.82 0.66) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0 0.875 0) S(3.63 0.055 0.7) !I(CubeY material(stonebeigeplaster) 1 1) ]
+  [ T(0.78 0.932 0) S(0.79 0.015 0.51) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0.78 0.27 0.341) S(0.69 0.47 0.028) !I(CubeY material(navyblackglass) 1 1) ]
+  [ T(0.78 0.67 0.36) S(0.55 0.028 0.043) !I(CubeY material(brushedmetal) 1 1) ]
+  [ T(-1.12 0.16 0.335) S(0.012 0.63 0.013) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(-0.53 0.16 0.335) S(0.012 0.63 0.013) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.1 0.16 0.335) S(0.012 0.63 0.013) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(1.3 0.16 0.335) S(0.012 0.63 0.013) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0.59 0.949 0.12) S(0.15 0.008 0.15) !I(Cylinder(segments(16 1)) material(greyroughmetal) 1 1) ]
+  [ T(0.59 0.949 -0.12) S(0.15 0.008 0.15) !I(Cylinder(segments(16 1)) material(greyroughmetal) 1 1) ]
+  [ T(0.97 0.949 0.12) S(0.15 0.008 0.15) !I(Cylinder(segments(16 1)) material(greyroughmetal) 1 1) ]
+  [ T(0.97 0.949 -0.12) S(0.15 0.008 0.15) !I(Cylinder(segments(16 1)) material(greyroughmetal) 1 1) ]
+
+ColdStore ->
+  [ T(0 0.02 0) S(0.95 2.12 0.76) !I(CubeY material(brushedmetal) 1 1) ]
+  [ T(0 0.35 0.394) S(0.018 1.75 0.024) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(-0.089 0.82 0.412) S(0.023 0.64 0.048) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0.089 0.82 0.412) S(0.023 0.64 0.048) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+Pantry ->
+  [ T(0 0.05 0) S(0.96 2.11 0.66) !I(CubeY material(walnutwood) 1 1) ]
+  [ T(0 0.07 0.34) S(0.91 2.08 0.027) !I(CubeY material(goldenoakwood) 1 1) ]
+  [ T(0.34 0.99 0.365) S(0.024 0.4 0.028) !I(CubeY material(charcoalroughmetal) 1 1) ]
+
+PottedLeaf ->
+  [ T(0 0.01 0) S(0.39 0.38 0.39) !I(Cylinder(segments(20 1)) material(stonebeigeplaster) 1 1) ]
+  [ T(0 0.38 0) S(0.34 0.016 0.34) !I(Cylinder(segments(20 1)) material(darkearthplaster) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 0 0.8 -0.22 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 0.1486 0.87 0.16223 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 -0.21916 0.94 -0.01925 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 0.17461 1.01 -0.13384 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 -0.03835 0.8 0.21663 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 -0.11805 0.87 -0.18565 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 0.21244 0.94 0.05716 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0 0.39 0 0.009 -0.19526 1.01 0.10135 0.009) up(1 0 0) segments(8) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ T(0 0.81 -0.23) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+  [ T(0.15536 0.88 0.1696) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(darkolivegreenfabric) 1 1) ]
+  [ T(-0.22912 0.95 -0.02012) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+  [ T(0.18254 1.02 -0.13992) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(darkolivegreenfabric) 1 1) ]
+  [ T(-0.0401 0.81 0.22648) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+  [ T(-0.12341 0.88 -0.19409) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(darkolivegreenfabric) 1 1) ]
+  [ T(0.2221 0.95 0.05976) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(olivegreenfabric) 1 1) ]
+  [ T(-0.20414 1.02 0.10596) S(0.18 0.29 0.13) !I(Sphere(segments(12 6)) material(darkolivegreenfabric) 1 1) ]
+
+SlattedBench ->
+  [ T(-0.63 0.04 0) S(0.081 0.36 0.42) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0.63 0.04 0) S(0.081 0.36 0.42) !I(CubeY material(charcoalroughmetal) 1 1) ]
+  [ T(0 0.468 0.205) A(90 0) !I(Extrude(RoundedRect(1.75 0.082 0.026) 0.063 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.468 0.1025) A(90 0) !I(Extrude(RoundedRect(1.75 0.082 0.026) 0.063 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.468 0) A(90 0) !I(Extrude(RoundedRect(1.75 0.082 0.026) 0.063 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.468 -0.1025) A(90 0) !I(Extrude(RoundedRect(1.75 0.082 0.026) 0.063 cap(all)) material(goldenoakwood) 1 1) ]
+  [ T(0 0.468 -0.205) A(90 0) !I(Extrude(RoundedRect(1.75 0.082 0.026) 0.063 cap(all)) material(goldenoakwood) 1 1) ]
+
+PatioLounger ->
+  [ T(0 0.32 0) A(90 0) !I(Extrude(RoundedRect(0.75 1.98 0.09) 0.14 cap(all)) material(walnutwood) 1 1) ]
+  [ T(0 0.413 0.21) A(90 0) !I(Extrude(RoundedRect(0.7 1.44 0.08) 0.095 cap(all)) material(creamlinenfabric) 1 1) ]
+  [ T(0 0.57 -0.6) A(24 0) S(0.69 0.11 0.77) !I(Cube material(creamlinenfabric) 1 1) ]
+
+Spot ->
+  [ T(0 0 0) S(0.117 0.018 0.117) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+  [ T(0 -0.004 0) S(0.084 0.013 0.084) !I(Cylinder(segments(20 1)) material(warmamberplaster) 1 1) ]
+
+CoastalPalm ->
+  [ !I(TaperedSweep(samples(0 0 0 0.0925 0.12 2.07 0 0.0925) up(1 0 0) segments(12) cap(all)) material(walnutwood) 1 1) ]
+  [ !I(TaperedSweep(samples(0.12 2.05 0 0.0675 0.25 3.18 -0.07 0.0675) up(1 0 0) segments(12) cap(all)) material(goldenoakwood) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.504 3.50782 -0.07 0.0226 0.758 3.71521 -0.07 0.0182 1.012 3.67921 -0.07 0.0138 1.266 3.39982 -0.07 0.0094 1.52 2.97 -0.07 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.4786 3.4766 -0.07 0.02 0.6286 3.21766 0.08818 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.4786 3.4766 -0.07 0.02 0.6286 3.21766 -0.22818 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.61104 3.62078 -0.07 0.02 0.76104 3.33508 0.128 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.61104 3.62078 -0.07 0.02 0.76104 3.33508 -0.268 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74349 3.70942 -0.07 0.02 0.89349 3.40609 0.15153 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74349 3.70942 -0.07 0.02 0.89349 3.40609 -0.29153 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87593 3.73112 -0.07 0.02 1.02593 3.42114 0.15997 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87593 3.73112 -0.07 0.02 1.02593 3.42114 -0.29997 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00837 3.68155 -0.07 0.02 1.15837 3.37664 0.15356 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00837 3.68155 -0.07 0.02 1.15837 3.37664 -0.29356 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.14081 3.56401 -0.07 0.02 1.29081 3.27531 0.13214 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.14081 3.56401 -0.07 0.02 1.29081 3.27531 -0.27214 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.27326 3.38899 -0.07 0.014 1.42326 3.12595 0.0947 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.27326 3.38899 -0.07 0.014 1.42326 3.12595 -0.2347 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.4057 3.17312 -0.07 0.014 1.5557 2.94244 0.03693 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.4057 3.17312 -0.07 0.014 1.5557 2.94244 -0.17693 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.50238 3.50782 -0.23219 0.0226 0.75475 3.71521 -0.39438 0.0182 1.00713 3.67921 -0.55658 0.0138 1.2595 3.39982 -0.71877 0.0094 1.51188 2.97 -0.88096 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.47714 3.4766 -0.21597 0.02 0.68884 3.21766 -0.164 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.47714 3.4766 -0.21597 0.02 0.51781 3.21766 -0.43014 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.60873 3.62078 -0.30054 0.02 0.84197 3.33508 -0.21508 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.60873 3.62078 -0.30054 0.02 0.62788 3.33508 -0.54821 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74033 3.70942 -0.38512 0.02 0.98628 3.40609 -0.27985 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74033 3.70942 -0.38512 0.02 0.74675 3.40609 -0.65257 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87193 3.73112 -0.46969 0.02 1.12244 3.42114 -0.35733 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87193 3.73112 -0.46969 0.02 0.87379 3.42114 -0.74424 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00352 3.68155 -0.55426 0.02 1.25058 3.37664 -0.44728 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00352 3.68155 -0.55426 0.02 1.00884 3.37664 -0.82343 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.13512 3.56401 -0.63883 0.02 1.37059 3.27531 -0.54988 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.13512 3.56401 -0.63883 0.02 1.15202 3.27531 -0.88998 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.26671 3.38899 -0.7234 0.014 1.48195 3.12595 -0.66594 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.26671 3.38899 -0.7234 0.014 1.30386 3.12595 -0.94305 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.39831 3.17312 -0.80797 0.014 1.58231 2.94244 -0.79912 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.39831 3.17312 -0.80797 0.014 1.46669 2.94244 -0.97902 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.39373 3.50782 -0.38473 0.0226 0.53747 3.71521 -0.69947 0.0182 0.6812 3.67921 -1.0142 0.0138 0.82493 3.39982 -1.32893 0.0094 0.96867 2.97 -1.64366 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.37936 3.4766 -0.35326 0.02 0.58556 3.21766 -0.424 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.37936 3.4766 -0.35326 0.02 0.29779 3.21766 -0.55541 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.45431 3.62078 -0.51737 0.02 0.69672 3.33508 -0.57156 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.45431 3.62078 -0.51737 0.02 0.33651 3.33508 -0.73607 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.52925 3.70942 -0.68148 0.02 0.79307 3.40609 -0.7259 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.52925 3.70942 -0.68148 0.02 0.39006 3.40609 -0.90995 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.6042 3.73112 -0.84559 0.02 0.8757 3.42114 -0.88651 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.6042 3.73112 -0.84559 0.02 0.45733 3.42114 -1.07757 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.67915 3.68155 -1.0097 0.02 0.94482 3.37664 -1.05328 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.67915 3.68155 -1.0097 0.02 0.5381 3.37664 -1.23902 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.75409 3.56401 -1.17381 0.02 1.00028 3.27531 -1.22629 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.75409 3.56401 -1.17381 0.02 0.63253 3.27531 -1.39423 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.82904 3.38899 -1.33792 0.014 1.04117 3.12595 -1.40595 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.82904 3.38899 -1.33792 0.014 0.74154 3.12595 -1.54279 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.90399 3.17312 -1.50203 0.014 1.06356 2.94244 -1.59406 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.90399 3.17312 -1.50203 0.014 0.86904 2.94244 -1.6829 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.21385 3.50782 -0.32141 0.0226 0.1777 3.71521 -0.57283 0.0182 0.14156 3.67921 -0.82424 0.0138 0.10541 3.39982 -1.07566 0.0094 0.06926 2.97 -1.32707 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.21747 3.4766 -0.29627 0.02 0.35269 3.21766 -0.46726 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.21747 3.4766 -0.29627 0.02 0.03955 3.21766 -0.42224 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.19862 3.62078 -0.42737 0.02 0.37325 3.33508 -0.60402 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.19862 3.62078 -0.42737 0.02 -0.01871 3.33508 -0.54766 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.17977 3.70942 -0.55846 0.02 0.37769 3.40609 -0.73846 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.17977 3.70942 -0.55846 0.02 -0.06085 3.40609 -0.67541 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.16092 3.73112 -0.68956 0.02 0.3672 3.42114 -0.87076 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.16092 3.73112 -0.68956 0.02 -0.08805 3.42114 -0.8053 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.14207 3.68155 -0.82065 0.02 0.34201 3.37664 -1.00094 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.14207 3.68155 -0.82065 0.02 -0.10056 3.37664 -0.93731 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.12322 3.56401 -0.95175 0.02 0.30196 3.27531 -1.12899 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.12322 3.56401 -0.95175 0.02 -0.0982 3.27531 -1.07145 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.10438 3.38899 -1.08284 0.014 0.24605 3.12595 -1.25475 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.10438 3.38899 -1.08284 0.014 -0.08 3.12595 -1.20788 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.08553 3.17312 -1.21394 0.014 0.17002 2.94244 -1.37763 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.08553 3.17312 -1.21394 0.014 -0.04166 2.94244 -1.34719 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.05354 3.50782 -0.29672 0.0226 -0.14292 3.71521 -0.52345 0.0182 -0.33937 3.67921 -0.75017 0.0138 -0.53583 3.39982 -0.9769 0.0094 -0.73229 2.97 -1.20362 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07319 3.4766 -0.27405 0.02 0.0945 3.21766 -0.491 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07319 3.4766 -0.27405 0.02 -0.14458 3.21766 -0.28383 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.02925 3.62078 -0.39227 0.02 0.02216 3.33508 -0.6353 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.02925 3.62078 -0.39227 0.02 -0.27712 3.33508 -0.37598 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.13169 3.70942 -0.51049 0.02 -0.0625 3.40609 -0.76893 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.13169 3.70942 -0.51049 0.02 -0.39734 3.40609 -0.47879 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.23413 3.73112 -0.62871 0.02 -0.15856 3.42114 -0.89267 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.23413 3.73112 -0.62871 0.02 -0.50615 3.42114 -0.59148 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.33657 3.68155 -0.74694 0.02 -0.26584 3.37664 -1.0067 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.33657 3.68155 -0.74694 0.02 -0.60375 3.37664 -0.7139 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.43901 3.56401 -0.86516 0.02 -0.38447 3.27531 -1.11089 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.43901 3.56401 -0.86516 0.02 -0.69 3.27531 -0.84615 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.54145 3.38899 -0.98338 0.014 -0.5152 3.12595 -1.2046 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.54145 3.38899 -0.98338 0.014 -0.76415 3.12595 -0.98888 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.64388 3.17312 -1.1016 0.014 -0.6613 2.94244 -1.28498 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.64388 3.17312 -1.1016 0.014 -0.82292 2.94244 -1.14494 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 -0.08198 3.50782 -0.16748 0.0226 -0.41397 3.71521 -0.26496 0.0182 -0.74595 3.67921 -0.36244 0.0138 -1.07794 3.39982 -0.45992 0.0094 -1.40992 2.97 -0.5574 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.04879 3.4766 -0.15773 0.02 -0.14815 3.21766 -0.35176 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.04879 3.4766 -0.15773 0.02 -0.23727 3.21766 -0.04822 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.22189 3.62078 -0.20856 0.02 -0.31003 3.33508 -0.4408 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.22189 3.62078 -0.20856 0.02 -0.4216 3.33508 -0.06084 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.395 3.70942 -0.25939 0.02 -0.47651 3.40609 -0.5142 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.395 3.70942 -0.25939 0.02 -0.60133 3.40609 -0.0891 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.5681 3.73112 -0.31022 0.02 -0.64724 3.42114 -0.57313 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.5681 3.73112 -0.31022 0.02 -0.77682 3.42114 -0.13183 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.74121 3.68155 -0.36105 0.02 -0.82215 3.37664 -0.61781 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.74121 3.68155 -0.36105 0.02 -0.94812 3.37664 -0.1888 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.91432 3.56401 -0.41187 0.02 -1.00129 3.27531 -0.64808 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.91432 3.56401 -0.41187 0.02 -1.11519 3.27531 -0.26018 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-1.08742 3.38899 -0.4627 0.014 -1.18495 3.12595 -0.66299 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-1.08742 3.38899 -0.4627 0.014 -1.27775 3.12595 -0.34693 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-1.26053 3.17312 -0.51353 0.014 -1.37433 2.94244 -0.65839 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-1.26053 3.17312 -0.51353 0.014 -1.43458 2.94244 -0.4532 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.00629 3.50782 0.00156 0.0226 -0.23742 3.71521 0.07312 0.0182 -0.48113 3.67921 0.14468 0.0138 -0.72484 3.39982 0.21624 0.0094 -0.96856 2.97 0.2878 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.03066 3.4766 -0.0056 0.02 -0.15783 3.21766 -0.11511 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.03066 3.4766 -0.0056 0.02 -0.0687 3.21766 0.18843 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.09642 3.62078 0.03172 0.02 -0.29612 3.33508 -0.116 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.09642 3.62078 0.03172 0.02 -0.18456 3.33508 0.26395 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.2235 3.70942 0.06903 0.02 -0.42983 3.40609 -0.10126 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.2235 3.70942 0.06903 0.02 -0.30501 3.40609 0.32384 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.35057 3.73112 0.10634 0.02 -0.55929 3.42114 -0.07205 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.35057 3.73112 0.10634 0.02 -0.42971 3.42114 0.36925 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.47765 3.68155 0.14366 0.02 -0.68456 3.37664 -0.02859 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.47765 3.68155 0.14366 0.02 -0.55859 3.37664 0.40042 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.60473 3.56401 0.18097 0.02 -0.8056 3.27531 0.02928 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.60473 3.56401 0.18097 0.02 -0.69171 3.27531 0.41718 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.73181 3.38899 0.21828 0.014 -0.92213 3.12595 0.10252 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.73181 3.38899 0.21828 0.014 -0.82933 3.12595 0.41857 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.85889 3.17312 0.2556 0.014 -1.03293 2.94244 0.19526 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.85889 3.17312 0.2556 0.014 -0.97269 2.94244 0.40045 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.05354 3.50782 0.15672 0.0226 -0.14292 3.71521 0.38345 0.0182 -0.33937 3.67921 0.61017 0.0138 -0.53583 3.39982 0.8369 0.0094 -0.73229 2.97 1.06362 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07319 3.4766 0.13405 0.02 -0.14458 3.21766 0.14383 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07319 3.4766 0.13405 0.02 0.0945 3.21766 0.351 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.02925 3.62078 0.25227 0.02 -0.27712 3.33508 0.23598 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.02925 3.62078 0.25227 0.02 0.02216 3.33508 0.4953 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.13169 3.70942 0.37049 0.02 -0.39734 3.40609 0.33879 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.13169 3.70942 0.37049 0.02 -0.0625 3.40609 0.62893 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.23413 3.73112 0.48871 0.02 -0.50615 3.42114 0.45148 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.23413 3.73112 0.48871 0.02 -0.15856 3.42114 0.75267 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.33657 3.68155 0.60694 0.02 -0.60375 3.37664 0.5739 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.33657 3.68155 0.60694 0.02 -0.26584 3.37664 0.8667 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.43901 3.56401 0.72516 0.02 -0.69 3.27531 0.70615 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.43901 3.56401 0.72516 0.02 -0.38447 3.27531 0.97089 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.54145 3.38899 0.84338 0.014 -0.76415 3.12595 0.84888 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.54145 3.38899 0.84338 0.014 -0.5152 3.12595 1.0646 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.64388 3.17312 0.9616 0.014 -0.82292 2.94244 1.00494 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(-0.64388 3.17312 0.9616 0.014 -0.6613 2.94244 1.14498 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.20076 3.50782 0.27248 0.0226 0.15152 3.71521 0.61496 0.0182 0.10228 3.67921 0.95743 0.0138 0.05304 3.39982 1.29991 0.0094 0.0038 2.97 1.64239 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.20568 3.4766 0.23823 0.02 0.02777 3.21766 0.36419 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.20568 3.4766 0.23823 0.02 0.3409 3.21766 0.40921 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.18001 3.62078 0.41681 0.02 -0.03732 3.33508 0.5371 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.18001 3.62078 0.41681 0.02 0.35464 3.33508 0.59346 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.15433 3.70942 0.59539 0.02 -0.08629 3.40609 0.71233 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.15433 3.70942 0.59539 0.02 0.35226 3.40609 0.77539 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.12866 3.73112 0.77396 0.02 -0.12032 3.42114 0.88971 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.12866 3.73112 0.77396 0.02 0.33493 3.42114 0.95516 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.10298 3.68155 0.95254 0.02 -0.13965 3.37664 1.0692 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.10298 3.68155 0.95254 0.02 0.30292 3.37664 1.13283 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07731 3.56401 1.13112 0.02 -0.14412 3.27531 1.25083 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.07731 3.56401 1.13112 0.02 0.25604 3.27531 1.30836 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.05163 3.38899 1.3097 0.014 -0.13274 3.12595 1.43473 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.05163 3.38899 1.3097 0.014 0.19331 3.12595 1.48161 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.02595 3.17312 1.48828 0.014 -0.10123 2.94244 1.62153 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.02595 3.17312 1.48828 0.014 0.11044 2.94244 1.65197 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.35552 3.50782 0.16105 0.0226 0.46103 3.71521 0.39209 0.0182 0.56655 3.67921 0.62314 0.0138 0.67206 3.39982 0.85419 0.0094 0.77758 2.97 1.08523 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.34496 3.4766 0.13794 0.02 0.26339 3.21766 0.3401 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.34496 3.4766 0.13794 0.02 0.55116 3.21766 0.20868 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.39998 3.62078 0.25842 0.02 0.28219 3.33508 0.47711 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.39998 3.62078 0.25842 0.02 0.6424 3.33508 0.31261 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.455 3.70942 0.37889 0.02 0.31581 3.40609 0.60736 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.455 3.70942 0.37889 0.02 0.71882 3.40609 0.42331 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.51002 3.73112 0.49936 0.02 0.36315 3.42114 0.73134 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.51002 3.73112 0.49936 0.02 0.78152 3.42114 0.54028 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.56504 3.68155 0.61984 0.02 0.42399 3.37664 0.84916 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.56504 3.68155 0.61984 0.02 0.83071 3.37664 0.66341 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.62006 3.56401 0.74031 0.02 0.4985 3.27531 0.96073 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.62006 3.56401 0.74031 0.02 0.86624 3.27531 0.79279 0.02) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.67508 3.38899 0.86079 0.014 0.58757 3.12595 1.06565 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.67508 3.38899 0.86079 0.014 0.88721 3.12595 0.92881 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.7301 3.17312 0.98126 0.014 0.69514 2.94244 1.16213 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.7301 3.17312 0.98126 0.014 0.88967 2.94244 1.07329 0.014) up(1 0 0) segments(4) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.25 3.15 -0.07 0.027 0.50238 3.50782 0.09219 0.0226 0.75475 3.71521 0.25438 0.0182 1.00713 3.67921 0.41658 0.0138 1.2595 3.39982 0.57877 0.0094 1.51188 2.97 0.74096 0.005) up(0 1 0) segments(5) cap(all)) material(darkolivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.47714 3.4766 0.07597 0.02 0.51781 3.21766 0.29014 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.47714 3.4766 0.07597 0.02 0.68884 3.21766 0.024 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.60873 3.62078 0.16054 0.02 0.62788 3.33508 0.40821 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.60873 3.62078 0.16054 0.02 0.84197 3.33508 0.07508 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74033 3.70942 0.24512 0.02 0.74675 3.40609 0.51257 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.74033 3.70942 0.24512 0.02 0.98628 3.40609 0.13985 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87193 3.73112 0.32969 0.02 0.87379 3.42114 0.60424 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(0.87193 3.73112 0.32969 0.02 1.12244 3.42114 0.21733 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00352 3.68155 0.41426 0.02 1.00884 3.37664 0.68343 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.00352 3.68155 0.41426 0.02 1.25058 3.37664 0.30728 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.13512 3.56401 0.49883 0.02 1.15202 3.27531 0.74998 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.13512 3.56401 0.49883 0.02 1.37059 3.27531 0.40988 0.02) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.26671 3.38899 0.5834 0.014 1.30386 3.12595 0.80305 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.26671 3.38899 0.5834 0.014 1.48195 3.12595 0.52594 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.39831 3.17312 0.66797 0.014 1.46669 2.94244 0.83902 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+  [ !I(TaperedSweep(samples(1.39831 3.17312 0.66797 0.014 1.58231 2.94244 0.65912 0.014) up(1 0 0) segments(4) cap(all)) material(olivegreenfabric) 1 1) ]
+
+CoastalShrub ->
+  [ T(0 0.2 0) S(0.52 0.43 0.46) !I(Sphere(segments(12 6)) material(darkolivegreenfabric) 1 1) ]
+  [ T(0.17 0.21 -0.05) S(0.32 0.37 0.34) !I(Sphere(segments(10 5)) material(olivegreenfabric) 1 1) ]
+  [ T(-0.16 0.19 0.09) S(0.3 0.3 0.29) !I(Sphere(segments(10 5)) material(silversagefabric) 1 1) ]
+
+Part_GroundRaft ->
+  [ T(0 0 0) Object(id(GroundRaft) class(Slab) taxonomy(Residence GroundDeck Slab) layer(Structure)) [
+      [ T(9.6 -0.24 -7.175) S(19.2 0.24 11.25) !I(CubeY material(limestoneplaster) 1 1) ]
+    ] ]
+
+Part_EntryRaft ->
+  [ T(0 0 0) Object(id(EntryRaft) class(Slab) taxonomy(Residence GroundDeck Slab) layer(Structure)) [
+      [ T(10.25 -0.24 -0.965) S(4.6 0.24 1.17) !I(CubeY material(limestoneplaster) 1 1) ]
+    ] ]
+
+Part_WestUpperDeck ->
+  [ T(0 0 0) Object(id(WestUpperDeck) class(Slab) taxonomy(Residence UpperDeck Slab) layer(Structure)) [
+      [ T(3.975 3.24 -7.16) S(7.95 0.24 11.28) !I(CubeY material(limedashwood) 1 1) ]
+    ] ]
+
+Part_EastUpperDeck ->
+  [ T(0 0 0) Object(id(EastUpperDeck) class(Slab) taxonomy(Residence UpperDeck Slab) layer(Structure)) [
+      [ T(15.875 3.24 -7.16) S(6.65 0.24 11.28) !I(CubeY material(limedashwood) 1 1) ]
+    ] ]
+
+Part_GalleryBridgeDeck ->
+  [ T(0 0 0) Object(id(GalleryBridgeDeck) class(Slab) taxonomy(Residence UpperDeck Slab) layer(Structure)) [
+      [ T(10.25 3.24 -9.675) S(4.6 0.24 6.25) !I(CubeY material(limedashwood) 1 1) ]
+    ] ]
+
+Part_EastBalconyDeck ->
+  [ T(0 0 0) Object(id(EastBalconyDeck) class(Slab) taxonomy(Residence UpperDeck Slab) layer(Structure)) [
+      [ T(15.875 3.23 -0.785) S(6.65 0.25 1.47) !I(CubeY material(stonebeigeplaster) 1 1) ]
+    ] ]
+
+Part_RadiusBalconyDeck ->
+  [ T(0 0 0) Object(id(RadiusBalconyDeck) class(Slab) taxonomy(Residence UpperDeck Slab) layer(Structure)) [
+      [ T(0 3.21 0) A(-90 0) !I(Extrude(Polygon(0 1.34 0.00458 1.22934 0.01828 1.11944 0.041 1.01105 0.0726 0.9049 0.11286 0.80173 0.16151 0.70223 0.2182 0.60709 0.28255 0.51695 0.35413 0.43244 0.43244 0.35413 0.51695 0.28255 0.60709 0.2182 0.70223 0.16151 0.80173 0.11286 0.9049 0.0726 1.01105 0.041 1.11944 0.01828 1.22934 0.00458 1.34 0 7.95 0 7.95 1.53 0 1.53) 0.27 cap(all)) material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoofMain ->
+  [ T(0 0 0) Object(id(RoofMain) class(Slab) taxonomy(Residence Roof Slab) layer(Structure)) [
+      [ T(9.6 6.77 -7.16) S(19.2 0.23 11.28) !I(CubeY material(paleconcreteplaster) 1 1) ]
+    ] ]
+
+Part_RoofEastBrow ->
+  [ T(0 0 0) Object(id(RoofEastBrow) class(Slab) taxonomy(Residence Roof Slab) layer(Structure)) [
+      [ T(15.875 6.77 -0.775) S(6.65 0.23 1.49) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoofLantern ->
+  [ T(0 0 0) Object(id(RoofLantern) class(Slab) taxonomy(Residence Roof Slab) layer(Structure)) [
+      [ T(10.25 7.52 -0.67) S(4.62 0.15 1.7) !I(CubeY material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_CurvedRoofBrow ->
+  [ T(0 0 0) Object(id(CurvedRoofBrow) class(Roof) taxonomy(Residence Roof Roof) layer(Structure)) [
+      [ T(0 6.77 0) A(-90 0) !I(Extrude(Polygon(0 1.34 0.00458 1.22934 0.01828 1.11944 0.041 1.01105 0.0726 0.9049 0.11286 0.80173 0.16151 0.70223 0.2182 0.60709 0.28255 0.51695 0.35413 0.43244 0.43244 0.35413 0.51695 0.28255 0.60709 0.2182 0.70223 0.16151 0.80173 0.11286 0.9049 0.0726 1.01105 0.041 1.11944 0.01828 1.22934 0.00458 1.34 0 7.95 0 7.95 1.53 0 1.53) 0.23 cap(all)) material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoofRearUpstand ->
+  [ T(0 0 0) Object(id(RoofRearUpstand) class(Wall) taxonomy(Residence Roof Wall) layer(Structure)) [
+      [ T(9.6 7 -12.8) S(19.2 0.32 0.18) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoofWestUpstand ->
+  [ T(0 0 0) Object(id(RoofWestUpstand) class(Wall) taxonomy(Residence Roof Wall) layer(Structure)) [
+      [ T(0.065 7 -7.07) S(0.13 0.32 11.46) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoofEastUpstand ->
+  [ T(0 0 0) Object(id(RoofEastUpstand) class(Wall) taxonomy(Residence Roof Wall) layer(Structure)) [
+      [ T(19.135 7 -7.07) S(0.13 0.32 11.46) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestFrontSide ->
+  [ T(0 0 0) Object(id(WestFrontSide) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(0.1525 3.48 -1.53) S(0.305 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(2.73 6.3 -1.53) S(4.85 0.47 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0.91125 3.52 -1.53) S(1.1705 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(2.12375 3.52 -1.53) S(1.1705 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(3.33625 3.52 -1.53) S(1.1705 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(4.54875 3.52 -1.53) S(1.1705 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0.323 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(1.5265 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.73 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.9335 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.137 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.73 3.48 -1.53) S(4.85 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.73 6.26 -1.53) S(4.85 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.73 4.38 -1.485) S(0.044 0.22 0.03) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.3025 3.48 -1.53) S(0.295 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_EnsuiteFront ->
+  [ T(0 0 0) Object(id(EnsuiteFront) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(5.755 3.48 -1.53) S(0.61 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(6.68 3.48 -1.53) S(1.24 1.4 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(6.68 6.18 -1.53) S(1.24 0.59 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(6.68 4.92 -1.53) S(1.198 1.22 0.022) !I(CubeY material(opalwhiteglass) 0.58 1) ]
+      [ T(6.078 4.88 -1.53) S(0.036 1.3 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.282 4.88 -1.53) S(0.036 1.3 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.68 4.88 -1.53) S(1.24 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.68 6.14 -1.53) S(1.24 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.625 3.48 -1.53) S(0.65 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RetreatFront ->
+  [ T(0 0 0) Object(id(RetreatFront) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(12.77 3.48 -1.53) S(0.44 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.84 6.3 -1.53) S(5.7 0.47 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.56 3.52 -1.53) S(1.098 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(14.7 3.52 -1.53) S(1.098 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(15.84 3.52 -1.53) S(1.098 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(16.98 3.52 -1.53) S(1.098 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(18.12 3.52 -1.53) S(1.098 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(13.008 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.1408 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.2736 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.4064 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(17.5392 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.672 3.48 -1.53) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.84 3.48 -1.53) S(5.7 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.84 6.26 -1.53) S(5.7 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.84 4.38 -1.485) S(0.044 0.22 0.03) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.945 3.48 -1.53) S(0.51 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestGroundShell ->
+  [ T(0 0 0) Object(id(WestGroundShell) class(Wall) taxonomy(Residence GroundShell Wall) layer(Structure)) [
+      [ T(0 0 -1.9225) S(0.19 3.24 0.785) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 0 -4.14) S(0.19 0.48 3.65) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 2.8 -4.14) S(0.19 0.44 3.65) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 0.52 -2.92333) S(0.022 2.24 1.17467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.52 -4.14) S(0.022 2.24 1.17467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.52 -5.35667) S(0.022 2.24 1.17467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.48 -2.333) S(0.065 2.32 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.48 -3.53767) S(0.065 2.32 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.48 -4.74233) S(0.065 2.32 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.48 -5.947) S(0.065 2.32 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.48 -4.14) S(0.065 0.04 3.65) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 2.76 -4.14) S(0.065 0.04 3.65) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0 -7.0575) S(0.19 3.24 2.185) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 0 -9.75) S(0.19 0.78 3.2) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 2.72 -9.75) S(0.19 0.52 3.2) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 0.82 -8.68333) S(0.022 1.86 1.02467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.82 -9.75) S(0.022 1.86 1.02467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.82 -10.81667) S(0.022 1.86 1.02467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 0.78 -8.168) S(0.065 1.94 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.78 -9.22267) S(0.065 1.94 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.78 -10.27733) S(0.065 1.94 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.78 -11.332) S(0.065 1.94 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0.78 -9.75) S(0.065 0.04 3.2) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 2.68 -9.75) S(0.065 0.04 3.2) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 0 -12.075) S(0.19 3.24 1.45) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_EastGroundShell ->
+  [ T(0 0 0) Object(id(EastGroundShell) class(Wall) taxonomy(Residence GroundShell Wall) layer(Structure)) [
+      [ T(19.2 0 -1.89) S(0.19 3.24 0.72) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 0 -4) S(0.19 0.85 3.5) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 2.65 -4) S(0.19 0.59 3.5) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 0.89 -2.83333) S(0.022 1.72 1.12467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 0.89 -4) S(0.022 1.72 1.12467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 0.89 -5.16667) S(0.022 1.72 1.12467) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 0.85 -2.268) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0.85 -3.42267) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0.85 -4.57733) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0.85 -5.732) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0.85 -4) S(0.065 0.04 3.5) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 2.61 -4) S(0.065 0.04 3.5) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0 -8.35) S(0.19 3.24 5.2) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 0 -11.65) S(0.19 1.28 1.4) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 2.55 -11.65) S(0.19 0.69 1.4) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 1.32 -11.65) S(0.022 1.19 1.358) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 1.28 -10.968) S(0.065 1.27 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 1.28 -12.332) S(0.065 1.27 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 1.28 -11.65) S(0.065 0.04 1.4) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 2.51 -11.65) S(0.065 0.04 1.4) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 0 -12.575) S(0.19 3.24 0.45) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GardenGroundShell ->
+  [ T(0 0 0) Object(id(GardenGroundShell) class(Wall) taxonomy(Residence GroundShell Wall) layer(Structure)) [
+      [ T(0.3375 0 -12.8) S(0.675 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(3 2.82 -12.8) S(4.65 0.42 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(1.25625 0.04 -12.8) S(1.1205 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(2.41875 0.04 -12.8) S(1.1205 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(3.58125 0.04 -12.8) S(1.1205 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(4.74375 0.04 -12.8) S(1.1205 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0.693 0 -12.8) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(1.8465 0 -12.8) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3 0 -12.8) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(4.1535 0 -12.8) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.307 0 -12.8) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3 0 -12.8) S(4.65 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3 2.78 -12.8) S(4.65 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3 0.9 -12.755) S(0.044 0.22 0.03) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.2 0 -12.8) S(1.75 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(8.7 0 -12.8) S(3.25 1.08 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(8.7 2.63 -12.8) S(3.25 0.61 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(7.61667 1.12 -12.8) S(1.04133 1.47 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(8.7 1.12 -12.8) S(1.04133 1.47 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(9.78333 1.12 -12.8) S(1.04133 1.47 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(7.093 1.08 -12.8) S(0.036 1.55 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.16433 1.08 -12.8) S(0.036 1.55 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.23567 1.08 -12.8) S(0.036 1.55 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.307 1.08 -12.8) S(0.036 1.55 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.7 1.08 -12.8) S(3.25 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.7 2.59 -12.8) S(3.25 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(11.6125 0 -12.8) S(2.575 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(14.2 0 -12.8) S(2.6 0.85 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(14.2 2.65 -12.8) S(2.6 0.59 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.55 0.89 -12.8) S(1.258 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(14.85 0.89 -12.8) S(1.258 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(12.918 0.85 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.2 0.85 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.482 0.85 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.2 0.85 -12.8) S(2.6 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.2 2.61 -12.8) S(2.6 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.305 0 -12.8) S(1.61 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(17.63 2.32 -12.8) S(1.04 0.92 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(17.1335 0 -12.8) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(18.133 0 -12.8) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.63 2.288 -12.8) S(1.04 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(18.675 0 -12.8) S(1.05 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestUpperShell ->
+  [ T(0 0 0) Object(id(WestUpperShell) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(0 3.48 -1.915) S(0.19 3.29 0.77) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 3.48 -3.8) S(0.19 0.85 3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 6.13 -3.8) S(0.19 0.64 3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 4.37 -3.05) S(0.022 1.72 1.458) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 4.37 -4.55) S(0.022 1.72 1.458) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 4.33 -2.318) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -3.8) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -5.282) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -3.8) S(0.065 0.04 3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 6.09 -3.8) S(0.065 0.04 3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 3.48 -7.0125) S(0.19 3.29 3.425) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 3.48 -10.35) S(0.19 0.85 3.25) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 6.13 -10.35) S(0.19 0.64 3.25) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0 4.37 -9.26667) S(0.022 1.72 1.04133) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 4.37 -10.35) S(0.022 1.72 1.04133) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 4.37 -11.43333) S(0.022 1.72 1.04133) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0 4.33 -8.743) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -9.81433) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -10.88567) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -11.957) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 4.33 -10.35) S(0.065 0.04 3.25) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 6.09 -10.35) S(0.065 0.04 3.25) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0 3.48 -12.3875) S(0.19 3.29 0.825) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_EastUpperShell ->
+  [ T(0 0 0) Object(id(EastUpperShell) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(19.2 3.48 -1.99) S(0.19 3.29 0.92) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 3.48 -4.1) S(0.19 0.85 3.3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 6.13 -4.1) S(0.19 0.64 3.3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 4.37 -3) S(0.022 1.72 1.058) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 4.37 -4.1) S(0.022 1.72 1.058) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 4.37 -5.2) S(0.022 1.72 1.058) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 4.33 -2.468) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -3.556) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -4.644) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -5.732) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -4.1) S(0.065 0.04 3.3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 6.09 -4.1) S(0.065 0.04 3.3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 3.48 -7.305) S(0.19 3.29 3.11) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 3.48 -10.36) S(0.19 0.85 3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 6.13 -10.36) S(0.19 0.64 3) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.2 4.37 -9.61) S(0.022 1.72 1.458) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 4.37 -11.11) S(0.022 1.72 1.458) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(19.2 4.33 -8.878) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -10.36) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -11.842) S(0.065 1.8 0.036) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 4.33 -10.36) S(0.065 0.04 3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 6.09 -10.36) S(0.065 0.04 3) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.2 3.48 -12.33) S(0.19 3.29 0.94) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GardenUpperShell ->
+  [ T(0 0 0) Object(id(GardenUpperShell) class(Wall) taxonomy(Residence UpperShell Wall) layer(Structure)) [
+      [ T(0.4375 3.48 -12.8) S(0.875 3.29 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(2.9 3.48 -12.8) S(4.05 0.85 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(2.9 6.13 -12.8) S(4.05 0.64 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(1.55 4.37 -12.8) S(1.308 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(2.9 4.37 -12.8) S(1.308 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(4.25 4.37 -12.8) S(1.308 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0.893 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.231 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.569 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(4.907 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.9 4.33 -12.8) S(4.05 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.9 6.09 -12.8) S(4.05 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.725 3.48 -12.8) S(1.6 3.29 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(8.35 3.48 -12.8) S(3.65 0.85 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(8.35 6.13 -12.8) S(3.65 0.64 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(7.13333 4.37 -12.8) S(1.17467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(8.35 4.37 -12.8) S(1.17467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(9.56667 4.37 -12.8) S(1.17467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(6.543 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.74767 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.95233 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.157 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.35 4.33 -12.8) S(3.65 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.35 6.09 -12.8) S(3.65 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(11.0925 3.48 -12.8) S(1.835 3.29 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.7 3.48 -12.8) S(1.38 1.42 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.7 6.15 -12.8) S(1.38 0.62 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.7 4.94 -12.8) S(1.338 1.17 0.022) !I(CubeY material(opalwhiteglass) 0.58 1) ]
+      [ T(12.028 4.9 -12.8) S(0.036 1.25 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(13.372 4.9 -12.8) S(0.036 1.25 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.7 4.9 -12.8) S(1.38 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.7 6.11 -12.8) S(1.38 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.2075 3.48 -12.8) S(1.635 3.29 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(16.7 3.48 -12.8) S(3.35 0.85 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(16.7 6.13 -12.8) S(3.35 0.64 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.58333 4.37 -12.8) S(1.07467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(16.7 4.37 -12.8) S(1.07467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(17.81667 4.37 -12.8) S(1.07467 1.72 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(15.043 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.14767 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(17.25233 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.357 4.33 -12.8) S(0.036 1.8 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.7 4.33 -12.8) S(3.35 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.7 6.09 -12.8) S(3.35 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.7875 3.48 -12.8) S(0.825 3.29 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LivingFrontGlassWall ->
+  [ T(0 0 0) Object(id(LivingFrontGlassWall) class(Wall) taxonomy(Residence GroundShell Wall) layer(Structure)) [
+      [ T(0.1375 0 -1.55) S(0.275 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(3.95 2.82 -1.55) S(7.35 0.42 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(0.8875 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(2.1125 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(3.3375 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(4.5625 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(5.7875 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(7.0125 0.04 -1.55) S(1.183 2.74 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(0.293 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(1.512 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(2.731 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.95 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.169 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.388 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.607 0 -1.55) S(0.036 2.82 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.95 0 -1.55) S(7.35 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.95 2.78 -1.55) S(7.35 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.95 0.9 -1.505) S(0.044 0.22 0.03) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.7875 0 -1.55) S(0.325 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_StudioFrontGlassWall ->
+  [ T(0 0 0) Object(id(StudioFrontGlassWall) class(Wall) taxonomy(Residence GroundShell Wall) layer(Structure)) [
+      [ T(12.755 0 -1.55) S(0.41 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.86 0 -1.55) S(5.8 0.27 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.86 2.9 -1.55) S(5.8 0.34 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.54 0.31 -1.55) S(1.118 2.55 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(14.7 0.31 -1.55) S(1.118 2.55 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(15.86 0.31 -1.55) S(1.118 2.55 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(17.02 0.31 -1.55) S(1.118 2.55 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(18.18 0.31 -1.55) S(1.118 2.55 0.022) !I(CubeY material(silverblueglass) 0.2 1) ]
+      [ T(12.978 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.1308 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.2836 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(16.4364 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(17.5892 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.742 0.27 -1.55) S(0.036 2.63 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.86 0.27 -1.55) S(5.8 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.86 2.86 -1.55) S(5.8 0.04 0.065) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(18.98 0 -1.55) S(0.44 3.24 0.19) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LanternReturnLeft ->
+  [ T(0 0 0) Object(id(LanternReturnLeft) class(Wall) taxonomy(Residence AtriumSkin Wall) layer(Structure)) [
+      [ T(7.95 0 -0.965) S(0.13 7.48 1.17) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LanternReturnRight ->
+  [ T(0 0 0) Object(id(LanternReturnRight) class(Wall) taxonomy(Residence AtriumSkin Wall) layer(Structure)) [
+      [ T(12.55 0 -0.965) S(0.13 7.48 1.17) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LanternFixedWest ->
+  [ T(0 0 0) Object(id(LanternFixedWest) class(Glazing) taxonomy(Residence AtriumSkin Glazing) layer(Envelope)) [
+      [ T(8.485 0 -0.4) S(1.03 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.485 7.205 -0.4) S(1.03 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.97 0 -0.4) S(0.045 7.26 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9 0 -0.4) S(0.045 7.26 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.485 0.05 -0.4) S(0.988 7.155 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_LanternFixedEast ->
+  [ T(0 0 0) Object(id(LanternFixedEast) class(Glazing) taxonomy(Residence AtriumSkin Glazing) layer(Envelope)) [
+      [ T(11.49 0 -0.4) S(2.08 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(11.49 7.205 -0.4) S(2.08 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.45 0 -0.4) S(0.045 7.26 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(11.49 0 -0.4) S(0.045 7.26 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.53 0 -0.4) S(0.045 7.26 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.97 0.05 -0.4) S(0.998 7.155 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+      [ T(12.01 0.05 -0.4) S(0.998 7.155 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_LanternOverlight ->
+  [ T(0 0 0) Object(id(LanternOverlight) class(Glazing) taxonomy(Residence AtriumSkin Glazing) layer(Envelope)) [
+      [ T(9.725 2.68 -0.4) S(1.45 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.725 7.205 -0.4) S(1.45 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9 2.68 -0.4) S(0.045 4.58 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.45 2.68 -0.4) S(0.045 4.58 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.725 2.73 -0.4) S(1.408 4.475 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_PivotEntry ->
+  [ T(0 0 0) Object(id(PivotEntry) class(PivotDoor) taxonomy(Residence AtriumSkin PivotDoor) layer(Envelope)) [
+      [ T(9.725 0 -0.4) S(1.405 2.66 0.095) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(10.21 0.68 -0.32) S(0.038 1.13 0.05) !I(CubeY material(brushedmetal) 1 1) ]
+    ] ]
+
+Part_WestSheer ->
+  [ T(0 0 0) Object(id(WestSheer) class(Curtain) taxonomy(Residence AtriumSkin Curtain) layer(Envelope)) [
+      [ T(8.03 7.22 -0.57) A(90 0) Pleats(8 0.115 7.12) ]
+    ] ]
+
+Part_EastSheer ->
+  [ T(0 0 0) Object(id(EastSheer) class(Curtain) taxonomy(Residence AtriumSkin Curtain) layer(Envelope)) [
+      [ T(11.19 7.22 -0.57) A(90 0) Pleats(11 0.115 7.12) ]
+    ] ]
+
+Part_LanternCrown ->
+  [ T(0 0 0) Object(id(LanternCrown) class(Fascia) taxonomy(Residence UpperFacade Fascia) layer(Envelope)) [
+      [ T(10.25 6.81 0.07) S(4.74 0.86 0.24) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.97 6.81 -0.96) S(0.18 0.86 2.28) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.53 6.81 -0.96) S(0.18 0.86 2.28) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.94 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(8.27 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(8.6 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(8.93 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(9.26 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(9.59 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(9.92 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(10.25 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(10.58 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(10.91 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(11.24 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(11.57 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(11.9 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(12.23 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+      [ T(12.56 6.81 0.204) S(0.018 0.85 0.022) !I(CubeY material(blackmetal) 1 1) ]
+    ] ]
+
+Part_LanternArchedReveal ->
+  [ T(0 0 0) Object(id(LanternArchedReveal) class(Fascia) taxonomy(Residence UpperFacade Fascia) layer(Envelope)) [
+      [ T(0 0 -0.39) !I(Extrude(Polygon(7.94 6.84 9.2 6.84 9.11759 6.8373 9.03554 6.82922 8.95419 6.81579 8.87389 6.79707 8.79499 6.77313 8.71782 6.74409 8.64272 6.71006 8.57 6.67119 8.49998 6.62765 8.43296 6.57963 8.36922 6.52732 8.30905 6.47095 8.25268 6.41078 8.20037 6.34704 8.15235 6.28002 8.10881 6.21 8.06994 6.13728 8.03591 6.06218 8.00687 5.98501 7.98293 5.90611 7.96421 5.82581 7.95078 5.74446 7.9427 5.66241 7.94 5.58) 0.35 cap(all)) material(warmwhitematteplaster) 1 1) ]
+      [ T(7.91 0 -0.28) S(0.18 6.83 0.42) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestRibbonHead ->
+  [ T(0 0 0) Object(id(WestRibbonHead) class(Fascia) taxonomy(Residence UpperFacade Fascia) layer(Envelope)) [
+      [ T(0 0 -0.46) !I(Extrude(Polygon(1.34 6.47 6.28 6.47 6.35697 6.46712 6.43351 6.4585 6.5092 6.44418 6.5836 6.42424 6.6563 6.3988 6.7269 6.368 6.795 6.33201 6.86022 6.29103 6.92219 6.24529 6.98058 6.19504 7.03504 6.14058 7.08529 6.08219 7.13103 6.02022 7.17201 5.955 7.208 5.8869 7.2388 5.8163 7.26424 5.7436 7.28418 5.6692 7.2985 5.59351 7.30712 5.51697 7.31 5.44 7.31 3.28 7.95 3.28 7.95 7.27 1.34 7.27) 0.497 cap(all)) material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RoundedWestReturn ->
+  [ T(0 0 0) Object(id(RoundedWestReturn) class(Fascia) taxonomy(Residence UpperFacade Fascia) layer(Envelope)) [
+      [ T(0 6.47 0) A(-90 0) !I(Extrude(Polygon(-0.037 1.34 -0.03276 1.23196 -0.02005 1.12459 0.00105 1.01855 0.0304 0.91448 0.06782 0.81304 0.11308 0.71486 0.16591 0.62052 0.22598 0.53062 0.29292 0.44571 0.36631 0.36631 0.44571 0.29292 0.53062 0.22598 0.62052 0.16591 0.71486 0.11308 0.81304 0.06782 0.91448 0.0304 1.01855 0.00105 1.12459 -0.02005 1.23196 -0.03276 1.34 -0.037 1.34 0.24 1.25369 0.24339 1.16792 0.25354 1.08321 0.27039 1.00008 0.29384 0.91905 0.32373 0.84061 0.35989 0.76525 0.4021 0.69344 0.45008 0.62561 0.50355 0.56218 0.56218 0.50355 0.62561 0.45008 0.69344 0.4021 0.76525 0.35989 0.84061 0.32373 0.91905 0.29384 1.00008 0.27039 1.08321 0.25354 1.16792 0.24339 1.25369 0.24 1.34) 0.8 cap(all)) material(warmwhitematteplaster) 1 1) ]
+      [ T(0 3.215 0) A(-90 0) !I(Extrude(Polygon(-0.037 1.34 -0.03276 1.23196 -0.02005 1.12459 0.00105 1.01855 0.0304 0.91448 0.06782 0.81304 0.11308 0.71486 0.16591 0.62052 0.22598 0.53062 0.29292 0.44571 0.36631 0.36631 0.44571 0.29292 0.53062 0.22598 0.62052 0.16591 0.71486 0.11308 0.81304 0.06782 0.91448 0.0304 1.01855 0.00105 1.12459 -0.02005 1.23196 -0.03276 1.34 -0.037 1.34 0.24 1.25369 0.24339 1.16792 0.25354 1.08321 0.27039 1.00008 0.29384 0.91905 0.32373 0.84061 0.35989 0.76525 0.4021 0.69344 0.45008 0.62561 0.50355 0.56218 0.56218 0.50355 0.62561 0.45008 0.69344 0.4021 0.76525 0.35989 0.84061 0.32373 0.91905 0.29384 1.00008 0.27039 1.08321 0.25354 1.16792 0.24339 1.25369 0.24 1.34) 1.04 cap(all)) material(warmwhitematteplaster) 1 1) ]
+      [ T(0.102 6.467 -1.6895) S(0.276 0.803 0.701) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestSculptedBalconyLip ->
+  [ T(0 0 0) Object(id(WestSculptedBalconyLip) class(Parapet) taxonomy(Residence UpperFacade Parapet) layer(Envelope)) [
+      [ T(0 0 -0.17) !I(Extrude(Polygon(1.34 3.22 7.49 3.22 7.49 3.65 4.18 3.65 4.10696 3.65284 4.03391 3.66131 3.96087 3.67525 3.88783 3.6944 3.81478 3.71841 3.74174 3.74682 3.6687 3.77911 3.59565 3.81468 3.52261 3.85286 3.44957 3.89295 3.37652 3.93419 3.30348 3.97581 3.23043 4.01705 3.15739 4.05714 3.08435 4.09532 3.0113 4.13089 2.93826 4.16318 2.86522 4.19159 2.79217 4.2156 2.71913 4.23475 2.64609 4.24869 2.57304 4.25716 2.5 4.26 1.34 4.26) 0.207 cap(all)) material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_ClearBalconyGuard ->
+  [ T(0 0 0) Object(id(ClearBalconyGuard) class(Glazing) taxonomy(Residence UpperFacade Glazing) layer(Envelope)) [
+      [ T(5.72 3.62 -0.12) S(3.28 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.72 4.485 -0.12) S(3.28 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(4.08 3.62 -0.12) S(0.045 0.92 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.72 3.62 -0.12) S(0.045 0.92 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.36 3.62 -0.12) S(0.045 0.92 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(4.9 3.67 -0.12) S(1.598 0.815 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+      [ T(6.54 3.67 -0.12) S(1.598 0.815 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_WestWraparoundFins ->
+  [ T(0 0 0) Object(id(WestWraparoundFins) class(SolarScreen) taxonomy(Residence UpperFacade SolarScreen) layer(Envelope)) [
+      [ T(1.38 3.61 -0.13) ScreenFins(12 0.183 2.91) ]
+      [ T(0.12167 3.61 -1.27615) A(-87 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.14282 3.61 -1.10512) A(-78.9 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.18786 3.61 -0.93878) A(-70.8 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.25589 3.61 -0.78045) A(-62.7 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.34554 3.61 -0.63328) A(-54.6 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.45504 3.61 -0.50021) A(-46.5 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.5822 3.61 -0.38389) A(-38.4 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.72448 3.61 -0.28666) A(-30.3 1) ScreenFins(1 0.183 2.91) ]
+      [ T(0.87903 3.61 -0.21044) A(-22.2 1) ScreenFins(1 0.183 2.91) ]
+      [ T(1.04279 3.61 -0.15676) A(-14.1 1) ScreenFins(1 0.183 2.91) ]
+      [ T(1.21248 3.61 -0.12668) A(-6 1) ScreenFins(1 0.183 2.91) ]
+    ] ]
+
+Part_EastWhiteFrame ->
+  [ T(0 0 0) Object(id(EastWhiteFrame) class(Fascia) taxonomy(Residence UpperFacade Fascia) layer(Envelope)) [
+      [ T(15.8935 6.48 -0.19) S(6.667 0.78 0.46) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.8935 3.22 -0.095) S(6.667 0.52 0.27) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(19.1155 3.22 -0.7665) S(0.211 3.99 1.527) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_EastSlattedScreen ->
+  [ T(0 0 0) Object(id(EastSlattedScreen) class(SolarScreen) taxonomy(Residence UpperFacade SolarScreen) layer(Envelope)) [
+      [ T(15.98 3.73 -0.19) ScreenFins(23 0.135 2.75) ]
+    ] ]
+
+Part_EastBalconyGlass ->
+  [ T(0 0 0) Object(id(EastBalconyGlass) class(Glazing) taxonomy(Residence UpperFacade Glazing) layer(Envelope)) [
+      [ T(14.295 3.72 -0.12) S(3.31 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.295 4.475 -0.12) S(3.31 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.64 3.72 -0.12) S(0.045 0.81 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.295 3.72 -0.12) S(0.045 0.81 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(15.95 3.72 -0.12) S(0.045 0.81 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(13.4675 3.77 -0.12) S(1.613 0.705 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+      [ T(15.1225 3.77 -0.12) S(1.613 0.705 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_WestBalconyReturnGuard ->
+  [ T(0 0 0) Object(id(WestBalconyReturnGuard) class(Guard) taxonomy(Residence UpperFacade Guard) layer(Envelope)) [
+      [ T(0.14 3.48 -0.99) S(0.04 1.04 0.99) !I(CubeY material(silverblueglass) 0.28 1) ]
+      [ T(0.14 4.52 -0.99) S(0.065 0.035 0.99) !I(CubeY material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_EastBalconyReturnGuard ->
+  [ T(0 0 0) Object(id(EastBalconyReturnGuard) class(Guard) taxonomy(Residence UpperFacade Guard) layer(Envelope)) [
+      [ T(12.6 3.48 -0.99) S(0.04 1.04 0.99) !I(CubeY material(silverblueglass) 0.28 1) ]
+      [ T(12.6 4.52 -0.99) S(0.065 0.035 0.99) !I(CubeY material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_StudyWest ->
+  [ T(0 0 0) Object(id(StudyWest) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(12.55 0 -3.1375) S(0.14 3.24 3.215) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.55 2.32 -5.32) S(0.14 0.92 1.15) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.55 0 -4.7685) S(0.048 2.32 0.047) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(12.55 0 -5.878) S(0.048 2.32 0.034) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(12.55 2.288 -5.32) S(0.05 0.032 1.15) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(12.55 0 -6.2225) S(0.14 3.24 0.655) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_StudyRear ->
+  [ T(0 0 0) Object(id(StudyRear) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(14.4675 0 -6.55) S(3.835 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(16.85 2.32 -6.55) S(0.93 0.92 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(16.4085 0 -6.55) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.298 0 -6.55) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(16.85 2.288 -6.55) S(0.93 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(18.2575 0 -6.55) S(1.885 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GuestHallWall ->
+  [ T(0 0 0) Object(id(GuestHallWall) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(12.6775 0 -8) S(0.355 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.32 2.32 -8) S(0.93 0.92 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.8785 0 -8) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(13.768 0 -8) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(13.32 2.288 -8) S(0.93 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(15.2625 0 -8) S(2.955 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(17.18 2.32 -8) S(0.88 0.92 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(16.7635 0 -8) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.603 0 -8) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.18 2.288 -8) S(0.88 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.87 0 -8) S(0.5 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GuestWest ->
+  [ T(0 0 0) Object(id(GuestWest) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(12.5 0 -10.4) S(0.14 3.24 4.8) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GuestEast ->
+  [ T(0 0 0) Object(id(GuestEast) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(16.18 0 -10.4) S(0.14 3.24 4.8) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_ServicePassage ->
+  [ T(0 0 0) Object(id(ServicePassage) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(18.12 0 -9.19) S(0.14 3.24 2.38) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LaundryFront ->
+  [ T(0 0 0) Object(id(LaundryFront) class(Wall) taxonomy(Residence GroundWalls Wall) layer(Structure)) [
+      [ T(17.1925 0 -10.39) S(2.025 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(18.64 2.32 -10.39) S(0.87 0.92 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(18.2285 0 -10.39) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(19.058 0 -10.39) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(18.64 2.288 -10.39) S(0.87 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(19.1375 0 -10.39) S(0.125 3.24 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_PrimaryGallery ->
+  [ T(0 0 0) Object(id(PrimaryGallery) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(2.01 3.48 -6.55) S(4.02 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(4.52 5.8 -6.55) S(1 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(4.0435 3.48 -6.55) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(5.003 3.48 -6.55) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(4.52 5.768 -6.55) S(1 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(6.485 3.48 -6.55) S(2.93 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RetreatGallery ->
+  [ T(0 0 0) Object(id(RetreatGallery) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(12.8175 3.48 -6.55) S(0.535 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.66 5.8 -6.55) S(1.15 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(13.1085 3.48 -6.55) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(14.218 3.48 -6.55) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(13.66 5.768 -6.55) S(1.15 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(16.7175 3.48 -6.55) S(4.965 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_BathWardrobeDivider ->
+  [ T(0 0 0) Object(id(BathWardrobeDivider) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(5.8 3.48 -4.3) S(0.7 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(6.6 5.8 -4.3) S(0.9 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(6.1735 3.48 -4.3) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(7.033 3.48 -4.3) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(6.6 5.768 -4.3) S(0.9 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(7.5 3.48 -4.3) S(0.9 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_SuiteServiceWall ->
+  [ T(0 0 0) Object(id(SuiteServiceWall) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(5.45 3.48 -3.185) S(0.14 3.29 3.31) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(5.45 5.8 -5.3) S(0.14 0.97 0.92) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(5.45 3.48 -4.8635) S(0.048 2.32 0.047) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(5.45 3.48 -5.743) S(0.048 2.32 0.034) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(5.45 5.768 -5.3) S(0.05 0.032 0.92) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(5.45 3.48 -6.155) S(0.14 3.29 0.79) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_SuiteAtrium ->
+  [ T(0 0 0) Object(id(SuiteAtrium) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(7.95 3.48 -4.04) S(0.14 3.29 5.02) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RetreatAtrium ->
+  [ T(0 0 0) Object(id(RetreatAtrium) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(12.55 3.48 -4.04) S(0.14 3.29 5.02) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RearGallery ->
+  [ T(0 0 0) Object(id(RearGallery) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(2.1275 3.48 -7.95) S(4.255 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(4.72 5.8 -7.95) S(0.93 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(4.2785 3.48 -7.95) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(5.168 3.48 -7.95) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(4.72 5.768 -7.95) S(0.93 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(7.22 3.48 -7.95) S(4.07 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(9.72 5.8 -7.95) S(0.93 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(9.2785 3.48 -7.95) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(10.168 3.48 -7.95) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(9.72 5.768 -7.95) S(0.93 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(10.925 3.48 -7.95) S(1.48 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(12.12 5.8 -7.95) S(0.91 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(11.6885 3.48 -7.95) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(12.558 3.48 -7.95) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(12.12 5.768 -7.95) S(0.91 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(13.605 3.48 -7.95) S(2.06 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(15.1 5.8 -7.95) S(0.93 0.97 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+      [ T(14.6585 3.48 -7.95) S(0.047 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(15.548 3.48 -7.95) S(0.034 2.32 0.048) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(15.1 5.768 -7.95) S(0.93 0.032 0.05) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(17.3825 3.48 -7.95) S(3.635 3.29 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_WestBedroomParty ->
+  [ T(0 0 0) Object(id(WestBedroomParty) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(5.8 3.48 -10.375) S(0.14 3.29 4.85) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_BathWest ->
+  [ T(0 0 0) Object(id(BathWest) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(11.22 3.48 -10.375) S(0.14 3.29 4.85) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_BathEast ->
+  [ T(0 0 0) Object(id(BathEast) class(Wall) taxonomy(Residence UpperWalls Wall) layer(Structure)) [
+      [ T(14.2 3.48 -10.375) S(0.14 3.29 4.85) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_GalleryFlight ->
+  [ T(0 0 0) Object(id(GalleryFlight) class(Stair) taxonomy(Residence Stair Stair) layer(Structure)) [
+      [ T(11.63 0 -1.8425) OpenTreads(18 0.269 3.48/19) ]
+      [ !I(TaperedSweep(samples(11.11 0.04 -1.708 0.065 11.11 3.38 -6.55 0.065) up(1 0 0) segments(8) cap(all)) material(charcoalroughmetal) 1 1) ]
+      [ !I(TaperedSweep(samples(11.11 1.17316 -1.778 0.024 11.11 4.47 -6.55 0.024) up(1 0 0) segments(8) cap(all)) material(walnutwood) 1 1) ]
+      [ T(11.11 0.11316 -1.8425) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 0.47947 -2.3805) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 0.84579 -2.9185) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 1.21211 -3.4565) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 1.57842 -3.9945) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 1.94474 -4.5325) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 2.31105 -5.0705) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 2.67737 -5.6085) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 3.04368 -6.1465) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.11 3.41 -6.54462) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ !I(TaperedSweep(samples(12.15 0.04 -1.708 0.065 12.15 3.38 -6.55 0.065) up(1 0 0) segments(8) cap(all)) material(charcoalroughmetal) 1 1) ]
+      [ !I(TaperedSweep(samples(12.15 1.17316 -1.778 0.024 12.15 4.47 -6.55 0.024) up(1 0 0) segments(8) cap(all)) material(walnutwood) 1 1) ]
+      [ T(12.15 0.11316 -1.8425) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 0.47947 -2.3805) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 0.84579 -2.9185) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 1.21211 -3.4565) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 1.57842 -3.9945) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 1.94474 -4.5325) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 2.31105 -5.0705) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 2.67737 -5.6085) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 3.04368 -6.1465) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(12.15 3.41 -6.54462) S(0.025 1.08 0.025) !I(Cylinder(segments(8 1)) material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_GalleryVoidGuard ->
+  [ T(0 0 0) Object(id(GalleryVoidGuard) class(Glazing) taxonomy(Residence UpperRail Glazing) layer(Envelope)) [
+      [ T(9.49 3.48 -6.57) S(3.02 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.49 4.465 -6.57) S(3.02 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(7.98 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.98667 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.99333 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(11 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.48333 3.53 -6.57) S(0.96467 0.935 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+      [ T(9.49 3.53 -6.57) S(0.96467 0.935 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+      [ T(10.49667 3.53 -6.57) S(0.96467 0.935 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_LandingEndGuard ->
+  [ T(0 0 0) Object(id(LandingEndGuard) class(Glazing) taxonomy(Residence UpperRail Glazing) layer(Envelope)) [
+      [ T(12.39 3.48 -6.57) S(0.28 0.05 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.39 4.465 -6.57) S(0.28 0.055 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.25 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.53 3.48 -6.57) S(0.045 1.04 0.08) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(12.39 3.53 -6.57) S(0.238 0.935 0.018) !I(CubeY material(silverblueglass) 0.18 1) ]
+    ] ]
+
+Part_LivingRug ->
+  [ T(3.5 0 -4.47) Object(id(LivingRug) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      Rug
+    ] ]
+
+Part_LivingSofa ->
+  [ T(3.4 0 -5.5) Object(id(LivingSofa) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      CloudSofa
+    ] ]
+
+Part_LivingChaise ->
+  [ T(1.62 0 -3.92) A(65 1) Object(id(LivingChaise) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      BoucleChair
+    ] ]
+
+Part_LivingAccentChair ->
+  [ T(5.42 0 -3.82) A(-56 1) Object(id(LivingAccentChair) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      BoucleChair
+    ] ]
+
+Part_LivingCoffee ->
+  [ T(3.55 0 -4.18) Object(id(LivingCoffee) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      TravertineTable
+    ] ]
+
+Part_LivingEnd ->
+  [ T(5.31 0 -5.48) Object(id(LivingEnd) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      TerrazzoSideTable
+    ] ]
+
+Part_LivingLamp ->
+  [ T(1.48 0 -5.57) Object(id(LivingLamp) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      ReadingLamp
+    ] ]
+
+Part_LivingPlant ->
+  [ T(0.78 0 -2.3) Object(id(LivingPlant) class(Furniture) taxonomy(Residence G_Living Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_DiningOakTable ->
+  [ T(3.1 0 -9.73) Object(id(DiningOakTable) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      DiningTable
+    ] ]
+
+Part_DiningSideboard ->
+  [ T(0.39 0 -9.55) A(90 1) Object(id(DiningSideboard) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      CrockerySideboard
+    ] ]
+
+Part_DiningFern ->
+  [ T(0.72 0 -12.12) Object(id(DiningFern) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_DiningChairA1 ->
+  [ T(2.23 0 -8.74) A(180 1) Object(id(DiningChairA1) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningChairB1 ->
+  [ T(2.23 0 -10.73) Object(id(DiningChairB1) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningChairA2 ->
+  [ T(3.1 0 -8.74) A(180 1) Object(id(DiningChairA2) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningChairB2 ->
+  [ T(3.1 0 -10.73) Object(id(DiningChairB2) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningChairA3 ->
+  [ T(3.97 0 -8.74) A(180 1) Object(id(DiningChairA3) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningChairB3 ->
+  [ T(3.97 0 -10.73) Object(id(DiningChairB3) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningEndW ->
+  [ T(1.32 0 -9.73) A(90 1) Object(id(DiningEndW) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_DiningEndE ->
+  [ T(4.88 0 -9.73) A(-90 1) Object(id(DiningEndE) class(Furniture) taxonomy(Residence G_Dining Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_FlutedIsland ->
+  [ T(9.06 0 -9.57) Object(id(FlutedIsland) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      KitchenIsland
+    ] ]
+
+Part_HobAndOven ->
+  [ T(8.61 0 -12.34) Object(id(HobAndOven) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      CookRun
+    ] ]
+
+Part_IntegratedFridge ->
+  [ T(11.04 0 -12.27) Object(id(IntegratedFridge) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      ColdStore
+    ] ]
+
+Part_OakPantry ->
+  [ T(12 0 -12.34) Object(id(OakPantry) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      Pantry
+    ] ]
+
+Part_IslandSeat1 ->
+  [ T(8.05 0 -8.62) Object(id(IslandSeat1) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      CounterStool
+    ] ]
+
+Part_IslandPendant1 ->
+  [ T(8.05 2.48 -9.57) Object(id(IslandPendant1) class(Luminaire) taxonomy(Residence G_Fittings Luminaire) layer(Furniture)) [
+      Pendant
+    ] ]
+
+Part_IslandSeat2 ->
+  [ T(9.06 0 -8.62) Object(id(IslandSeat2) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      CounterStool
+    ] ]
+
+Part_IslandPendant2 ->
+  [ T(9.06 2.48 -9.57) Object(id(IslandPendant2) class(Luminaire) taxonomy(Residence G_Fittings Luminaire) layer(Furniture)) [
+      Pendant
+    ] ]
+
+Part_IslandSeat3 ->
+  [ T(10.07 0 -8.62) Object(id(IslandSeat3) class(Furniture) taxonomy(Residence G_Kitchen Furniture) layer(Furniture)) [
+      CounterStool
+    ] ]
+
+Part_IslandPendant3 ->
+  [ T(10.07 2.48 -9.57) Object(id(IslandPendant3) class(Luminaire) taxonomy(Residence G_Fittings Luminaire) layer(Furniture)) [
+      Pendant
+    ] ]
+
+Part_StudioDesk ->
+  [ T(17.63 0 -4.06) A(-90 1) Object(id(StudioDesk) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      Desk
+    ] ]
+
+Part_StudioChair ->
+  [ T(16.88 0 -4.07) A(90 1) Object(id(StudioChair) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      WorkChair
+    ] ]
+
+Part_StudioShelves ->
+  [ T(15.2 0 -6.25) Object(id(StudioShelves) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      BookWall
+    ] ]
+
+Part_StudioLoveseat ->
+  [ T(14.45 0 -2.34) A(180 1) Object(id(StudioLoveseat) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      MossLoveseat
+    ] ]
+
+Part_StudioSide ->
+  [ T(15.82 0 -2.36) Object(id(StudioSide) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      TerrazzoSideTable
+    ] ]
+
+Part_StudioPot ->
+  [ T(18.56 0 -2.27) Object(id(StudioPot) class(Furniture) taxonomy(Residence G_Study Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_VisitorBed ->
+  [ T(14.22 0 -11.48) Object(id(VisitorBed) class(Furniture) taxonomy(Residence G_Guest Furniture) layer(Furniture)) [
+      QueenBed
+    ] ]
+
+Part_VisitorNightstand ->
+  [ T(15.41 0 -11.93) Object(id(VisitorNightstand) class(Furniture) taxonomy(Residence G_Guest Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_VisitorCloset ->
+  [ T(15.73 0 -9.09) A(-90 1) Object(id(VisitorCloset) class(Furniture) taxonomy(Residence G_Guest Furniture) layer(Furniture)) [
+      WardrobePair
+    ] ]
+
+Part_GuestWC ->
+  [ T(16.67 0 -9.97) Object(id(GuestWC) class(Furniture) taxonomy(Residence G_Shower Furniture) layer(Furniture)) [
+      WC
+    ] ]
+
+Part_GuestShower ->
+  [ T(17.57 0 -9.76) Object(id(GuestShower) class(Furniture) taxonomy(Residence G_Shower Furniture) layer(Furniture)) [
+      Shower
+    ] ]
+
+Part_GuestVanity ->
+  [ T(16.52 0 -8.75) A(90 1) Object(id(GuestVanity) class(Furniture) taxonomy(Residence G_Shower Furniture) layer(Furniture)) [
+      Vanity
+    ] ]
+
+Part_Washer ->
+  [ T(16.66 0 -12.37) Object(id(Washer) class(Furniture) taxonomy(Residence G_Laundry Furniture) layer(Furniture)) [
+      Washer
+    ] ]
+
+Part_UtilitySink ->
+  [ T(16.65 0 -11.31) A(90 1) Object(id(UtilitySink) class(Furniture) taxonomy(Residence G_Laundry Furniture) layer(Furniture)) [
+      SinkBench
+    ] ]
+
+Part_LaundryTall ->
+  [ T(18.57 0 -11.72) A(-90 1) Object(id(LaundryTall) class(Furniture) taxonomy(Residence G_Laundry Furniture) layer(Furniture)) [
+      Linen
+    ] ]
+
+Part_FoyerPlant ->
+  [ T(8.39 0 -1.31) Object(id(FoyerPlant) class(Furniture) taxonomy(Residence G_Entry Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_FoyerBench ->
+  [ T(8.49 0 -3.85) A(90 1) Object(id(FoyerBench) class(Furniture) taxonomy(Residence G_Entry Furniture) layer(Furniture)) [
+      SlattedBench
+    ] ]
+
+Part_SuiteBed ->
+  [ T(2.38 3.48 -5.33) Object(id(SuiteBed) class(Furniture) taxonomy(Residence U_Primary Furniture) layer(Furniture)) [
+      KingBed
+    ] ]
+
+Part_SuiteBedsideLeft ->
+  [ T(1.04 3.48 -5.79) Object(id(SuiteBedsideLeft) class(Furniture) taxonomy(Residence U_Primary Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_SuiteBedsideRight ->
+  [ T(3.72 3.48 -5.79) Object(id(SuiteBedsideRight) class(Furniture) taxonomy(Residence U_Primary Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_SuiteArmchair ->
+  [ T(4.57 3.48 -2.57) A(-48 1) Object(id(SuiteArmchair) class(Furniture) taxonomy(Residence U_Primary Furniture) layer(Furniture)) [
+      BoucleChair
+    ] ]
+
+Part_SuiteSide ->
+  [ T(3.87 3.48 -2.55) Object(id(SuiteSide) class(Furniture) taxonomy(Residence U_Primary Furniture) layer(Furniture)) [
+      TerrazzoSideTable
+    ] ]
+
+Part_RobeEast ->
+  [ T(7.58 3.48 -5.35) A(-90 1) Object(id(RobeEast) class(Furniture) taxonomy(Residence U_Dressing Furniture) layer(Furniture)) [
+      WardrobePair
+    ] ]
+
+Part_RobeDrawer ->
+  [ T(6.12 3.48 -6.2) Object(id(RobeDrawer) class(Furniture) taxonomy(Residence U_Dressing Furniture) layer(Furniture)) [
+      Linen
+    ] ]
+
+Part_SuiteShower ->
+  [ T(7.38 3.48 -2.17) A(180 1) Object(id(SuiteShower) class(Furniture) taxonomy(Residence U_Ensuite Furniture) layer(Furniture)) [
+      Shower
+    ] ]
+
+Part_SuiteWC ->
+  [ T(6.45 3.48 -2.02) A(180 1) Object(id(SuiteWC) class(Furniture) taxonomy(Residence U_Ensuite Furniture) layer(Furniture)) [
+      WC
+    ] ]
+
+Part_SuiteVanity ->
+  [ T(5.78 3.48 -2.98) A(90 1) Object(id(SuiteVanity) class(Furniture) taxonomy(Residence U_Ensuite Furniture) layer(Furniture)) [
+      Vanity
+    ] ]
+
+Part_RetreatRug ->
+  [ T(16.12 3.48 -4.48) Object(id(RetreatRug) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      Rug
+    ] ]
+
+Part_RetreatSofa ->
+  [ T(16.2 3.48 -5.8) Object(id(RetreatSofa) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      CloudSofa
+    ] ]
+
+Part_RetreatArmchair ->
+  [ T(18.11 3.48 -3.55) A(-60 1) Object(id(RetreatArmchair) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      BoucleChair
+    ] ]
+
+Part_RetreatMedia ->
+  [ T(13.08 3.48 -3.55) A(90 1) Object(id(RetreatMedia) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      MediaConsole
+    ] ]
+
+Part_RetreatTable ->
+  [ T(16.2 3.48 -4.52) Object(id(RetreatTable) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      TravertineTable
+    ] ]
+
+Part_RetreatShelf ->
+  [ T(18.84 3.48 -5.2) A(-90 1) Object(id(RetreatShelf) class(Furniture) taxonomy(Residence U_Retreat Furniture) layer(Furniture)) [
+      BookWall
+    ] ]
+
+Part_WestBed ->
+  [ T(2.13 3.48 -11.44) Object(id(WestBed) class(Furniture) taxonomy(Residence U_WestBedroom Furniture) layer(Furniture)) [
+      QueenBed
+    ] ]
+
+Part_WestLampTable ->
+  [ T(3.28 3.48 -12.02) Object(id(WestLampTable) class(Furniture) taxonomy(Residence U_WestBedroom Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_WestWardrobe ->
+  [ T(0.43 3.48 -9.42) A(90 1) Object(id(WestWardrobe) class(Furniture) taxonomy(Residence U_WestBedroom Furniture) layer(Furniture)) [
+      WardrobePair
+    ] ]
+
+Part_WestDesk ->
+  [ T(4.75 3.48 -10.22) A(-90 1) Object(id(WestDesk) class(Furniture) taxonomy(Residence U_WestBedroom Furniture) layer(Furniture)) [
+      Desk
+    ] ]
+
+Part_WestChair ->
+  [ T(3.96 3.48 -10.22) A(90 1) Object(id(WestChair) class(Furniture) taxonomy(Residence U_WestBedroom Furniture) layer(Furniture)) [
+      WorkChair
+    ] ]
+
+Part_MiddleBed ->
+  [ T(8.39 3.48 -11.44) Object(id(MiddleBed) class(Furniture) taxonomy(Residence U_MiddleBedroom Furniture) layer(Furniture)) [
+      DoubleBed
+    ] ]
+
+Part_MiddleLampTable ->
+  [ T(9.54 3.48 -12.02) Object(id(MiddleLampTable) class(Furniture) taxonomy(Residence U_MiddleBedroom Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_MiddleWardrobe ->
+  [ T(6.2 3.48 -9.42) A(90 1) Object(id(MiddleWardrobe) class(Furniture) taxonomy(Residence U_MiddleBedroom Furniture) layer(Furniture)) [
+      WardrobePair
+    ] ]
+
+Part_MiddleDesk ->
+  [ T(10.7 3.48 -10.22) A(-90 1) Object(id(MiddleDesk) class(Furniture) taxonomy(Residence U_MiddleBedroom Furniture) layer(Furniture)) [
+      Desk
+    ] ]
+
+Part_MiddleChair ->
+  [ T(9.91 3.48 -10.22) A(90 1) Object(id(MiddleChair) class(Furniture) taxonomy(Residence U_MiddleBedroom Furniture) layer(Furniture)) [
+      WorkChair
+    ] ]
+
+Part_EastBed ->
+  [ T(16.39 3.48 -11.44) Object(id(EastBed) class(Furniture) taxonomy(Residence U_EastBedroom Furniture) layer(Furniture)) [
+      QueenBed
+    ] ]
+
+Part_EastLampTable ->
+  [ T(17.54 3.48 -12.02) Object(id(EastLampTable) class(Furniture) taxonomy(Residence U_EastBedroom Furniture) layer(Furniture)) [
+      Nightstand
+    ] ]
+
+Part_EastWardrobe ->
+  [ T(14.62 3.48 -9.42) A(90 1) Object(id(EastWardrobe) class(Furniture) taxonomy(Residence U_EastBedroom Furniture) layer(Furniture)) [
+      WardrobePair
+    ] ]
+
+Part_EastDesk ->
+  [ T(18.76 3.48 -10.22) A(-90 1) Object(id(EastDesk) class(Furniture) taxonomy(Residence U_EastBedroom Furniture) layer(Furniture)) [
+      Desk
+    ] ]
+
+Part_EastChair ->
+  [ T(17.97 3.48 -10.22) A(90 1) Object(id(EastChair) class(Furniture) taxonomy(Residence U_EastBedroom Furniture) layer(Furniture)) [
+      WorkChair
+    ] ]
+
+Part_FamilyTub ->
+  [ T(13.47 3.48 -11.68) Object(id(FamilyTub) class(Furniture) taxonomy(Residence U_Bath Furniture) layer(Furniture)) [
+      StoneBath
+    ] ]
+
+Part_FamilyWC ->
+  [ T(11.68 3.48 -12.07) Object(id(FamilyWC) class(Furniture) taxonomy(Residence U_Bath Furniture) layer(Furniture)) [
+      WC
+    ] ]
+
+Part_FamilyVanity ->
+  [ T(11.55 3.48 -10.1) A(90 1) Object(id(FamilyVanity) class(Furniture) taxonomy(Residence U_Bath Furniture) layer(Furniture)) [
+      Vanity
+    ] ]
+
+Part_FamilyShower ->
+  [ T(13.65 3.48 -8.62) A(180 1) Object(id(FamilyShower) class(Furniture) taxonomy(Residence U_Bath Furniture) layer(Furniture)) [
+      Shower
+    ] ]
+
+Part_BalconyCafeChair ->
+  [ T(2.55 3.48 -0.8) A(35 1) Object(id(BalconyCafeChair) class(Furniture) taxonomy(Residence U_Balconies Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_BalconyCafeChairTwo ->
+  [ T(4.17 3.48 -0.84) A(-30 1) Object(id(BalconyCafeChairTwo) class(Furniture) taxonomy(Residence U_Balconies Furniture) layer(Furniture)) [
+      BentwoodChair
+    ] ]
+
+Part_BalconyCafeTable ->
+  [ T(3.4 3.48 -0.8) Object(id(BalconyCafeTable) class(Furniture) taxonomy(Residence U_Balconies Furniture) layer(Furniture)) [
+      TerrazzoSideTable
+    ] ]
+
+Part_RetreatBalconyPlant ->
+  [ T(18.54 3.48 -0.88) Object(id(RetreatBalconyPlant) class(Furniture) taxonomy(Residence U_Balconies Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_GuestPrint ->
+  [ T(14.45 1.25 -12.68) Object(id(GuestPrint) class(Artwork) taxonomy(Residence G_Fittings Artwork) layer(Furniture)) [
+      Canvas
+    ] ]
+
+Part_GalleryCanvas ->
+  [ T(2.9 4.61 -7.855) Object(id(GalleryCanvas) class(Artwork) taxonomy(Residence U_Art Artwork) layer(Furniture)) [
+      Canvas
+    ] ]
+
+Part_PrimaryPrint ->
+  [ T(2.4 4.91 -6.462) Object(id(PrimaryPrint) class(Artwork) taxonomy(Residence U_Art Artwork) layer(Furniture)) [
+      Canvas
+    ] ]
+
+Part_StudioPrint ->
+  [ T(18.99 1.33 -5.65) A(-90 1) Object(id(StudioPrint) class(Artwork) taxonomy(Residence G_Fittings Artwork) layer(Furniture)) [
+      Canvas
+    ] ]
+
+Part_GRecessedLamps ->
+  [ T(0 0 0) Object(id(GRecessedLamps) class(Luminaire) taxonomy(Residence G_Fittings Luminaire) layer(Equipment)) [
+      [ T(1.4 3.22 -0.83) Spot ]
+      [ T(1.4 3.22 -3.3) Spot ]
+      [ T(1.4 3.22 -6.1) Spot ]
+      [ T(3.8 3.22 -0.83) Spot ]
+      [ T(3.8 3.22 -3.3) Spot ]
+      [ T(3.8 3.22 -6.1) Spot ]
+      [ T(6.2 3.22 -0.83) Spot ]
+      [ T(6.2 3.22 -3.3) Spot ]
+      [ T(6.2 3.22 -6.1) Spot ]
+      [ T(13.6 3.22 -0.83) Spot ]
+      [ T(13.6 3.22 -3.3) Spot ]
+      [ T(13.6 3.22 -6.1) Spot ]
+      [ T(16.1 3.22 -0.83) Spot ]
+      [ T(16.1 3.22 -3.3) Spot ]
+      [ T(16.1 3.22 -6.1) Spot ]
+      [ T(18.1 3.22 -0.83) Spot ]
+      [ T(18.1 3.22 -3.3) Spot ]
+      [ T(18.1 3.22 -6.1) Spot ]
+    ] ]
+
+Part_URecessedLamps ->
+  [ T(0 0 0) Object(id(URecessedLamps) class(Luminaire) taxonomy(Residence U_Fittings Luminaire) layer(Equipment)) [
+      [ T(1.55 6.748 -2.5) Spot ]
+      [ T(1.55 6.748 -5.52) Spot ]
+      [ T(1.55 6.748 -9.01) Spot ]
+      [ T(1.55 6.748 -11.5) Spot ]
+      [ T(4.45 6.748 -2.5) Spot ]
+      [ T(4.45 6.748 -5.52) Spot ]
+      [ T(4.45 6.748 -9.01) Spot ]
+      [ T(4.45 6.748 -11.5) Spot ]
+      [ T(6.56 6.748 -2.5) Spot ]
+      [ T(6.56 6.748 -5.52) Spot ]
+      [ T(6.56 6.748 -9.01) Spot ]
+      [ T(6.56 6.748 -11.5) Spot ]
+      [ T(13.6 6.748 -2.5) Spot ]
+      [ T(13.6 6.748 -5.52) Spot ]
+      [ T(13.6 6.748 -9.01) Spot ]
+      [ T(13.6 6.748 -11.5) Spot ]
+      [ T(16.44 6.748 -2.5) Spot ]
+      [ T(16.44 6.748 -5.52) Spot ]
+      [ T(16.44 6.748 -9.01) Spot ]
+      [ T(16.44 6.748 -11.5) Spot ]
+      [ T(18.04 6.748 -2.5) Spot ]
+      [ T(18.04 6.748 -5.52) Spot ]
+      [ T(18.04 6.748 -9.01) Spot ]
+      [ T(18.04 6.748 -11.5) Spot ]
+    ] ]
+
+Part_SmokeSensor65 ->
+  [ T(0 0 0) Object(id(SmokeSensor65) class(Detector) taxonomy(Residence G_Fittings Detector) layer(Equipment)) [
+      [ T(6.5 3.2 -2.15) S(0.13 0.035 0.13) !I(Cylinder(segments(20 1)) material(ivorysatinvinyl) 1 1) ]
+    ] ]
+
+Part_SmokeSensor156 ->
+  [ T(0 0 0) Object(id(SmokeSensor156) class(Detector) taxonomy(Residence G_Fittings Detector) layer(Equipment)) [
+      [ T(15.6 3.2 -9.2) S(0.13 0.035 0.13) !I(Cylinder(segments(20 1)) material(ivorysatinvinyl) 1 1) ]
+    ] ]
+
+Part_SmokeSensor44 ->
+  [ T(0 0 0) Object(id(SmokeSensor44) class(Detector) taxonomy(Residence G_Fittings Detector) layer(Equipment)) [
+      [ T(4.45 3.2 -9.43) S(0.13 0.035 0.13) !I(Cylinder(segments(20 1)) material(ivorysatinvinyl) 1 1) ]
+    ] ]
+
+Part_RoofPlant ->
+  [ T(0 0 0) Object(id(RoofPlant) class(MechanicalEquipment) taxonomy(Residence Roof MechanicalEquipment) layer(Equipment)) [
+      [ T(14.35 7 -10.165) S(2.3 0.12 1.13) !I(CubeY material(stonebeigeplaster) 1 1) ]
+      [ T(14.28 7.12 -10.16) S(1.93 0.58 0.86) !I(CubeY material(silversatinmetal) 1 1) ]
+      [ T(13.76 7.7 -10.16) S(0.61 0.03 0.61) !I(Cylinder(segments(28 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(14.79 7.7 -10.16) S(0.61 0.03 0.61) !I(Cylinder(segments(28 1)) material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.18 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.255 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.33 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.405 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.48 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(14.29 7.555 -9.715) S(1.77 0.022 0.035) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.3 7 -2.8) S(0.16 0.28 0.16) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+      [ T(13.1 7 -10.8) S(0.16 0.28 0.16) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+      [ T(17.15 7 -9) S(0.16 0.28 0.16) !I(Cylinder(segments(20 1)) material(brushedmetal) 1 1) ]
+    ] ]
+
+Part_RainwaterWest ->
+  [ T(0 0 0) Object(id(RainwaterWest) class(Downpipe) taxonomy(Residence SiteServices Downpipe) layer(Equipment)) [
+      [ T(0.15 -0.09 -13) S(0.095 7.27 0.095) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_RainwaterEast ->
+  [ T(0 0 0) Object(id(RainwaterEast) class(Downpipe) taxonomy(Residence SiteServices Downpipe) layer(Equipment)) [
+      [ T(19.05 -0.09 -13) S(0.095 7.27 0.095) !I(Cylinder(segments(20 1)) material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_VerandahColumns ->
+  [ T(0 0 0) Object(id(VerandahColumns) class(Column) taxonomy(Residence GroundShell Column) layer(Structure)) [
+      [ T(0.74 0 -1.1) S(0.28 3.22 0.28) !I(Cylinder(segments(20 1)) material(warmwhitematteplaster) 1 1) ]
+      [ T(6.9 0 -1.04) S(0.28 3.22 0.28) !I(Cylinder(segments(20 1)) material(warmwhitematteplaster) 1 1) ]
+      [ T(18.63 0 -1.03) S(0.27 3.22 0.27) !I(Cylinder(segments(20 1)) material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_LanternRoofClosure ->
+  [ T(0 0 0) Object(id(LanternRoofClosure) class(Fascia) taxonomy(Residence Roof Fascia) layer(Envelope)) [
+      [ T(10.25 6.78 -1.535) S(4.62 0.77 0.13) !I(CubeY material(charcoalroughmetal) 1 1) ]
+    ] ]
+
+Part_GardenGround ->
+  [ T(0 0 0) Object(id(GardenGround) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(10.8 -0.36 -6.6) S(26.4 0.23 24.3) !I(CubeY material(mossgreenfabric) 1 1) ]
+    ] ]
+
+Part_WestVerandah ->
+  [ T(0 0 0) Object(id(WestVerandah) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(3.9 -0.125 -0.89) S(8.1 0.125 1.34) !I(CubeY material(stonebeigeplaster) 1 1) ]
+    ] ]
+
+Part_EastVerandah ->
+  [ T(0 0 0) Object(id(EastVerandah) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(15.935 -0.125 -0.89) S(6.77 0.125 1.34) !I(CubeY material(stonebeigeplaster) 1 1) ]
+    ] ]
+
+Part_GardenTerrace ->
+  [ T(0 0 0) Object(id(GardenTerrace) class(Slab) taxonomy(Residence Terrace Slab) layer(Structure)) [
+      [ T(6.2 -0.14 -14.3) S(12.56 0.14 3) !I(CubeY material(stonebeigeplaster) 1 1) ]
+    ] ]
+
+Part_EntryPromenade ->
+  [ T(0 0 0) Object(id(EntryPromenade) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(9.74 -0.131 2.6) S(1.78 0.13 6) !I(CubeY material(stonebeigeplaster) 1 1) ]
+    ] ]
+
+Part_SideDrive ->
+  [ T(0 0 0) Object(id(SideDrive) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(21.815 -0.13 -4.465) S(3.33 0.093 20.17) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]
+
+Part_ServicePath ->
+  [ T(0 0 0) Object(id(ServicePath) class(Slab) taxonomy(Residence Site Slab) layer(Structure)) [
+      [ T(16.33 -0.13 -13.34) S(7.68 0.117 1.08) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]
+
+Part_Pergola ->
+  [ T(0 0 0) Object(id(Pergola) class(ShadeStructure) taxonomy(Residence TerraceCanopy ShadeStructure) layer(Structure)) [
+      [ T(0.4 0 -13.07) S(0.095 2.8 0.095) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(0.4 0 -15.59) S(0.095 2.8 0.095) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.2 0 -13.07) S(0.095 2.8 0.095) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(6.2 0 -15.59) S(0.095 2.8 0.095) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(3.3 2.78 -13.07) S(5.97 0.13 0.14) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(3.3 2.78 -15.59) S(5.97 0.13 0.14) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(0.37 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(0.57929 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(0.78857 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(0.99786 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(1.20714 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(1.41643 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(1.62571 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(1.835 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(2.04429 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(2.25357 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(2.46286 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(2.67214 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(2.88143 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(3.09071 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(3.3 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(3.50929 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(3.71857 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(3.92786 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(4.13714 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(4.34643 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(4.55571 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(4.765 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(4.97429 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(5.18357 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(5.39286 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(5.60214 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(5.81143 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(6.02071 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+      [ T(6.23 2.9 -14.33) S(0.082 0.105 2.79) !I(CubeY material(goldenoakwood) 1 1) ]
+    ] ]
+
+Part_GardenChaise1 ->
+  [ T(8.17 0 -14.12) A(180 1) Object(id(GardenChaise1) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      PatioLounger
+    ] ]
+
+Part_GardenChaise2 ->
+  [ T(9.61 0 -14.12) A(180 1) Object(id(GardenChaise2) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      PatioLounger
+    ] ]
+
+Part_PatioSofa ->
+  [ T(3.16 0 -15.13) Object(id(PatioSofa) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      MossLoveseat
+    ] ]
+
+Part_PatioChair ->
+  [ T(1.06 0 -14.07) A(75 1) Object(id(PatioChair) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      BoucleChair
+    ] ]
+
+Part_PatioTable ->
+  [ T(3.18 0 -14.03) Object(id(PatioTable) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      TravertineTable
+    ] ]
+
+Part_PatioEndTable ->
+  [ T(8.89 0 -14.56) Object(id(PatioEndTable) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      TerrazzoSideTable
+    ] ]
+
+Part_PatioPot ->
+  [ T(5.79 0 -15.07) Object(id(PatioPot) class(Furniture) taxonomy(Residence Terrace Furniture) layer(Furniture)) [
+      PottedLeaf
+    ] ]
+
+Part_GardenGrill ->
+  [ T(0 0 0) Object(id(GardenGrill) class(Appliance) taxonomy(Residence Terrace Appliance) layer(Equipment)) [
+      [ T(11.7 0.04 -14.54) S(0.72 0.84 1.63) !I(CubeY material(walnutwood) 1 1) ]
+      [ T(11.7 0.88 -14.54) S(0.79 0.073 1.71) !I(CubeY material(stonebeigeplaster) 1 1) ]
+      [ T(11.7 1.195 -14.62) A(90 0) !I(Extrude(RoundedRect(0.61 0.82 0.11) 0.24 cap(all)) material(charcoalroughmetal) 1 1) ]
+      [ T(11.3 1.03 -14.64) S(0.052 0.035 0.54) !I(CubeY material(brushedmetal) 1 1) ]
+    ] ]
+
+Part_StreetEdge ->
+  [ T(0 0 0) Object(id(StreetEdge) class(Pavement) taxonomy(Residence Site Pavement) layer(Terrain)) [
+      [ T(0 -0.13 0) A(-90 0) !I(Extrude(Polygon(-2.45 -6.11344 -0.68667 -6.19507 1.07667 -6.25261 2.84 -6.28407 4.60333 -6.2884 6.36667 -6.26543 8.13 -6.21595 9.89333 -6.14166 11.65667 -6.04509 13.42 -5.92955 15.18333 -5.79899 16.94667 -5.65786 18.71 -5.51099 20.47333 -5.36341 22.23667 -5.22016 24 -5.08612 24 -3.85612 22.23667 -3.99016 20.47333 -4.13341 18.71 -4.28099 16.94667 -4.42786 15.18333 -4.56899 13.42 -4.69955 11.65667 -4.81509 9.89333 -4.91166 8.13 -4.98595 6.36667 -5.03543 4.60333 -5.0584 2.84 -5.05407 1.07667 -5.02261 -0.68667 -4.96507 -2.45 -4.88344) 0.055 cap(all)) material(shellgreyplaster) 1 1) ]
+      [ T(0 -0.19 0) A(-90 0) !I(Extrude(Polygon(-2.45 -7.30344 -0.68667 -7.38507 1.07667 -7.44261 2.84 -7.47407 4.60333 -7.4784 6.36667 -7.45543 8.13 -7.40595 9.89333 -7.33166 11.65667 -7.23509 13.42 -7.11955 15.18333 -6.98899 16.94667 -6.84786 18.71 -6.70099 20.47333 -6.55341 22.23667 -6.41016 24 -6.27612 24 -5.08612 22.23667 -5.22016 20.47333 -5.36341 18.71 -5.51099 16.94667 -5.65786 15.18333 -5.79899 13.42 -5.92955 11.65667 -6.04509 9.89333 -6.14166 8.13 -6.21595 6.36667 -6.26543 4.60333 -6.2884 2.84 -6.28407 1.07667 -6.25261 -0.68667 -6.19507 -2.45 -6.11344) 0.055 cap(all)) material(mossgreenfabric) 1 1) ]
+      [ T(0 -0.25 0) A(-90 0) !I(Extrude(Polygon(-2.45 -9.40344 -0.68667 -9.48507 1.07667 -9.54261 2.84 -9.57407 4.60333 -9.5784 6.36667 -9.55543 8.13 -9.50595 9.89333 -9.43166 11.65667 -9.33509 13.42 -9.21955 15.18333 -9.08899 16.94667 -8.94786 18.71 -8.80099 20.47333 -8.65341 22.23667 -8.51016 24 -8.37612 24 -6.27612 22.23667 -6.41016 20.47333 -6.55341 18.71 -6.70099 16.94667 -6.84786 15.18333 -6.98899 13.42 -7.11955 11.65667 -7.23509 9.89333 -7.33166 8.13 -7.40595 6.36667 -7.45543 4.60333 -7.4784 2.84 -7.47407 1.07667 -7.44261 -0.68667 -7.38507 -2.45 -7.30344) 0.085 cap(all)) material(asphaltplaster) 1 1) ]
+    ] ]
+
+Part_WestScallopedFence ->
+  [ T(0 0 0) Object(id(WestScallopedFence) class(Fence) taxonomy(Residence Fence Fence) layer(Envelope)) [
+      [ T(-0.41833 0 4.19544) A(-2.13888 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.86296 -0.09 1.86296 -0.09 1.86296 1.29 1.74296 1.29 1.74296 0.78 1.73843 0.71082 1.72491 0.64283 1.70262 0.57718 1.67196 0.515 1.63344 0.45736 1.58773 0.40523 1.53561 0.35952 1.47796 0.32101 1.41579 0.29034 1.35014 0.26806 1.28214 0.25453 1.21296 0.25 -1.21296 0.25 -1.28214 0.25453 -1.35014 0.26806 -1.41579 0.29034 -1.47796 0.32101 -1.53561 0.35952 -1.58773 0.40523 -1.63344 0.45736 -1.67196 0.515 -1.70262 0.57718 -1.72491 0.64283 -1.73843 0.71082 -1.74296 0.78 -1.74296 1.29 -1.86296 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.73296 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.58227 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.43158 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.28089 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.13019 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.9795 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.82881 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67812 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52742 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37673 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22604 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07535 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07535 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22604 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37673 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52742 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67812 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.82881 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.9795 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.13019 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.28089 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.43158 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.58227 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.73296 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(3.54593 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+      [ T(3.305 0 4.27787) A(-0.34867 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.8617 -0.09 1.8617 -0.09 1.8617 1.29 1.7417 1.29 1.7417 0.78 1.73717 0.71082 1.72364 0.64283 1.70136 0.57718 1.67069 0.515 1.63218 0.45736 1.58647 0.40523 1.53434 0.35952 1.4767 0.32101 1.41452 0.29034 1.34888 0.26806 1.28088 0.25453 1.2117 0.25 -1.2117 0.25 -1.28088 0.25453 -1.34888 0.26806 -1.41452 0.29034 -1.4767 0.32101 -1.53434 0.35952 -1.58647 0.40523 -1.63218 0.45736 -1.67069 0.515 -1.70136 0.57718 -1.72364 0.64283 -1.73717 0.71082 -1.7417 0.78 -1.7417 1.29 -1.8617 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.7317 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.58112 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.43054 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.27995 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.12937 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.97879 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.8282 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67762 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52704 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37646 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22587 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07529 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07529 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22587 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37646 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52704 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67762 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.8282 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.97879 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.12937 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.27995 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.43054 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.58112 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.7317 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(3.5434 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+      [ T(7.02833 0 4.2399) A(1.4948 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.8623 -0.09 1.8623 -0.09 1.8623 1.29 1.7423 1.29 1.7423 0.78 1.73777 0.71082 1.72424 0.64283 1.70196 0.57718 1.67129 0.515 1.63278 0.45736 1.58707 0.40523 1.53494 0.35952 1.4773 0.32101 1.41512 0.29034 1.34947 0.26806 1.28148 0.25453 1.2123 0.25 -1.2123 0.25 -1.28148 0.25453 -1.34947 0.26806 -1.41512 0.29034 -1.4773 0.32101 -1.53494 0.35952 -1.58707 0.40523 -1.63278 0.45736 -1.67129 0.515 -1.70196 0.57718 -1.72424 0.64283 -1.73777 0.71082 -1.7423 0.78 -1.7423 1.29 -1.8623 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.7323 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.58167 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.43103 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.2804 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.12976 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.97913 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.82849 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67786 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52722 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37659 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22595 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07532 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07532 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22595 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37659 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52722 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67786 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.82849 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.97913 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.12976 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.2804 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.43103 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.58167 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.7323 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(3.5446 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+    ] ]
+
+Part_EastScallopedFence ->
+  [ T(0 0 0) Object(id(EastScallopedFence) class(Fence) taxonomy(Residence Fence Fence) layer(Envelope)) [
+      [ T(12.175 0 4.00293) A(3.62128 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.55811 -0.09 1.55811 -0.09 1.55811 1.29 1.43811 1.29 1.43811 0.78 1.43358 0.71082 1.42005 0.64283 1.39777 0.57718 1.3671 0.515 1.32859 0.45736 1.28288 0.40523 1.23075 0.35952 1.17311 0.32101 1.11093 0.29034 1.04529 0.26806 0.97729 0.25453 0.90811 0.25 -0.90811 0.25 -0.97729 0.25453 -1.04529 0.26806 -1.11093 0.29034 -1.17311 0.32101 -1.23075 0.35952 -1.28288 0.40523 -1.32859 0.45736 -1.3671 0.515 -1.39777 0.57718 -1.42005 0.64283 -1.43358 0.71082 -1.43811 0.78 -1.43811 1.29 -1.55811 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.42811 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.27778 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.12746 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.97713 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.8268 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67647 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52615 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37582 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22549 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07516 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07516 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22549 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37582 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52615 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67647 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.8268 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.97713 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.12746 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.27778 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.42811 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(2.93622 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+      [ T(15.285 0 3.78109) A(4.43032 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.55966 -0.09 1.55966 -0.09 1.55966 1.29 1.43966 1.29 1.43966 0.78 1.43513 0.71082 1.4216 0.64283 1.39932 0.57718 1.36865 0.515 1.33014 0.45736 1.28443 0.40523 1.2323 0.35952 1.17466 0.32101 1.11248 0.29034 1.04683 0.26806 0.97884 0.25453 0.90966 0.25 -0.90966 0.25 -0.97884 0.25453 -1.04683 0.26806 -1.11248 0.29034 -1.17466 0.32101 -1.2323 0.35952 -1.28443 0.40523 -1.33014 0.45736 -1.36865 0.515 -1.39932 0.57718 -1.4216 0.64283 -1.43513 0.71082 -1.43966 0.78 -1.43966 1.29 -1.55966 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.42966 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.27917 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.12868 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.97819 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.8277 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67721 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52672 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37623 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22574 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07525 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07525 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22574 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37623 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52672 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67721 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.8277 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.97819 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.12868 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.27917 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.42966 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(2.93932 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+      [ T(18.395 0 3.52743) A(4.772 1) [ T(0 0 -0.092) !I(Extrude(Polygon(-1.56041 -0.09 1.56041 -0.09 1.56041 1.29 1.44041 1.29 1.44041 0.78 1.43587 0.71082 1.42235 0.64283 1.40007 0.57718 1.3694 0.515 1.33089 0.45736 1.28518 0.40523 1.23305 0.35952 1.17541 0.32101 1.11323 0.29034 1.04758 0.26806 0.97959 0.25453 0.91041 0.25 -0.91041 0.25 -0.97959 0.25453 -1.04758 0.26806 -1.11323 0.29034 -1.17541 0.32101 -1.23305 0.35952 -1.28518 0.40523 -1.33089 0.45736 -1.3694 0.515 -1.40007 0.57718 -1.42235 0.64283 -1.43587 0.71082 -1.44041 0.78 -1.44041 1.29 -1.56041 1.29) 0.184 cap(all)) material(warmwhitematteplaster) 1 1) ] [ T(-1.43041 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.27984 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-1.12927 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.9787 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.82813 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.67756 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.52699 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.37642 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.22585 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(-0.07528 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.07528 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.22585 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.37642 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.52699 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.67756 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.82813 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0.9787 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.12927 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.27984 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(1.43041 0.02 -0.102) S(0.051 1.245 0.096) !I(CubeY material(charcoalroughmetal) 1 1) ] [ T(0 1.16 -0.14) S(2.94082 0.034 0.045) !I(CubeY material(charcoalroughmetal) 1 1) ] ]
+    ] ]
+
+Part_EntryGate ->
+  [ T(0 0 0) Object(id(EntryGate) class(Gate) taxonomy(Residence Fence Gate) layer(Envelope)) [
+      [ T(9.755 0.1 4.13833) S(1.62 0.038 0.054) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.755 1.1 4.13833) S(1.62 0.037 0.054) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.98 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.10833 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.23667 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.365 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.49333 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.62167 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.75 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(9.87833 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.00667 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.135 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.26333 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.39167 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.52 0.03 4.13833) S(0.045 1.16 0.07) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.45 0.9 4.20333) S(0.035 0.16 0.035) !I(CubeY material(brushedmetal) 1 1) ]
+    ] ]
+
+Part_WestGardenWall ->
+  [ T(0 0 0) Object(id(WestGardenWall) class(Wall) taxonomy(Residence Fence Wall) layer(Structure)) [
+      [ T(-2.28 -0.13 -7.21886) S(0.14 1.23 22.66229) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_EastGardenWall ->
+  [ T(0 0 0) Object(id(EastGardenWall) class(Wall) taxonomy(Residence Fence Wall) layer(Structure)) [
+      [ T(23.7 -0.13 -7.72596) S(0.14 1.23 21.64807) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_RearGardenWall ->
+  [ T(0 0 0) Object(id(RearGardenWall) class(Wall) taxonomy(Residence Fence Wall) layer(Structure)) [
+      [ T(10.71 -0.13 -18.55) S(25.98 1.43 0.14) !I(CubeY material(warmwhitematteplaster) 1 1) ]
+    ] ]
+
+Part_FrontWestPalm ->
+  [ T(-0.89 -0.13 0.67) Object(id(FrontWestPalm) class(Tree) taxonomy(Residence Planting Tree) layer(Furniture)) [
+      CoastalPalm
+    ] ]
+
+Part_EntrySpecimenPalm ->
+  [ T(6.91 -0.13 1.93) A(38 1) Object(id(EntrySpecimenPalm) class(Tree) taxonomy(Residence Planting Tree) layer(Furniture)) [
+      CoastalPalm
+    ] ]
+
+Part_GardenPalmWest ->
+  [ T(1.66 -0.13 -17.1) A(76 1) Object(id(GardenPalmWest) class(Tree) taxonomy(Residence Planting Tree) layer(Terrain)) [
+      [ S(1.15 1.15 1.15) CoastalPalm ]
+    ] ]
+
+Part_GardenPalmEast ->
+  [ T(15.85 -0.13 -17.13) A(17 1) Object(id(GardenPalmEast) class(Tree) taxonomy(Residence Planting Tree) layer(Terrain)) [
+      [ S(1.25 1.25 1.25) CoastalPalm ]
+    ] ]
+
+Part_StreetBed1 ->
+  [ T(0 0 0) Object(id(StreetBed1) class(PlantingBed) taxonomy(Residence Planting PlantingBed) layer(Terrain)) [
+      [ T(0 -0.12 0) A(-90 0) !I(Extrude(Polygon(-1.97 -3.9279 -0.46714 -3.9936 1.03571 -4.04156 2.53857 -4.0706 4.04143 -4.07999 5.54429 -4.06951 7.04714 -4.0394 8.55 -3.99043 8.55 -3.13043 7.04714 -3.1794 5.54429 -3.20951 4.04143 -3.21999 2.53857 -3.2106 1.03571 -3.18156 -0.46714 -3.1336 -1.97 -3.0679) 0.105 cap(all)) material(darkearthplaster) 1 1) ]
+    ] ]
+
+Part_StreetGrasses1 ->
+  [ T(0 0 0) Object(id(StreetGrasses1) class(ShrubBorder) taxonomy(Residence Planting ShrubBorder) layer(Terrain)) [
+      [ T(-1.81 -0.014 3.4496) A(157.07122 1) S(0.92147 0.92147 0.92147) CoastalShrub ]
+      [ T(-1.36652 -0.014 3.59144) A(98.65819 1) S(0.88635 0.88635 0.88635) CoastalShrub ]
+      [ T(-0.92304 -0.014 3.5011) A(231.16942 1) S(0.93874 0.93874 0.93874) CoastalShrub ]
+      [ T(-0.47957 -0.014 3.62953) A(116.1941 1) S(0.87323 0.87323 0.87323) CoastalShrub ]
+      [ T(-0.03609 -0.014 3.55428) A(70.06001 1) S(0.80756 0.80756 0.80756) CoastalShrub ]
+      [ T(0.40739 -0.014 3.69634) A(164.61449 1) S(0.91364 0.91364 0.91364) CoastalShrub ]
+      [ T(0.85087 -0.014 3.54081) A(230.79441 1) S(0.79953 0.79953 0.79953) CoastalShrub ]
+      [ T(1.29435 -0.014 3.5786) A(304.40889 1) S(0.76329 0.76329 0.76329) CoastalShrub ]
+      [ T(1.73783 -0.014 3.64114) A(67.28314 1) S(1.02336 1.02336 1.02336) CoastalShrub ]
+      [ T(2.1813 -0.014 3.47788) A(61.38573 1) S(0.90427 0.90427 0.90427) CoastalShrub ]
+      [ T(2.62478 -0.014 3.59733) A(148.88051 1) S(0.8688 0.8688 0.8688) CoastalShrub ]
+      [ T(3.06826 -0.014 3.51654) A(215.42183 1) S(0.96736 0.96736 0.96736) CoastalShrub ]
+      [ T(3.51174 -0.014 3.6534) A(280.14128 1) S(0.99503 0.99503 0.99503) CoastalShrub ]
+      [ T(3.95522 -0.014 3.63634) A(92.1135 1) S(0.86331 0.86331 0.86331) CoastalShrub ]
+      [ T(4.3987 -0.014 3.79235) A(256.81873 1) S(1.10551 1.10551 1.10551) CoastalShrub ]
+      [ T(4.84217 -0.014 3.77636) A(155.98113 1) S(0.87916 0.87916 0.87916) CoastalShrub ]
+      [ T(5.28565 -0.014 3.45672) A(101.21349 1) S(1.03648 1.03648 1.03648) CoastalShrub ]
+      [ T(5.72913 -0.014 3.57655) A(275.90671 1) S(1.12427 1.12427 1.12427) CoastalShrub ]
+      [ T(6.17261 -0.014 3.66389) A(213.08822 1) S(1.08128 1.08128 1.08128) CoastalShrub ]
+      [ T(6.61609 -0.014 3.60473) A(227.37308 1) S(0.92202 0.92202 0.92202) CoastalShrub ]
+      [ T(7.05957 -0.014 3.77276) A(167.87384 1) S(0.79442 0.79442 0.79442) CoastalShrub ]
+      [ T(7.50304 -0.014 3.55848) A(130.37927 1) S(1.03231 1.03231 1.03231) CoastalShrub ]
+      [ T(7.94652 -0.014 3.57083) A(137.6569 1) S(0.73969 0.73969 0.73969) CoastalShrub ]
+      [ T(8.39 -0.014 3.41335) A(270.00069 1) S(0.73046 0.73046 0.73046) CoastalShrub ]
+    ] ]
+
+Part_StreetBed2 ->
+  [ T(0 0 0) Object(id(StreetBed2) class(PlantingBed) taxonomy(Residence Planting PlantingBed) layer(Terrain)) [
+      [ T(0 -0.12 0) A(-90 0) !I(Extrude(Polygon(10.93 -3.87739 12.15429 -3.80425 13.37857 -3.72246 14.60286 -3.63336 15.82714 -3.53844 17.05143 -3.43925 18.27571 -3.33743 19.5 -3.23466 19.5 -2.37466 18.27571 -2.47743 17.05143 -2.57925 15.82714 -2.67844 14.60286 -2.77336 13.37857 -2.86246 12.15429 -2.94425 10.93 -3.01739) 0.105 cap(all)) material(darkearthplaster) 1 1) ]
+    ] ]
+
+Part_StreetGrasses2 ->
+  [ T(0 0 0) Object(id(StreetGrasses2) class(ShrubBorder) taxonomy(Residence Planting ShrubBorder) layer(Terrain)) [
+      [ T(11.09 -0.014 3.31616) A(130.38428 1) S(0.8435 0.8435 0.8435) CoastalShrub ]
+      [ T(11.52421 -0.014 3.30317) A(28.65471 1) S(1.1094 1.1094 1.1094) CoastalShrub ]
+      [ T(11.95842 -0.014 3.48568) A(260.65457 1) S(0.94929 0.94929 0.94929) CoastalShrub ]
+      [ T(12.39263 -0.014 3.48776) A(39.72416 1) S(1.04066 1.04066 1.04066) CoastalShrub ]
+      [ T(12.82684 -0.014 3.45587) A(315.06552 1) S(1.10135 1.10135 1.10135) CoastalShrub ]
+      [ T(13.26105 -0.014 3.4585) A(159.31932 1) S(0.99514 0.99514 0.99514) CoastalShrub ]
+      [ T(13.69526 -0.014 3.44064) A(225.05529 1) S(0.77694 0.77694 0.77694) CoastalShrub ]
+      [ T(14.12947 -0.014 3.31643) A(125.8575 1) S(0.8706 0.8706 0.8706) CoastalShrub ]
+      [ T(14.56368 -0.014 3.01708) A(294.19389 1) S(0.83175 0.83175 0.83175) CoastalShrub ]
+      [ T(14.99789 -0.014 3.18974) A(50.7237 1) S(1.07815 1.07815 1.07815) CoastalShrub ]
+      [ T(15.43211 -0.014 2.97221) A(129.93355 1) S(0.87304 0.87304 0.87304) CoastalShrub ]
+      [ T(15.86632 -0.014 3.24033) A(196.7562 1) S(0.80572 0.80572 0.80572) CoastalShrub ]
+      [ T(16.30053 -0.014 3.19933) A(90.57085 1) S(0.93106 0.93106 0.93106) CoastalShrub ]
+      [ T(16.73474 -0.014 3.18616) A(100.58331 1) S(1.08716 1.08716 1.08716) CoastalShrub ]
+      [ T(17.16895 -0.014 3.07786) A(138.96338 1) S(0.89695 0.89695 0.89695) CoastalShrub ]
+      [ T(17.60316 -0.014 3.10403) A(279.09203 1) S(0.88179 0.88179 0.88179) CoastalShrub ]
+      [ T(18.03737 -0.014 2.88616) A(28.5598 1) S(0.80006 0.80006 0.80006) CoastalShrub ]
+      [ T(18.47158 -0.014 3.01888) A(213.63982 1) S(0.82804 0.82804 0.82804) CoastalShrub ]
+      [ T(18.90579 -0.014 2.68723) A(10.66615 1) S(1.06433 1.06433 1.06433) CoastalShrub ]
+      [ T(19.34 -0.014 2.80987) A(289.23108 1) S(0.89101 0.89101 0.89101) CoastalShrub ]
+    ] ]
+
+Part_PathLight1 ->
+  [ T(0 0 0) Object(id(PathLight1) class(Luminaire) taxonomy(Residence Planting Luminaire) layer(Equipment)) [
+      [ T(8.6 -0.13 2.86) S(0.11 0.52 0.11) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(8.6 0.395 2.86) S(0.091 0.069 0.091) !I(CubeY material(warmamberplaster) 1 1) ]
+    ] ]
+
+Part_PathLight2 ->
+  [ T(0 0 0) Object(id(PathLight2) class(Luminaire) taxonomy(Residence Planting Luminaire) layer(Equipment)) [
+      [ T(10.88 -0.13 2.83) S(0.11 0.52 0.11) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(10.88 0.395 2.83) S(0.091 0.069 0.091) !I(CubeY material(warmamberplaster) 1 1) ]
+    ] ]
+
+Part_PathLight3 ->
+  [ T(0 0 0) Object(id(PathLight3) class(Luminaire) taxonomy(Residence Planting Luminaire) layer(Equipment)) [
+      [ T(19.78 -0.13 1.8) S(0.11 0.52 0.11) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(19.78 0.395 1.8) S(0.091 0.069 0.091) !I(CubeY material(warmamberplaster) 1 1) ]
+    ] ]
+
+Part_PathLight4 ->
+  [ T(0 0 0) Object(id(PathLight4) class(Luminaire) taxonomy(Residence Planting Luminaire) layer(Equipment)) [
+      [ T(1.2 -0.13 -15.97) S(0.11 0.52 0.11) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(1.2 0.395 -15.97) S(0.091 0.069 0.091) !I(CubeY material(warmamberplaster) 1 1) ]
+    ] ]
+
+Part_PathLight5 ->
+  [ T(0 0 0) Object(id(PathLight5) class(Luminaire) taxonomy(Residence Planting Luminaire) layer(Equipment)) [
+      [ T(5.78 -0.13 -15.97) S(0.11 0.52 0.11) !I(CubeY material(charcoalroughmetal) 1 1) ]
+      [ T(5.78 0.395 -15.97) S(0.091 0.069 0.091) !I(CubeY material(warmamberplaster) 1 1) ]
+    ] ]
+
+Part_EnsuiteTile ->
+  [ T(0 0 0) Object(id(EnsuiteTile) class(FloorFinish) taxonomy(Residence U_Ensuite FloorFinish) layer(Structure)) [
+      [ T(6.7 3.48 -2.92) S(2.36 0.006 2.62) !I(CubeY material(pearlgreyplaster) 1 1) ]
+      [ T(6.11 3.486 -2.92) S(0.012 0.001 2.62) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(6.7 3.486 -2.92) S(0.012 0.001 2.62) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(7.29 3.486 -2.92) S(0.012 0.001 2.62) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(6.7 3.486 -2.265) S(2.36 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(6.7 3.486 -2.92) S(2.36 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(6.7 3.486 -3.575) S(2.36 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]
+
+Part_FamilyBathTile ->
+  [ T(0 0 0) Object(id(FamilyBathTile) class(FloorFinish) taxonomy(Residence U_Bath FloorFinish) layer(Structure)) [
+      [ T(12.71 3.48 -10.36) S(2.84 0.006 4.68) !I(CubeY material(pearlgreyplaster) 1 1) ]
+      [ T(11.858 3.486 -10.36) S(0.012 0.001 4.68) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.426 3.486 -10.36) S(0.012 0.001 4.68) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.994 3.486 -10.36) S(0.012 0.001 4.68) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(13.562 3.486 -10.36) S(0.012 0.001 4.68) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -8.605) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -9.19) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -9.775) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -10.36) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -10.945) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -11.53) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(12.71 3.486 -12.115) S(2.84 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]
+
+Part_GuestShowerTile ->
+  [ T(0 0 0) Object(id(GuestShowerTile) class(FloorFinish) taxonomy(Residence G_Shower FloorFinish) layer(Structure)) [
+      [ T(17.15 0 -9.195) S(1.8 0.006 2.25) !I(CubeY material(pearlgreyplaster) 1 1) ]
+      [ T(16.85 0.006 -9.195) S(0.012 0.001 2.25) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.45 0.006 -9.195) S(0.012 0.001 2.25) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.15 0.006 -8.6325) S(1.8 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.15 0.006 -9.195) S(1.8 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.15 0.006 -9.7575) S(1.8 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]
+
+Part_UtilityTile ->
+  [ T(0 0 0) Object(id(UtilityTile) class(FloorFinish) taxonomy(Residence G_Laundry FloorFinish) layer(Structure)) [
+      [ T(17.675 0 -11.58) S(2.85 0.006 2.24) !I(CubeY material(pearlgreyplaster) 1 1) ]
+      [ T(16.82 0.006 -11.58) S(0.012 0.001 2.24) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.39 0.006 -11.58) S(0.012 0.001 2.24) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.96 0.006 -11.58) S(0.012 0.001 2.24) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(18.53 0.006 -11.58) S(0.012 0.001 2.24) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.675 0.006 -11.02) S(2.85 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.675 0.006 -11.58) S(2.85 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+      [ T(17.675 0.006 -12.14) S(2.85 0.001 0.012) !I(CubeY material(shellgreyplaster) 1 1) ]
+    ] ]

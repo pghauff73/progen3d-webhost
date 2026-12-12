@@ -1,0 +1,30 @@
+Start -> ModernCarParametricObjectModel(MCP_OMv1)
+
+ModernCarParametricObjectModel(modelId) ->
+    CoordinateFrame(MCPVehicleFrame)
+    SourceManifest(MCSMv1SourceManifest)
+    FamilyDefinition(ModernCarFamilyV1)
+    GenerationPolicy(MediumDeterministicPolicy)
+    GenerateFamilyRealizations(ModernCarFamilyV1)
+
+VariantDefinition(reference) ->
+    VehiclePackageParameters(...)
+    VehicleWheelParameters(...)
+    VehicleStyleParameters(...)
+    VehiclePowertrainIntent(AWD Combustion)
+    ParametricBodyDefinition(
+        LowerBodyField(...)
+        GreenhouseField(...)
+        FenderField(...)
+        WheelhouseDifference(...)
+        Blend(SmoothMinimum 7.0)
+    )
+
+GenerateVariantRealization(reference) ->
+    EvaluateImplicitField(reference)
+    ExtractIsoSurface(0)
+    ExtractCharacterCurves()
+    ExtractBodySections()
+    GenerateObservations(front side top rear oppositeSide)
+    ValidateParametricRealization()
+    AdaptToMvp26()

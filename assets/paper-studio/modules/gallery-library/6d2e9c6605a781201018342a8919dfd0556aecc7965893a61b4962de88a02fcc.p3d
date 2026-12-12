@@ -1,0 +1,9 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> Building
+
+Building -> Podium Shaft Roof
+Podium -> [ S(5 0.6 5) !I(Cube material(darkslatesmoothstone) 1 0.5) ]
+Shaft -> [ T(0 0.6 0) S(3 6 3) !I(Cube material(silverbluepolishedmetal) 1 0.28) ]
+Roof -> [ T(0 6.6 0) S(3.5 0.35 3.5) !I(Cube material(bluewhiteshinysmoothmetal) 1 0.25) ]

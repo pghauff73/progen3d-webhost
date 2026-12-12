@@ -1,0 +1,25 @@
+# ProGen3D gallery edition
+# Example: 304 hollow hemisphere bowl
+# Source and validation details are in the gallery.
+
+# Curved primitive example for the current desktop runtime.
+
+Start ->
+[
+    !I(
+        Sphere(
+            radial(0.84 1)
+            clip(0 1 0 0 positive)
+            topology(shell)
+            close(none)
+        )
+        material(offwhiteceramic)
+        alpha(1)
+        texscale(0.3)
+    )
+]
+
+
+# Studio design study: Start · local Y scale at emission.
+# Comparison applies a local Y-scale factor of 1.125. The Gallery edition selector opens either version.
+# Explore Start · local Y scale at emission using the tested comparison setting.

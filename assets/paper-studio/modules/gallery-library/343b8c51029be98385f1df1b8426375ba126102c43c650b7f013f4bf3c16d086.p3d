@@ -1,0 +1,6 @@
+# Progen3D example grammar
+# Current-parser example.
+
+Start -> G(0 0 -1 0) Heavy Light
+Heavy -> [ T(-2 2 0) M(10) S(1 1 1) I(Cube material(charcoalroughmetal) 1 0.3) ]
+Light -> [ T(2 2 0) M(0.5) S(1 1 1) I(Cube material(offwhiteceramic) 1 0.3) ]

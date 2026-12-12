@@ -1,0 +1,76 @@
+# Thermostat hysteresis | 12 s playback of one thermal cycle.
+# Start arguments: playback phase, lower threshold, upper threshold (degrees C).
+# Raise upper threshold from 52 to 64. See the duration bars and the wider loop.
+# Heater equilibrium 92 C, ambient 20 C, thermal time constant 10 model seconds.
+Start -> Thermostat(cycle(t,12) 38 64)
+
+Thermostat(phase low high) ->
+    LogRatios(phase low high 1*(high-low)/(184-low-high) 1*(high-low)/(high+low-40))
+
+# ln(r) = 2*sum(y^(2j+1)/(2j+1)), y = (r-1)/(r+1).
+# Evaluate both duration logarithms with 14 terms. Multiply by tau=10.
+LogRatios(phase low high heat cool) ->
+    LogSeries(0 phase low high heat*heat cool*cool heat cool 0 0)
+
+LogSeries(j phase low high hs cs ht ct sumH sumC) ->
+    ?(j<14) LogSeries(j+1 phase low high hs cs ht*hs ct*cs
+                      sumH+ht/(2*j+1) sumC+ct/(2*j+1)) :
+    Cycle(phase low high 20*sumH 20*sumC)
+
+Cycle(phase low high onTime offTime) ->
+    Frame(6.6*(low-30)/44-0.86 6.6*(high-30)/44-0.86 onTime offTime)
+    ThermalState(phase*(onTime+offTime) low high onTime)
+
+# Exponential heating towards 92 C, or cooling towards 20 C.
+ThermalState(modelTime low high onTime) ->
+    ?(modelTime<onTime)
+        Readout(92-(92-low)*2.718281828459045^(-modelTime/10) 1) :
+        Readout(20+(high-20)*2.718281828459045^(-(modelTime-onTime)/10) 0)
+
+Frame(xLow xHigh onTime offTime) ->
+    [ T(0 -0.30 0) S(10.42 0.30 7.04)
+      I(Cube material(charcoalroughmetal) 1 0.5) ]
+    [ T(2.04 0 -0.32) S(5.96 0.12 4.70)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    [ T(-2.72 0 -0.77) S(2.37 0.34 2.32)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    Fins(6)
+    [ T(-2.57 0 2.31) S(4.55 0.13 0.72)
+      I(Cube material(darkslatesmoothstone) 1 0.5) ]
+    DurationBars(onTime/4.0 offTime/4.0)
+    [ T(0 0.147 -1.56)
+      I(SweepDisk(path(xLow 0 0 xHigh 0 0) radius(0.025) segments(8) cap(all))
+        material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.147 0.92)
+      I(SweepDisk(path(xLow 0 0 xHigh 0 0) radius(0.025) segments(8) cap(all))
+        material(cyanneonglowingactive) 1 0.5) ]
+    Threshold(xLow)
+    Threshold(xHigh)
+
+Fins(n) n ->
+    [ T(-3.61+Fins_count*0.356 0.34 -0.77) S(0.096 0.31 1.93)
+      I(Cube material(steelshinyroughmetal) 1 0.5) ]
+
+DurationBars(heat cool) ->
+    [ T(-4.66+heat/2 0.13 2.31) S(heat 0.14 0.32)
+      I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(-4.66+heat+cool/2 0.13 2.31) S(cool 0.14 0.32)
+      I(Cube material(cyanneonglowingactive) 1 0.5) ]
+
+Threshold(x) ->
+    [ T(x 0.147 0)
+      I(SweepDisk(path(0 0 -1.56 0 0 0.92) radius(0.019) segments(8) cap(all))
+        material(steelshinyroughmetal) 1 0.5) ]
+
+Readout(temperature heating) ->
+    [ T(6.6*(temperature-30)/44 0.147 0) T(-0.86 0 0.92-2.48*heating)
+      Lamp(0.25 0.25 heating) ]
+    [ T(-2.72 0.641 -0.77)
+      Lamp(0.47 0.13 heating) ]
+
+Lamp(diameter height heating) ->
+    [ S(diameter height diameter)
+      ?(heating>0) Hot : Cool ]
+
+Hot -> I(Cylinder(segments(32)) material(ambermetalpolished) 1 0.5)
+Cool -> I(Cylinder(segments(32)) material(cyanneonglowingactive) 1 0.5)

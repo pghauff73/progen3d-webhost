@@ -1,0 +1,59 @@
+# Differential-drive rover | 12 s | one circular lap, no-slip wheel phases.
+# Edit orbit radius from 3.30 to 2.20. Both settings close all wheel markers.
+# Wheel radius 0.55, half track 0.55. Their ratio makes the closed counts integral.
+Start -> Course(360*cycle(t,12) 3.30)
+
+Course(angle radius) ->
+    [ T(0 -0.22 0) S(8.83 0.22 8.83)
+      I(Cylinder(segments(128)) material(charcoalroughmetal) 1 0.5) ]
+    [ T(0 0.003 0) S(8.69 0.038 8.69)
+      I(Cylinder(segments(128)) material(darkslatesmoothstone) 1 0.5) ]
+    [ T(0 0.043 0) S(2*radius-1.10 0.019 2*radius-1.10) InnerLane ]
+    [ T(0 0.043 0) S(2*radius+1.10 0.019 2*radius+1.10) OuterLane ]
+    [ T(0 0.043 0) S(2*radius 0.013 2*radius) Guide ]
+    Radials(12 radius)
+    [ A(-angle 1) T(radius 0.591 0) Rover(angle radius) ]
+
+Radials(n radius) n ->
+    [ A(360*Radials_count/n 1) T(radius 0.044 0)
+      S(1.41 0.014 0.018) Steel ]
+
+Guide ->
+    I(Cylinder(segments(128) radial(0.997 1) topology(shell) close(all))
+      material(steelshinyroughmetal) 1 0.5)
+InnerLane ->
+    I(Cylinder(segments(128) radial(0.990 1) topology(shell) close(all))
+      material(cyanneonglowingactive) 1 0.5)
+OuterLane ->
+    I(Cylinder(segments(128) radial(0.993 1) topology(shell) close(all))
+      material(purplemattepaint) 1 0.5)
+
+Rover(angle r) ->
+    [ T(0 -0.153 0) S(0.81 0.30 1.52)
+      I(Cube material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.150 0.045) S(0.59 0.130 0.97) Steel ]
+    [ T(0 0.282 0.019) S(0.46 0.075 0.46)
+      I(Cylinder(segments(24)) material(ambermetalpolished) 1 0.5) ]
+    [ T(0 0.169 0.694) S(0.24 0.095 0.12)
+      I(Cube material(cyanneonglowingactive) 1 0.5) ]
+    [ T(-0.55 0 0) A(angle*(r-0.55)/0.55 0) Wheel(-1) ]
+    [ T(0.55 0 0) A(angle*(r+0.55)/0.55 0) Wheel(1) ]
+
+Wheel(side) ->
+    [ A(-90 2) T(0 -0.119 0) S(1.10 0.238 1.10)
+      I(Cylinder(segments(64)) material(charcoalroughmetal) 1 0.5) ]
+    [ A(-90 2) T(0 side*0.120-0.018 0) S(0.83 0.036 0.83) Hub(side) ]
+    [ T(side*0.144 0.32 0) S(0.094 0.092 0.094)
+      I(Sphere(segments(20 12)) material(ambermetalpolished) 1 0.5) ]
+    [ T(side*0.144 0 0) S(0.18 0.075 0.18)
+      I(Sphere(segments(16 8)) material(steelshinyroughmetal) 1 0.5) ]
+
+Hub(side) -> ?(side<0) InnerHub : OuterHub
+InnerHub -> I(Cylinder(segments(32)) material(cyanneonglowingactive) 1 0.5)
+OuterHub -> I(Cylinder(segments(32)) material(purplemattepaint) 1 0.5)
+Steel -> I(Cube material(steelshinyroughmetal) 1 0.5)
+
+
+# Studio design study: Course · radial segments.
+# Nominal 128; comparison 126. The Gallery edition selector opens either version.
+# Explore Course · radial segments using the tested comparison setting.
