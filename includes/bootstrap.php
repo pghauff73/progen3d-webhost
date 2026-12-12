@@ -878,7 +878,7 @@ function render_header(string $title, string $active = '', array $options = []):
       <?php if ($extraHead !== ''): ?>
         <?= $extraHead ?>
       <?php endif; ?>
-      <link rel="stylesheet" href="assets/paper.css?v=082">
+      <link rel="stylesheet" href="assets/paper.css?v=083">
     </head>
     <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?> data-page="<?= e($active !== '' ? $active : 'page') ?>" data-auth="<?= $user ? '1' : '0' ?>">
       <header class="site-header">
@@ -1004,7 +1004,8 @@ function render_footer(): void
       </script>
       <script type="module" src="assets/firebase-client.js"></script>
       <script type="module" src="assets/firebase-auth-pages.js"></script>
-      <script src="assets/site.js?v=082"></script>
+      <script src="assets/paper-studio/studio-waves.js"></script>
+      <script src="assets/site.js?v=083"></script>
     </body>
     </html>
     <?php

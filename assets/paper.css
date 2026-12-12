@@ -260,3 +260,5 @@ body.editor-integrated-page .editor-stage #editorConsoleOutput { background: var
   .editor-caret-readout { top: auto; bottom: 8px; }
   body.editor-integrated-page .header-shell > .btn { min-height: 44px; min-width: 0; flex: 0 1 auto !important; width: auto !important; }
 }
+
+.studio-ink{position:fixed;z-index:9999;pointer-events:none!important;overflow:visible;user-select:none;contain:layout style;transform-origin:center}

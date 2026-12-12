@@ -12,3 +12,25 @@
 .site-source pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
 .site-source button { position: sticky; top: 0; background: #e6dbff; color: #43257b; }
 .site-preview .studio-stage-header::before { content: ""; width: 3rem; }
+.site-studio #siteRender, #renderSheet button {
+  border-radius: 16px; background: var(--lavender); color: #493073;
+  min-height: 40px; padding: 0 11px; font-weight: 650; border: 1px solid white;
+}
+.site-studio #siteRender { margin-left: auto; }
+.site-studio .studio-header .studio-icon-button { margin-left: 0; }
+#renderSheet { width: min(94%, 390px); max-height: 90dvh; overflow: auto; }
+#renderSheet .studio-row label { display: grid; width: 100%; gap: 4px; }
+#renderSheet select { width: 100%; min-width: 0; min-height: 40px; }
+#renderSheet #hdrStatus { display: block; background: var(--mint-bg); padding: 10px; border-radius: 12px; }
+@media (max-width: 360px), (max-height: 620px) and (orientation: landscape) {
+  .site-studio .studio-header { gap: 4px; padding-inline: 6px; }
+  .site-studio .studio-brand { font-size: 16px; }
+  .site-studio .studio-logo { display: none; }
+}
+#renderSheet .studio-panel-head { position: sticky; top: -18px; z-index: 1; background: var(--paper); }
+#renderSheet .studio-row { margin-block: 6px; }
+@media (min-width: 540px) {
+  #renderSheet { width: min(94%, 580px); }
+  #renderSheet #studioRenderSettings { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 12px; }
+  #renderSheet .studio-row, #renderSheet label { min-width: 0; }
+}

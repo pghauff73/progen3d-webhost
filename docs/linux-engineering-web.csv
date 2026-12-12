@@ -1,0 +1,78 @@
+Linux engineering path,Native worker outcome,Parts,EPG or SIC codes,First diagnostic excerpt
+additive-manufacturing/cartesianprinter-26d9f982/CartesianPrinter.p3d,rejected,,,Rule is missing a '->' production arrow.
+additive-manufacturing/ender-3/ender3-bearing-pair-1c33e31b/Ender3_Bearing_Pair.p3d,dependency unavailable,,,Line 1 · Unknown database reference · printers/ender3-v1-factory@1.0.0#400202004
+additive-manufacturing/ender-3/ender3-carriage-harness-0-82-eb2bfb29/Ender3_Carriage_Harness_0.82.p3d,built,4,,
+additive-manufacturing/ender-3/ender3-v1-all-parts-283fd3f3/Ender3_V1_All_Parts.grammar,rejected,,,Instance syntax requires a material argument.
+additive-manufacturing/ender-3/ender3-v1-y-axis-bed-platform-mesh95-c7195887/Ender3_V1_Y_Axis_Bed_Platform_Mesh95.p3d,built,204,,
+additive-manufacturing/ender-3/ender3-x-axis-f5ed2400/Ender3_X_Axis.p3d,built,2265,,
+additive-manufacturing/ender-3/ender3-y-hires-animated-overview-944c6518/Ender3_Y_HiRes_Animated_Overview.p3d,built,159,,
+additive-manufacturing/ender-3/ender3-y-hires-roller-4b07c929/Ender3_Y_HiRes_Roller.p3d,built,1,,
+additive-manufacturing/ender-3/ender3-y-m2-4-belt-animated-30481008/Ender3_Y_M2_4_Belt_Animated.p3d,built,89,,
+additive-manufacturing/ender-3/ender3-y-m2-5-belt-dynamics-58afb132/Ender3_Y_M2_5_Belt_Dynamics.p3d,built,89,,
+additive-manufacturing/ender-3/ender3-y-m2-5-unified-dynamics-overview-18481fd1/Ender3_Y_M2_5_Unified_Dynamics_Overview.p3d,built,159,,
+additive-manufacturing/ender-3/ender3-y-m2-6-animated-diagnostics-9ec5d996/Ender3_Y_M2_6_Animated_Diagnostics.p3d,built,173,,
+additive-manufacturing/ender-3/ender3-y-m2-6-low-lod-08b0dd3d/Ender3_Y_M2_6_Low_LOD.p3d,built,25,,
+additive-manufacturing/ender-3/ender3-y-m2-7-synthetic-demo-91586087/Ender3_Y_M2_7_SYNTHETIC_Demo.p3d,built,173,,
+additive-manufacturing/ender-3/ender3-y-m23-unified-animated-overview-75498c82/Ender3_Y_M23_Unified_Animated_Overview.p3d,built,70,,
+additive-manufacturing/ender-3/ender3-y-ultrares-bed-spring-92ab5bed/Ender3_Y_UltraRes_Bed_Spring.p3d,built,1,,
+additive-manufacturing/ender-3/nema17-engineering-24ae8f7e/NEMA17_Engineering.p3d,built,371,,
+additive-manufacturing/ender-3/progen3d-ender3-v1-detailed-5b78e966/ProGen3D_Ender3_V1_Detailed.p3d,built,2081,,
+additive-manufacturing/ender-3/xcarriage-belt-nema17-419577d2/XCarriage_Belt_NEMA17.p3d,built,667,,
+automotive/exported-models/mcsmv1-modern-car-family-4048deeb/MCSMv1_Modern_Car_Family.p3d,rejected,,,Undefined rule reference 'SAEVehicleReferenceFrame'.
+automotive/exported-models/mcsmv2-modern-car-family-669d6bf5/MCSMv2_Modern_Car_Family.p3d,rejected,,,Undefined rule reference 'VehicleReferenceFrame'.
+automotive/exported-models/mvpv2-5-bonnet-only-69bb3268/MVPv2_5_Bonnet_Only.p3d,rejected,,,Spatial declaration requires a named field.
+automotive/kinematic-previews/mcsmv22-aero-closed-preview-2d7ed02b/MCSMv22_aero_Closed_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-aero-open-preview-78894d0b/MCSMv22_aero_Open_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-closed-family-preview-6967f6fb/MCSMv22_Closed_Family_Preview.p3d,built,20,,
+automotive/kinematic-previews/mcsmv22-crossover-closed-preview-77143a28/MCSMv22_crossover_Closed_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-crossover-open-preview-cbc63229/MCSMv22_crossover_Open_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-engineering-family-preview-12622682/MCSMv22_Engineering_Family_Preview.p3d,built,20,,
+automotive/kinematic-previews/mcsmv22-reference-closed-preview-e78e5ec9/MCSMv22_reference_Closed_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-reference-open-preview-7fcefb68/MCSMv22_reference_Open_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-track-closed-preview-a09e6ddc/MCSMv22_track_Closed_Preview.p3d,built,5,,
+automotive/kinematic-previews/mcsmv22-track-open-preview-d06cc5c6/MCSMv22_track_Open_Preview.p3d,built,5,,
+automotive/vehicle-family/mcsmv2-modern-car-family-d6cfa5aa/MCSMv2_Modern_Car_Family.p3d,rejected,,,Undefined rule reference 'VehicleReferenceFrame'.
+contact-mechanics/gear-surface-transfer-798dee1c/gear_surface_transfer.p3d,rejected,,,Undefined rule reference 'ContactShaft'.
+contact-mechanics/surface-contact-transfer-4ae1d77f/surface_contact_transfer.p3d,rejected,,,Undefined rule reference 'ElasticModulus'.
+devices/recentengineeringdevices-2cb2876b/RecentEngineeringDevices.p3d,rejected,,,"Invalid rule argument expression 'thermalClosed(ambient,watts,capacity,offG,onG,closeK,openK)': unsupported function 'thermalClosed'."",""s"
+electrical-machines/axialflux-22c84e29/AxialFlux.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/brusheddc-3996c818/BrushedDC.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/gappedfieldcoil-187324f4/GappedFieldCoil.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/inductioncage-5503d54f/InductionCage.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/inductionspinup-dd7d9a1c/InductionSpinUp.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/radialinrunner-dececddc/RadialInrunner.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/radialoutrunner-92450b1f/RadialOutrunner.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/reactionwheel-635d4d4f/ReactionWheel.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+electrical-machines/sixstepoutrunner-a628f79c/SixStepOutrunner.p3d,rejected,,,Undefined rule reference 'MagnetWire'.
+energy-power/epg-v1/ComponentLibrary.p3d,rejected,,,Profile2D outer loop polygons cannot contain collinear vertex triples. Expansion path: Start -> EPGAssembly.
+energy-power/epg-v1/MixedDomains.p3d,rejected,,,Profile2D outer loop polygons cannot contain collinear vertex triples. Expansion path: Start -> EPGAssembly.
+energy-power/epg-v1/PoweredMotor.p3d,rejected,,,Profile2D outer loop polygons cannot contain collinear vertex triples. Expansion path: Start -> EPGAssembly.
+exported-studies/animated-procedural-materials-e722e40f/Animated_Procedural_Materials.p3d,built,6,,
+exported-studies/copperleaf-a79706e9/Copperleaf.p3d,built,117,,
+exported-studies/lantern-walk-garden-64058a79/Lantern_Walk_Garden.p3d,built,4376,,
+exported-studies/m3-pose-printing-fd16535b/M3_Pose_printing.grammar,rejected,,,Instance syntax requires a material argument.
+exported-studies/m5-base-262-parts-e37f4376/M5_Base_262_Parts.grammar,rejected,,,Instance syntax requires a material argument.
+exported-studies/orange-dome-house-b909c8ac/Orange_Dome_House.p3d,built,623,,
+exported-studies/popular-objects-collection-2098023b/Popular_Objects_Collection.p3d,built,152,,
+exported-studies/procedural-material-catalogue-bfbb45d8/Procedural_Material_Catalogue.p3d,built,24,,
+exported-studies/recent-engineering-inventions-ccee3d84/Recent_Engineering_Inventions.p3d,built,468,,
+exported-studies/registered-mesh-example-b3f7d848/Registered_Mesh_Example.p3d,built,1,,
+exported-studies/rotating-rings-888d0a9f/Rotating_Rings.p3d,built,2210,,
+exported-studies/sage-childrens-bedroom-914b840e/Sage_Childrens_Bedroom.p3d,built,320,,
+exported-studies/speech-48x64-9a79be88/speech_48x64.p3d,rejected,,,Rule 'Speech' could not be parsed. Near '('.
+exported-studies/tesseract-4d-0cad6c22/Tesseract_4D.p3d,built,32,,
+exported-studies/two-brackets-bf7646ab/Two_Brackets.p3d,rejected,,,Grammar execution error: No generated mesh provider recognizes key 'Bracket'.
+flexible-bodies/wirebeltsheet-cc8349b5/WireBeltSheet.p3d,built,3,,
+fluid-dynamics/airflow/ductedfanstand-9640958e/DuctedFanStand.p3d,built,27,,
+fluid-dynamics/airflow/fancart-c1adfe0d/FanCart.p3d,built,1,,
+fluid-dynamics/airflow/offsetfan-dff5ff9e/OffsetFan.p3d,built,1,,
+materials-and-tolerances/bonded-coupon-94e329c3/bonded-coupon.p3d,built,2,,
+materials-and-tolerances/coupon-0bfc94ea/coupon.p3d,built,1,,
+materials-and-tolerances/cylindrical-fit-06ef295a/cylindrical-fit.p3d,built,4,,
+mechanisms/coaxialringdisplay-ce058e30/CoaxialRingDisplay.p3d,rejected,,,Undefined rule reference 'CoaxialDrive'.
+mechanisms/pinrollermembers-61e82586/PinRollerMembers.p3d,rejected,,,Undefined rule reference 'PinRollerMember'.
+solid-integrity/sic-v1/ContactPass.p3d,built,2,,
+solid-integrity/sic-v1/ContactWarn.p3d,built,2,,
+solid-integrity/sic-v1/OpenMeshWarning.p3d,built,1,,
+surface-relief/patterns/cellular-composition-02-337f4faf/cellular_composition_02.p3d,rejected,,,"Grammar execution error: Requested closed shape is not watertight after topology analysis: 10 boundary edges and 0 nonmanifold edges."",""s"
+surface-relief/patterns/dual-surface-cellular-43149fe0/dual_surface_cellular.p3d,rejected,,,"Grammar execution error: Requested closed shape is not watertight after topology analysis: 14 boundary edges and 0 nonmanifold edges."",""s"

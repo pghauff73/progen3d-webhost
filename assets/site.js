@@ -822,3 +822,6 @@
     });
   });
 })();
+
+// The same interaction feedback runs independently in each Studio frame.
+if (typeof makeStudioWaves === 'function') makeStudioWaves(document, window);

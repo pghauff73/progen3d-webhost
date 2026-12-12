@@ -28,6 +28,36 @@
     });
     $('studioSaved').after(expand);
   }
+  // Move the live controls so settings, events and HDR fallback status stay in sync.
+  const render = document.createElement('button');
+  render.type = 'button';
+  render.id = 'siteRender';
+  render.textContent = 'Render';
+  render.setAttribute('aria-haspopup', 'dialog');
+  render.setAttribute('aria-controls', 'renderSheet');
+  $('studioSaved').after(render);
+  const sheet = document.createElement('dialog');
+  sheet.id = 'renderSheet';
+  sheet.className = 'studio-settings';
+  sheet.setAttribute('aria-labelledby', 'renderTitle');
+  sheet.innerHTML = `<div class="studio-panel-head"><h2 id="renderTitle">Render</h2>
+    <button type="button" autofocus>Done</button></div>`;
+  $('studioSettings').after(sheet);
+  const settings = $('studioRenderSettings');
+  const status = $('hdrStatus');
+  const marker = document.createComment('Render settings');
+  settings.before(marker);
+  render.onclick = () => {
+    sheet.append(status, settings);
+    sheet.showModal();
+    studioUI.wave('render-open', 'camera', 'renderTitle');
+  };
+  sheet.querySelector('button').onclick = () => sheet.close();
+  sheet.addEventListener('close', () => {
+    marker.after(settings, status);
+    render.focus({preventScroll: true});
+    studioUI.wave('render-close', 'command', render, {inward: true});
+  });
   if (!editable) {
     document.body.classList.add('site-preview');
     source.readOnly = true;
