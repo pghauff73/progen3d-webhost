@@ -1,0 +1,18 @@
+# Comares | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Comares.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Arch ] [ Neck ] [ Shade ] ]
+
+Arch -> [
+ [  !I(TaperedSweep(samples(-0.233 0 0 0.085 -0.233 0.167982 0 0.085 -0.228523 0.200367 0 0.085 -0.215264 0.231508 0 0.085 -0.193732 0.260207 0 0.085 -0.164756 0.285362 0 0.085 -0.129448 0.306006 0 0.085 -0.089165 0.321346 0 0.085 -0.045456 0.330793 0 0.085 -0 0.333982 0 0.085 0.045456 0.330793 0 0.085 0.089165 0.321346 0 0.085 0.129448 0.306006 0 0.085 0.164756 0.285362 0 0.085 0.193732 0.260207 0 0.085 0.215264 0.231508 0 0.085 0.228523 0.200367 0 0.085 0.233 0.167982 0 0.085 0.233 0 0 0.085) up(0 0 1) segments(12) cap(all)) material(amberwarmwood) 1 1) ]
+]
+
+Neck -> [
+ [  !I(TaperedSweep(samples(0 0.362 0 0.103 0 0.46 0 0.044 0 0.61 0 0.034) up(0 0 1) segments(32) cap(all)) material(amberwarmwood) 1 1) ]
+]
+
+Shade -> [
+ [  !I(TaperedSweep(samples(0 0.59 0 0.226367 0 1 0 0.126765) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]

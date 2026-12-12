@@ -1,0 +1,44 @@
+# Labradorite | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Labradorite.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Band ] [ Shoulders ] [ Bezel ] [ Cabochon ] [ Halo ] ]
+
+Band -> [
+ [  !I(TaperedSweep(samples(0.291892 0.001168 0 0.039952 0.288125 0.046758 0 0.039952 0.277282 0.091199 0 0.039952 0.259628 0.133401 0 0.039952 0.235597 0.172326 0 0.039952 0.20578 0.207019 0 0.039952 0.170909 0.236627 0 0.039952 0.131841 0.260423 0 0.039952 0.089534 0.277824 0 0.039952 0.045028 0.2884 0 0.039952 -0.000584 0.291894 0 0.039952 -0.046181 0.288218 0 0.039952 -0.090644 0.277463 0 0.039952 -0.132881 0.259894 0 0.039952 -0.171854 0.235941 0 0.039952 -0.206607 0.206194 0 0.039952 -0.236285 0.171382 0 0.039952 -0.260159 0.132361 0 0.039952 -0.277644 0.090089 0 0.039952 -0.28831 0.045605 0 0.039952 -0.291894 -0 0 0.039952 -0.28831 -0.045605 0 0.039952 -0.277644 -0.090089 0 0.039952 -0.260159 -0.132361 0 0.039952 -0.236285 -0.171382 0 0.039952 -0.206607 -0.206194 0 0.039952 -0.171854 -0.235941 0 0.039952 -0.132881 -0.259894 0 0.039952 -0.090644 -0.277463 0 0.039952 -0.046181 -0.288218 0 0.039952 -0.000584 -0.291894 0 0.039952 0.045028 -0.2884 0 0.039952 0.089534 -0.277824 0 0.039952 0.131841 -0.260423 0 0.039952 0.170909 -0.236627 0 0.039952 0.20578 -0.207019 0 0.039952 0.235597 -0.172326 0 0.039952 0.259628 -0.133401 0 0.039952 0.277282 -0.091199 0 0.039952 0.288125 -0.046758 0 0.039952 0.291892 -0.001168 0 0.039952) up(0 0 1) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+Shoulders -> [
+ [  !I(TaperedSweep(samples(-0.271462 0.11 0 0.039952 -0.239353 0.235 -0.09 0.032 -0.200896 0.348894 -0.133094 0.041) up(1 0 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.271462 0.11 0 0.039952 -0.239353 0.235 0.09 0.032 -0.200896 0.348894 0.133094 0.041) up(1 0 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.271462 0.11 0 0.039952 0.239353 0.235 -0.09 0.032 0.200896 0.348894 -0.133094 0.041) up(1 0 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.271462 0.11 0 0.039952 0.239353 0.235 0.09 0.032 0.200896 0.348894 0.133094 0.041) up(1 0 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+Bezel -> [
+ [  !I(TaperedSweep(samples(0 0.278894 0 0.25112 0 0.368894 0 0.25112) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+Cabochon -> [
+ [ T(0 0.373894 0) S(0.389236 0.195435 0.389236) !I(Sphere(segments(24 14)) material(blackmatteplastic) 1 1) ]
+]
+
+Halo -> [
+ [ T(0.223497 0.392894 0) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.206484 0.392894 0.085529) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.158036 0.392894 0.158036) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.085529 0.392894 0.206484) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0 0.392894 0.223497) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.085529 0.392894 0.206484) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.158036 0.392894 0.158036) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.206484 0.392894 0.085529) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.223497 0.392894 0) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.206484 0.392894 -0.085529) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.158036 0.392894 -0.158036) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0.085529 0.392894 -0.206484) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(-0 0.392894 -0.223497) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.085529 0.392894 -0.206484) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.158036 0.392894 -0.158036) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [ T(0.206484 0.392894 -0.085529) S(0.065 0.066 0.065) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]

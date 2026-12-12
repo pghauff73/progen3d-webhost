@@ -1,0 +1,14 @@
+# Mantle | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Mantle.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Pedestal ] [ Diffuser ] ]
+
+Pedestal -> [
+ [  !I(TaperedSweep(samples(0 0 0 0.233088 0 0.773246 0 0.125017) up(0 0 1) segments(32) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+Diffuser -> [
+ [  !I(TaperedSweep(samples(0 0.773246 0 0.125017 0 0.918 0 0.228 0 0.96 0 0.20862 0 1 0 0.062) up(0 0 1) segments(9) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]

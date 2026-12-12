@@ -1,0 +1,20 @@
+# Ojai | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Ojai.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Shelves ] [ Posts ] ]
+
+Shelves -> [
+ [ T(0 0.064 0) S(1.526406 0.039022 0.298318) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.358 0) S(1.526406 0.039022 0.298318) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.652 0) S(1.526406 0.039022 0.298318) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.946 0) S(1.526406 0.039022 0.298318) !I(Cube material(amberwarmwood) 1 1) ]
+]
+
+Posts -> [
+ [  !I(TaperedSweep(samples(-0.521 0 -0.116344 0.016781 -0.521 1 -0.116344 0.016781) up(0 0 1) segments(12) cap(all)) material(amberwarmwood) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.521 0 0.116344 0.016781 -0.521 1 0.116344 0.016781) up(0 0 1) segments(12) cap(all)) material(amberwarmwood) 1 1) ]
+ [  !I(TaperedSweep(samples(0.521 0 -0.116344 0.016781 0.521 1 -0.116344 0.016781) up(0 0 1) segments(12) cap(all)) material(amberwarmwood) 1 1) ]
+ [  !I(TaperedSweep(samples(0.521 0 0.116344 0.016781 0.521 1 0.116344 0.016781) up(0 0 1) segments(12) cap(all)) material(amberwarmwood) 1 1) ]
+]

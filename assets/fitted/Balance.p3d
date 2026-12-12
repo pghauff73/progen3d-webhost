@@ -1,0 +1,28 @@
+# Balance | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Balance.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Stand ] [ Lever ] [ Counterweight ] [ Bell ] ]
+
+Stand -> [
+ [  !I(TaperedSweep(samples(-0.31 0 0 0.0035 -0.285 0.01 -0.096 0.0035 -0.081 0.01 -0.096 0.0035 -0.162 0.4456 0 0.0035) up(1 0 0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.31 0 0 0.0035 -0.285 0.01 0.096 0.0035 -0.081 0.01 0.096 0.0035 -0.162 0.4456 0 0.0035) up(1 0 0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.081 0.01 -0.096 0.0035 -0.081 0.01 0.096 0.0035) up(0 1 0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+Lever -> [
+ [  !I(TaperedSweep(samples(-0.362 0.4706 0 0.007 -0.17 0.4456 0 0.007 0.225 0.91 0 0.007 0.445 1 0 0.007) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.248 0.4456 0 0.006 -0.177 0.6056 0 0.006 -0.07 0.5196 0 0.006) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.16 0.4456 0 0.006 -0.16 0.5956 0 0.006) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.362 0.4706 0 0.002 0.225 0.91 0 0.002) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0.445 1 0 0.005 0.445 0.91 0 0.005) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+Counterweight -> [
+ [  !I(TaperedSweep(samples(-0.283 0.1756 0 0.051883 -0.283 0.2056 0 0.051153 -0.283 0.4306 0 0.005) up(0 0 1) segments(32) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+Bell -> [
+ [  !I(TaperedSweep(samples(0.445 0.779 0 0.071 0.445 0.886 0 0.0568 0.445 0.914 0 0.03905 0.445 0.922 0 0.011) up(0 0 1) segments(32) cap(all)) material(blackmatteplastic) 1 1) ]
+]

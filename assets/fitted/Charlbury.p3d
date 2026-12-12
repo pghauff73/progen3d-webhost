@@ -1,0 +1,30 @@
+# Charlbury | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Charlbury.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Stem ] [ Arms ] ]
+
+Stem -> [
+ [  !I(TaperedSweep(samples(0 0.95 0 0.071 0 1 0 0.071) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.087 0 0.008 0 0.96 0 0.008) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+Arms -> [
+ [  !I(TaperedSweep(samples(0.01 0.087 0 0.009 0.221866 0.047 0 0.009 0.357848 0.087 0 0.009 0.357848 0.1717 0 0.009) up(0 0 -1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0.357848 0.1717 0 0.094644 0.357848 0.3417 0 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0.007071 0.087 0.007071 0.009 0.156883 0.047 0.156883 0.009 0.253037 0.087 0.253037 0.009 0.253037 0.1717 0.253037 0.009) up(0.707107 0 -0.707107) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0.253037 0.1717 0.253037 0.094644 0.253037 0.3417 0.253037 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.087 0.01 0.009 0 0.047 0.221866 0.009 0 0.087 0.357848 0.009 0 0.1717 0.357848 0.009) up(1 0 -0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.1717 0.357848 0.094644 0 0.3417 0.357848 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.007071 0.087 0.007071 0.009 -0.156883 0.047 0.156883 0.009 -0.253037 0.087 0.253037 0.009 -0.253037 0.1717 0.253037 0.009) up(0.707107 0 0.707107) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.253037 0.1717 0.253037 0.094644 -0.253037 0.3417 0.253037 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.01 0.087 0 0.009 -0.221866 0.047 0 0.009 -0.357848 0.087 0 0.009 -0.357848 0.1717 0 0.009) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.357848 0.1717 0 0.094644 -0.357848 0.3417 0 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.007071 0.087 -0.007071 0.009 -0.156883 0.047 -0.156883 0.009 -0.253037 0.087 -0.253037 0.009 -0.253037 0.1717 -0.253037 0.009) up(-0.707107 0 0.707107) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.253037 0.1717 -0.253037 0.094644 -0.253037 0.3417 -0.253037 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0 0.087 -0.01 0.009 -0 0.047 -0.221866 0.009 -0 0.087 -0.357848 0.009 -0 0.1717 -0.357848 0.009) up(-1 0 0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0 0.1717 -0.357848 0.094644 -0 0.3417 -0.357848 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0.007071 0.087 -0.007071 0.009 0.156883 0.047 -0.156883 0.009 0.253037 0.087 -0.253037 0.009 0.253037 0.1717 -0.253037 0.009) up(-0.707107 0 -0.707107) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0.253037 0.1717 -0.253037 0.094644 0.253037 0.3417 -0.253037 0.074769) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]

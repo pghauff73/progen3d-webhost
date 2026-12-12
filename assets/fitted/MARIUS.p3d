@@ -1,0 +1,17 @@
+# MARIUS | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/MARIUS.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Disc ] [ BentLegs ] ]
+
+Disc -> [
+ [  !I(TaperedSweep(samples(0 0.94242 0 0.430742 0 1 0 0.430742) up(0 0 1) segments(32) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+BentLegs -> [
+ [  !I(TaperedSweep(samples(0.464089 0 0 0.021982 0.396282 0.862 0 0.021982 0.379053 0.917 0 0.021982 0.327364 0.95 0 0.021982 0.04 0.95 0 0.021982) up(0 0 -1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0 0.464089 0.021982 0 0.862 0.396282 0.021982 0 0.917 0.379053 0.021982 0 0.95 0.327364 0.021982 0 0.95 0.04 0.021982) up(1 0 -0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.464089 0 0 0.021982 -0.396282 0.862 0 0.021982 -0.379053 0.917 0 0.021982 -0.327364 0.95 0 0.021982 -0.04 0.95 0 0.021982) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+ [  !I(TaperedSweep(samples(-0 0 -0.464089 0.021982 -0 0.862 -0.396282 0.021982 -0 0.917 -0.379053 0.021982 -0 0.95 -0.327364 0.021982 -0 0.95 -0.04 0.021982) up(-1 0 0) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+]

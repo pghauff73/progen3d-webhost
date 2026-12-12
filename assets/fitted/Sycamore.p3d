@@ -1,0 +1,46 @@
+# Sycamore | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Sycamore.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Axis ] [ TierA ] [ TierB ] [ TierC ] [ TierD ] [ TierE ] ]
+
+Axis -> [
+ [  !I(TaperedSweep(samples(0 0.95 0 0.071 0 1 0 0.071) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.149 0 0.008 0 0.96 0 0.008) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+TierA -> [
+ [  !I(TaperedSweep(samples(0.003 0.149 0 0.022 0.312718 0.149 0 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(0.312718 0.111 0) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.003 0.149 0 0.022 -0.312718 0.149 0 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(-0.312718 0.111 0) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+TierB -> [
+ [  !I(TaperedSweep(samples(0.002276 0.241 0.001954 0.022 0.237288 0.241 0.203684 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(0.237288 0.203 0.203684) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.002276 0.241 -0.001954 0.022 -0.237288 0.241 -0.203684 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(-0.237288 0.203 -0.203684) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+TierC -> [
+ [  !I(TaperedSweep(samples(0.000455 0.333 0.002965 0.022 0.047386 0.333 0.309107 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(0.047386 0.295 0.309107) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.000455 0.333 -0.002965 0.022 -0.047386 0.333 -0.309107 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(-0.047386 0.295 -0.309107) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+TierD -> [
+ [  !I(TaperedSweep(samples(-0.001586 0.425 0.002546 0.022 -0.165375 0.425 0.265412 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(-0.165375 0.387 0.265412) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0.001586 0.425 -0.002546 0.022 0.165375 0.425 -0.265412 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(0.165375 0.387 -0.265412) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+TierE -> [
+ [  !I(TaperedSweep(samples(-0.002862 0.517 0.000899 0.022 -0.298357 0.517 0.093678 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(-0.298357 0.479 0.093678) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0.002862 0.517 -0.000899 0.022 0.298357 0.517 -0.093678 0.04) up(0 1 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [ T(0.298357 0.479 -0.093678) S(0.065871 0.065871 0.065871) !I(Sphere(segments(24 14)) material(oatmealbeigeroughcloth) 1 1) ]
+]

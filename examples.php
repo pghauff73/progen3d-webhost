@@ -17,6 +17,7 @@ render_header('Examples', 'examples');
       <?php else: ?>
         <a class="btn btn-primary" href="login.php">Login to use editor</a>
       <?php endif; ?>
+      <a class="btn btn-secondary" href="fitted.php">Fitted grammars</a>
       <a class="btn btn-secondary" href="reference.php">View reference</a>
     </div>
   </section>

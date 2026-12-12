@@ -1,0 +1,23 @@
+# Cabri | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Cabri.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Body ] [ Panels ] ]
+
+Body -> [
+ [ T(0 0.5 -0.139912) S(1.044 1 0.04156) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(-0.50122 0.5 0) S(0.04156 1 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0.50122 0.5 0) S(0.04156 1 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.04 0) S(1.044 0.04156 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.48 0) S(1.044 0.04156 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.725 0) S(1.044 0.04156 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.974 0) S(1.044 0.04156 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(-0.24 0.26 0) S(0.027014 0.42 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0 0.26 0) S(0.027014 0.42 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(0.24 0.26 0) S(0.027014 0.42 0.279824) !I(Cube material(amberwarmwood) 1 1) ]
+]
+
+Panels -> [
+ [ T(0 0.75 0.139912) S(1.044 0.5 0.013299) !I(Cube material(oatmealbeigeroughcloth) 1 1) ]
+]

@@ -1,0 +1,29 @@
+# Split | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Split.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Upholstery ] [ Rails ] ]
+
+Upholstery -> [
+ [ T(-0.3975 0.104 0) S(0.26235 0.052 0.296) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(-0.3975 0.1915 -0.124) S(0.26235 0.127 0.05) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(-0.1325 0.104 0) S(0.26235 0.052 0.296) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(-0.1325 0.1915 -0.124) S(0.26235 0.127 0.05) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.1325 0.104 0) S(0.26235 0.052 0.296) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.1325 0.1915 -0.124) S(0.26235 0.127 0.05) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.3975 0.104 0) S(0.26235 0.052 0.296) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.3975 0.1915 -0.124) S(0.26235 0.127 0.05) !I(Cube material(blackmatteplastic) 1 1) ]
+]
+
+Rails -> [
+ [ T(0 0.078 -0.148) S(1.06 0.013 0.012) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(-0.4558 0.039 -0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.039 -0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.4558 0.039 -0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.078 0.148) S(1.06 0.013 0.012) !I(Cube material(amberwarmwood) 1 1) ]
+ [ T(-0.4558 0.039 0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.039 0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.4558 0.039 0.148) S(0.009 0.078 0.009) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.14584 -0.153) S(1.06 0.015 0.01) !I(Cube material(amberwarmwood) 1 1) ]
+]

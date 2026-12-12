@@ -1,0 +1,18 @@
+# Maro | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Maro.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Vessel ] [ Shade ] [ Handle ] ]
+
+Vessel -> [
+ [  !I(TaperedSweep(samples(0 0 0 0.224051 0 0.035 0 0.254603 0 0.122 0 0.259695 0 0.236 0 0.231689 0 0.312 0 0.183314 0 0.36 0 0.170584 0 0.405962 0 0.17313) up(0 0 1) segments(32) cap(all)) material(blackmatteplastic) 1 1) ]
+]
+
+Shade -> [
+ [  !I(TaperedSweep(samples(0 0.405962 0 0.269528 0 1 0 0.19406) up(0 0 1) segments(32) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+Handle -> [
+ [  !I(TaperedSweep(samples(0.134 0.36 0 0.021 0.3 0.373 0 0.021 0.339 0.319 0 0.021 0.337 0.244 0 0.021 0.218 0.073 0 0.021) up(0 0 1) segments(12) cap(all)) material(blackmatteplastic) 1 1) ]
+]

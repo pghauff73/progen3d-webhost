@@ -1,0 +1,17 @@
+# LACK | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/LACK.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Tabletop ] [ Legs ] ]
+
+Tabletop -> [
+ [ T(0 0.938026 0) S(1.076338 0.123948 1.076338) !I(Cube material(blackmatteplastic) 1 1) ]
+]
+
+Legs -> [
+ [ T(-0.491188 0.438026 -0.491188) S(0.093962 0.876052 0.093962) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(-0.491188 0.438026 0.491188) S(0.093962 0.876052 0.093962) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.491188 0.438026 -0.491188) S(0.093962 0.876052 0.093962) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.491188 0.438026 0.491188) S(0.093962 0.876052 0.093962) !I(Cube material(blackmatteplastic) 1 1) ]
+]

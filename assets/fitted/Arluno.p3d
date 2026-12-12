@@ -1,0 +1,82 @@
+# Arluno | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/Arluno.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Chain ] [ DiscsA ] [ DiscsB ] [ DiscsC ] [ DiscsD ] ]
+
+Chain -> [
+ [  !I(TaperedSweep(samples(0 0.95 0 0.071 0 1 0 0.071) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.525 0 0.008 0 0.96 0 0.008) up(0 0 1) segments(32) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.525 0 0.008 0 0.092 0 0.008) up(0 0 1) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+]
+
+DiscsA -> [
+ [  !I(TaperedSweep(samples(0 0.158 0 0.004 0.084444 0.158 0 0.004 0.084444 0.112 0 0.004) up(0 0 -1) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.075444 0.112 0 0.071267 0.093444 0.112 0 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.158 0 0.004 0 0.158 0.084444 0.004 0 0.112 0.084444 0.004) up(1 0 -0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.112 0.075444 0.071267 0 0.112 0.093444 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.158 0 0.004 -0.084444 0.158 0 0.004 -0.084444 0.112 0 0.004) up(0 0 1) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.075444 0.112 0 0.071267 -0.093444 0.112 0 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.158 0 0.004 -0 0.158 -0.084444 0.004 -0 0.112 -0.084444 0.004) up(-1 0 0) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0 0.112 -0.075444 0.071267 -0 0.112 -0.093444 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+DiscsB -> [
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 0.133159 0.264486 0.095063 0.004 0.133159 0.218486 0.095063 0.004) up(0.581035 0 -0.813878) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.125834 0.218486 0.089834 0.071267 0.140484 0.218486 0.100293 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 0.026938 0.264486 0.161378 0.004 0.026938 0.218486 0.161378 0.004) up(0.986353 0 -0.164645) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.025456 0.218486 0.1525 0.071267 0.028419 0.218486 0.170255 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 -0.095063 0.264486 0.133159 0.004 -0.095063 0.218486 0.133159 0.004) up(0.813878 0 0.581035) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.089834 0.218486 0.125834 0.071267 -0.100293 0.218486 0.140484 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 -0.161378 0.264486 0.026938 0.004 -0.161378 0.218486 0.026938 0.004) up(0.164645 0 0.986353) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.1525 0.218486 0.025456 0.071267 -0.170255 0.218486 0.028419 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 -0.133159 0.264486 -0.095063 0.004 -0.133159 0.218486 -0.095063 0.004) up(-0.581035 0 0.813878) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.125834 0.218486 -0.089834 0.071267 -0.140484 0.218486 -0.100293 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 -0.026938 0.264486 -0.161378 0.004 -0.026938 0.218486 -0.161378 0.004) up(-0.986353 0 0.164645) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.025456 0.218486 -0.1525 0.071267 -0.028419 0.218486 -0.170255 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 0.095063 0.264486 -0.133159 0.004 0.095063 0.218486 -0.133159 0.004) up(-0.813878 0 -0.581035) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.089834 0.218486 -0.125834 0.071267 0.100293 0.218486 -0.140484 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.264486 0 0.004 0.161378 0.264486 -0.026938 0.004 0.161378 0.218486 -0.026938 0.004) up(-0.164645 0 -0.986353) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.1525 0.218486 -0.025456 0.071267 0.170255 0.218486 -0.028419 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+DiscsC -> [
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 0.05714 0.370971 0.166387 0.004 0.05714 0.324971 0.166387 0.004) up(0.945784 0 -0.324796) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.054217 0.324971 0.157875 0.071267 0.060063 0.324971 0.174899 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 -0.051573 0.370971 0.168196 0.004 -0.051573 0.324971 0.168196 0.004) up(0.956066 0 0.293152) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.048934 0.324971 0.159591 0.071267 -0.054211 0.324971 0.176801 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 -0.140586 0.370971 0.10576 0.004 -0.140586 0.324971 0.10576 0.004) up(0.601163 0 0.799126) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.133394 0.324971 0.100349 0.071267 -0.147779 0.324971 0.11117 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 -0.175901 0.370971 0.002927 0.004 -0.175901 0.324971 0.002927 0.004) up(0.016636 0 0.999862) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.166902 0.324971 0.002777 0.071267 -0.1849 0.324971 0.003076 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 -0.144027 0.370971 -0.101024 0.004 -0.144027 0.324971 -0.101024 0.004) up(-0.574245 0 0.818684) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.136659 0.324971 -0.095856 0.071267 -0.151395 0.324971 -0.106192 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 -0.05714 0.370971 -0.166387 0.004 -0.05714 0.324971 -0.166387 0.004) up(-0.945784 0 0.324796) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.054217 0.324971 -0.157875 0.071267 -0.060063 0.324971 -0.174899 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 0.051573 0.370971 -0.168196 0.004 0.051573 0.324971 -0.168196 0.004) up(-0.956066 0 -0.293152) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.048934 0.324971 -0.159591 0.071267 0.054211 0.324971 -0.176801 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 0.140586 0.370971 -0.10576 0.004 0.140586 0.324971 -0.10576 0.004) up(-0.601163 0 -0.799126) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.133394 0.324971 -0.100349 0.071267 0.147779 0.324971 -0.11117 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 0.175901 0.370971 -0.002927 0.004 0.175901 0.324971 -0.002927 0.004) up(-0.016636 0 -0.999862) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.166902 0.324971 -0.002777 0.071267 0.1849 0.324971 -0.003076 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.370971 0 0.004 0.144027 0.370971 0.101024 0.004 0.144027 0.324971 0.101024 0.004) up(0.574245 0 -0.818684) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.136659 0.324971 0.095856 0.071267 0.151395 0.324971 0.106192 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]
+
+DiscsD -> [
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 -0.03211 0.477457 0.107916 0.004 -0.03211 0.431457 0.107916 0.004) up(0.958471 0 0.285189) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.029543 0.431457 0.09929 0.071267 -0.034677 0.431457 0.116543 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 -0.104393 0.477457 0.04218 0.004 -0.104393 0.431457 0.04218 0.004) up(0.374627 0 0.927175) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.096048 0.431457 0.038808 0.071267 -0.112737 0.431457 0.045552 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 -0.098065 0.477457 -0.055319 0.004 -0.098065 0.431457 -0.055319 0.004) up(-0.491319 0 0.87098) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.090227 0.431457 -0.050897 0.071267 -0.105904 0.431457 -0.05974 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 -0.017893 0.477457 -0.111161 0.004 -0.017893 0.431457 -0.111161 0.004) up(-0.987292 0 0.158919) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(-0.016463 0.431457 -0.102276 0.071267 -0.019323 0.431457 -0.120047 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 0.075753 0.477457 -0.083297 0.004 0.075753 0.431457 -0.083297 0.004) up(-0.739814 0 -0.672812) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.069698 0.431457 -0.076639 0.071267 0.081809 0.431457 -0.089956 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 0.112356 0.477457 0.007291 0.004 0.112356 0.431457 0.007291 0.004) up(0.064759 0 -0.997901) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.103375 0.431457 0.006709 0.071267 0.121337 0.431457 0.007874 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+ [  !I(TaperedSweep(samples(0 0.477457 0 0.004 0.064352 0.477457 0.092389 0.004 0.064352 0.431457 0.092389 0.004) up(0.820567 0 -0.571551) segments(12) cap(all)) material(goldpolishedmetal) 1 1) ]
+ [  !I(TaperedSweep(samples(0.059208 0.431457 0.085004 0.071267 0.069496 0.431457 0.099774 0.071267) up(0 1 0) segments(20) cap(all)) material(oatmealbeigeroughcloth) 1 1) ]
+]

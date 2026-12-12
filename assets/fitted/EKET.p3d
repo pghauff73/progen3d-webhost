@@ -1,0 +1,14 @@
+# EKET | Y up, front +Z. Relative dimensions.
+# Edit Start multipliers for width, height and depth. Keep them positive.
+# Measured image overlap and camera poses are in measurements/EKET.json
+Start -> Fitted(1 1 1)
+
+Fitted(width height depth) -> [ S(width height depth) [ Cabinet ] ]
+
+Cabinet -> [
+ [ T(-0.484 0.5 0) S(0.052 1 0.9042) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.026 0) S(0.916 0.052 0.9042) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0.484 0.5 0) S(0.052 1 0.9042) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.974 0) S(0.916 0.052 0.9042) !I(Cube material(blackmatteplastic) 1 1) ]
+ [ T(0 0.5 -0.4261) S(0.916 0.896 0.052) !I(Cube material(blackmatteplastic) 1 1) ]
+]

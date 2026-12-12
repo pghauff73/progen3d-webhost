@@ -11,6 +11,7 @@ render_header('Gallery', 'gallery');
       <h1>Gallery</h1>
       <p class="page-intro">Browse grammars that have been published from private workspaces and preview them directly in the live scene viewer below.</p>
     </div>
+    <a class="btn btn-secondary" href="fitted.php">Fitted grammars</a>
     <?php if (current_user()): ?>
       <a class="btn btn-primary" href="editor.php">Create new piece</a>
     <?php else: ?>

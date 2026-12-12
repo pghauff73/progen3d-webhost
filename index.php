@@ -49,6 +49,7 @@ render_header('Home', 'home');
     <div class="knowledge-grid">
       <a class="panel" href="docs.php"><strong>Documentation</strong><p>Follow a model from its first rule to publication.</p></a>
       <a class="panel" href="reference.php"><strong>Grammar reference</strong><p>Look up operators, parameters and transforms.</p></a>
+      <a class="panel" href="fitted.php"><strong>Fitted grammars</strong><p>Download furniture, lighting and jewellery models for ProGen3D Desktop.</p></a>
       <a class="panel" href="examples.php"><strong>Examples</strong><p>Try a working grammar and change one rule at a time.</p></a>
     </div>
   </section>
