@@ -9,9 +9,6 @@
   const getOptionalElement = (id) => document.getElementById(id);
 
   const sourceInput          = getRequiredElement('editorSourceInput');
-  const highlightLayer       = getRequiredElement('editorHighlightLayer');
-  const codePane             = getRequiredElement('editorCodePane');
-  const wordWrapButton       = getRequiredElement('editorWordWrapBtn');
   const consoleOutput        = getRequiredElement('editorConsoleOutput');
   const runButton            = getRequiredElement('editorRunBtn');
   const clearButton          = getRequiredElement('editorClearBtn');
@@ -23,31 +20,12 @@
   const referenceHeader      = getOptionalElement('refHead');
   const referenceToggleLabel = getOptionalElement('refToggleLabel');
 
-  if (!sourceInput || !highlightLayer || !runButton || !clearButton) return;
-
-  function hasSmartEditor() {
-    return !!(window.SmartEditor && typeof window.SmartEditor.refresh === 'function');
-  }
+  if (!sourceInput || !runButton || !clearButton) return;
 
   function setStatus(message, tone = 'ready') {
     if (!statusBadge) return;
     statusBadge.textContent = message;
     statusBadge.className = `pill pill-status ${tone}`;
-  }
-
-  function insertTextAtCursor(text) {
-    const value = String(text || '');
-    if (!sourceInput) return;
-    const start = Number.isFinite(sourceInput.selectionStart) ? sourceInput.selectionStart : sourceInput.value.length;
-    const end = Number.isFinite(sourceInput.selectionEnd) ? sourceInput.selectionEnd : start;
-    const before = sourceInput.value.slice(0, start);
-    const after = sourceInput.value.slice(end);
-    sourceInput.value = before + value + after;
-    const nextPos = start + value.length;
-    sourceInput.selectionStart = nextPos;
-    sourceInput.selectionEnd = nextPos;
-    sourceInput.focus();
-    sourceInput.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
   function setAutoRunState(message, tone = 'idle') {
@@ -126,15 +104,6 @@
   const logWarn  = (text) => renderConsoleLine('warn', text);
   const logError = (text) => renderConsoleLine('error', text);
 
-  function setButtonLabel(button, label, title = label) {
-    if (!button) return;
-    const labelEl = button.querySelector('.btn-label');
-    if (labelEl) labelEl.textContent = label;
-    else button.textContent = label;
-    button.setAttribute('aria-label', title);
-    button.title = title;
-  }
-
   function isDebugEnabled() {
     try {
       return (window.PG3D_DEBUG === true)
@@ -163,11 +132,11 @@
   studio.onImport = () => { lastExecutedText = null; setStatus('Linux draft loaded. Select Build or Run.', 'ready'); };
   studio.onResult = (text, error) => {
     if (sourceInput.value.trim() !== text.trim() || !PaperStudioHost.needsNative(text)) return;
-    setStatus(error ? 'Native build failed.' : 'Native build complete.', error ? 'error' : 'ready');
+    setStatus(error ? 'Studio build failed.' : 'Studio build complete.', error ? 'error' : 'ready');
     setAutoRunState(error ? 'Build failed' : 'Build complete', error ? 'error' : 'idle');
     if (!error) lastExecutedText = text.trim();
     if (error) logError(error);
-    else logInfo('Paper Studio · native build complete.');
+    else logInfo('Paper Studio · build complete.');
   };
   const fileTitle = document.getElementById('siteFileTitle');
   fileTitle?.addEventListener('input', () => {
@@ -178,102 +147,12 @@
     if (!studio.viewer?.exportSTL()) logWarn('Build a model before exporting STL.');
   });
 
-  let isWordWrapEnabled = false;
-  function updateWordWrapButton() {
-    if (!wordWrapButton) return;
-    setButtonLabel(wordWrapButton, `Wrap: ${isWordWrapEnabled ? 'On' : 'Off'}`, `Toggle word wrap (${isWordWrapEnabled ? 'on' : 'off'})`);
-  }
-  function setWordWrapEnabled(enabled) {
-    isWordWrapEnabled = !!enabled;
-    document.body.classList.toggle('wrap-on', isWordWrapEnabled);
-    updateWordWrapButton();
-    if (hasSmartEditor() && typeof window.SmartEditor.setWrap === 'function') {
-      window.SmartEditor.setWrap(isWordWrapEnabled);
-      return;
-    }
-    updateHighlight();
-  }
-  wordWrapButton?.addEventListener('click', () => setWordWrapEnabled(!isWordWrapEnabled));
-  updateWordWrapButton();
   if (debugToggle) {
     debugToggle.checked = isDebugEnabled();
     debugToggle.addEventListener('change', () => {
       setDebugEnabled(debugToggle.checked);
     });
   }
-
-  function nameHue(name) {
-    let h = 0;
-    for (let i = 0; i < name.length; i += 1) h = (h * 31 + name.charCodeAt(i)) >>> 0;
-    return h % 360;
-  }
-  const ruleContextStyle = (name, alpha = 0.18) => `style="background:hsla(${nameHue(name)},70%,20%,${alpha});"`;
-  const escapeHtml = (value) => value.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-
-  const TOK_RE = /(\bDSX\b|\bDSY\b|\bDSZ\b|\bDTX\b|\bDTY\b|\bDTZ\b|\bsin\b|\bcos\b|\bA\b|\bS\b|\bT\b|\bI\b|\?|\:|\,|->|\[|\]|\{|\}|\||\(|\)|-?\d+(?:\.\d+)?|[A-Za-z_]\w*|\s+|.)/g;
-
-  function collectSymbols(text) {
-    const varNames = new Set();
-    const ruleNames = new Set();
-    const reRule = /^([A-Za-z_]\w*)\s*(?:\(\s*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*\))?.*?->/gm;
-    let m;
-    while ((m = reRule.exec(text))) {
-      ruleNames.add(m[1]);
-      if (m[2]) {
-        m[2].split(/\s*,\s*/).filter(Boolean).forEach((name) => varNames.add(name));
-      }
-    }
-    return { varNames, ruleNames };
-  }
-
-  function highlightToHTML(text) {
-    const { varNames, ruleNames } = collectSymbols(text || '');
-    let html = '';
-    let m;
-    TOK_RE.lastIndex = 0;
-    while ((m = TOK_RE.exec(text || ''))) {
-      const tok = m[0];
-      if (/^\s+$/.test(tok)) {
-        html += tok.replace(/ /g, '&nbsp;').replace(/\n/g, '<br>');
-      } else if (/^(A|S|T|DSX|DSY|DSZ|DTX|DTY|DTZ|I|sin|cos)$/.test(tok)) {
-        html += `<span class="tok-kw">${tok}</span>`;
-      } else if (tok === '->' || tok === '|' || tok === '?' || tok === ':' || tok === ',') {
-        html += `<span class="tok-op">${tok}</span>`;
-      } else if (tok === '(' || tok === ')') {
-        html += `<span class="tok-paren">${tok}</span>`;
-      } else if (tok === '[' || tok === ']' || tok === '{' || tok === '}') {
-        html += `<span class="tok-brack">${tok}</span>`;
-      } else if (/^-?\d+(?:\.\d+)?$/.test(tok)) {
-        html += `<span class="tok-num">${tok}</span>`;
-      } else if (/^[A-Za-z_]\w*$/.test(tok)) {
-        if (varNames.has(tok)) html += `<span class="ctx tok-var" ${ruleContextStyle(tok, 0.18)}>${tok}</span>`;
-        else if (ruleNames.has(tok)) html += `<span class="ctx tok-rule" ${ruleContextStyle(tok, 0.14)}>${tok}</span>`;
-        else html += escapeHtml(tok);
-      } else {
-        html += escapeHtml(tok);
-      }
-    }
-    return html;
-  }
-
-  let highlightRAF = null;
-  function updateHighlight() {
-    if (hasSmartEditor()) {
-      window.SmartEditor.refresh();
-      return;
-    }
-    if (highlightRAF) cancelAnimationFrame(highlightRAF);
-    highlightRAF = requestAnimationFrame(() => {
-      highlightLayer.innerHTML = highlightToHTML(sourceInput.value || '');
-      highlightRAF = null;
-    });
-  }
-
-  sourceInput.addEventListener('scroll', () => {
-    if (hasSmartEditor()) return;
-    highlightLayer.scrollTop = sourceInput.scrollTop;
-    highlightLayer.scrollLeft = sourceInput.scrollLeft;
-  });
 
   referenceHeader?.addEventListener('click', () => {
     if (!referenceDock) return;
@@ -418,12 +297,7 @@
 
   function applySourceText(nextText) {
     sourceInput.value = String(nextText || '');
-    updateHighlight();
-    try {
-      if (typeof window.SmartEditor?.refresh === 'function') {
-        window.SmartEditor.refresh();
-      }
-    } catch (err) {}
+    studio.viewer?.setDraft(sourceInput.value);
   }
 
   function __pg3d_setActiveGrammar(g) {
@@ -659,7 +533,6 @@
   }
 
   sourceInput.addEventListener('input', () => {
-    updateHighlight();
     runVersion++;
     if (studio.syncing) cancelAutoRun();
     else scheduleAutoRun();
@@ -675,12 +548,11 @@
     cancelAutoRun(true);
     runVersion++;
     sourceInput.value = '';
-    updateHighlight();
     scene.clear?.();
     studio.show('', '');
     setStatus('Editor cleared.', 'ready');
     logInfo('Editor cleared and scene reset.');
-    sourceInput.focus();
+    studio.viewer?.openGrammar();
   });
 
   const TUTORIAL_SNIPPETS = [
@@ -696,12 +568,10 @@
     if (!overlay) {
       logInfo('[Tutorial] Overlay UI not present; loading demo grammar into editor.');
       sourceInput.value = TUTORIAL_SNIPPETS.join('');
-      updateHighlight();
       scheduleAutoRun();
     }
   }
 
-  updateHighlight();
   setStatus('Ready. Edit grammar to trigger auto-run after 4 seconds.', 'ready');
   setAutoRunState('Auto-run idle', 'idle');
   if (debugToggle) debugToggle.checked = isDebugEnabled();

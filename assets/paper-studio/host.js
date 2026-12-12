@@ -1,7 +1,7 @@
-// Same-origin host for Paper Studio 0.85. Keep only the most recent pending load.
+// Same-origin host for Paper Studio 0.86. Keep only the most recent pending load.
 class PaperStudioHost {
   static needsNative(text) {
-    return /!I\s*\(|\b(?:Object|Interface|Connect|Position|VehicleJoint|BodyForce|BodyInertia|AirProperties|ContactShaft|MagnetWire|PinRollerMember|Circuit|GeneratedMeshReference)\s*\(|^\s*@use\b/m.test(text.replace(/#[^\n]*|\/\/[^\n]*/g,''));
+    return /\bI\s*\(\s*(?:Cube[XYZ]?|Cylinder|Sphere)\s*\)|!I\s*\(|\b(?:material|Object|Interface|Connect|Position|VehicleJoint|BodyForce|BodyInertia|AirProperties|ContactShaft|MagnetWire|PinRollerMember|Circuit|GeneratedMeshReference)\s*\(|^\s*@use\b/m.test(text.replace(/#[^\n]*|\/\/[^\n]*/g,''));
   }
   constructor(frame, input) {
     this.frame = frame;
@@ -13,6 +13,7 @@ class PaperStudioHost {
       this.viewer = frame.contentWindow.siteStudio;
       if (!this.viewer) return;
       this.invalidate();
+      this.viewer.onRun = () => document.getElementById('editorRunBtn')?.click();
       this.viewer.onResult = (...args) => this.onResult?.(...args);
       if (input) {
         this.viewer.onEdit = (text, imported) => {
@@ -28,6 +29,17 @@ class PaperStudioHost {
       }
       if (this.document) this.viewer.open(this.document);
     };
+    if (input) {
+      input.addEventListener('input',()=>{
+        if (!this.syncing) this.viewer?.setDraft(input.value);
+      });
+      const consoleButton=document.getElementById('studioConsoleToggle');
+      consoleButton?.addEventListener('click',()=>{
+        const visible=frame.closest('.editor-workspace').classList.toggle('console-open');
+        consoleButton.setAttribute('aria-expanded',String(visible));
+      });
+      document.getElementById('openStudioGrammar')?.addEventListener('click',()=>this.viewer?.openGrammar());
+    }
     frame.addEventListener('load', attach);
     attach();
   }

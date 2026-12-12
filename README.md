@@ -10,7 +10,19 @@ This package wraps the modular ProGen3D grammar editor in a small PHP site with:
 - grammar reference page
 - copy-ready examples page
 
-## Paper Studio Web 0.85
+## Paper Studio Web 0.86
+
+Open **Render** to set exposure, rotate the environment, adjust reflections or
+move the key light. WebGL 2 uses filtered HDR environment cubemaps for reflections
+and directional shadow maps for moving geometry. Reflections show the environment,
+without other scene objects. HDR scenes are tone mapped for SDR display. Devices
+with limited graphics support fall back to simpler rendering.
+
+Choose a built-in environment or load a local 2:1 Radiance RGBE panorama
+(`-Y +X`, up to 8192 × 4096). The panorama stays in the browser.
+Open **Grammar** to read public source or edit your own file. Drag the bottom
+edge to adjust height or the side divider on wide screens to adjust width.
+You can also focus a divider and use the arrow keys.
 
 Open **{ } → Linux library** in the editor for 352 Linux sources. Use **Engineering**
 for energy graphs, solid checks, SI calculations and simulation traces.

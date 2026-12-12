@@ -144,7 +144,7 @@
     document.getElementById('studioProject').append(launcher);
     const dialog = document.createElement('dialog'); dialog.id = 'grammarTools';
     dialog.setAttribute('aria-labelledby', 'grammarToolsTitle');
-    dialog.innerHTML = `<header class="gt-head"><div><small>PAPER STUDIO 0.85</small><h2 id="grammarToolsTitle">Grammar tools</h2></div><button id="gtClose" aria-label="Close grammar tools">×</button></header>
+    dialog.innerHTML = `<header class="gt-head"><div><small>PAPER STUDIO 0.86</small><h2 id="grammarToolsTitle">Grammar tools</h2></div><button id="gtClose" aria-label="Close grammar tools">×</button></header>
       <nav class="gt-tabs" aria-label="Grammar tool sections"><button data-section="source">Source inspector</button><button data-section="shapes">Shape editor</button><button data-section="engineering">Engineering</button><button data-section="library">Linux library</button><button data-section="language">Language reference</button><button data-section="components">Design record</button><button data-section="runtime">Runtime status</button></nav>
       <p id="gtStatus" role="status"></p><div class="gt-filter"><input id="gtSearch" type="search" aria-label="Search grammar tools" placeholder="Search commands, rules or files"><button id="gtRefresh">Refresh</button></div>
       <label class="gt-family" id="gtFamilyLabel">Grammar family<select id="gtFamily" aria-label="Grammar family"></select></label>

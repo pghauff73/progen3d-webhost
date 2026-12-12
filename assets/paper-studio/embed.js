@@ -7,8 +7,8 @@
   message.className = 'site-message';
   message.setAttribute('role', 'status');
   document.body.append(message);
-  function cover(text) {
-    message.classList.toggle('site-empty', editable && text.startsWith('Enter a grammar'));
+  function cover(text, failed = false) {
+    message.classList.toggle('site-empty', failed || (editable && text.startsWith('Enter a grammar')));
     message.textContent = text;
     message.hidden = !text;
   }
@@ -62,26 +62,14 @@
   if (!editable) {
     document.body.classList.add('site-preview');
     source.readOnly = true;
-    // The model tab can inspect the scene. Keep editing and file operations
-    // out of the public preview, including the Inspector's source shortcut.
-    const dialog = document.createElement('dialog');
-    dialog.className = 'site-source';
-    const close = document.createElement('button');
-    close.textContent = 'Close';
-    close.onclick = () => dialog.close();
-    const code = document.createElement('pre');
-    dialog.append(close, code);
-    document.body.append(dialog);
-    window.siteShowSource = () => {
-      code.textContent = source.value;
-      dialog.showModal();
-    };
-    for (const id of ['studioTabgrammar', 'studioRevealSource']) {
-      $(id).addEventListener('click', event => {
-        event.stopImmediatePropagation();
-        window.siteShowSource();
-      }, true);
-    }
+    // The same highlighted code pane is a selection-only reader in previews.
+    for (const type of ['click','keydown','keyup','beforeinput','dblclick'])
+      source.addEventListener(type, e=>e.stopImmediatePropagation(), true);
+    $('studioEditorHost').querySelector('h2').textContent = 'Grammar · read only';
+    $('studioRevealSource').addEventListener('click', event=>{
+      event.stopImmediatePropagation();
+      studioUI.setTab('grammar');
+    },true);
   }
 
   let current;
@@ -160,9 +148,19 @@
     rename(name) {
       $('grammarName').value = name || 'Untitled grammar';
     },
+    setDraft(text) {
+      if (!editable || source.value===text) return;
+      source.value=text;
+      source.dispatchEvent(new Event('input',{bubbles:true}));
+    },
+    openGrammar() {
+      studioUI.setTab('grammar');
+      editor.refresh();
+      $('studioEditorHost').scrollIntoView({block:'nearest'});
+    },
     open(doc) {
-      document.querySelector('.site-source[open]')?.close();
-      studioUI.setTab('model');
+      const writing=editable && (!current ? innerWidth>=760 : $('studioShell').dataset.tab==='grammar');
+      studioUI.setTab(writing?'grammar':'model');
       current = doc;
       cover(doc.text.trim() ? 'Building model…' : 'Enter a grammar to preview a model.');
       if (!doc.text.trim()) {

@@ -8,13 +8,12 @@ $builtinRuleLibrary = firebase_builtin_rule_library_payload(false);
 $initialFileId = trim((string) ($_GET['file'] ?? ''));
 $copyFileId = trim((string) ($_GET['copy'] ?? ''));
 $example = site_example_by_slug($_GET['example'] ?? '');
-$editorAssetVersion = 'paper-085-ui';
+$editorAssetVersion = 'paper-086-ui';
 $editorHead = str_replace('{{v}}', $editorAssetVersion, <<<'HTML'
 <link rel="stylesheet" href="assets/editor/css/editor.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-layout-target.css?v={{v}}">
-<link rel="stylesheet" href="assets/editor/css/editor-diagnostics.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-integrated-page.css?v={{v}}">
-<link rel="stylesheet" href="assets/paper-studio/host.css">
+<link rel="stylesheet" href="assets/paper-studio/host.css?v=086">
 HTML
 );
 render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'extra_head' => $editorHead]);
@@ -145,7 +144,7 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
           <h2>Workflow</h2>
           <span class="sidebar-caption" data-compact="2">How this page is arranged</span>
         </div>
-        <p data-compact="1">Keep authoring in the wide inline editor, use Paper Studio to inspect forms, then save drafts or publish directly from this rail.</p>
+        <p data-compact="1">Edit the grammar in Paper Studio. Drag the dividers to resize the source pane. Save or publish here.</p>
       </div>
       <?php if ($example): ?>
         <div class="sidebar-section sidebar-section--accent">
@@ -238,17 +237,18 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
             <span id="autoRunState" class="pill pill-auto idle">Auto-run idle</span>
           </div>
 
-          <div class="editor-workspace">
+          <div class="editor-workspace studio-layout">
             <section class="card input-card">
               <header>
                 <div class="card-title-wrap">
-                  <h2>Grammar Input</h2>
+                  <h2>Paper Studio</h2>
                 </div>
                 <div class="toolbar" id="toolbar">
                   <input id="editorFileNameInput" class="text-input" placeholder="unique_name_identifier" aria-label="Type or choose identifier">
                   <select id="editorFileSelect" class="select-input" aria-label="Choose saved identifier"><option value="" disabled selected>No saved entries</option></select>
                   <button id="editorLocalSaveBtn" class="btn_save" title="Save To JSON" type="button">Save JSON</button>
-                  <button id="editorWordWrapBtn" class="btn ghost" title="Toggle word wrap" type="button">Wrap: Off</button>
+                  <button type="button" class="btn secondary" id="openStudioGrammar">Grammar</button>
+                  <button type="button" class="btn secondary" id="studioConsoleToggle" aria-expanded="false" aria-controls="editorConsoleOutput">Console</button>
                   <label id="debugToggleWrap" class="pg3d-debug-toggle" title="Toggle debug logging">
                     <input id="debugToggle" type="checkbox">
                     <span>Debug</span>
@@ -260,10 +260,8 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
                   <button id="editorExportStlBtn" class="btn" type="button">Export STL</button>
                 </div>
               </header>
-              <div class="body">
-                <div class="editor-codepane" id="editorCodePane">
-                  <pre id="editorHighlightLayer" class="highlighter"></pre>
-                  <textarea id="editorSourceInput" wrap="off" spellcheck="false" placeholder="Enter grammar using the current BNF form..." aria-label="Grammar code editor" style="white-space: pre;">Start -&gt; Base [ T ( 0 1.2 0 ) Tower( 2.4 0.84 ) ]
+              <!-- File actions and the legacy compiler share this buffer with the Studio frame. -->
+              <textarea id="editorSourceInput" hidden inert>Start -&gt; Base [ T ( 0 1.2 0 ) Tower( 2.4 0.84 ) ]
 
 Base -&gt;
 [ S ( 1.6 0.4 1.6 ) I ( Cube grayStone 0.24 ) ]
@@ -276,16 +274,12 @@ Tower( h r ) -&gt;
 Crown( r glow ) -&gt;
 [ S ( r * 2 0.32 r * 2 ) I ( Cube chromeSurface glow ) ]
 [ A ( 45 1 ) S ( r * 1.3 0.14 r * 1.3 ) I ( Cube glowingPanel glow * 0.75 ) ]</textarea>
-                  <div id="editorHitLayer" aria-hidden="true"><pre id="editorHitLayerContent" class="highlighter"></pre></div>
-                  <div id="editorTooltip" role="tooltip"></div>
-                </div>
-              </div>
             </section>
 
             <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
             <section class="card viewer-card">
-              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor&amp;v=085" title="Paper Studio 0.85" allowfullscreen></iframe>
+              <iframe class="paper-studio-frame" src="assets/paper-studio/workshop.html?site=editor&amp;v=086" title="Paper Studio 0.86" allowfullscreen></iframe>
             </section>
 
             <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>
@@ -311,13 +305,10 @@ Crown( r glow ) -&gt;
 <script defer src="assets/editor/js/core/math-eval.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/core/lexer-token.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/core/grammar.js?v=<?= e($editorAssetVersion) ?>"></script>
-<script defer src="assets/editor/js/optional/smart-editor-v0.4.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/app/editor-app.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/app/storage.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/app/actions-extra.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/app/ui-redesign.js?v=<?= e($editorAssetVersion) ?>"></script>
-<script defer src="assets/editor/js/app/editor-integrated-enhancements.js?v=<?= e($editorAssetVersion) ?>"></script>
-<script defer src="assets/editor/js/app/editor-diagnostics.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script defer src="assets/editor/js/app/ui-resizable-layout.js?v=<?= e($editorAssetVersion) ?>"></script>
 <script>
 const csrfToken = <?= json_encode(csrf_token()) ?>;
@@ -365,8 +356,12 @@ function getEditorText() {
   return textarea ? textarea.value : '';
 }
 
+function studioSource() {
+  return document.querySelector('.paper-studio-frame')?.contentDocument?.getElementById('source') || editorTextArea();
+}
+
 function getEditorSelectionText() {
-  const textarea = editorTextArea();
+  const textarea = studioSource();
   if (!textarea) return '';
   const start = Number.isFinite(textarea.selectionStart) ? textarea.selectionStart : 0;
   const end = Number.isFinite(textarea.selectionEnd) ? textarea.selectionEnd : 0;
@@ -656,7 +651,8 @@ window.PG3DEditorPage = {
   setEditorText,
   setStatus,
   insertTextAtCursor(text) {
-    const textarea = editorTextArea();
+    window.__PG3D_ACTIVE_RENDERER?.viewer?.openGrammar();
+    const textarea = studioSource();
     if (!textarea) return;
     const value = String(text || '');
     const start = Number.isFinite(textarea.selectionStart) ? textarea.selectionStart : textarea.value.length;

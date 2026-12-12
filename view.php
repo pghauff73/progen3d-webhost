@@ -28,15 +28,16 @@ render_header($item['title'], 'gallery');
   </section>
 
   <section class="viewer-frame-wrap viewer-stage-card">
-    <iframe allowfullscreen id="publicViewerFrame" class="editor-frame" src="assets/paper-studio/workshop.html?site=preview&amp;v=085" title="Published grammar viewer"></iframe>
+    <iframe allowfullscreen id="publicViewerFrame" class="editor-frame" src="assets/paper-studio/workshop.html?site=preview&amp;v=086" title="Published grammar viewer"></iframe>
   </section>
   <section class="site-shell viewer-copy-panel">
     <article class="panel">
       <h2>Published grammar</h2>
-      <p class="muted">This page uses the same scene-first presentation as the gallery viewer while also showing the source grammar text.</p>
-      <pre id="published-grammar-code" class="example-code"><?= e($item['content']) ?></pre>
-      <div class="copy-group" style="margin-top:1rem;">
-        <button class="btn btn-secondary btn-sm" type="button" data-copy-target="#published-grammar-code">Copy grammar</button>
+      <p class="muted">Read the highlighted source next to the model in Paper Studio.</p>
+      <div class="copy-group">
+        <button type="button" class="btn btn-secondary btn-sm" id="readStudioSource">Read grammar</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-copy-target="#published-grammar-code">Copy grammar</button>
+        <span hidden id="published-grammar-code"><?= e($item['content']) ?></span>
         <?php if (current_user()): ?>
           <a class="btn btn-primary btn-sm" href="editor.php?copy=<?= e(rawurlencode((string) $item['id'])) ?>">Copy into editor</a>
         <?php endif; ?>
@@ -45,7 +46,7 @@ render_header($item['title'], 'gallery');
     <article class="panel">
       <h2>Viewer notes</h2>
       <div class="data-points">
-        <div class="data-point">Paper Studio 0.85 · Read-only preview</div>
+        <div class="data-point">Paper Studio 0.86 · Read-only preview</div>
         <div class="data-point">Drag to orbit, zoom to inspect details, or open Tools for camera controls.</div>
         <div class="data-point">Use the gallery to jump between published grammars without leaving the live viewer workflow.</div>
       </div>
@@ -54,14 +55,19 @@ render_header($item['title'], 'gallery');
 
 
 </main>
-<link rel="stylesheet" href="assets/paper-studio/host.css">
-<script src="assets/paper-studio/host.js?v=085"></script>
+<link rel="stylesheet" href="assets/paper-studio/host.css?v=086">
+<script src="assets/paper-studio/host.js?v=086"></script>
 <script>
 window.PG3DBuiltinRuleLibrary = <?= json_encode($builtinRuleLibrary, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 const publishedGrammarContent = <?= json_encode($item['content'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) ?>;
 window.addEventListener('DOMContentLoaded', () => {
   const frame = document.getElementById('publicViewerFrame');
-  new PaperStudioHost(frame).published({
+  const studio = new PaperStudioHost(frame);
+  document.getElementById('readStudioSource').onclick = () => {
+    studio.viewer?.openGrammar();
+    frame.scrollIntoView({block:'center'});
+  };
+  studio.published({
     title: <?= json_encode($item['title'], JSON_HEX_TAG) ?>, content: publishedGrammarContent
   });
 });

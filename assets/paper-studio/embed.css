@@ -6,11 +6,6 @@
 .site-studio #studioSaved, .site-preview :is(#galleryButton, #studioSettingsButton,
 .studio-undo, #studioTool_material, #studioInspectMaterial, #studioTool_apply,
 #studioTool_edit, #studioTool_insert) { display: none !important; }
-.site-source { width: min(90vw, 52rem); max-height: 80vh; padding: 1rem; border: none;
-  border-radius: 1rem; background: #faf8f2; color: #302b38; }
-.site-source::backdrop { background: #201b3270; }
-.site-source pre { white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; }
-.site-source button { position: sticky; top: 0; background: #e6dbff; color: #43257b; }
 .site-preview .studio-stage-header::before { content: ""; width: 3rem; }
 .site-studio #siteRender, #renderSheet button {
   border-radius: 16px; background: var(--lavender); color: #493073;
@@ -37,4 +32,67 @@
 .site-studio .site-message.site-empty:not([hidden]) {
   inset:auto 10px 94px; pointer-events:none; padding:8px 12px;
   background:var(--mint-bg); color:var(--ink); border-radius:16px;
+}
+
+/* Keep source and its syntax overlay in one resizable coordinate system. */
+.studio-shell #studioEditorHost { min-width:0; }
+.studio-shell #studioEditorHost #codebox { height:var(--grammar-height,300px);min-height:160px;max-height:none; }
+.studio-shell #studioEditorHost .editor { min-width:0; width:auto; }
+#studio-width,#studio-height { touch-action:none;user-select:none;display:flex;align-items:center;justify-content:center; }
+#studio-width { display:none;cursor:col-resize; }
+#studio-height { height:21px;cursor:row-resize; }
+#studio-width::before,#studio-height::before {content:'';border-radius:8px;background:#b7a4d6;width:54px;height:5px}
+#studio-width::before {width:5px;height:64px}
+:is(#studio-width,#studio-height):is(:hover,:focus-visible,.dragging)::before {background:#7243be}
+.site-preview :is(#studioParameters,.studio-shell[data-tab=grammar] #studioFloating,
+  .studio-shell[data-tab=grammar] #studioToolsToggle,#studioEditorHost .editorrow:not(.rule),#studioEditorHost #furniturePoses) {display:none!important}
+@media(min-width:760px) {
+  .studio-shell[data-tab=grammar] #studioWorkspace {
+    display:grid;grid-template-columns:minmax(0,1fr) 20px var(--grammar-width,42%);
+    grid-template-rows:auto auto;align-content:start;column-gap:0;row-gap:8px;
+    padding-inline:12px;
+  }
+  .studio-shell[data-tab=grammar] #studio-width {display:flex;grid-area:1 / 2 / 3 / 3}
+  .studio-shell[data-tab=grammar] #studioEditorHost {grid-area:1 / 3;margin:0}
+  .studio-shell[data-tab=grammar] #studioParameters {grid-area:2 / 3;margin:0}
+  .studio-shell[data-tab=grammar] #studioEditorHost>.editor {margin:0}
+  .studio-shell[data-tab=grammar] #studioWorkspace #viewer {
+    grid-area:1 / 1 / 3 / 2;height:calc(100dvh - 220px)!important;min-height:240px!important;
+    max-height:none;position:sticky;top:0;
+  }
+  .studio-shell[data-tab=grammar] #studioFloating {right:calc(var(--grammar-width,42%) + 46px)}
+}
+@media(max-height:620px) and (orientation:landscape) and (min-width:760px) {
+  .studio-shell[data-tab=grammar] #studioFloating {right:calc(var(--grammar-width,42%) + 132px)}
+  .studio-shell[data-tab=grammar] #studioWorkspace #viewer {height:calc(100dvh - 124px)!important}
+}
+#renderSheet {width:min(94%,378px); padding:14px 18px; margin:auto 12px auto auto;max-height:94dvh;}
+#renderSheet::backdrop {background:#3024410f;backdrop-filter:none}
+#renderSheet .studio-panel-head {top:-14px;padding-block:6px}
+#renderSheet #hdrStatus {font:600 12px/1.45 system-ui;margin-block:6px;}
+#renderSheet #studioRenderSettings {display:block;}
+#studioRenderSettings .render-basics {display:grid;grid-template-columns:1fr 1fr;column-gap:8px}
+.render-basics .studio-row:first-child {grid-column:1/-1}
+#proLighting[hidden] {display:none}
+#proLighting h3,#studioRenderSettings summary {font-size:14px;color:#674394;margin:14px 0 8px;}
+#proLighting label {display:grid;gap:4px;min-width:0;margin-block:9px;font-size:13px;color:var(--sub);}
+#proLighting label:has([type=checkbox]) {grid-template-columns:1fr auto;align-items:center}
+#proLighting :is(input,select) {min-width:0;width:100%;accent-color:#8556cc;}
+#proLighting input[type=checkbox] {width:20px;height:20px;}
+#proLighting input[type=file] {font-size:12px;padding:5px 0;}
+#proLighting input::file-selector-button {background:var(--lavender);border:0;border-radius:9px;padding:8px;color:#473267}
+#proLighting output {float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+#studioRenderSettings summary {cursor:pointer;padding:8px 0}
+@media(max-width:600px) {
+  #renderSheet {margin:auto auto 6px;max-height:67dvh}
+}
+.studio-shell #studioEditorHost #codebox {flex:none}
+.studio-shell #studioEditorHost .editor {height:auto;max-height:none}
+.studio-shell[data-tab=grammar] #studioEditorHost .source {tab-size:2}
+@media(min-width:760px) {
+  .studio-shell[data-tab=grammar] #studioWorkspace {grid-template-rows:max-content auto}
+}
+@media(max-width:759px) and (orientation:portrait) {
+  .studio-shell[data-tab=grammar] #studioFloating { top:calc(30dvh + 30px)!important; right:16px; }
+  .studio-shell[data-tab=grammar] #studioOrbitMenu { bottom:78px; }
 }

@@ -23,3 +23,43 @@ iframe.paper-studio-frame, #publicViewerFrame, #galleryViewerFrame {
   .gallery-live-panel { padding: 0.5rem; min-width: 0; }
   .gallery-live-panel > * { min-width: 0; }
 }
+
+/* Site actions and storage retain their shared buffer. Studio owns the editing surface. */
+body .editor-workspace.studio-layout.studio-layout {
+  display:grid!important; grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"input" "viewer" "output"!important;
+  grid-template-rows:auto minmax(0,1fr) auto!important;
+  width:100%; height:100%!important; min-height:0; gap:5px!important;
+}
+body .studio-layout.studio-layout .input-card {
+  grid-area:input; min-height:0!important; height:auto!important; padding:0;
+}
+body .studio-layout.studio-layout .input-card>header {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between;
+  gap:6px; padding:5px 10px; min-height:0;
+}
+body .studio-layout.studio-layout .input-card>header h2 { font-size:14px; margin:0; }
+body .studio-layout.studio-layout :is(.input-card>.body,.layout-splitter,.card-subtitle,#editorWordWrapBtn),
+body .studio-layout.studio-layout:not(.console-open) .output-card {display:none!important}
+body .studio-layout.studio-layout .viewer-card {
+  grid-area:viewer; min-width:0; min-height:0!important; height:100%!important;
+}
+body .studio-layout.studio-layout .viewer-card iframe { width:100%;height:100%; min-height:0; }
+body .studio-layout.studio-layout.console-open .output-card {
+  grid-area:output; height:clamp(102px,18vh,260px)!important; min-height:0!important; overflow:auto;
+}
+body .studio-layout.studio-layout button[aria-expanded=true] { background:#e6d8ff; }
+@media(max-width:1100px),(max-height:740px){
+  body .editor-workspace.studio-layout.studio-layout {
+    height:auto!important; grid-template-rows:auto max(610px,84dvh) auto!important;
+  }
+}
+@media(max-width:760px){
+  body .studio-layout .card-title-wrap,body .studio-layout #debugToggleWrap { display:none!important; }
+  body .studio-layout.studio-layout #toolbar {display:flex!important;flex-wrap:wrap;gap:4px}
+  body .studio-layout.studio-layout #toolbar .btn {padding:6px 8px;font-size:12px}
+}
+body.paper-utility .app-shell:has(.studio-layout) {height:100dvh; padding:6px 0; width:98%; overflow:auto}
+body.paper-utility .studio-layout #toolbar {display:flex; flex-wrap:wrap; gap:6px}
+body.paper-utility .studio-layout .card-title-wrap {display:none}
+body.paper-utility .studio-layout .input-card>header {overflow:auto;max-height:130px}

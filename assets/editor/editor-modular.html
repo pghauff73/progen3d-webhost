@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ProGen3D Paper Studio · Modular Editor</title>
-  <link rel="stylesheet" href="css/editor.css?v=paper-085">
-  <link rel="stylesheet" href="css/editor-layout-target.css?v=paper-085">
-  <link rel="stylesheet" href="css/editor-diagnostics.css?v=paper-085">
-  <link rel="stylesheet" href="../paper-studio/host.css">
+  <link rel="stylesheet" href="css/editor.css?v=paper-086">
+  <link rel="stylesheet" href="css/editor-layout-target.css?v=paper-086">
+  <link rel="stylesheet" href="../paper-studio/host.css?v=086">
   <link rel="stylesheet" href="../paper.css?v=082">
 </head>
 <body class="paper-utility">
@@ -17,18 +16,19 @@
       <span id="autoRunState" class="pill pill-auto idle">Auto-run idle</span>
     </div>
 
-    <div class="editor-workspace">
+    <div class="editor-workspace studio-layout">
       <section class="card input-card">
         <header>
           <div class="card-title-wrap">
-            <h2>Grammar Input</h2>
+            <h2>Paper Studio</h2>
             <p class="card-subtitle">Write rules using the current BNF grammar on the left. Parameters, calls, conditionals, transforms, axis deformation, and instances all auto-run after four seconds of idle time.</p>
           </div>
           <div class="toolbar" id="toolbar">
             <input id="editorFileNameInput" class="text-input" placeholder="unique_name_identifier" aria-label="Type or choose identifier">
             <select id="editorFileSelect" class="select-input" aria-label="Choose saved identifier"><option value="" disabled selected>No saved entries</option></select>
             <button id="editorLocalSaveBtn" class="btn_save" title="Save To JSON">SaveToJSON</button>
-            <button id="editorWordWrapBtn" class="btn ghost" title="Toggle word wrap">Wrap: Off</button>
+            <button type="button" class="btn secondary" id="openStudioGrammar">Grammar</button>
+                  <button type="button" class="btn secondary" id="studioConsoleToggle" aria-expanded="false" aria-controls="editorConsoleOutput">Console</button>
             <label id="debugToggleWrap" class="pg3d-debug-toggle" title="Toggle debug logging">
               <input id="debugToggle" type="checkbox">
               <span>Debug</span>
@@ -41,21 +41,15 @@
             <button id="editorExportStlBtn" class="btn">Export STL</button>
           </div>
         </header>
-        <div class="body">
-          <div class="editor-codepane" id="editorCodePane">
-            <pre id="editorHighlightLayer" class="highlighter"></pre>
-            <textarea id="editorSourceInput" wrap="off" spellcheck="false" placeholder="Enter grammar using the current BNF form..." aria-label="Grammar code editor" style="white-space: pre;">Start -&gt; Tower( 1.8 )
+        <!-- File actions and the legacy compiler share this buffer with the Studio frame. -->
+              <textarea id="editorSourceInput" hidden inert>Start -&gt; Tower( 1.8 )
 Tower( h ) -&gt; S ( 1 h 1 ) I ( CubeY grayStone 0.25 )</textarea>
-            <div id="editorHitLayer" aria-hidden="true"><pre id="editorHitLayerContent" class="highlighter"></pre></div>
-            <div id="editorTooltip" role="tooltip"></div>
-          </div>
-        </div>
-      </section>
+            </section>
 
       <div class="layout-splitter layout-splitter-v" aria-hidden="true" tabindex="-1"></div>
 
       <section class="card viewer-card">
-        <iframe class="paper-studio-frame" src="../paper-studio/workshop.html?site=editor&amp;v=085" title="Paper Studio 0.85" allowfullscreen></iframe>
+        <iframe class="paper-studio-frame" src="../paper-studio/workshop.html?site=editor&amp;v=086" title="Paper Studio 0.86" allowfullscreen></iframe>
       </section>
 
       <div class="layout-splitter layout-splitter-h" aria-hidden="true" tabindex="-1"></div>
@@ -74,22 +68,18 @@ Tower( h ) -&gt; S ( 1 h 1 ) I ( CubeY grayStone 0.25 )</textarea>
     </div>
   </main>
 
-  <script src="js/core/helpers.js?v=paper-085"></script>
-  <script src="../paper-studio/host.js?v=paper-085"></script>
-  <script src="js/core/scene.js?v=paper-085"></script>
-  <script src="js/core/scope-context.js?v=paper-085"></script>
-  <script src="js/core/variables.js?v=paper-085"></script>
-  <script src="js/core/substitution.js?v=paper-085"></script>
-  <script src="js/core/math-eval.js?v=paper-085"></script>
-  <script src="js/core/lexer-token.js?v=paper-085"></script>
-  <script src="js/core/grammar.js?v=paper-085"></script>
-  <script src="js/optional/smart-editor-v0.4.js?v=paper-085"></script>
-  <script src="js/app/editor-app.js?v=paper-085"></script>
-  <script src="js/app/storage.js?v=paper-085"></script>
-  <script src="js/app/actions-extra.js?v=paper-085"></script>
-  <script src="js/app/ui-redesign.js?v=paper-085"></script>
-  <script src="js/app/ui-layout-target.js?v=paper-085"></script>
-  <script src="js/app/ui-resizable-layout.js?v=paper-085"></script>
-  <script src="js/app/editor-diagnostics.js?v=paper-085"></script>
+  <script src="js/core/helpers.js?v=paper-086"></script>
+  <script src="../paper-studio/host.js?v=paper-086"></script>
+  <script src="js/core/scene.js?v=paper-086"></script>
+  <script src="js/core/scope-context.js?v=paper-086"></script>
+  <script src="js/core/variables.js?v=paper-086"></script>
+  <script src="js/core/substitution.js?v=paper-086"></script>
+  <script src="js/core/math-eval.js?v=paper-086"></script>
+  <script src="js/core/lexer-token.js?v=paper-086"></script>
+  <script src="js/core/grammar.js?v=paper-086"></script>
+  <script src="js/app/editor-app.js?v=paper-086"></script>
+  <script src="js/app/storage.js?v=paper-086"></script>
+  <script src="js/app/actions-extra.js?v=paper-086"></script>
+  <script src="js/app/ui-redesign.js?v=paper-086"></script>
 </body>
 </html>

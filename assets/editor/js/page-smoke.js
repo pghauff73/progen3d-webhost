@@ -77,7 +77,7 @@ runTest('authenticated editor page renders integrated runtime and file actions',
   assert.ok(editorHtml.includes('id="editorRunBtn"'));
   assert.ok(editorHtml.includes('id="saveGrammarBtn"'));
   assert.ok(editorHtml.includes('id="publishGrammarBtn"'));
-  assert.ok(editorHtml.includes('assets/editor/js/app/editor-integrated-enhancements.js'));
+  assert.ok(editorHtml.includes('id="openStudioGrammar"'));
   assert.ok(editorHtml.includes("const csrfToken ="));
   assert.ok(editorHtml.includes("window.addEventListener('load', initIntegratedEditorPage, { once: true });"));
 });

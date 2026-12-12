@@ -19,6 +19,30 @@ function runTest(name, fn) {
 const editorPhp = read('editor.php');
 const galleryPhp = read('gallery.php');
 const viewPhp = read('view.php');
+runTest('HDR cubemaps retain linear radiance and reject truncated panoramas', () => {
+  const vm = require('vm');
+  let result;
+  const scope = { self: {}, postMessage(message) { result = message; } };
+  vm.runInNewContext(read('assets/paper-studio/modules/environment-worker.js'), scope);
+  const file = Buffer.concat([
+    Buffer.from('#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 4 +X 8\n'),
+    Buffer.from(Array(4).fill([2,2,0,8,136,224,136,64,136,128,136,129]).flat())
+  ]);
+  scope.self.onmessage({data: {file}});
+  assert(!result.error, result.error);
+  assert.strictEqual(result.levels.length, 6);
+  [...result.levels, result.diffuse].forEach((faces, level) => {
+    const size = level === 6 ? 16 : 128 >> level;
+    assert.strictEqual(faces.length, 6);
+    for (const face of faces) {
+      assert.strictEqual(face.length, size * size * 4);
+      assert.deepStrictEqual(Array.from(face.slice(0, 4)), [1.75, 0.5, 1, 1]);
+    }
+  });
+  scope.self.onmessage({data: {file: file.subarray(0, -1)}});
+  assert.match(result.error, /Incomplete HDR/);
+});
+
 
 runTest('site and standalone tools share the Paper Studio theme', () => {
   const header = read('includes/bootstrap.php');
@@ -49,15 +73,16 @@ runTest('all scene pages use Paper Studio with the correct access mode', () => {
   }
 });
 
-runTest('integrated editor page keeps loading layout-target runtime helpers', () => {
-  assert.ok(
-    editorPhp.includes('assets/editor/js/app/editor-integrated-enhancements.js'),
-    'editor.php must load the integrated editor enhancements for line gutter and Ctrl+Enter support'
-  );
-  assert.ok(
-    !editorPhp.includes('assets/editor/js/app/ui-layout-target.js'),
-    'editor.php should not depend on the full layout-target runtime module'
-  );
+runTest('Paper Studio owns editing and the public reader stays read-only', () => {
+  for (const page of [editorPhp, read('assets/editor/editor-modular.html')]) {
+    assert.match(page, /id="editorSourceInput" hidden inert/);
+    assert.doesNotMatch(page, /smart-editor-v0|editorHighlightLayer|ui-layout-target.js/);
+  }
+  const workspace = read('assets/paper-studio/workspace.js');
+  assert.match(workspace, /e.ctrlKey.*Enter/);
+  assert.match(workspace, /setPointerCapture/);
+  assert.match(read('assets/paper-studio/embed.js'), /source.readOnly = true/);
+  assert.match(viewPhp, /openGrammar/);
 });
 
 console.log('All regression smoke tests passed.');
