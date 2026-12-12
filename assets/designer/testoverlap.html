@@ -54,7 +54,7 @@
     border:1px solid rgba(255, 209, 102, 0.36);
     border-radius:12px;
     background:rgba(255, 209, 102, 0.08);
-    color:var(--warn);
+    color:var(--warning);
     font-size:12px;
     line-height:1.45;
   }
@@ -111,7 +111,7 @@
     width:100%;
     border-radius:10px;
     border:1px solid var(--line);
-    background:#0b1230;
+    background:var(--sheet);
     color:var(--text);
     padding:9px 10px;
     outline:none;
@@ -124,7 +124,7 @@
   button{
     cursor:pointer;
     font-weight:700;
-    background:linear-gradient(180deg,#1c4fa5,#153a7b);
+    background:var(--lavender);
   }
   button:hover{filter:brightness(1.08)}
   .button-row{
@@ -142,8 +142,7 @@
     position:relative;
     flex:1;
     background:
-      radial-gradient(circle at 50% 45%, rgba(255,255,255,.05), rgba(255,255,255,0) 45%),
-      linear-gradient(180deg,#091127,#070c18);
+      var(--sheet);
   }
   .hud .title{font-weight:700;margin-bottom:6px}
   .hud .line{display:flex;justify-content:space-between;gap:8px;margin:3px 0}
@@ -169,7 +168,7 @@
     resize:none;
     border:none;
     border-radius:0;
-    background:#070d1d;
+    background:var(--sheet);
     padding:12px;
     font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   }
@@ -204,8 +203,9 @@
   }
 </style>
   <link rel="stylesheet" href="../paper-studio/host.css">
+  <link rel="stylesheet" href="../paper.css?v=082">
 </head>
-<body>
+<body class="paper-utility">
 <div class="app">
   <aside class="panel">
     <div class="panel-header">Inputs</div>

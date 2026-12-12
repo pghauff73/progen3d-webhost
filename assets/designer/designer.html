@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grammar Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#07111d;
@@ -30,12 +27,10 @@
     html,body{height:100%}
     body{
       margin:0;
-      font-family:"Inter",system-ui,sans-serif;
+      font-family:system-ui,sans-serif;
       color:var(--text);
       background:
-        radial-gradient(circle at top left, rgba(90,160,255,0.18), transparent 28%),
-        radial-gradient(circle at top right, rgba(111,208,166,0.12), transparent 22%),
-        linear-gradient(180deg, #0a1420 0%, #050b13 100%);
+        var(--sheet);
     }
     .page{
       min-height:100%;
@@ -47,7 +42,7 @@
     .hero,
     .panel{
       border:1px solid var(--line);
-      background:linear-gradient(180deg, rgba(18,31,50,0.96), rgba(10,18,30,0.96));
+      background: var(--sheet);
       box-shadow:var(--shadow);
       border-radius:22px;
     }
@@ -60,7 +55,7 @@
     }
     .hero h1{
       margin:8px 0 10px;
-      font:800 2rem/1 "Space Grotesk", sans-serif;
+      font:800 2rem/1 sans-serif;
       letter-spacing:-0.04em;
     }
     .eyebrow{
@@ -101,10 +96,10 @@
       width:100%;
       border-radius:14px;
       border:1px solid rgba(157,181,214,0.2);
-      background:rgba(4,10,18,0.66);
+      background: var(--sheet);
       color:var(--text);
       padding:12px 14px;
-      font:500 14px/1.3 "Inter", system-ui, sans-serif;
+      font:500 14px/1.3 system-ui, sans-serif;
       outline:none;
     }
     .field input:focus,
@@ -124,7 +119,7 @@
       padding:10px 12px;
       border-radius:14px;
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.52);
+      background: var(--sheet);
       display:grid;
       gap:4px;
     }
@@ -153,10 +148,10 @@
       border:0;
       border-radius:999px;
       padding:12px 16px;
-      font:700 13px/1 "Inter", system-ui, sans-serif;
+      font:700 13px/1 system-ui, sans-serif;
       letter-spacing:0.02em;
       cursor:pointer;
-      color:#04111f;
+      color:var(--ink);
       background:linear-gradient(135deg, var(--accent), #9ef5cb);
     }
     .btn.secondary{
@@ -177,7 +172,7 @@
       padding:8px 12px;
       border-radius:999px;
       border:1px solid rgba(157,181,214,0.18);
-      background:rgba(6,12,21,0.58);
+      background: var(--sheet);
       color:var(--muted);
       font-size:12px;
     }
@@ -208,7 +203,7 @@
     }
     .panel-header h2{
       margin:0;
-      font:700 1rem/1.1 "Space Grotesk", sans-serif;
+      font:700 1rem/1.1 sans-serif;
       letter-spacing:0.01em;
     }
     .panel-subtitle{
@@ -228,7 +223,7 @@
       border-radius:18px;
       overflow:hidden;
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       min-height:420px;
     }
     .editor-gutter{
@@ -238,7 +233,7 @@
       padding:var(--editor-top-pad) 8px var(--editor-top-pad) 12px;
       border-right:1px solid rgba(157,181,214,0.12);
       background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
-      color:#6d88ad;
+      color:var(--violet);
       font:500 var(--editor-font-size)/var(--editor-line-height) "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
       text-align:right;
       overflow:hidden;
@@ -288,7 +283,7 @@
     }
     .result-card{
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       border-radius:16px;
       padding:12px 14px;
     }
@@ -301,7 +296,7 @@
     }
     .result-value{
       color:var(--text);
-      font:700 15px/1.3 "Space Grotesk", sans-serif;
+      font:700 15px/1.3 sans-serif;
     }
     .result-meta{
       margin-top:4px;
@@ -311,7 +306,7 @@
     }
     .results-list{
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       border-radius:16px;
       padding:10px 12px;
       display:grid;
@@ -329,13 +324,13 @@
     }
     .research-card{
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       border-radius:16px;
       padding:14px 16px;
     }
     .research-card h3{
       margin:0 0 8px;
-      font:700 14px/1.2 "Space Grotesk", sans-serif;
+      font:700 14px/1.2 sans-serif;
       letter-spacing:0.01em;
     }
     .research-card p{
@@ -346,7 +341,7 @@
     }
     .research-list{
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       border-radius:16px;
       padding:12px 14px;
       display:grid;
@@ -377,7 +372,7 @@
       line-height:1.55;
     }
     .research-sources a{
-      color:#a8ccff;
+      color:var(--violet);
     }
     .results-row{
       display:grid;
@@ -401,7 +396,7 @@
       border-radius:18px;
       overflow:hidden;
       border:1px solid rgba(157,181,214,0.16);
-      background:linear-gradient(180deg, #07111c, #04080f);
+      background:var(--sheet);
       min-height:420px;
     }
     #glcanvas{
@@ -419,13 +414,13 @@
       overflow:auto;
       border-radius:18px;
       border:1px solid rgba(157,181,214,0.16);
-      background:rgba(4,10,18,0.74);
+      background: var(--sheet);
       padding:14px 16px;
       font:500 13px/1.5 "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
     }
-    .console-line{display:flex; gap:10px; margin-bottom:6px; color:#d9e8ff}
-    .console-time{color:#6d88ad; flex:0 0 auto}
-    .console-info .console-msg{color:#dbe8ff}
+    .console-line{display:flex; gap:10px; margin-bottom:6px; color:var(--ink)}
+    .console-time{color:var(--violet); flex:0 0 auto}
+    .console-info .console-msg{color:var(--ink)}
     .console-warn .console-msg{color:var(--warn)}
     .console-error .console-msg{color:var(--error)}
     .ghost-results{
@@ -448,8 +443,9 @@
     }
   </style>
   <link rel="stylesheet" href="../paper-studio/host.css">
+  <link rel="stylesheet" href="../paper.css?v=082">
 </head>
-<body>
+<body class="paper-utility">
   <main class="page">
     <section class="hero">
       <div>

@@ -8,7 +8,7 @@ $builtinRuleLibrary = firebase_builtin_rule_library_payload(false);
 $initialFileId = trim((string) ($_GET['file'] ?? ''));
 $copyFileId = trim((string) ($_GET['copy'] ?? ''));
 $example = site_example_by_slug($_GET['example'] ?? '');
-$editorAssetVersion = 'paper-082';
+$editorAssetVersion = 'paper-082-ui';
 $editorHead = str_replace('{{v}}', $editorAssetVersion, <<<'HTML'
 <link rel="stylesheet" href="assets/editor/css/editor.css?v={{v}}">
 <link rel="stylesheet" href="assets/editor/css/editor-layout-target.css?v={{v}}">
@@ -32,8 +32,8 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
     z-index: 2000;
     display: grid;
     place-items: center;
-    background: linear-gradient(180deg, #050816, #0b1120);
-    color: #dbeafe;
+    background: var(--paper);
+    color: var(--ink);
     letter-spacing: 0.04em;
     font: 600 0.95rem/1.4 ui-sans-serif, system-ui, sans-serif;
     transition: opacity .18s ease;
@@ -42,39 +42,6 @@ render_header('Editor', 'editor', ['body_class' => 'editor-integrated-page', 'ex
 </style>
 <div id="editorLoadingScreen" aria-live="polite">Loading editor…</div>
 <main class="editor-page-shell">
-  <div id="editorTopbarRail" class="editor-topbar-rail" aria-hidden="true"></div>
-  <div id="editorTopbarScrim" class="editor-topbar-scrim" hidden></div>
-  <section class="site-shell editor-topbar editor-topbar--compact">
-    <div class="editor-topbar__main">
-      <a class="brand" href="index.php">
-        <span class="brand-mark">P3D</span>
-        <span>
-          <strong>ProGen3D</strong>
-          <small>Live grammar studio</small>
-        </span>
-      </a>
-    </div>
-    <nav class="editor-topbar__meta site-nav" aria-label="Primary navigation">
-      <a href="index.php">Home</a>
-      <a href="docs.php">Docs</a>
-      <a href="reference.php">Reference</a>
-      <a href="examples.php">Examples</a>
-      <a href="gallery.php">Gallery</a>
-      <a class="active" href="editor.php">Editor</a>
-      <a href="files.php"><?= is_admin($user) ? 'All Files' : 'My Files' ?></a>
-      <a href="account.php">Account</a>
-      <?php if (is_admin($user)): ?>
-        <a href="BuiltinRuleLibrary.php">Builtin Rules</a>
-        <a href="admin.php">Admin</a>
-      <?php endif; ?>
-      <span class="nav-pill nav-pill--credits" data-site-credits data-credit-label="AI Credits">
-        <strong data-site-credits-available><?= e((string) ($creditSummary['available'] ?? 0)) ?></strong>
-        <span data-site-credits-detail><?= !empty($creditSummary['reserved']) ? e((string) ($creditSummary['reserved'] ?? 0)) . ' reserved' : 'available' ?></span>
-      </span>
-      <a class="nav-pill" href="logout.php">Logout · <?= e($user['username']) ?></a>
-    </nav>
-  </section>
-
   <section class="site-shell editor-layout editor-layout--refined">
     <div id="editorSidebarRail" class="editor-sidebar-rail" aria-hidden="true"></div>
     <div id="editorSidebarScrim" class="editor-sidebar-scrim" hidden></div>

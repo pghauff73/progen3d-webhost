@@ -60,15 +60,15 @@
   padding: 5px 9px;
   border-radius: 999px;
   border: 1px solid rgba(108, 140, 190, 0.18);
-  background: rgba(7, 14, 24, 0.78);
-  color: #afc6ea;
+  background: var(--sheet);
+  color: var(--sub);
   font: 11px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   backdrop-filter: blur(8px);
   pointer-events: none;
 }
 
 .editor-caret-readout strong {
-  color: #e7f0ff;
+  color: var(--ink);
   font-weight: 700;
 }
 
@@ -78,20 +78,20 @@ body.layout-match-active .editor-caret-readout {
   bottom: 10px;
   z-index: 3;
   border-radius: 6px;
-  background: rgba(6, 13, 24, 0.9);
+  background: var(--sheet);
 }
 
 .editor-line-gutter span.is-active {
-  color: #d6e6ff !important;
+  color: var(--ink) !important;
   background: rgba(94, 152, 255, 0.12);
 }
 
 .editor-line-gutter span.has-warning {
-  color: #ffe099 !important;
+  color: var(--sub) !important;
 }
 
 .editor-line-gutter span.has-error {
-  color: #ff9baa !important;
+  color: var(--danger) !important;
 }
 
 .editor-line-gutter span.has-error::before,
@@ -148,13 +148,13 @@ body.layout-match-active .editor-caret-readout {
 }
 
 #editorTooltip .se-tip__label {
-  color: #f2f7ff;
+  color: var(--ink);
   font-size: 12px;
   font-weight: 700;
 }
 
 #editorTooltip .se-tip__meta {
-  color: #97abc9;
+  color: var(--sub);
   font-size: 11px;
 }
 
@@ -169,7 +169,7 @@ body.layout-match-active .editor-caret-readout {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border: 1px solid rgba(119, 168, 255, 0.2);
-  color: #dcebff;
+  color: var(--ink);
   background: rgba(119, 168, 255, 0.08);
 }
 
@@ -180,7 +180,7 @@ body.layout-match-active .editor-caret-readout {
 }
 
 #editorTooltip .se-tip__desc {
-  color: #d9e6fa;
+  color: var(--ink);
   white-space: normal;
 }
 
@@ -189,13 +189,13 @@ body.layout-match-active .editor-caret-readout {
   border-radius: 8px;
   border: 1px solid rgba(148, 163, 184, 0.12);
   background: rgba(255,255,255,0.03);
-  color: #dfeaff;
+  color: var(--ink);
   font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   white-space: pre-wrap;
 }
 
 #editorTooltip .se-tip__detail {
-  color: #a9bddb;
+  color: var(--sub);
   font-size: 11px;
   white-space: normal;
 }
@@ -208,11 +208,11 @@ body.layout-match-active .editor-caret-readout {
 #editorTooltip.is-error .se-tip__badge {
   border-color: rgba(255, 109, 127, 0.32);
   background: rgba(255, 109, 127, 0.12);
-  color: #ffd3da;
+  color: var(--ink);
 }
 
 #editorTooltip.is-warning .se-tip__badge {
   border-color: rgba(255, 203, 89, 0.3);
   background: rgba(255, 203, 89, 0.12);
-  color: #ffe8ba;
+  color: var(--sub);
 }

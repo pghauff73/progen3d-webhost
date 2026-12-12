@@ -873,38 +873,35 @@ function render_header(string $title, string $active = '', array $options = []):
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title><?= e($title) ?> | ProGen3D Live Site</title>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="assets/site.css">
+      <title><?= e($title) ?> | ProGen3D Paper Studio</title>
+      <link rel="stylesheet" href="assets/site.css?v=082">
       <?php if ($extraHead !== ''): ?>
         <?= $extraHead ?>
       <?php endif; ?>
+      <link rel="stylesheet" href="assets/paper.css?v=082">
     </head>
     <body<?= $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : '' ?> data-page="<?= e($active !== '' ? $active : 'page') ?>" data-auth="<?= $user ? '1' : '0' ?>">
-      <div class="site-backdrop" aria-hidden="true">
-        <div class="site-backdrop__orb site-backdrop__orb--a"></div>
-        <div class="site-backdrop__orb site-backdrop__orb--b"></div>
-        <div class="site-backdrop__glow"></div>
-        <div class="site-backdrop__grid"></div>
-      </div>
       <header class="site-header">
         <div class="site-shell header-shell">
           <a class="brand" href="index.php">
-            <span class="brand-mark">P3D</span>
+            <svg class="brand-mark" viewBox="0 0 30 34" aria-hidden="true"><path d="M15 2L28 9.5v15L15 32 2 24.5v-15z M2 9.5l13 7.5 13-7.5M15 17v15"/></svg>
             <span>
               <strong>ProGen3D</strong>
-              <small>Live grammar studio</small>
+              <small>Paper Studio</small>
             </span>
           </a>
-          <nav class="site-nav" aria-label="Primary navigation">
+          <?php if ($active === 'editor'): ?>
+            <button type="button" id="projectToggle" class="btn btn-secondary" aria-controls="editorSidebar" aria-expanded="false">Project</button>
+            <button type="button" id="toolsToggle" class="btn btn-secondary" aria-controls="editorSecondarySidebar" aria-expanded="false">Tools</button>
+          <?php endif; ?>
+          <button class="paper-menu" type="button" aria-expanded="false" aria-controls="siteMenu" hidden>Menu</button>
+          <nav id="siteMenu" class="site-nav" aria-label="Primary navigation">
             <a class="<?= $active === 'home' ? 'active' : '' ?>" href="index.php">Home</a>
             <a class="<?= $active === 'docs' ? 'active' : '' ?>" href="docs.php">Docs</a>
             <a class="<?= $active === 'reference' ? 'active' : '' ?>" href="reference.php">Reference</a>
             <a class="<?= $active === 'examples' ? 'active' : '' ?>" href="examples.php">Examples</a>
             <a class="<?= $active === 'gallery' ? 'active' : '' ?>" href="gallery.php">Gallery</a>
-            <button class="site-tour-launch js-site-tour-launch" type="button" title="Start the guided interactive site tour">Interactive site tour</button>
+            <button class="site-tour-launch js-site-tour-launch" type="button" title="Start the guided interactive site tour">Site tour</button>
             <?php if ($user): ?>
               <a class="<?= $active === 'editor' ? 'active' : '' ?>" href="editor.php">Editor</a>
               <a class="<?= $active === 'files' ? 'active' : '' ?>" href="files.php"><?= is_admin($user) ? 'All Files' : 'My Files' ?></a>
@@ -955,9 +952,9 @@ function render_footer(): void
       <footer class="site-footer">
         <div class="site-shell footer-shell">
           <div class="footer-brand-block">
-            <span class="eyebrow">ProGen3D live site</span>
-            <h2>Procedural grammar authoring, live scene viewing, and publishable workflow in one site shell.</h2>
-            <p>Use the editor for live grammar work, the file library for private organisation, the gallery for public browsing, and the docs stack when you need syntax or examples close to the runtime.</p>
+            <span class="eyebrow">ProGen3D</span>
+            <h2>Paper Studio 0.82</h2>
+            <p>Design, inspect and share procedural 3D models.</p>
           </div>
           <div class="footer-link-columns">
             <div class="footer-link-group">
@@ -1007,7 +1004,7 @@ function render_footer(): void
       </script>
       <script type="module" src="assets/firebase-client.js"></script>
       <script type="module" src="assets/firebase-auth-pages.js"></script>
-      <script src="assets/site.js"></script>
+      <script src="assets/site.js?v=082"></script>
     </body>
     </html>
     <?php

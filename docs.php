@@ -8,8 +8,8 @@ render_header('Documentation', 'docs');
   <section class="page-heading">
     <div>
       <span class="page-kicker">Documentation</span>
-      <h1>Using the ProGen3D live site</h1>
-      <p class="page-intro">This guide focuses on the actual site workflow: authoring grammars, managing drafts, using the live viewer, and publishing pieces into the public gallery.</p>
+      <h1>Using Paper Studio</h1>
+      <p class="page-intro">Learn how to write a grammar, inspect the model, save a draft and publish it to the gallery.</p>
     </div>
     <div class="topbar-actions">
       <a class="btn btn-secondary" href="reference.php">Open reference</a>

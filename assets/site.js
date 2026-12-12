@@ -331,15 +331,15 @@
         page: 'home',
         url: 'index.php',
         selector: '.hero-main',
-        title: 'Welcome to ProGen3D Live Site',
-        text: 'This hero section introduces the live workflow. From here you can open the editor, browse published work, and move through the site in a clear sequence.'
+        title: 'Welcome to Paper Studio',
+        text: 'Use the arrows to preview models, then open the editor or explore the gallery.'
       },
       {
         id: 'home-launchpad',
         page: 'home',
         url: 'index.php',
         selector: '.launchpad-grid',
-        title: 'Launch points',
+        title: 'Workspace',
         text: 'This row is the fastest way to move between writing grammars, organising files, previewing public work, and reading the built-in documentation.'
       },
       {
@@ -779,5 +779,46 @@
     clearTourTimer();
     stopSpeech();
     stopTourScroll();
+  });
+})();
+
+(() => {
+  const menu = document.querySelector('.paper-menu');
+  const nav = document.getElementById('siteMenu');
+  if (menu && nav) {
+    menu.hidden = false;
+    const toggle = open => {
+      menu.setAttribute('aria-expanded', String(open));
+      menu.textContent = open ? 'Close' : 'Menu';
+    };
+    menu.addEventListener('click', () => toggle(menu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target)) toggle(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+        toggle(false);
+        menu.focus();
+      }
+    });
+  }
+
+  const cover = document.getElementById('studioCover');
+  if (!cover) return;
+  const models = [
+    ['native-kinetic-assembly', 'Kinetic assembly'],
+    ['ribbon-house', 'Ribbon house'],
+    ['study-orchid-shadehouse', 'Orchid shadehouse'],
+    ['cedar-lantern-house', 'Cedar lantern house']
+  ];
+  let index = 0;
+  document.querySelectorAll('.studio-showcase button').forEach(button => {
+    button.addEventListener('click', () => {
+      index = (index + Number(button.dataset.step) + models.length) % models.length;
+      const [file, title] = models[index];
+      cover.src = 'assets/paper-studio/modules/covers/' + file + '.webp';
+      cover.alt = title;
+      document.getElementById('studioCaption').textContent = title;
+    });
   });
 })();

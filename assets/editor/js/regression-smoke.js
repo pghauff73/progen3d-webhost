@@ -20,6 +20,21 @@ const editorPhp = read('editor.php');
 const galleryPhp = read('gallery.php');
 const viewPhp = read('view.php');
 
+runTest('site and standalone tools share the Paper Studio theme', () => {
+  const header = read('includes/bootstrap.php');
+  for (const page of [header, read('assets/editor/editor-modular.html'),
+    read('assets/designer/designer.html'), read('assets/designer/testoverlap.html')]) {
+    assert.ok(page.includes('paper.css'));
+  }
+  for (const id of ['siteMenu', 'projectToggle', 'toolsToggle']) {
+    assert.ok(header.includes('id="' + id + '"'));
+  }
+  assert.ok(read('index.php').includes('id="studioCover"'));
+  for (const file of ['native-kinetic-assembly', 'ribbon-house', 'study-orchid-shadehouse', 'cedar-lantern-house']) {
+    assert.ok(fs.existsSync(path.join(rootDir, 'assets/paper-studio/modules/covers', file + '.webp')));
+  }
+});
+
 runTest('all scene pages use Paper Studio with the correct access mode', () => {
   const previews = [galleryPhp, viewPhp, read('assets/designer/designer.html'), read('assets/designer/testoverlap.html')];
   for (const page of [...previews, editorPhp, read('assets/editor/editor-modular.html')]) {

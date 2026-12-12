@@ -57,7 +57,6 @@
     const viewportWidth = window.visualViewport ? window.visualViewport.width : window.innerWidth;
     const viewportHeight = window.visualViewport ? window.visualViewport.height : window.innerHeight;
     const sidebar = document.querySelector(".editor-sidebar");
-    const topbar = document.querySelector(".editor-topbar");
     let level = 0;
 
     if (viewportWidth <= 1500 || viewportHeight <= 940) level = 1;
@@ -68,16 +67,15 @@
       level = Math.min(3, level + 1);
     }
 
-    if (topbar && topbar.scrollHeight > topbar.clientHeight + 8) {
-      level = Math.min(3, level + 1);
-    }
-
     document.body.setAttribute("data-editor-compact-level", String(level));
     wrap.setAttribute("data-editor-compact-level", String(level));
     return level;
   }
 
   function setSidebarState(collapsed, open) {
+    document.getElementById("projectToggle")?.setAttribute("aria-expanded", String(collapsed && open));
+    const panel = document.getElementById("editorSidebar");
+    if (panel) panel.inert = collapsed && !open;
     document.body.setAttribute("data-sidebar-collapsed", collapsed ? "1" : "0");
     document.body.setAttribute("data-sidebar-open", collapsed && open ? "1" : "0");
 
@@ -88,20 +86,15 @@
   }
 
   function setSecondarySidebarState(collapsed, open) {
+    document.getElementById("toolsToggle")?.setAttribute("aria-expanded", String(collapsed && open));
+    const panel = document.getElementById("editorSecondarySidebar");
+    if (panel) panel.inert = collapsed && !open;
     document.body.setAttribute("data-secondary-collapsed", collapsed ? "1" : "0");
     document.body.setAttribute("data-secondary-open", collapsed && open ? "1" : "0");
 
     const scrim = document.getElementById("editorSecondaryScrim");
     if (scrim) {
       scrim.hidden = !(collapsed && open);
-    }
-  }
-
-  function setTopnavState(open) {
-    document.body.setAttribute("data-topnav-open", open ? "1" : "0");
-    const scrim = document.getElementById("editorTopbarScrim");
-    if (scrim) {
-      scrim.hidden = !open;
     }
   }
 
@@ -124,23 +117,8 @@
     setSidebarState(true, isOpen);
   }
 
-  function syncSecondarySidebarMode(wrap) {
-    const level = Number(document.body.getAttribute("data-editor-compact-level") || "0");
-    const collapsed = level >= 1;
-    const previousCollapsed = document.body.getAttribute("data-secondary-collapsed") === "1";
-    const isOpen = document.body.getAttribute("data-secondary-open") === "1";
-
-    if (!collapsed) {
-      setSecondarySidebarState(false, true);
-      return;
-    }
-
-    if (!previousCollapsed) {
-      setSecondarySidebarState(true, false);
-      return;
-    }
-
-    setSecondarySidebarState(true, isOpen);
+  function syncSecondarySidebarMode() {
+    setSecondarySidebarState(true, document.body.dataset.secondaryOpen === "1");
   }
 
   function applyState(wrap, state, fromResize) {
@@ -262,7 +240,6 @@
       resizeTimer = setTimeout(() => {
         const current = loadState();
         applyState(wrap, current, true);
-        window.dispatchEvent(new Event("resize"));
       }, 60);
     }
 
@@ -373,69 +350,30 @@
     });
   }
 
-  function installTopbarHover() {
-    const rail = document.getElementById("editorTopbarRail");
-    const bar = document.querySelector(".editor-topbar");
-    const scrim = document.getElementById("editorTopbarScrim");
-    let closeTimer = null;
-
-    function scheduleClose() {
-      if (closeTimer) clearTimeout(closeTimer);
-      closeTimer = setTimeout(() => setTopnavState(false), 120);
-    }
-
-    function cancelClose() {
-      if (closeTimer) {
-        clearTimeout(closeTimer);
-        closeTimer = null;
-      }
-    }
-
-    rail?.addEventListener("mouseenter", () => {
-      cancelClose();
-      setTopnavState(true);
-    });
-
-    rail?.addEventListener("mouseleave", scheduleClose);
-    bar?.addEventListener("mouseenter", cancelClose);
-    bar?.addEventListener("mouseleave", scheduleClose);
-    scrim?.addEventListener("click", () => {
-      cancelClose();
-      setTopnavState(false);
-    });
-  }
-
-  function triggerInitialFit() {
-    let tries = 0;
-    const maxTries = 30;
-
-    function attempt() {
-      tries += 1;
-      const btn = document.getElementById("editorFitViewBtn");
-      if (btn) {
-        btn.click();
-        return;
-      }
-      if (tries < maxTries) {
-        setTimeout(attempt, 250);
-      }
-    }
-
-    setTimeout(attempt, 350);
-  }
-
   function init() {
     const wrap = document.querySelector(".editor-workspace");
     if (!wrap) return;
-    setTopnavState(false);
     installSplitters(wrap);
     computeCompactLevel(wrap);
     syncSidebarMode(wrap);
     syncSecondarySidebarMode(wrap);
-    installTopbarHover();
     installSidebarHover(wrap);
     installSecondarySidebarHover(wrap);
-    triggerInitialFit();
+    const project = document.getElementById("projectToggle");
+    const tools = document.getElementById("toolsToggle");
+    project?.addEventListener("click", () => {
+      if (document.body.dataset.secondaryCollapsed === "1") setSecondarySidebarState(true, false);
+      setSidebarState(true, document.body.dataset.sidebarOpen !== "1");
+    });
+    tools?.addEventListener("click", () => {
+      if (document.body.dataset.sidebarCollapsed === "1") setSidebarState(true, false);
+      setSecondarySidebarState(true, document.body.dataset.secondaryOpen !== "1");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape") return;
+      if (document.body.dataset.sidebarOpen === "1") setSidebarState(true, false);
+      if (document.body.dataset.secondaryOpen === "1") setSecondarySidebarState(true, false);
+    });
   }
 
   if (document.readyState === "loading") {
