@@ -164,3 +164,22 @@ This site uses PHP sessions and CSRF tokens for login, registration, authenticat
 - The editor under `assets/editor/` remains the working modular editor bundle.
 - The gallery and public viewer both reuse the same live scene renderer in read-only mode.
 - The live app is Firebase-backed. Legacy JSON data is kept only for migration tooling.
+
+## Web activation
+
+Verified users open **Account → Web activation** to email an application to
+the existing admin notification address. Configure PHP mail and APP_MAIL_FROM
+on the server. Successful submission means the transport accepted the message.
+Use PHP 8 with sodium and set APP_STORAGE_DIR to writable private storage
+outside both the checkout and the served document root.
+
+The administrator opens **Admin → Private Key Desk**, signs in as the desk
+owner, reviews the sender and PGREQ1 code, then generates the approved key.
+Review and send the reply from your email app. The desk is the only signer.
+Its private key must never be copied to PHP, JavaScript or the repository.
+The Web account and hosted hub accept the same PGWEB1 signature for that
+email address. Each keeps its own activation state. Keys remain valid until
+expiry even if removed locally. No existing editor or export is paywalled.
+
+Run `php tests/web-activation.php` for isolated verification with simulated
+mail and an ephemeral key pair. The test never sends mail.

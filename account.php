@@ -40,6 +40,7 @@ render_header('Account', 'account');
       <p class="page-intro">Manage the models used for AI grammar requests and AI texture generation. Text requests charge from actual token usage, while texture generation charges from the selected image model’s per-image pricing, both converted into credits at <strong>$0.01 per credit</strong>.</p>
     </div>
     <div class="topbar-actions">
+      <a class="btn btn-secondary" href="activation.php">Web activation</a>
       <a class="btn btn-secondary" href="files.php">Open workspace</a>
       <a class="btn btn-primary" href="editor.php">Open editor</a>
     </div>

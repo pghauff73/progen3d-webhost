@@ -171,6 +171,7 @@ render_header('Admin', 'admin');
       <p class="page-intro">Manage site-wide access, inspect user accounts, review grammar activity, and check outgoing mail diagnostics from one page.</p>
     </div>
     <div class="topbar-actions">
+      <a class="btn btn-secondary" href="https://progen3d-key-desk.pamela-hauff.chatgpt.site/" target="_blank" rel="noopener">Private Key Desk</a>
       <a class="btn btn-secondary" href="files.php">All files</a>
       <a class="btn btn-secondary" href="BuiltinRuleLibrary.php">Builtin rules</a>
       <a class="btn btn-primary" href="editor.php">Open editor</a>
