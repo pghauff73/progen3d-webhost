@@ -8724,6 +8724,7 @@ const workerCode=$('worker-source').textContent,workerURL=URL.createObjectURL(ne
 function compileMode(text,preferred=documentMode,name=''){
   if(window.siteStudio?.hasGeometry(text))return 'workshop';
   if(/^\s*@use\b/m.test(text))return 'native';
+  if(/^\s*[a-z]\w*\s*\(\s*([a-z]\w*)\s*\)\s*\1\s*:/im.test(text)||/^\s*(?:[a-z]\w*\s*->\s*[a-z]\w*\s*\(\s*\)\s*(?:\d+\s*)?:|[a-z]\w*\s*\(\s*\)\s*(?:(?:\d+\s*)?:|->))/im.test(text))return 'native';
   const clean=text.replace(/#[^\n]*|\/\/[^\n]*/g,' ');
   if(preferred==='building'||/^\s*building_template\s*=/m.test(clean))return 'building';
   if(/^\s*@/m.test(clean))return 'workshop';
@@ -8803,7 +8804,7 @@ function playGrammar(){
   studioSimulation?.pause();
   if(!activeMotion||job||exportBtn.disabled||!activeModel?.native?.usesTime)return;
   let worker;
-  try{worker=new Worker('modules/native-worker.js')}
+  try{worker=new Worker('modules/native-worker.js?v=502')}
   catch{state('The animation worker could not start.','bad');return}
   const duration=activeMotion.duration;
   playback={worker,source:source.value,seed:Number(seed.value),started:performance.now(),
@@ -8861,7 +8862,7 @@ function generate(text,seedValue,timeValue,mode,fit,restored=false,fromGallery=f
     }
   }
   let worker;
-  try{worker=run?.worker??(sampled?(studioWorker??=new Worker('modules/native-worker.js')):new Worker(native?'modules/native-worker.js':workerURL))}
+  try{worker=run?.worker??(sampled?(studioWorker??=new Worker('modules/native-worker.js?v=502')):new Worker(native?'modules/native-worker.js?v=502':workerURL))}
   catch{failed('The grammar worker could not start.');return}
   job={worker,id,sample:native?timeValue:null,timer:setTimeout(()=>failed('Generation timed out. Reduce part detail or repetition.'),native?30000:5000)};
   if(!run&&!sampled)studioUI?.wave('build-start','build');

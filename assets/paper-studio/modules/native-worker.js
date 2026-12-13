@@ -11,6 +11,20 @@ let engine;
 const loaded=new Set();
 async function compileScene(data){
   try{
+    if(/^\s*[a-z]\w*\s*\(\s*([a-z]\w*)\s*\)\s*\1\s*:/im.test(data.source)||/^\s*(?:[a-z]\w*\s*->\s*[a-z]\w*\s*\(\s*\)\s*(?:\d+\s*)?:|[a-z]\w*\s*\(\s*\)\s*(?:(?:\d+\s*)?:|->))/im.test(data.source)){
+      if(typeof Paper5==='undefined')importScripts('../paper5.js?v=502');
+      const {gear}=Paper5.compile(data.source);
+      const resolved=await Paper5.resolve(gear,source=>compileNative({...data,source}));
+      const response=await compileNative({...data,source:resolved.source});
+      response.measures=resolved.measures;
+      if(data.previewFold)response.nativeSource=resolved.source;
+      return response;
+    }
+    return compileNative(data);
+  }catch(e){return {id:data.id,error:e.message||String(e)}}
+}
+async function compileNative(data){
+  try{
     if(!engine)engine=createProgenNative({print:()=>{},printErr:()=>{}});
     const core=await engine;
     const linked=await ReuseLanguage.expand(data.source,reuseEntry);
